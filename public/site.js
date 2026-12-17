@@ -111,32 +111,39 @@
 })();
 
 // Hero art: a character-halftone ">_" drawn on a canvas.
-// The glyph is painted on a tiny offscreen grid (one pixel per cell), blurred so its
-// edges fall off, and every cell is then rendered by brightness: dense characters at
-// the core, lighter characters, then dots, then ordered-dither specks at the fringe.
+// The glyph is painted on a tiny offscreen grid (one pixel per cell) and blurred so
+// its edges fall off. Each frame, every cell's brightness is the glyph plus any
+// passing ripple, and is drawn as a speck, a dot, a light character or a dense
+// character, cross-fading between them so nothing pops. Ripples come from the
+// prompt's tip every few seconds and from the pointer; the cursor bar breathes.
 (function () {
   var cv = document.getElementById('halftone');
   if (!cv || !cv.getContext) return;
   var ctx = cv.getContext('2d');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var BLUE = '#3a49a2', INK = '#1b1c24';
+  var BLUE = '58,73,162', INK = '27,28,36';
   var HI = '#%@&8B', MID = '+*=x:', BAND = 'SCOPE ENFORCED · 127.0.0.1:54190 · EGRESS · ';
   var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-  var W, H, dpr, cs, cols, rows, cells, rnd, cursor, bandRow, start = 0, timer, visible = true;
+  var T_DOT = 0.2, T_MID = 0.47, T_HI = 0.7, FADE = 0.07;
+  var SPEED = 20, WIDTH = 2.6, LIFE = 2.6, PERIOD = 3800, FRAME = 1000 / 40;
+  var W, H, dpr, cs, cols, rows, base, rnd, isBand, cursor, tip, font;
+  var ripples = [], start = 0, lastFrame = 0, lastAuto = -1e9, lastPointer = 0, visible = true, running = false;
 
   function hash(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function smooth(e0, e1, v) { var t = clamp((v - e0) / (e1 - e0)); return t * t * (3 - 2 * t); }
 
   function blur(src, w, h, r) {
-    var tmp = new Float32Array(w * h), out = new Float32Array(w * h), x, y, k, s, n;
+    var tmp = new Float32Array(w * h), out = new Float32Array(w * h), x, y, k, sum, n;
     for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
-      s = 0; n = 0;
-      for (k = -r; k <= r; k++) { var xx = x + k; if (xx >= 0 && xx < w) { s += src[y * w + xx]; n++; } }
-      tmp[y * w + x] = s / n;
+      sum = 0; n = 0;
+      for (k = -r; k <= r; k++) { var xx = x + k; if (xx >= 0 && xx < w) { sum += src[y * w + xx]; n++; } }
+      tmp[y * w + x] = sum / n;
     }
     for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
-      s = 0; n = 0;
-      for (k = -r; k <= r; k++) { var yy = y + k; if (yy >= 0 && yy < h) { s += tmp[yy * w + x]; n++; } }
-      out[y * w + x] = s / n;
+      sum = 0; n = 0;
+      for (k = -r; k <= r; k++) { var yy = y + k; if (yy >= 0 && yy < h) { sum += tmp[yy * w + x]; n++; } }
+      out[y * w + x] = sum / n;
     }
     return out;
   }
@@ -149,6 +156,7 @@
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     cs = W < 520 ? 7 : 9;
     cols = Math.floor(W / cs); rows = Math.floor(H / cs);
+    font = '600 ' + (cs * 1.08) + 'px "IBM Plex Mono", ui-monospace, monospace';
 
     var off = document.createElement('canvas');
     off.width = cols; off.height = rows;
@@ -161,73 +169,114 @@
     o.beginPath(); o.moveTo(x0, y0); o.lineTo(x0 + s * 0.42, y0 + s * 0.38); o.lineTo(x0, y0 + s * 0.76); o.stroke();
     cursor = { x: Math.round(x0 + s * 0.56), y: Math.round(y0 + s * 0.7), w: Math.round(s * 0.5), h: Math.max(2, Math.round(s * 0.12)) };
     o.fillRect(cursor.x, cursor.y, cursor.w, cursor.h);
-    bandRow = Math.round(y0 + s * 0.38);
+    tip = { x: x0 + s * 0.42, y: y0 + s * 0.38 };
+    var bandRow = Math.round(y0 + s * 0.38);
 
     var d = o.getImageData(0, 0, cols, rows).data, n = cols * rows, crisp = new Float32Array(n), i;
     for (i = 0; i < n; i++) crisp[i] = d[i * 4] / 255;
     var halo = blur(crisp, cols, rows, Math.max(2, Math.round(s * 0.07)));
-    cells = new Float32Array(n); rnd = new Float32Array(n);
+    base = new Float32Array(n); rnd = new Float32Array(n); isBand = new Uint8Array(n);
     for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
       i = y * cols + x;
-      var light = 0.62 + 0.38 * ((x / cols) * 0.55 + (y / rows) * 0.45); // darker toward the lower right
-      var v = Math.max(crisp[i] * (0.78 + 0.22 * hash(i * 3.1)), halo[i] * 0.62) * light;
-      cells[i] = v; rnd[i] = hash(i);
+      var light = 0.62 + 0.38 * ((x / cols) * 0.55 + (y / rows) * 0.45);
+      base[i] = Math.max(crisp[i] * (0.78 + 0.22 * hash(i * 3.1)), halo[i] * 0.62) * light;
+      rnd[i] = hash(i);
+      isBand[i] = y === bandRow && base[i] > 0.5 ? 1 : 0;
     }
     return true;
   }
 
-  function draw(now) {
-    if (!cells) return;
-    var t = reduce ? 1e9 : now - start;
-    var reveal = Math.min(1, t / 1100);
-    var cursorOn = reduce || Math.floor(t / 560) % 2 === 0;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-    ctx.font = '600 ' + (cs * 1.08) + 'px "IBM Plex Mono", ui-monospace, monospace';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    var bandI = 0;
-    for (var y = 0; y < rows; y++) {
-      for (var x = 0; x < cols; x++) {
-        var i = y * cols + x, v = cells[i], r = rnd[i];
-        if (v < 0.03 || r > reveal * 1.02 + v * 0.3) continue;
-        if (!cursorOn && x >= cursor.x && x < cursor.x + cursor.w && y >= cursor.y && y < cursor.y + cursor.h) v *= 0.18;
-        var cx = x * cs + cs / 2, cy = y * cs + cs / 2;
-        if (y === bandRow && v > 0.5) {
-          ctx.fillStyle = INK;
-          ctx.fillText(BAND[bandI++ % BAND.length], cx, cy);
-        } else if (v > 0.7) {
-          ctx.fillStyle = r < 0.1 ? INK : BLUE;
-          ctx.fillText(HI[Math.floor(r * HI.length)], cx, cy);
-        } else if (v > 0.47) {
-          ctx.fillStyle = BLUE;
-          ctx.globalAlpha = 0.9;
-          ctx.fillText(MID[Math.floor(r * MID.length)], cx, cy);
-          ctx.globalAlpha = 1;
-        } else if (v > 0.2) {
-          ctx.fillStyle = BLUE;
-          ctx.beginPath(); ctx.arc(cx, cy, Math.max(0.7, cs * 0.5 * v * 1.25), 0, 6.283); ctx.fill();
-        } else if (v > BAYER[(y % 4) * 4 + (x % 4)] / 16 * 0.32) {
-          ctx.fillStyle = BLUE;
-          ctx.globalAlpha = 0.55;
-          ctx.fillRect(cx - 0.75, cy - 0.75, 1.5, 1.5);
-          ctx.globalAlpha = 1;
-        }
+  function addRipple(x, y, amp, now) {
+    ripples.push({ x: x, y: y, amp: amp, t0: now });
+    if (ripples.length > 6) ripples.shift();
+  }
+
+  function rippleAt(x, y, now) {
+    var sum = 0;
+    for (var k = 0; k < ripples.length; k++) {
+      var rp = ripples[k], age = (now - rp.t0) / 1000;
+      var radius = age * SPEED, dx = x - rp.x, dy = y - rp.y;
+      var dist = Math.sqrt(dx * dx + dy * dy), fade = Math.exp(-age / LIFE * 1.6) * rp.amp;
+      var crest = dist - radius, trough = dist - radius + WIDTH * 2.2;
+      sum += fade * (Math.exp(-(crest * crest) / (2 * WIDTH * WIDTH)) - 0.45 * Math.exp(-(trough * trough) / (2 * WIDTH * WIDTH)));
+    }
+    return sum;
+  }
+
+  function cell(cx, cy, v, r, band, bandChar) {
+    // speck → dot → light glyph → dense glyph, each step cross-faded
+    if (v < T_DOT + FADE) {
+      var bt = 1 - BAYER[((cy / cs | 0) % 4) * 4 + ((cx / cs | 0) % 4)] / 16;
+      var speck = smooth(0.03, 0.16, v) * smooth(bt * 0.7, bt * 0.7 + 0.25, v / 0.2);
+      var dotA = smooth(T_DOT - FADE, T_DOT + FADE, v);
+      if (speck * (1 - dotA) > 0.02) {
+        ctx.fillStyle = 'rgba(' + BLUE + ',' + (0.55 * speck * (1 - dotA)) + ')';
+        ctx.fillRect(cx - 0.75, cy - 0.75, 1.5, 1.5);
       }
+      if (dotA <= 0.01) return;
+    }
+    var glyphA = smooth(T_MID - FADE, T_MID + FADE, v);
+    if (glyphA < 0.99) {
+      var rad = Math.max(0.7, cs * 0.62 * v);
+      var a = smooth(T_DOT - FADE, T_DOT + FADE, v) * (1 - glyphA);
+      ctx.fillStyle = 'rgba(' + BLUE + ',' + a + ')';
+      ctx.beginPath(); ctx.arc(cx, cy, rad, 0, 6.2832); ctx.fill();
+    }
+    if (glyphA > 0.01) {
+      var dense = v > T_HI, ink = band || (dense && r < 0.1);
+      var ch = band ? bandChar : dense ? HI[Math.floor(r * HI.length)] : MID[Math.floor(r * MID.length)];
+      ctx.fillStyle = 'rgba(' + (ink ? INK : BLUE) + ',' + glyphA * (dense || band ? 1 : 0.9) + ')';
+      ctx.fillText(ch, cx, cy);
     }
   }
 
-  function loop(now) {
-    draw(now);
-    if (reduce) return;
-    if (now - start < 1200) { requestAnimationFrame(loop); return; }
-    clearTimeout(timer);
-    timer = setTimeout(function () { if (visible) requestAnimationFrame(loop); }, 560);
+  function draw(now) {
+    if (!base) return;
+    var t = now - start;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    var breathe = reduce ? 1 : 0.72 + 0.28 * (0.5 + 0.5 * Math.cos(t / 1700 * Math.PI * 2));
+    var front = reduce ? 1e9 : t / 1000 * SPEED * 2.2; // intro: ink spreads out from the tip
+    var bandI = 0, hasRipples = ripples.length > 0;
+    for (var y = 0; y < rows; y++) {
+      for (var x = 0; x < cols; x++) {
+        var i = y * cols + x, v = base[i], r = rnd[i];
+        if (front < 1e8) {
+          var dx = x - tip.x, dy = y - tip.y, dist = Math.sqrt(dx * dx + dy * dy);
+          var grow = smooth(dist - 4, dist + 2, front + r * 5);
+          if (grow <= 0) continue;
+          v *= grow;
+        }
+        if (x >= cursor.x && x < cursor.x + cursor.w && y >= cursor.y && y < cursor.y + cursor.h) v *= breathe;
+        if (hasRipples) v = clamp(v + rippleAt(x, y, now));
+        if (v < 0.03) continue;
+        var band = isBand[i] === 1;
+        cell(x * cs + cs / 2, y * cs + cs / 2, v, r, band, band ? BAND[bandI++ % BAND.length] : '');
+      }
+    }
+    // drop ripples that have faded out
+    while (ripples.length && (now - ripples[0].t0) / 1000 > LIFE * 2) ripples.shift();
   }
+
+  function loop(now) {
+    if (!visible || reduce) { running = false; return; }
+    running = true;
+    if (now - lastFrame >= FRAME) {
+      lastFrame = now;
+      if (now - start > 1400 && now - lastAuto > PERIOD) { lastAuto = now; addRipple(tip.x, tip.y, 0.34, now); }
+      draw(now);
+    }
+    requestAnimationFrame(loop);
+  }
+
+  function kick() { if (!running && visible && !reduce) requestAnimationFrame(loop); }
 
   function boot() {
     if (!build()) return;
     start = performance.now();
-    requestAnimationFrame(loop);
+    if (reduce) { draw(start); return; }
+    kick();
   }
 
   var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
@@ -239,11 +288,24 @@
     resizeT = setTimeout(function () { if (build()) draw(performance.now()); }, 150);
   });
 
+  // Pointer ripples: the art is aria-hidden and decorative, so this is purely visual.
+  var art = cv.parentElement;
+  function fromEvent(e, amp, minGap) {
+    if (reduce || !base) return;
+    var now = performance.now();
+    if (now - lastPointer < minGap) return;
+    lastPointer = now;
+    var r = cv.getBoundingClientRect();
+    addRipple((e.clientX - r.left) / cs, (e.clientY - r.top) / cs, amp, now);
+    kick();
+  }
+  art.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') fromEvent(e, 0.3, 320); });
+  art.addEventListener('pointerdown', function (e) { fromEvent(e, 0.48, 0); });
+
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
-      var was = visible;
       visible = entries[0].isIntersecting;
-      if (visible && !was && !reduce) requestAnimationFrame(loop);
+      kick();
     }).observe(cv);
   }
 })();

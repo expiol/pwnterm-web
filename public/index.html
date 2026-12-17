@@ -170,6 +170,8 @@
         </div>
       </div>
 
+      <div class="showcase" id="showcase">
+      <div class="showcase-pin">
       <div class="wrap">
         <figure class="term" aria-label="PwnTerm terminal demo">
           <div class="term-window">
@@ -177,10 +179,10 @@
               <span class="term-lights" aria-hidden="true"><i></i><i></i><i></i></span>
               <span class="term-title">pwnterm</span>
             </div>
-            <div class="term-panel active" id="p-gif" role="tabpanel">
+            <div class="term-panel active" id="p-gif" role="tabpanel" aria-hidden="false">
               <img src="/assets/pwnterm-demo.gif" alt="PwnTerm interactive CLI session executing multi-tenant BOLA verification and rendering the live SQLite attack-graph situation board" width="1060" height="680" class="demo-gif" decoding="async">
             </div>
-            <div class="term-panel" id="p-proxy" role="tabpanel" hidden>
+            <div class="term-panel" id="p-proxy" role="tabpanel" aria-hidden="true">
 <pre class="term-pre"><span class="c-acc">$ pwnterm</span>
 <span class="c-cyan">❯</span> Probe api.acme.test for auth &amp; SSRF issues — don't touch /logout or /billing/charge
 <span class="c-dim">  ✦ Thought for 1.1s (284 chars)</span>
@@ -193,7 +195,7 @@
 <span class="c-acc">●</span> <span class="c-bold">http_request(GET http://169.254.169.254/latest/meta-data/)</span> <span class="c-dim">· 1ms</span>
   <span class="c-red">⎿ HTTP/1.1 403 Egress Scope Policy — cloud metadata / link-local IP blocked at socket layer</span></pre>
             </div>
-            <div class="term-panel" id="p-bola" role="tabpanel" hidden>
+            <div class="term-panel" id="p-bola" role="tabpanel" aria-hidden="true">
 <pre class="term-pre"><span class="c-cyan">❯</span> Test cross-tenant BOLA on /api/v1/tenants/42/keys across admin, user_b and unauth
 <span class="c-acc">●</span> <span class="c-bold">upsert_identity(role=admin)</span>  <span class="c-acc">●</span> <span class="c-bold">upsert_identity(role=user_b)</span>
 <span class="c-acc">●</span> <span class="c-bold">traffic_replay_matrix(GET https://api.acme.test/api/v1/tenants/42/keys)</span> <span class="c-dim">· 19ms</span>
@@ -209,7 +211,7 @@
 <span class="c-dim">│</span> <span class="c-acc">unauth</span> <span class="c-dim">│</span> —      <span class="c-dim">│</span> 401 Unauthorized <span class="c-dim">│</span> 24 B       <span class="c-dim">│</span> Blocked                             <span class="c-dim">│</span>
 <span class="c-dim">└────────┴────────┴──────────────────┴────────────┴─────────────────────────────────────┘</span></pre>
             </div>
-            <div class="term-panel" id="p-remote" role="tabpanel" hidden>
+            <div class="term-panel" id="p-remote" role="tabpanel" aria-hidden="true">
 <pre class="term-pre"><span class="c-cyan">❯</span> /remote
 <span class="c-dim">╭─ Remote Companion (/remote) ──────────────────────────────────────────────────╮</span>
 <span class="c-dim">│</span> <span class="c-acc">❯ Enable Mobile / Remote Access (TLS 1.3 + QR Code)</span>                           <span class="c-dim">│</span>
@@ -227,7 +229,10 @@
             <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-bola" type="button" data-panel="p-bola">BOLA matrix</button>
             <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-remote" type="button" data-panel="p-remote">/remote</button>
           </div>
+          <div class="term-progress" aria-hidden="true"><i></i></div>
         </figure>
+      </div>
+      </div>
       </div>
     </section>
 
