@@ -37,15 +37,90 @@
     if (installText) installText.textContent = tab.getAttribute('data-cmd');
   });
 
-  var panels = Array.prototype.slice.call(document.querySelectorAll('.term-panel'));
-  wireTablist('.term-tab', function (tab) {
-    var id = tab.getAttribute('data-panel');
-    panels.forEach(function (p) {
-      var on = p.id === id;
-      p.classList.toggle('active', on);
-      p.hidden = !on;
+  // Terminal showcase. Tabs switch views; on wide screens (and without reduced motion)
+  // the section is pinned and scroll position drives the view instead.
+  (function () {
+    var sc = document.getElementById('showcase');
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.term-tab'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('.term-panel'));
+    if (!sc || !tabs.length) return;
+    var win = sc.querySelector('.term-window');
+    var prog = sc.querySelector('.term-progress');
+    var wide = window.matchMedia('(min-width: 900px) and (min-height: 620px)');
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var current = 0, lockUntil = 0, ticking = false;
+
+    function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    function pinned() { return sc.classList.contains('is-pinned'); }
+
+    function show(i) {
+      current = i;
+      tabs.forEach(function (t, k) {
+        var on = k === i;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+      });
+      var id = tabs[i].getAttribute('data-panel');
+      panels.forEach(function (p) {
+        var on = p.id === id;
+        p.classList.toggle('active', on);
+        p.setAttribute('aria-hidden', on ? 'false' : 'true');
+      });
+    }
+
+    function stepTop(i) {
+      var r = sc.getBoundingClientRect();
+      var span = r.height - window.innerHeight;
+      return window.scrollY + r.top + span * (i + 0.5) / tabs.length;
+    }
+
+    function update() {
+      ticking = false;
+      if (!pinned()) return;
+      var r = sc.getBoundingClientRect(), vh = window.innerHeight;
+      var enter = clamp(1 - r.top / vh);                 // 0 when it appears, 1 when it pins
+      var e = 1 - Math.pow(1 - enter, 3);
+      win.style.setProperty('--sc', (0.8 + 0.2 * e).toFixed(4));
+      win.style.setProperty('--rx', (18 * (1 - e)).toFixed(3));
+      var q = clamp(-r.top / (r.height - vh));           // progress while pinned
+      if (prog) prog.style.setProperty('--q', q.toFixed(4));
+      var i = Math.min(tabs.length - 1, Math.floor(q * tabs.length));
+      if (i !== current && Date.now() > lockUntil) show(i);
+    }
+
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+
+    function mode() {
+      var on = wide.matches && !calm.matches;
+      sc.classList.toggle('is-pinned', on);
+      if (!on) { win.style.removeProperty('--sc'); win.style.removeProperty('--rx'); }
+      update();
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.tabIndex = i === 0 ? 0 : -1;
+      tab.addEventListener('click', function () {
+        show(i);
+        if (pinned()) {
+          lockUntil = Date.now() + 900;
+          window.scrollTo({ top: stepTop(i), behavior: 'smooth' });
+        }
+      });
+      tab.addEventListener('keydown', function (e) {
+        var n = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length : -1;
+        if (n < 0) return;
+        e.preventDefault();
+        tabs[n].focus();
+        tabs[n].click();
+      });
     });
-  });
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    if (wide.addEventListener) { wide.addEventListener('change', mode); calm.addEventListener('change', mode); }
+    mode();
+  })();
 
   // Copy buttons: data-copy-from names the element whose text is copied.
   function fallbackCopy(text) {
@@ -125,7 +200,7 @@
   var HI = '#%@&8B', MID = '+*=x:', BAND = 'SCOPE ENFORCED · 127.0.0.1:54190 · EGRESS · ';
   var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
   var T_DOT = 0.2, T_MID = 0.47, T_HI = 0.7, FADE = 0.07;
-  var SPEED = 20, WIDTH = 2.6, LIFE = 2.6, PERIOD = 3800, FRAME = 1000 / 40;
+  var SPEED = 18, WIDTH = 2.0, LIFE = 2.2, PERIOD = 3800, FRAME = 1000 / 40;
   var W, H, dpr, cs, cols, rows, base, rnd, isBand, cursor, tip, font;
   var ripples = [], start = 0, lastFrame = 0, lastAuto = -1e9, lastPointer = 0, visible = true, running = false;
 
@@ -188,7 +263,7 @@
 
   function addRipple(x, y, amp, now) {
     ripples.push({ x: x, y: y, amp: amp, t0: now });
-    if (ripples.length > 6) ripples.shift();
+    if (ripples.length > 4) ripples.shift();
   }
 
   function rippleAt(x, y, now) {
@@ -249,7 +324,7 @@
           v *= grow;
         }
         if (x >= cursor.x && x < cursor.x + cursor.w && y >= cursor.y && y < cursor.y + cursor.h) v *= breathe;
-        if (hasRipples) v = clamp(v + rippleAt(x, y, now));
+        if (hasRipples) v = clamp(v + rippleAt(x, y, now) * (0.3 + 0.7 * smooth(0, 0.35, base[i])));
         if (v < 0.03) continue;
         var band = isBand[i] === 1;
         cell(x * cs + cs / 2, y * cs + cs / 2, v, r, band, band ? BAND[bandI++ % BAND.length] : '');
@@ -264,7 +339,7 @@
     running = true;
     if (now - lastFrame >= FRAME) {
       lastFrame = now;
-      if (now - start > 1400 && now - lastAuto > PERIOD) { lastAuto = now; addRipple(tip.x, tip.y, 0.34, now); }
+      if (now - start > 1400 && now - lastAuto > PERIOD) { lastAuto = now; addRipple(tip.x, tip.y, 0.28, now); }
       draw(now);
     }
     requestAnimationFrame(loop);
@@ -299,8 +374,8 @@
     addRipple((e.clientX - r.left) / cs, (e.clientY - r.top) / cs, amp, now);
     kick();
   }
-  art.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') fromEvent(e, 0.3, 320); });
-  art.addEventListener('pointerdown', function (e) { fromEvent(e, 0.48, 0); });
+  art.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') fromEvent(e, 0.2, 420); });
+  art.addEventListener('pointerdown', function (e) { fromEvent(e, 0.36, 0); });
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
