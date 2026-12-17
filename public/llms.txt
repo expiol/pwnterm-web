@@ -1,6 +1,6 @@
 # PwnTerm (https://pwnterm.sh)
 
-> PwnTerm is an open-source red-team and penetration testing CLI agent written in pure Go (single static binary, zero CGO). Run `pwnterm` in your terminal to conduct security assessments backed by a local SQLite attack graph, multi-identity BOLA/IDOR replay matrices, deterministic scanner output distillers, fail-closed SOCKS5/HTTP outbound proxy pinning, and an opt-in TLS 1.3 QR-paired mobile companion.
+> PwnTerm is an open-source red-team and penetration testing CLI agent written in pure Go (single static binary, zero CGO, latest release v1.1.0). Run `pwnterm` in your terminal for pure zero-port CLI operation backed by a local SQLite attack graph, multi-identity BOLA/IDOR replay matrices, deterministic scanner output distillers, and fail-closed SOCKS5/HTTP outbound proxy pinning — or opt into `/remote` (and self-hosted `pwnterm hub`) for a `PWN-N` Security Kanban, Attack-Surface Asset Map, Raw HTTP Evidence Vault, and live bidirectional CLI control.
 
 ## Quick Install
 
@@ -8,18 +8,18 @@
 - Homebrew: `brew tap expiol/tap && brew install pwnterm`
 - npm: `npm install -g pwnterm`
 - Go: `go install github.com/expiol/pwnterm/cmd/pwnterm@latest`
-- Launch: `pwnterm`
-- Upgrade: `pwnterm update`
+- Launch CLI: `pwnterm`
+- Self-hosted Cloud Hub: `pwnterm hub --listen 0.0.0.0:8787 --admin-user admin --admin-pass '<strong-password>'`
 
 ## Core Capabilities
 
-1. **SQLite Attack-Graph Memory**: Persists assets, authentication identities, hypotheses, verified findings, redacted HTTP traffic, and cold artifacts in `~/.pwnterm/platform.db`, surviving context compaction across long engagements.
+1. **SQLite Attack-Graph Memory**: Persists assets, authentication identities, hypotheses, verified findings, redacted HTTP traffic, and cold artifacts in `~/.pwnterm/platform.db`, surviving context compaction across long engagements with no artificial turn caps.
 2. **Multi-Identity Auth Replay Matrix**: `upsert_identity` and `traffic_replay_matrix` replay baseline requests across multiple roles (`admin`, `user_b`, `unauth`) in one call to prove IDOR / BOLA via status, byte-length, and JSON-key diffs.
 3. **Deterministic Scanner Output Distillers**: Parses outputs from `subfinder`, `httpx`, `naabu`, and `nuclei` into structured graph entities while archiving large raw outputs as cold artifacts (`read_artifact_slice`).
 4. **Fail-Closed Outbound Proxy Pinning**: Locks all native tools, subprocesses, interactive sessions, and MCP servers (plus optional LLM API traffic) to an upstream `socks5` / `socks5h` / `http` / `https` proxy with remote DNS. If the proxy drops, active sockets sever, subprocesses abort, scratch files wipe, and direct egress stays locked.
-5. **Plain-Language Orchestration**: Configure targets, proxy tunnels, rate limits, tool installs, interactive sessions, and Markdown/HTML/ZIP reports directly in chat without memorizing CLI flags.
-6. **Universal Multi-Model Streaming**: Live SSE thinking & token streaming across 20+ providers (DeepSeek, Claude, OpenAI, Gemini, Ollama, vLLM, llama.cpp, OpenRouter, Kimi, Qwen, GLM, Groq, Mistral, Grok, Bedrock, Vertex, and custom gateways with automatic `/models` discovery).
-7. **Opt-In Remote Companion (`/remote`)**: Zero listening ports by default. Running `/remote` opens a local dashboard or renders a terminal TLS 1.3 QR code for mobile monitoring when away from the machine.
+5. **Opt-In `/remote` Kanban, Asset Map & Evidence Vault**: Zero open ports and zero frontend bloat by default; `/remote` lazily downloads and SHA-256 verifies `pwnterm-web-ui.tar.gz` into `~/.pwnterm/web/`. Tracks `PWN-1..N` issues and sub-issues across a 7-column Kanban with milestone timeline updates, displays live discovered assets, and inspects raw HTTP request/response evidence chains + `.zip` SHA-256 evidence bundles.
+6. **Self-Hosted Cloud Control Plane (`pwnterm hub`) & Live CLI Steering**: Enforces TLS 1.3, PBKDF2-HMAC-SHA256 admin login, and revocable `pwn_rt_...` tokens. Operator CLIs connect outbound over reverse encrypted WebSockets (with optional SHA-256 cert pinning) — or auto-deploy `pwnterm hub` to a VPS over SSH from natural language.
+7. **3-Tier Progressive Skill Loading**: Built-in `pwnterm-settings` (`references/remote-and-hub.md`, `references/proxy-and-runtime.md`, `references/kanban-and-reports.md`), `skill-creator`, and 40 red-team tool adapters load progressively on demand so the base prompt stays minimal.
 
 ## Links
 

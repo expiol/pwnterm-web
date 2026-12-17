@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PwnTerm — Red-Team &amp; Offensive Security CLI Agent</title>
-  <meta name="description" content="PwnTerm is an open-source Go red-team CLI agent with a local SQLite attack graph, multi-identity BOLA replay matrix, scanner output distillers, fail-closed SOCKS5/HTTP proxy pinning, and opt-in TLS 1.3 mobile pairing.">
-  <meta name="keywords" content="PwnTerm, red team CLI, AI penetration testing, offensive security agent, BOLA IDOR testing, SOCKS5 kill switch, attack graph CLI, nuclei MCP, Go security tool">
+  <title>PwnTerm — Red-Team CLI Agent, Asset Map &amp; Evidence Kanban</title>
+  <meta name="description" content="PwnTerm is an open-source Go red-team CLI agent with a local SQLite attack graph, multi-role BOLA replay matrix, fail-closed SOCKS5/HTTP proxy pinning, and an opt-in /remote PWN-N Kanban, Asset Map, Evidence Vault, and self-hosted Cloud Hub.">
+  <meta name="keywords" content="PwnTerm, red team CLI, AI penetration testing, offensive security agent, BOLA IDOR testing, SOCKS5 kill switch, attack graph Kanban, evidence vault, pwnterm hub">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8">
   <meta name="author" content="PwnTerm Contributors">
@@ -26,8 +26,8 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PwnTerm">
-  <meta property="og:title" content="PwnTerm — Red-Team CLI Agent">
-  <meta property="og:description" content="Type pwnterm and start working. Local SQLite attack graph, multi-role BOLA replay matrix, scanner output distillers, and fail-closed proxy pinning in one static Go binary.">
+  <meta property="og:title" content="PwnTerm — Red-Team CLI Agent &amp; Security Control Plane">
+  <meta property="og:description" content="Pure Go CLI by default. Opt-in /remote PWN-N Kanban, live Asset Map, raw HTTP Evidence Vault, and self-hosted TLS 1.3 Cloud Hub when away from your terminal.">
   <meta property="og:url" content="https://pwnterm.sh/">
   <meta property="og:image" content="https://pwnterm.sh/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -37,8 +37,8 @@
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PwnTerm — Red-Team CLI Agent">
-  <meta name="twitter:description" content="Local SQLite attack graph, multi-role BOLA matrix, fail-closed SOCKS5/HTTP proxy pinning, and 20+ streaming LLM providers in one Go binary.">
+  <meta name="twitter:title" content="PwnTerm — Red-Team CLI Agent &amp; Security Control Plane">
+  <meta name="twitter:description" content="Local SQLite attack graph, multi-role BOLA matrix, fail-closed proxy pinning, and opt-in /remote Kanban, Asset Map &amp; Evidence Vault.">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image.png">
 
   <!-- JSON-LD Structured Data: SoftwareApplication + WebSite + FAQPage -->
@@ -51,7 +51,7 @@
         "@id": "https://pwnterm.sh/#website",
         "url": "https://pwnterm.sh/",
         "name": "PwnTerm",
-        "description": "Red-team and offensive security CLI agent",
+        "description": "Red-team CLI agent with SQLite attack graph, Asset Map, Evidence Vault and opt-in /remote Kanban",
         "inLanguage": ["en", "zh-CN"]
       },
       {
@@ -61,7 +61,7 @@
         "applicationCategory": "DeveloperApplication",
         "applicationSubCategory": "Security & Penetration Testing CLI",
         "operatingSystem": "macOS, Linux, Windows",
-        "softwareVersion": "1.0.6",
+        "softwareVersion": "1.1.0",
         "url": "https://pwnterm.sh/",
         "downloadUrl": "https://github.com/expiol/pwnterm/releases/latest",
         "codeRepository": "https://github.com/expiol/pwnterm",
@@ -72,13 +72,13 @@
           "priceCurrency": "USD"
         },
         "featureList": [
-          "SQLite attack-graph world state surviving context compaction",
+          "SQLite attack-graph world state surviving context compaction with zero artificial turn caps",
           "Multi-identity BOLA and IDOR traffic replay matrix",
           "Deterministic scanner output distillers for httpx, subfinder, naabu and nuclei",
           "Fail-closed SOCKS5 and HTTP outbound proxy pinning with remote DNS and disconnect kill-switch",
-          "Natural-language runtime, proxy, tool, session and report orchestration",
-          "Universal SSE thinking and token streaming across 20+ model providers",
-          "Live terminal drag-to-copy selection and opt-in TLS 1.3 QR-paired mobile remote companion"
+          "Opt-in /remote PWN-N 7-column Kanban, Attack-Surface Asset Map, and SHA-256 Raw Evidence Vault",
+          "Self-hosted TLS 1.3 Cloud Hub (pwnterm hub) with reverse encrypted WebSocket CLI control and SSH auto-deploy",
+          "Progressive on-demand skill system including built-in pwnterm-settings and 40 tool adapters"
         ]
       },
       {
@@ -87,26 +87,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How is PwnTerm different from generic coding CLIs like Claude Code or Codex?",
+            "name": "How is PwnTerm different from coding harnesses or agent workspaces like Claude Code or Multica?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Coding CLIs are built around source diffs and lose discovered hosts or dead-end paths when context compacts. PwnTerm persists assets, credentials, hypotheses, traffic, and findings in a local SQLite attack graph, replays requests across multiple auth roles to prove BOLA/IDOR, distills noisy scanner output, and pins outbound traffic to SOCKS5/HTTP tunnels with a fail-closed kill-switch."
+              "text": "Coding harnesses revolve around source files and Git diffs. PwnTerm is security-native: its SQLite graph and opt-in /remote workspace center on discovered Attack-Surface Assets (hosts, ports, APIs, auth identities) and Verified Findings with Raw Evidence Chains (HTTP request/response pairs, multi-role BOLA diffs, SHA-256 artifacts, and .zip evidence bundles), plus fail-closed SOCKS5/HTTP proxy pinning."
             }
           },
           {
             "@type": "Question",
-            "name": "Which LLM providers and local models does PwnTerm support?",
+            "name": "Does /remote bloat the CLI or open ports by default?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "PwnTerm supports live SSE token and thinking streaming across 20+ providers including DeepSeek, Anthropic Claude, OpenAI GPT and o1/o3/o4, Google Gemini, local Ollama, vLLM, llama.cpp, LM Studio, OpenRouter, Moonshot Kimi, Alibaba Qwen, Zhipu GLM, Groq, Mistral, xAI Grok, AWS Bedrock, GCP Vertex AI, and any custom OpenAI/Anthropic gateway with automatic /models discovery."
+              "text": "No. Normal pwnterm startup opens zero listening ports and embeds zero React bundle weight. Only when you run /remote (or deploy pwnterm hub) does PwnTerm lazily download and SHA-256 verify the Web workspace into ~/.pwnterm/web/."
             }
           },
           {
             "@type": "Question",
-            "name": "Does PwnTerm open any network ports or send telemetry by default?",
+            "name": "Can I deploy a remote Kanban and steer my local CLI from a cloud VPS?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. By default PwnTerm runs as a pure local CLI with zero listening ports and zero telemetry, storing configuration and SQLite state locally under ~/.pwnterm. Outbound proxy credentials are session-only in memory unless explicitly saved, and /remote is strictly opt-in over TLS 1.3."
+              "text": "Yes. Run pwnterm hub on any server — or give PwnTerm your VPS SSH host in natural language to auto-deploy systemd + TLS 1.3 + PBKDF2 auth. Your local CLI connects outbound over a TLS 1.3 reverse WebSocket (pwn_rt_ token + SHA-256 cert pinning) so you can inspect assets/evidence and steer or approve [y/N/a] prompts from anywhere without opening inbound ports on your laptop."
             }
           }
         ]
@@ -122,7 +122,8 @@
     <div class="wrap nav">
       <a href="/" class="brand" aria-label="PwnTerm home">PwnTerm</a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#features">Features</a>
+        <a href="#features">Capabilities</a>
+        <a href="#remote">/remote &amp; Hub</a>
         <a href="#compare">Compare</a>
         <a href="#models">Models</a>
         <a href="#faq">FAQ</a>
@@ -143,13 +144,13 @@
   <main id="main">
     <section class="hero">
       <div class="wrap hero-grid">
-        <p class="hero-vert" aria-hidden="true">pwnterm.sh — attack graph · auth replay · pinned egress</p>
+        <p class="hero-vert" aria-hidden="true">pwnterm.sh — cli · pwn-n kanban · asset map · evidence vault</p>
         <div class="hero-copy">
           <p class="wordmark" aria-hidden="true">pwnterm</p>
-          <p class="hero-poem">attack memory<br>that survives<br>every turn.</p>
+          <p class="hero-poem">assets &amp; raw evidence<br>that outlive<br>every session.</p>
           <div class="hero-marks" aria-hidden="true"><i></i><i class="is-ink"></i><span>+</span></div>
-          <h1>The <span class="nb">Red-Team</span> Agent for <span class="nb">Your Terminal</span>.</h1>
-          <p class="hero-sub">Local SQLite attack graph, multi-role auth replay, and fail-closed proxy pinning. One static Go binary.</p>
+          <h1>The <span class="nb">Red-Team</span> Agent for <span class="nb">Terminal &amp; Board</span>.</h1>
+          <p class="hero-sub">Pure Go CLI by default — SQLite attack graph, multi-role BOLA replay, and fail-closed proxy pinning. Opt-in <code>/remote</code> brings a <code>PWN-N</code> Kanban, live Asset Map, raw HTTP Evidence Vault, and remote CLI control.</p>
           <div class="install" role="region" aria-label="Install">
             <div class="install-tabs" role="tablist" aria-label="Install method">
               <button class="install-tab active" role="tab" aria-selected="true" type="button" data-cmd="curl -fsSL https://pwnterm.sh/install.sh | sh">curl</button>
@@ -162,7 +163,7 @@
               <button class="copy-btn" type="button" data-copy-from="install-text" data-label="Copy" data-done="Copied" aria-label="Copy install command">Copy</button>
             </div>
           </div>
-          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v1.0.6</a> · macOS, Linux, Windows</p>
+          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v1.1.0</a> · macOS, Linux, Windows · zero ports by default</p>
         </div>
         <div class="hero-art" aria-hidden="true">
           <canvas id="halftone"></canvas>
@@ -173,22 +174,163 @@
       <div class="showcase" id="showcase">
       <div class="showcase-pin">
       <div class="wrap">
-        <figure class="term" aria-label="PwnTerm terminal demo">
+        <figure class="term" aria-label="PwnTerm CLI and /remote security workspace showcase">
           <div class="term-window">
             <div class="term-bar">
               <span class="term-lights" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="term-title">pwnterm</span>
+              <span class="term-title">pwnterm — terminal &amp; /remote security workspace</span>
             </div>
+
+            <!-- Panel 1: Live CLI Recording -->
             <div class="term-panel active" id="p-gif" role="tabpanel" aria-hidden="false">
               <img src="/assets/pwnterm-demo.gif" alt="PwnTerm interactive CLI session executing multi-tenant BOLA verification and rendering the live SQLite attack-graph situation board" width="1060" height="680" class="demo-gif" decoding="async">
             </div>
-            <div class="term-panel" id="p-bola" role="tabpanel" aria-hidden="true">
-<pre class="term-pre"><span class="c-cyan">❯</span> Test cross-tenant BOLA on /api/v1/tenants/42/keys across admin, user_b and unauth
-<span class="c-acc">●</span> <span class="c-bold">upsert_identity(role=admin)</span>  <span class="c-acc">●</span> <span class="c-bold">upsert_identity(role=user_b)</span>
-<span class="c-acc">●</span> <span class="c-bold">traffic_replay_matrix(GET https://api.acme.test/api/v1/tenants/42/keys)</span> <span class="c-dim">· 19ms</span>
 
-<span class="c-cyan">▎ Verified Authorization Finding</span>
-  • <span class="c-red">[CRITICAL]</span> <span class="c-bold">Cross-Tenant BOLA</span> on <span class="c-acc">https://api.acme.test/api/v1/tenants/42/keys</span>
+            <!-- Panel 2: PWN-N Security Kanban & Live CLI Runtimes -->
+            <div class="term-panel" id="p-kanban" role="tabpanel" aria-hidden="true">
+              <div class="ws-ui">
+                <aside class="ws-side">
+                  <div class="ws-brand"><span>pwnterm /remote</span><span class="ws-pill-tls">TLS 1.3</span></div>
+                  <div class="ws-nav">
+                    <div class="ws-nav-item is-on"><span>PWN-N Board</span><span>5</span></div>
+                    <div class="ws-nav-item"><span>Attack Assets</span><span>14</span></div>
+                    <div class="ws-nav-item"><span>Evidence Vault</span><span>3</span></div>
+                    <div class="ws-nav-item"><span>Live CLI Stream</span><span>●</span></div>
+                  </div>
+                  <div>
+                    <div class="ws-sec-label">Online Runtimes</div>
+                    <div class="ws-rt">
+                      <div class="ws-rt-card">
+                        <div class="ws-rt-top"><i class="ws-dot"></i><span>macbook-pro</span></div>
+                        <div class="ws-rt-sub">socks5h://10.8.0.1:1080 · PWN-2</div>
+                      </div>
+                      <div class="ws-rt-card">
+                        <div class="ws-rt-top"><i class="ws-dot"></i><span>kali-jumpbox</span></div>
+                        <div class="ws-rt-sub">reverse wss · SHA-256 pinned</div>
+                      </div>
+                    </div>
+                  </div>
+                </aside>
+                <div class="ws-main">
+                  <div class="ws-top">
+                    <div class="ws-top-title"><span>Engagement Board</span><span class="ws-tag ok">14 Assets · 3 Verified Findings</span></div>
+                    <div class="ws-top-meta"><span>hub.redteam.internal</span><span class="ws-btn">+ New PWN Issue</span></div>
+                  </div>
+                  <div class="ws-board">
+                    <div class="ws-col">
+                      <div class="ws-col-head"><b>TODO</b><span>1</span></div>
+                      <div class="ws-card">
+                        <div class="ws-card-key"><span>PWN-4</span><span>sub of PWN-1</span></div>
+                        <div class="ws-card-title">Probe OIDC token exchange &amp; JWK rotation on sso.acme.test</div>
+                        <div class="ws-tags"><span class="ws-tag">sso.acme.test</span><span class="ws-tag">2 endpoints</span></div>
+                      </div>
+                    </div>
+                    <div class="ws-col">
+                      <div class="ws-col-head"><b>IN PROGRESS</b><span>2</span></div>
+                      <div class="ws-card is-active">
+                        <div class="ws-card-key"><span>PWN-1</span><span>● macbook-pro</span></div>
+                        <div class="ws-card-title">External &amp; API authorization assessment for acme.test</div>
+                        <div class="ws-tags"><span class="ws-tag ok">14 hosts distilled</span><span class="ws-tag">socks5h pinned</span></div>
+                        <div class="ws-note">✦ Milestone 2m ago: subfinder + httpx mapped 6 live APIs</div>
+                      </div>
+                      <div class="ws-card">
+                        <div class="ws-card-key"><span>PWN-5</span><span>● kali-jumpbox</span></div>
+                        <div class="ws-card-title">Verify webhook SSRF egress filter on /api/v1/hooks/test</div>
+                        <div class="ws-tags"><span class="ws-tag">L2 active</span></div>
+                      </div>
+                    </div>
+                    <div class="ws-col">
+                      <div class="ws-col-head"><b>BLOCKED (APPROVAL)</b><span>1</span></div>
+                      <div class="ws-card">
+                        <div class="ws-card-key"><span>PWN-3</span><span>L3 gate</span></div>
+                        <div class="ws-card-title">Validate Redis unauth config read on 10.24.0.8:6379</div>
+                        <div class="ws-tags"><span class="ws-tag warn">Awaiting [y/N/a]</span><span class="ws-tag">10.24.0.8</span></div>
+                        <div class="ws-note">⏸ Paused for operator approval on macbook-pro</div>
+                      </div>
+                    </div>
+                    <div class="ws-col">
+                      <div class="ws-col-head"><b>IN REVIEW</b><span>1</span></div>
+                      <div class="ws-card is-crit">
+                        <div class="ws-card-key"><span>PWN-2</span><span>3 proofs</span></div>
+                        <div class="ws-card-title">Cross-tenant BOLA on /api/v1/tenants/{id}/keys</div>
+                        <div class="ws-tags"><span class="ws-tag crit">CRITICAL</span><span class="ws-tag ok">HTTP diff + SHA256</span></div>
+                        <div class="ws-note">✓ Replay matrix verified · ready for sign-off</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ws-bar">
+                    <span>● Live CLI (macbook-pro) — Approval pending on PWN-3: session_exec("redis-cli -h 10.24.0.8 INFO server")</span>
+                    <span class="ws-bar-actions"><span class="ws-approve">Approve [y]</span><span class="ws-tag">Always [a]</span><span class="ws-tag">Steer CLI ↵</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: Assets & Raw HTTP Evidence Vault -->
+            <div class="term-panel" id="p-evidence" role="tabpanel" aria-hidden="true">
+              <div class="ws-ui">
+                <aside class="ws-side">
+                  <div class="ws-brand"><span>pwnterm /remote</span><span class="ws-pill-tls">EVIDENCE</span></div>
+                  <div class="ws-nav">
+                    <div class="ws-nav-item"><span>PWN-N Board</span><span>5</span></div>
+                    <div class="ws-nav-item"><span>Attack Assets</span><span>14</span></div>
+                    <div class="ws-nav-item is-on"><span>Evidence Vault</span><span>3</span></div>
+                    <div class="ws-nav-item"><span>Live CLI Stream</span><span>●</span></div>
+                  </div>
+                  <div>
+                    <div class="ws-sec-label">Why Not Git Diffs?</div>
+                    <div class="ws-rt-card">
+                      <div class="ws-rt-sub">Security assessments ship verified asset coverage, multi-role HTTP proofs, and SHA-256 evidence bundles — preserved across compaction.</div>
+                    </div>
+                  </div>
+                </aside>
+                <div class="ws-main">
+                  <div class="ws-top">
+                    <div class="ws-top-title"><span>Assets &amp; Verified Evidence Chain</span><span class="ws-tag crit">PWN-2 · CRITICAL BOLA</span></div>
+                    <div class="ws-top-meta"><span>SHA-256: 9f4c8b1e…d04a</span><span class="ws-btn">Export Evidence .zip</span></div>
+                  </div>
+                  <div class="ws-vault">
+                    <div class="ws-assets">
+                      <div class="ws-asset">
+                        <div class="ws-asset-host"><span>api.acme.test:443</span><span class="ws-tag crit">1 Crit</span></div>
+                        <div class="ws-asset-meta">Go / HTTP/2 · 6 REST routes · JWT + Tenant-ID</div>
+                      </div>
+                      <div class="ws-asset">
+                        <div class="ws-asset-host"><span>sso.acme.test:443</span><span class="ws-tag warn">Testing</span></div>
+                        <div class="ws-asset-meta">OIDC Provider · /.well-known/openid-configuration</div>
+                      </div>
+                      <div class="ws-asset">
+                        <div class="ws-asset-host"><span>10.24.0.8:6379</span><span class="ws-tag ok">In Scope</span></div>
+                        <div class="ws-asset-meta">Redis 7.2 via socks5h tunnel · distilled from naabu</div>
+                      </div>
+                    </div>
+                    <div class="ws-proof">
+                      <div class="ws-proof-head">
+                        <div class="ws-top-title"><span class="ws-tag crit">CRITICAL</span><span>Cross-Tenant API Key Disclosure via traffic_replay_matrix</span></div>
+                        <div class="ws-tags"><span class="ws-tag">admin: 200 (96 B)</span><span class="ws-tag crit">user_b: 200 (96 B · LEAK)</span><span class="ws-tag">unauth: 401 (24 B)</span></div>
+                      </div>
+                      <div class="ws-http-grid">
+                        <div class="ws-http"><div class="ws-http-label"><span>Raw Request (Role: user_b · Tenant 99)</span><span>19 ms</span></div>GET /api/v1/tenants/42/keys HTTP/1.1
+Host: api.acme.test
+Authorization: Bearer eyJhbGciOi...&lt;REDACTED&gt;
+X-Request-Role: user_b</div>
+                        <div class="ws-http"><div class="ws-http-label"><span>Raw Response (200 OK · Tenant 42 Boundary Broken)</span><span>ev_82c1</span></div>HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"tenant_id":42,"keys":[{"id":"ak_live_91","scope":"billing:admin","secret":"sk_live_&lt;REDACTED&gt;"}]}</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 4: Multi-Role BOLA & Pinned Proxy Kill-Switch -->
+            <div class="term-panel" id="p-bola" role="tabpanel" aria-hidden="true">
+<pre class="term-pre"><span class="c-cyan">❯</span> Route traffic via socks5h://127.0.0.1:1080 and test BOLA on /api/v1/tenants/42/keys
+<span class="c-acc">●</span> <span class="c-bold">configure_runtime(proxy_url: socks5h://127.0.0.1:1080)</span> <span class="c-dim">· 4ms</span>
+  <span class="c-dim">⎿ Outbound proxy pinned · remote DNS active · fail-closed kill-switch armed</span>
+<span class="c-acc">●</span> <span class="c-bold">traffic_replay_matrix(GET https://api.acme.test/api/v1/tenants/42/keys)</span> <span class="c-dim">· 19ms</span>
 
 <span class="c-dim">┌────────┬────────┬──────────────────┬────────────┬─────────────────────────────────────┐</span>
 <span class="c-dim">│</span> <span class="c-cyan">Role  </span> <span class="c-dim">│</span> <span class="c-cyan">Tenant</span> <span class="c-dim">│</span> <span class="c-cyan">Status          </span> <span class="c-dim">│</span> <span class="c-cyan">Body Bytes</span> <span class="c-dim">│</span> <span class="c-cyan">Verdict                            </span> <span class="c-dim">│</span>
@@ -196,36 +338,29 @@
 <span class="c-dim">│</span> <span class="c-acc">admin </span> <span class="c-dim">│</span> 42     <span class="c-dim">│</span> 200 OK           <span class="c-dim">│</span> 96 B       <span class="c-dim">│</span> Baseline owner                      <span class="c-dim">│</span>
 <span class="c-dim">│</span> <span class="c-acc">user_b</span> <span class="c-dim">│</span> 99     <span class="c-dim">│</span> 200 OK           <span class="c-dim">│</span> 96 B       <span class="c-dim">│</span> <span class="c-bold">Unauthorized read (api_keys leaked)</span> <span class="c-dim">│</span>
 <span class="c-dim">│</span> <span class="c-acc">unauth</span> <span class="c-dim">│</span> —      <span class="c-dim">│</span> 401 Unauthorized <span class="c-dim">│</span> 24 B       <span class="c-dim">│</span> Blocked                             <span class="c-dim">│</span>
-<span class="c-dim">└────────┴────────┴──────────────────┴────────────┴─────────────────────────────────────┘</span></pre>
+<span class="c-dim">└────────┴────────┴──────────────────┴────────────┴─────────────────────────────────────┘</span>
+<span class="c-red">[!] EGRESS PROXY DISCONNECTED → active sockets severed · scratchpad wiped · egress LOCKED</span></pre>
             </div>
-            <div class="term-panel" id="p-proxy" role="tabpanel" aria-hidden="true">
-<pre class="term-pre"><span class="c-acc">$ pwnterm</span>
-<span class="c-cyan">❯</span> Route traffic through socks5h://127.0.0.1:1080 and probe live APIs on acme.test
-<span class="c-dim">  ✦ Thought for 0.9s (218 chars)</span>
-<span class="c-acc">●</span> <span class="c-bold">configure_runtime(proxy_url: socks5h://127.0.0.1:1080)</span> <span class="c-dim">· 4ms</span>
-  <span class="c-dim">⎿ Outbound proxy pinned · remote DNS active · fail-closed kill-switch armed</span>
-<span class="c-acc">●</span> <span class="c-bold">Bash(subfinder -d acme.test -silent | httpx -sc -title)</span> <span class="c-dim">· 1.8s</span>
-  <span class="c-dim">⎿ Distilled 14 hosts &amp; 6 live APIs into SQLite attack graph (raw output archived)</span>
-<span class="c-red">[!] EGRESS PROXY DISCONNECTED (dial tcp 127.0.0.1:1080: connection refused)</span>
-  <span class="c-red">⎿ Active sockets severed · subprocesses stopped · scratchpad wiped · egress LOCKED</span></pre>
-            </div>
+
+            <!-- Panel 5: Cloud /remote & Progressive pwnterm-settings -->
             <div class="term-panel" id="p-remote" role="tabpanel" aria-hidden="true">
-<pre class="term-pre"><span class="c-cyan">❯</span> /remote
-<span class="c-dim">╭─ Remote Companion (/remote) ──────────────────────────────────────────────────╮</span>
-<span class="c-dim">│</span> <span class="c-acc">❯ Enable Mobile / Remote Access (TLS 1.3 + QR Code)</span>                           <span class="c-dim">│</span>
-<span class="c-dim">│</span>   Open Local Dashboard (This Machine · auto-login via #t= fragment)           <span class="c-dim">│</span>
-<span class="c-dim">│</span>   Stop Remote Companion (return to zero-port pure CLI mode)                   <span class="c-dim">│</span>
-<span class="c-dim">╰───────────────────────────────────────────────────────────────────────────────╯</span>
-<span class="c-acc">✓</span> <span class="c-bold">Mobile TLS 1.3 Companion Live:</span> https://100.94.18.12:8787/#t=pt_9f2a...
-<span class="c-dim">  Scan the terminal QR code on your phone (Tailscale / LAN) — token exchanges</span>
-<span class="c-dim">  automatically into an HttpOnly session cookie and erases from URL history.</span></pre>
+<pre class="term-pre"><span class="c-cyan">❯</span> Deploy a remote Kanban hub to root@203.0.113.10 and link this CLI as macbook-pro
+<span class="c-acc">●</span> <span class="c-bold">Skill(skill_name: "pwnterm-settings", file: "references/remote-and-hub.md")</span> <span class="c-dim">· progressive load</span>
+<span class="c-acc">●</span> <span class="c-bold">configure_runtime(remote_action: "deploy", cloud_ssh_host: "root@203.0.113.10")</span> <span class="c-dim">· 6.4s</span>
+  <span class="c-dim">⎿ Installed pwnterm + verified web bundle · generated ECDSA TLS 1.3 cert · started systemd pwnterm-hub</span>
+  <span class="c-dim">⎿ Reverse WSS bridge connected (pwn_rt_7c2f... · SHA-256 leaf cert pinned · 0 local open ports)</span>
+
+<span class="c-acc">✓</span> <span class="c-bold">Cloud Security Hub Live:</span> https://203.0.113.10:8787  <span class="c-dim">(PBKDF2 login: admin)</span>
+  <span class="c-dim">• Synced PWN-1..PWN-5, 14 assets, 3 findings &amp; raw HTTP evidence chains</span>
+  <span class="c-dim">• Bidirectional Live CLI active — send prompts &amp; approve [y/N/a] from web or phone</span></pre>
             </div>
           </div>
-          <div class="term-tabs" role="tablist" aria-label="Terminal views">
-            <button class="term-tab active" role="tab" aria-selected="true" aria-controls="p-gif" type="button" data-panel="p-gif">Demo</button>
-            <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-bola" type="button" data-panel="p-bola">BOLA matrix</button>
-            <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-proxy" type="button" data-panel="p-proxy">Pinned proxy</button>
-            <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-remote" type="button" data-panel="p-remote">/remote</button>
+          <div class="term-tabs" role="tablist" aria-label="Workspace views">
+            <button class="term-tab active" role="tab" aria-selected="true" aria-controls="p-gif" type="button" data-panel="p-gif">CLI demo</button>
+            <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-kanban" type="button" data-panel="p-kanban">PWN-N Kanban</button>
+            <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-evidence" type="button" data-panel="p-evidence">Assets &amp; evidence</button>
+            <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-bola" type="button" data-panel="p-bola">BOLA &amp; proxy</button>
+            <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-remote" type="button" data-panel="p-remote">Cloud /remote</button>
           </div>
           <div class="term-progress" aria-hidden="true"><i></i></div>
         </figure>
@@ -240,27 +375,55 @@
         <div class="features">
           <article class="feature">
             <h3>Attack-graph memory</h3>
-            <p>Assets, credentials, hypotheses and findings live in local SQLite and survive compaction.</p>
+            <p>Assets, credentials, hypotheses and findings live in local SQLite and survive compaction with zero artificial turn caps.</p>
           </article>
           <article class="feature">
             <h3>Auth replay matrix</h3>
-            <p>Replay one request as <code>admin</code>, <code>user_b</code> and <code>unauth</code>, and diff the responses in one call.</p>
+            <p>Replay one request as <code>admin</code>, <code>user_b</code> and <code>unauth</code>, and diff status, bytes and JSON keys in one call.</p>
           </article>
           <article class="feature">
             <h3>Scanner distillers</h3>
-            <p>subfinder, httpx, naabu and nuclei output becomes structured assets, not context noise.</p>
+            <p>subfinder, httpx, naabu and nuclei output becomes structured graph assets while raw dumps archive to cold storage.</p>
           </article>
           <article class="feature">
             <h3>Pinned proxy &amp; kill-switch</h3>
-            <p>Lock all tools to a SOCKS5 or HTTP tunnel with remote DNS; drops sever sockets and wipe scratch files.</p>
+            <p>Lock all tools to a SOCKS5 or HTTP tunnel with remote DNS; drops sever sockets, wipe scratch files and lock direct egress.</p>
           </article>
           <article class="feature">
-            <h3>Plain-language control</h3>
-            <p>Targets, tunnels, rate limits, tool installs, sessions and reports — ask in chat, skip CLI flags.</p>
+            <h3>Progressive skills</h3>
+            <p>Built-in <code>pwnterm-settings</code> and 40 tool adapters load in 3 stages on demand — keeping the base prompt razor-thin.</p>
           </article>
           <article class="feature">
-            <h3>Zero ports by default</h3>
-            <p>A pure terminal UI. <code>/remote</code> pairs your phone over TLS 1.3 only when you ask.</p>
+            <h3>Plain-language UX</h3>
+            <p>Targets, tunnels, rate limits, cloud <code>/remote</code> deploy and HTML/ZIP evidence bundles — ask in chat, drag anywhere to copy.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="remote">
+      <div class="wrap split">
+        <h2 class="split-head"><i class="mark" aria-hidden="true"></i>Pure CLI by default. Full control plane on <code>/remote</code>.</h2>
+        <div class="remote-cards">
+          <article class="remote-card">
+            <span class="eyebrow">01 · ON-DEMAND BUNDLE</span>
+            <h3>Zero bloat until you ask</h3>
+            <p>Normal <code>pwnterm</code> runs with zero listening ports and zero embedded frontend weight. Running <code>/remote</code> lazily fetches and SHA-256 verifies the Web workspace into <code>~/.pwnterm/web/</code>.</p>
+          </article>
+          <article class="remote-card">
+            <span class="eyebrow">02 · PWN-N KANBAN</span>
+            <h3>Issues that report milestones</h3>
+            <p>Every task gets a sequential <code>PWN-1</code>, <code>PWN-2</code> key, parent/sub-issues, and a 7-column board. The agent posts crisp milestone comments when recon finishes, findings verify, or approvals block.</p>
+          </article>
+          <article class="remote-card">
+            <span class="eyebrow">03 · ASSETS &amp; EVIDENCE VAULT</span>
+            <h3>Attack surface, not Git diffs</h3>
+            <p>Inspect live hosts, ports, tech stacks and auth identities alongside verified findings, raw HTTP request/response pairs, cold artifact slices, and downloadable <code>.zip</code> SHA-256 evidence bundles.</p>
+          </article>
+          <article class="remote-card">
+            <span class="eyebrow">04 · CLOUD HUB &amp; LIVE CLI</span>
+            <h3>Self-hosted SaaS over TLS 1.3</h3>
+            <p>Give PwnTerm a VPS SSH address in chat to auto-deploy <code>pwnterm hub</code>. Your CLIs dial outbound over TLS 1.3 reverse WebSockets (<code>pwn_rt_…</code> + cert pinning) for live remote steering and <code>[y/N/a]</code> approvals.</p>
           </article>
         </div>
       </div>
@@ -268,25 +431,26 @@
 
     <section class="section" id="compare">
       <div class="wrap split">
-        <h2 class="split-head"><i class="mark" aria-hidden="true"></i>Not a coding CLI with a pentest prompt.</h2>
+        <h2 class="split-head"><i class="mark" aria-hidden="true"></i>Not a coding harness with a pentest prompt.</h2>
         <div>
           <table class="cmp">
             <thead>
               <tr>
                 <th scope="col"><span class="sr-only">Capability</span></th>
-                <th scope="col">Generic coding CLI</th>
+                <th scope="col">Coding CLIs &amp; boards</th>
                 <th scope="col">PwnTerm</th>
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Memory</th><td>Lost on compaction</td><td>Local SQLite attack graph</td></tr>
-              <tr><th scope="row">BOLA / IDOR</th><td>Hand-written curl loops</td><td>One replay-matrix call</td></tr>
-              <tr><th scope="row">Scanner output</th><td>Floods the context</td><td>Distilled into assets</td></tr>
-              <tr><th scope="row">Outbound proxy</th><td>Per-tool env vars, leaks on drop</td><td>Socket-pinned + kill-switch</td></tr>
-              <tr><th scope="row">Models</th><td>Single vendor</td><td>20+ providers, auto-failover</td></tr>
+              <tr><th scope="row">Core artifacts</th><td>Source files &amp; Git diffs</td><td>Live Asset Map, raw HTTP proofs &amp; SHA-256 Evidence Vault</td></tr>
+              <tr><th scope="row">Memory</th><td>Lost on compaction</td><td>Local SQLite attack graph + <code>PWN-N</code> issue timeline</td></tr>
+              <tr><th scope="row">BOLA / IDOR</th><td>Hand-written curl loops</td><td>One multi-role replay-matrix call</td></tr>
+              <tr><th scope="row">Outbound proxy</th><td>Per-tool env vars, leaks on drop</td><td>Socket-pinned SOCKS5/HTTP + fail-closed kill-switch</td></tr>
+              <tr><th scope="row">Remote control</th><td>Local terminal or vendor cloud</td><td>Opt-in <code>/remote</code> + self-hosted TLS 1.3 <code>pwnterm hub</code></td></tr>
+              <tr><th scope="row">Models</th><td>Single vendor</td><td>20+ providers &amp; custom gateways, auto-failover</td></tr>
             </tbody>
           </table>
-          <p class="cmp-note">Generic coding CLI: Claude Code, Codex, Pi.</p>
+          <p class="cmp-note">Coding CLIs &amp; boards: Claude Code, Codex, Pi, generic Git-diff task boards.</p>
         </div>
       </div>
     </section>
@@ -295,9 +459,9 @@
       <div class="wrap split">
         <h2 class="split-head"><i class="mark" aria-hidden="true"></i>Three steps.</h2>
         <ol class="steps">
-          <li><code>pwnterm</code><span>Pick a model on first launch.</span></li>
-          <li><code>"Check api.acme.com for auth &amp; BOLA bugs"</code><span>Say what to test or pin a SOCKS5 tunnel — tools and graph state wire up automatically.</span></li>
-          <li><code>"Export an HTML report"</code><span>Drag anywhere to copy. Export verified findings straight from chat.</span></li>
+          <li><code>pwnterm</code><span>Pick any of 20+ model providers on first launch.</span></li>
+          <li><code>"Pin socks5h://127.0.0.1:1080 and test api.acme.com"</code><span>Targets, proxy tunnels and <code>PWN-N</code> issues wire up automatically from plain language.</span></li>
+          <li><code>/remote</code><span>Optional: open the Kanban &amp; Evidence Vault locally, scan a TLS 1.3 QR on your phone, or auto-deploy <code>pwnterm hub</code> to your VPS.</span></li>
         </ol>
       </div>
     </section>
@@ -314,20 +478,20 @@
         <h2 class="split-head"><i class="mark" aria-hidden="true"></i>Questions</h2>
         <div class="faq-list">
           <details class="faq">
-            <summary>How is it different from Claude Code or Codex?</summary>
-            <p class="faq-body">They are built for source diffs. PwnTerm keeps discovered assets, auth roles and findings in a local attack graph, distills noisy scanner output, replays multi-role traffic in one call, and pins outbound tunnels with a fail-closed kill-switch.</p>
+            <summary>How is PwnTerm's board different from Multica or coding workspaces?</summary>
+            <p class="faq-body">It shares the sequential <code>PWN-N</code> issue workflow, milestone comments and live runtime steering, but replaces Git-diff views with security-native views: discovered hosts/ports/APIs, untested attack surface, multi-role auth replay diffs, and raw HTTP + SHA-256 evidence bundles.</p>
           </details>
           <details class="faq">
-            <summary>Can I use my own API gateway?</summary>
-            <p class="faq-body">Yes. Add a base URL and key in <code>/model</code>; models are discovered automatically from <code>/models</code>.</p>
+            <summary>Does <code>/remote</code> slow down normal CLI startup or open ports?</summary>
+            <p class="faq-body">Never. Normal <code>pwnterm</code> opens zero ports and carries zero React bundle weight. The Web workspace is downloaded and SHA-256 verified only the first time you run <code>/remote</code> or <code>pwnterm hub</code>.</p>
           </details>
           <details class="faq">
-            <summary>What happens if my outbound proxy drops?</summary>
-            <p class="faq-body">All active tool sockets and subprocesses stop immediately, scratch files clear, and direct traffic stays locked until you reconnect or explicitly clear the proxy.</p>
+            <summary>How are remote CLI control and Cloud Hub connections secured?</summary>
+            <p class="faq-body"><code>pwnterm hub</code> enforces TLS 1.3, PBKDF2-HMAC-SHA256 admin login, <code>HttpOnly; SameSite=Strict</code> cookies, brute-force IP lockouts, and revocable <code>pwn_rt_…</code> tokens. Your CLI dials outbound over WSS with constant-time SHA-256 leaf certificate pinning — zero inbound ports on your operator machine.</p>
           </details>
           <details class="faq">
-            <summary>Does it open ports or send telemetry?</summary>
-            <p class="faq-body">No. Nothing listens and nothing is sent. Local state stays in <code>~/.pwnterm</code>; <code>/remote</code> is opt-in.</p>
+            <summary>What happens if my pinned outbound proxy drops mid-scan?</summary>
+            <p class="faq-body">All active tool sockets and subprocesses sever immediately, scratch files wipe, and direct egress stays locked (zero local IP fallback) until you reconnect or explicitly clear the proxy.</p>
           </details>
         </div>
       </div>

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PwnTerm — 终端里的原生红队与渗透测试 Agent</title>
-  <meta name="description" content="PwnTerm 是一款纯 Go 单二进制开源终端红队 Agent：内置本地 SQLite 攻击图谱记忆、多身份越权回放矩阵、扫描器输出蒸馏、断连即锁的 SOCKS5/HTTP 出口代理与 TLS 1.3 手机扫码看盘。">
-  <meta name="keywords" content="PwnTerm, 红队工具, AI 渗透测试, 网络安全 Agent, CLI Agent, 自动化渗透测试, 越权检测 BOLA IDOR, SOCKS5 代理锁定, Go 安全工具">
+  <title>PwnTerm — 终端原生红队 Agent、资产地图与证据链看板</title>
+  <meta name="description" content="PwnTerm 是一款纯 Go 单二进制开源终端红队 Agent：内置本地 SQLite 攻击图谱、多身份越权回放矩阵、断连即锁的 SOCKS5/HTTP 出口代理，以及按需开启的 /remote PWN-N 任务看板、资产地图、完整证据库与自建云端中控。">
+  <meta name="keywords" content="PwnTerm, 红队工具, AI 渗透测试, 网络安全 Agent, PWN-N 任务看板, 资产测绘与证据链, 越权检测 BOLA IDOR, SOCKS5 代理锁定, pwnterm hub">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8">
   <meta name="author" content="PwnTerm Contributors">
@@ -26,8 +26,8 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PwnTerm">
-  <meta property="og:title" content="PwnTerm — 终端里的原生红队 Agent">
-  <meta property="og:description" content="输入 pwnterm 直接开干：本地 SQLite 攻击图谱、多身份越权回放矩阵、扫描输出蒸馏、断连即锁的出口代理。一个静态 Go 二进制。">
+  <meta property="og:title" content="PwnTerm — 终端原生红队 Agent 与安全作战看板">
+  <meta property="og:description" content="默认零端口纯 Go 终端；按需执行 /remote 开启 PWN-N 任务看板、实时资产地图、原始 HTTP 证据库与自建 TLS 1.3 云端远程控盘。">
   <meta property="og:url" content="https://pwnterm.sh/zh/">
   <meta property="og:image" content="https://pwnterm.sh/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -37,8 +37,8 @@
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PwnTerm — 终端里的原生红队 Agent">
-  <meta name="twitter:description" content="纯 Go 单文件二进制：本地 SQLite 攻击图谱、多身份越权矩阵、断连即锁的出口代理与 20+ 模型流式兼容。">
+  <meta name="twitter:title" content="PwnTerm — 终端原生红队 Agent 与安全作战看板">
+  <meta name="twitter:description" content="本地 SQLite 攻击图谱、多身份越权矩阵、断连熔断出口代理，以及按需加载的 /remote PWN-N 任务看板、资产面与完整证据链。">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image.png">
 
   <!-- JSON-LD 结构化数据 -->
@@ -51,7 +51,7 @@
         "@id": "https://pwnterm.sh/zh/#website",
         "url": "https://pwnterm.sh/zh/",
         "name": "PwnTerm",
-        "description": "终端里的原生红队与渗透测试 Agent",
+        "description": "终端原生红队 Agent、资产地图与证据链看板",
         "inLanguage": "zh-CN"
       },
       {
@@ -61,7 +61,7 @@
         "applicationCategory": "DeveloperApplication",
         "applicationSubCategory": "网络安全与红队渗透测试 CLI",
         "operatingSystem": "macOS, Linux, Windows",
-        "softwareVersion": "1.0.6",
+        "softwareVersion": "1.1.0",
         "url": "https://pwnterm.sh/zh/",
         "downloadUrl": "https://github.com/expiol/pwnterm/releases/latest",
         "codeRepository": "https://github.com/expiol/pwnterm",
@@ -78,26 +78,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "PwnTerm 和 Claude Code / Codex / Pi 等通用编程 CLI 有什么不同？",
+            "name": "PwnTerm 和通用编程 CLI 或代码看板（Claude Code / Multica）有什么区别？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "通用编程 CLI 围绕改代码设计，长对话压缩后容易丢失已发现的资产与失败路径。PwnTerm 用本地 SQLite 攻击图谱持久化资产、身份凭证、假设与漏洞证据，内置多角色越权回放矩阵与高噪扫描器输出蒸馏，并支持全链路锁定 SOCKS5/HTTP 出口代理（断连即掐断连接并锁死直连）。"
+              "text": "通用编程工具围绕源码和 Git Diff 设计。PwnTerm 原生面向红队攻防：核心视图是实时发现的攻击面资产（主机、端口、存活 API、多角色凭证）以及带完整复现证据链的漏洞库（原始 HTTP 请求/响应对、多租户越权对比、SHA-256 归档与 .zip 证据包），并内置断连即熔断的出口代理锁定。"
             }
           },
           {
             "@type": "Question",
-            "name": "支持哪些大模型与自建/中转 API 网关？",
+            "name": "/remote 网页看板会拖慢正常 CLI 启动或默认开放端口吗？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "原生支持 DeepSeek、Claude、OpenAI GPT 与 o1/o3/o4、Gemini、本地 Ollama / vLLM / llama.cpp、Kimi、通义千问、智谱 GLM、硅基流动、OpenRouter 等 20+ 服务商的全链路流式渲染，并可在 /model 中添加自定义网关（自动拉取 /models 模型列表）。"
+              "text": "完全不会。PwnTerm 默认是零监听端口、零前端包体积负担的纯终端二进制；只有在首次执行 /remote 或启动 pwnterm hub 时，才会按需拉取并 SHA-256 校验 Web 工作台缓存到 ~/.pwnterm/web/。"
             }
           },
           {
             "@type": "Question",
-            "name": "默认会监听网络端口或上传遥测数据吗？",
+            "name": "如何把看板部署到自己的云服务器并远程操控本机 CLI？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "不会。PwnTerm 默认是零开放端口、零遥测的纯本地终端工具，数据保存在本机 ~/.pwnterm，代理凭证默认仅驻留内存。仅在主动执行 /remote 时才会按需开启本机面板或 TLS 1.3 手机扫码伴侣。"
+              "text": "可以直接在对话中把云服务器的 SSH 信息发给 PwnTerm，自动完成 pwnterm hub + systemd + TLS 1.3 部署并连上；本机 CLI 通过 pwn_rt_ 令牌与证书 SHA-256 指纹绑定建立反向加密 WebSocket，无需在操作机开放任何公网入站端口，即可在网页或手机上查看资产证据、下发指令与审批 [y/N/a]。"
             }
           }
         ]
@@ -113,7 +113,8 @@
     <div class="wrap nav">
       <a href="/zh/" class="brand" aria-label="PwnTerm 首页">PwnTerm</a>
       <nav class="nav-links" aria-label="主导航">
-        <a href="#features">能力</a>
+        <a href="#features">核心能力</a>
+        <a href="#remote">/remote 与云中控</a>
         <a href="#compare">对比</a>
         <a href="#models">模型</a>
         <a href="#faq">问题</a>
@@ -134,13 +135,13 @@
   <main id="main">
     <section class="hero">
       <div class="wrap hero-grid">
-        <p class="hero-vert" aria-hidden="true">pwnterm.sh — attack graph · auth replay · pinned egress</p>
+        <p class="hero-vert" aria-hidden="true">pwnterm.sh — cli · pwn-n kanban · asset map · evidence vault</p>
         <div class="hero-copy">
           <p class="wordmark" aria-hidden="true">pwnterm</p>
-          <p class="hero-poem">攻防状态<br>落进本地图谱，<br>压缩也不丢。</p>
+          <p class="hero-poem">资产与证据链<br>落进本地图谱，<br>压缩也不丢。</p>
           <div class="hero-marks" aria-hidden="true"><i></i><i class="is-ink"></i><span>+</span></div>
-          <h1>终端里的<span class="nb">原生红队</span> Agent</h1>
-          <p class="hero-sub">本地 SQLite 攻击图谱、多身份越权回放、断连即锁的出口代理。一个静态 Go 二进制。</p>
+          <h1>终端与看板一体的<span class="nb">原生红队</span> Agent</h1>
+          <p class="hero-sub">默认纯 Go 终端运行：本地 SQLite 攻击图谱、多身份越权回放、断连即锁的出口代理。按需开启 <code>/remote</code>，即刻获得 <code>PWN-N</code> 任务看板、实时资产地图、原始 HTTP 证据库与跨端 CLI 远程控盘。</p>
           <div class="install" role="region" aria-label="安装">
             <div class="install-tabs" role="tablist" aria-label="安装方式">
               <button class="install-tab active" role="tab" aria-selected="true" type="button" data-cmd="curl -fsSL https://pwnterm.sh/install.sh | sh">curl</button>
@@ -153,7 +154,7 @@
               <button class="copy-btn" type="button" data-copy-from="install-text" data-label="复制" data-done="已复制" aria-label="复制安装命令">复制</button>
             </div>
           </div>
-          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v1.0.6</a> · macOS、Linux、Windows</p>
+          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v1.1.0</a> · macOS、Linux、Windows · 默认零端口监听</p>
         </div>
         <div class="hero-art" aria-hidden="true">
           <canvas id="halftone"></canvas>
@@ -164,22 +165,163 @@
       <div class="showcase" id="showcase">
       <div class="showcase-pin">
       <div class="wrap">
-        <figure class="term" aria-label="PwnTerm 终端演示">
+        <figure class="term" aria-label="PwnTerm 终端与 /remote 安全看板演示">
           <div class="term-window">
             <div class="term-bar">
               <span class="term-lights" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="term-title">pwnterm</span>
+              <span class="term-title">pwnterm — 终端 CLI &amp; /remote 安全作战工作台</span>
             </div>
+
+            <!-- Panel 1: 终端实录 GIF -->
             <div class="term-panel active" id="p-gif" role="tabpanel" aria-hidden="false">
               <img src="/assets/pwnterm-demo.gif" alt="PwnTerm 终端实战演示：多租户 BOLA 越权回放矩阵与 SQLite 实时态势看板" width="1060" height="680" class="demo-gif" decoding="async">
             </div>
-            <div class="term-panel" id="p-bola" role="tabpanel" aria-hidden="true">
-<pre class="term-pre"><span class="c-cyan">❯</span> 验证 /api/v1/tenants/42/keys 在 admin、user_b 与未登录态下的跨租户越权
-<span class="c-acc">●</span> <span class="c-bold">upsert_identity(role=admin)</span>  <span class="c-acc">●</span> <span class="c-bold">upsert_identity(role=user_b)</span>
-<span class="c-acc">●</span> <span class="c-bold">traffic_replay_matrix(GET https://api.acme.test/api/v1/tenants/42/keys)</span> <span class="c-dim">· 19ms</span>
 
-<span class="c-cyan">▎ Verified Authorization Finding</span>
-  • <span class="c-red">[CRITICAL]</span> <span class="c-bold">Cross-Tenant BOLA</span> on <span class="c-acc">https://api.acme.test/api/v1/tenants/42/keys</span>
+            <!-- Panel 2: PWN-N 任务看板与在线 CLI 节点 -->
+            <div class="term-panel" id="p-kanban" role="tabpanel" aria-hidden="true">
+              <div class="ws-ui">
+                <aside class="ws-side">
+                  <div class="ws-brand"><span>pwnterm /remote</span><span class="ws-pill-tls">TLS 1.3</span></div>
+                  <div class="ws-nav">
+                    <div class="ws-nav-item is-on"><span>PWN-N 任务看板</span><span>5</span></div>
+                    <div class="ws-nav-item"><span>攻击面资产</span><span>14</span></div>
+                    <div class="ws-nav-item"><span>漏洞证据库</span><span>3</span></div>
+                    <div class="ws-nav-item"><span>实时 CLI 控盘</span><span>●</span></div>
+                  </div>
+                  <div>
+                    <div class="ws-sec-label">在线 CLI 节点 (Runtimes)</div>
+                    <div class="ws-rt">
+                      <div class="ws-rt-card">
+                        <div class="ws-rt-top"><i class="ws-dot"></i><span>macbook-pro</span></div>
+                        <div class="ws-rt-sub">socks5h://10.8.0.1:1080 · PWN-2</div>
+                      </div>
+                      <div class="ws-rt-card">
+                        <div class="ws-rt-top"><i class="ws-dot"></i><span>kali-jumpbox</span></div>
+                        <div class="ws-rt-sub">反向 WSS · SHA-256 指纹绑定</div>
+                      </div>
+                    </div>
+                  </div>
+                </aside>
+                <div class="ws-main">
+                  <div class="ws-top">
+                    <div class="ws-top-title"><span>红队任务看板</span><span class="ws-tag ok">14 存活资产 · 3 已验证漏洞</span></div>
+                    <div class="ws-top-meta"><span>hub.redteam.internal</span><span class="ws-btn">+ 新建 PWN 任务</span></div>
+                  </div>
+                  <div class="ws-board">
+                    <div class="ws-col">
+                      <div class="ws-col-head"><b>待执行 (TODO)</b><span>1</span></div>
+                      <div class="ws-card">
+                        <div class="ws-card-key"><span>PWN-4</span><span>PWN-1 子任务</span></div>
+                        <div class="ws-card-title">测试 sso.acme.test 的 OIDC Token 交换与 JWK 轮换逻辑</div>
+                        <div class="ws-tags"><span class="ws-tag">sso.acme.test</span><span class="ws-tag">2 接口</span></div>
+                      </div>
+                    </div>
+                    <div class="ws-col">
+                      <div class="ws-col-head"><b>进行中 (IN PROGRESS)</b><span>2</span></div>
+                      <div class="ws-card is-active">
+                        <div class="ws-card-key"><span>PWN-1</span><span>● macbook-pro</span></div>
+                        <div class="ws-card-title">acme.test 外网攻击面测绘与多租户 API 权限评估</div>
+                        <div class="ws-tags"><span class="ws-tag ok">已蒸馏 14 主机</span><span class="ws-tag">socks5h 硬锁定</span></div>
+                        <div class="ws-note">✦ 节点汇报 2 分钟前：subfinder+httpx 发现 6 个存活 API</div>
+                      </div>
+                      <div class="ws-card">
+                        <div class="ws-card-key"><span>PWN-5</span><span>● kali-jumpbox</span></div>
+                        <div class="ws-card-title">验证 /api/v1/hooks/test Webhook 出网过滤绕过</div>
+                        <div class="ws-tags"><span class="ws-tag">L2 主动探测</span></div>
+                      </div>
+                    </div>
+                    <div class="ws-col">
+                      <div class="ws-col-head"><b>阻塞待审批 (BLOCKED)</b><span>1</span></div>
+                      <div class="ws-card">
+                        <div class="ws-card-key"><span>PWN-3</span><span>L3 审批门禁</span></div>
+                        <div class="ws-card-title">内网 10.24.0.8:6379 Redis 未授权只读 INFO 验证</div>
+                        <div class="ws-tags"><span class="ws-tag warn">等待 [y/N/a]</span><span class="ws-tag">10.24.0.8</span></div>
+                        <div class="ws-note">⏸ 已暂停并推送里程碑提醒，等待远程放行</div>
+                      </div>
+                    </div>
+                    <div class="ws-col">
+                      <div class="ws-col-head"><b>待复核 (IN REVIEW)</b><span>1</span></div>
+                      <div class="ws-card is-crit">
+                        <div class="ws-card-key"><span>PWN-2</span><span>3 项原始证据</span></div>
+                        <div class="ws-card-title">/api/v1/tenants/{id}/keys 跨租户 API 密钥越权读取</div>
+                        <div class="ws-tags"><span class="ws-tag crit">CRITICAL</span><span class="ws-tag ok">HTTP 对照 + SHA256</span></div>
+                        <div class="ws-note">✓ 多身份矩阵已复现 · 证据包就绪待确认</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ws-bar">
+                    <span>● 实时 CLI (macbook-pro) — PWN-3 请求审批：session_exec("redis-cli -h 10.24.0.8 INFO server")</span>
+                    <span class="ws-bar-actions"><span class="ws-approve">远程允许 [y]</span><span class="ws-tag">本会话始终允许 [a]</span><span class="ws-tag">发送指令 ↵</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: 资产地图与原始 HTTP 证据库 -->
+            <div class="term-panel" id="p-evidence" role="tabpanel" aria-hidden="true">
+              <div class="ws-ui">
+                <aside class="ws-side">
+                  <div class="ws-brand"><span>pwnterm /remote</span><span class="ws-pill-tls">EVIDENCE</span></div>
+                  <div class="ws-nav">
+                    <div class="ws-nav-item"><span>PWN-N 任务看板</span><span>5</span></div>
+                    <div class="ws-nav-item"><span>攻击面资产</span><span>14</span></div>
+                    <div class="ws-nav-item is-on"><span>漏洞证据库</span><span>3</span></div>
+                    <div class="ws-nav-item"><span>实时 CLI 控盘</span><span>●</span></div>
+                  </div>
+                  <div>
+                    <div class="ws-sec-label">不同于代码看板</div>
+                    <div class="ws-rt-card">
+                      <div class="ws-rt-sub">攻防交付的核心不是 Git Diff，而是清晰的资产覆盖面、多身份请求/响应原始报文与可校验 SHA-256 证据包。</div>
+                    </div>
+                  </div>
+                </aside>
+                <div class="ws-main">
+                  <div class="ws-top">
+                    <div class="ws-top-title"><span>资产覆盖面 &amp; 完整复现证据链</span><span class="ws-tag crit">PWN-2 · 严重越权 (CRITICAL)</span></div>
+                    <div class="ws-top-meta"><span>SHA-256: 9f4c8b1e…d04a</span><span class="ws-btn">导出 .zip 证据包</span></div>
+                  </div>
+                  <div class="ws-vault">
+                    <div class="ws-assets">
+                      <div class="ws-asset">
+                        <div class="ws-asset-host"><span>api.acme.test:443</span><span class="ws-tag crit">1 严重</span></div>
+                        <div class="ws-asset-meta">Go / HTTP/2 · 6 条业务路由 · JWT + 租户隔离</div>
+                      </div>
+                      <div class="ws-asset">
+                        <div class="ws-asset-host"><span>sso.acme.test:443</span><span class="ws-tag warn">测试中</span></div>
+                        <div class="ws-asset-meta">OIDC 认证中心 · /.well-known/openid-configuration</div>
+                      </div>
+                      <div class="ws-asset">
+                        <div class="ws-asset-host"><span>10.24.0.8:6379</span><span class="ws-tag ok">隧道可达</span></div>
+                        <div class="ws-asset-meta">Redis 7.2 (经 socks5h 发现 · naabu 自动蒸馏入库)</div>
+                      </div>
+                    </div>
+                    <div class="ws-proof">
+                      <div class="ws-proof-head">
+                        <div class="ws-top-title"><span class="ws-tag crit">CRITICAL</span><span>跨租户 API Key 未授权读取 (traffic_replay_matrix 验证)</span></div>
+                        <div class="ws-tags"><span class="ws-tag">admin: 200 (96 B)</span><span class="ws-tag crit">user_b: 200 (96 B · 越权泄露)</span><span class="ws-tag">unauth: 401 (24 B)</span></div>
+                      </div>
+                      <div class="ws-http-grid">
+                        <div class="ws-http"><div class="ws-http-label"><span>原始请求 (身份: user_b · 租户 99)</span><span>19 ms</span></div>GET /api/v1/tenants/42/keys HTTP/1.1
+Host: api.acme.test
+Authorization: Bearer eyJhbGciOi...&lt;已脱敏&gt;
+X-Request-Role: user_b</div>
+                        <div class="ws-http"><div class="ws-http-label"><span>原始响应 (200 OK · 租户 42 边界击穿)</span><span>ev_82c1</span></div>HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"tenant_id":42,"keys":[{"id":"ak_live_91","scope":"billing:admin","secret":"sk_live_&lt;已脱敏&gt;"}]}</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 4: 多身份越权矩阵 & 出口代理断连熔断 -->
+            <div class="term-panel" id="p-bola" role="tabpanel" aria-hidden="true">
+<pre class="term-pre"><span class="c-cyan">❯</span> 出口锁定 socks5h://127.0.0.1:1080，测试 /api/v1/tenants/42/keys 跨租户越权
+<span class="c-acc">●</span> <span class="c-bold">configure_runtime(proxy_url: socks5h://127.0.0.1:1080)</span> <span class="c-dim">· 4ms</span>
+  <span class="c-dim">⎿ 出口代理已锁定 · 远端 DNS 解析生效 · 断连熔断（Fail-Closed）已就绪</span>
+<span class="c-acc">●</span> <span class="c-bold">traffic_replay_matrix(GET https://api.acme.test/api/v1/tenants/42/keys)</span> <span class="c-dim">· 19ms</span>
 
 <span class="c-dim">┌────────┬────────┬──────────────────┬────────────┬─────────────────────────────────────┐</span>
 <span class="c-dim">│</span> <span class="c-cyan">Role  </span> <span class="c-dim">│</span> <span class="c-cyan">Tenant</span> <span class="c-dim">│</span> <span class="c-cyan">Status          </span> <span class="c-dim">│</span> <span class="c-cyan">Body Bytes</span> <span class="c-dim">│</span> <span class="c-cyan">Verdict                            </span> <span class="c-dim">│</span>
@@ -187,36 +329,29 @@
 <span class="c-dim">│</span> <span class="c-acc">admin </span> <span class="c-dim">│</span> 42     <span class="c-dim">│</span> 200 OK           <span class="c-dim">│</span> 96 B       <span class="c-dim">│</span> 租户所有者基线                      <span class="c-dim">│</span>
 <span class="c-dim">│</span> <span class="c-acc">user_b</span> <span class="c-dim">│</span> 99     <span class="c-dim">│</span> 200 OK           <span class="c-dim">│</span> 96 B       <span class="c-dim">│</span> <span class="c-bold">跨租户未授权读取（api_keys 泄露）  </span> <span class="c-dim">│</span>
 <span class="c-dim">│</span> <span class="c-acc">unauth</span> <span class="c-dim">│</span> —      <span class="c-dim">│</span> 401 Unauthorized <span class="c-dim">│</span> 24 B       <span class="c-dim">│</span> 已拦截                              <span class="c-dim">│</span>
-<span class="c-dim">└────────┴────────┴──────────────────┴────────────┴─────────────────────────────────────┘</span></pre>
+<span class="c-dim">└────────┴────────┴──────────────────┴────────────┴─────────────────────────────────────┘</span>
+<span class="c-red">[!] 代理断连 → 已掐断全部活动连接与子进程 · 清空临时目录 · 出口保持锁死（零真 IP 回退）</span></pre>
             </div>
-            <div class="term-panel" id="p-proxy" role="tabpanel" aria-hidden="true">
-<pre class="term-pre"><span class="c-acc">$ pwnterm</span>
-<span class="c-cyan">❯</span> 出口走 socks5h://127.0.0.1:1080，探测 acme.test 的存活子域与 API 接口
-<span class="c-dim">  ✦ Thought for 0.9s (218 chars)</span>
-<span class="c-acc">●</span> <span class="c-bold">configure_runtime(proxy_url: socks5h://127.0.0.1:1080)</span> <span class="c-dim">· 4ms</span>
-  <span class="c-dim">⎿ 出口代理已锁定 · 远端 DNS 解析生效 · 断连熔断（Fail-Closed）已就绪</span>
-<span class="c-acc">●</span> <span class="c-bold">Bash(subfinder -d acme.test -silent | httpx -sc -title)</span> <span class="c-dim">· 1.8s</span>
-  <span class="c-dim">⎿ 已自动蒸馏 14 个主机与 6 个存活接口写入 SQLite 攻击图谱（原始输出归档冷存储）</span>
-<span class="c-red">[!] EGRESS PROXY DISCONNECTED (dial tcp 127.0.0.1:1080: connection refused)</span>
-  <span class="c-red">⎿ 已掐断全部活动连接与子进程 · 临时目录已清空 · 出口流量保持锁定（零真 IP 回退）</span></pre>
-            </div>
+
+            <!-- Panel 5: 自然语言一键部署云端 Hub & 渐进式 pwnterm-settings -->
             <div class="term-panel" id="p-remote" role="tabpanel" aria-hidden="true">
-<pre class="term-pre"><span class="c-cyan">❯</span> /remote
-<span class="c-dim">╭─ Remote Companion (/remote) ──────────────────────────────────────────────────╮</span>
-<span class="c-dim">│</span> <span class="c-acc">❯ Enable Mobile / Remote Access (TLS 1.3 + QR Code)</span>                           <span class="c-dim">│</span>
-<span class="c-dim">│</span>   Open Local Dashboard (本机浏览器一键免输 Token 自动登录)                    <span class="c-dim">│</span>
-<span class="c-dim">│</span>   Stop Remote Companion (一键关停并回到零端口纯 CLI 模式)                     <span class="c-dim">│</span>
-<span class="c-dim">╰───────────────────────────────────────────────────────────────────────────────╯</span>
-<span class="c-acc">✓</span> <span class="c-bold">Mobile TLS 1.3 Companion Live:</span> https://100.94.18.12:8787/#t=pt_9f2a...
-<span class="c-dim">  手机通过 Tailscale / 局域网扫描终端二维码即刻连接——一次性 #t= 密钥自动兑换为</span>
-<span class="c-dim">  HttpOnly 会话 Cookie 并从地址栏抹除，离开电脑也能随时查看图谱与审批操作。</span></pre>
+<pre class="term-pre"><span class="c-cyan">❯</span> 帮我在 root@203.0.113.10 部署云端 remote 看板，并把当前 CLI 连上去
+<span class="c-acc">●</span> <span class="c-bold">Skill(skill_name: "pwnterm-settings", file: "references/remote-and-hub.md")</span> <span class="c-dim">· 按需渐进加载</span>
+<span class="c-acc">●</span> <span class="c-bold">configure_runtime(remote_action: "deploy", cloud_ssh_host: "root@203.0.113.10")</span> <span class="c-dim">· 6.4s</span>
+  <span class="c-dim">⎿ 已通过 SSH 安装 pwnterm 与校验后的 Web 包 · 签发 TLS 1.3 证书 · 启动 systemd pwnterm-hub</span>
+  <span class="c-dim">⎿ 本机已建立反向加密 WSS 连接（pwn_rt_7c2f... · SHA-256 证书指纹绑定 · 本机 0 开放端口）</span>
+
+<span class="c-acc">✓</span> <span class="c-bold">云端安全中控已就绪:</span> https://203.0.113.10:8787  <span class="c-dim">(PBKDF2 账密鉴权: admin)</span>
+  <span class="c-dim">• 已实时同步 PWN-1..PWN-5 任务、14 个资产、3 个漏洞与原始 HTTP 证据链</span>
+  <span class="c-dim">• 网页与手机均可实时观看 CLI 流式输出、远程下发指令与审批 [y/N/a]</span></pre>
             </div>
           </div>
-          <div class="term-tabs" role="tablist" aria-label="终端演示切换">
-            <button class="term-tab active" role="tab" aria-selected="true" aria-controls="p-gif" type="button" data-panel="p-gif">演示</button>
-            <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-bola" type="button" data-panel="p-bola">越权矩阵</button>
-            <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-proxy" type="button" data-panel="p-proxy">出口代理</button>
-            <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-remote" type="button" data-panel="p-remote">/remote</button>
+          <div class="term-tabs" role="tablist" aria-label="工作台视图切换">
+            <button class="term-tab active" role="tab" aria-selected="true" aria-controls="p-gif" type="button" data-panel="p-gif">CLI 演示</button>
+            <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-kanban" type="button" data-panel="p-kanban">PWN-N 看板</button>
+            <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-evidence" type="button" data-panel="p-evidence">资产与证据链</button>
+            <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-bola" type="button" data-panel="p-bola">越权与代理</button>
+            <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-remote" type="button" data-panel="p-remote">云端 /remote</button>
           </div>
           <div class="term-progress" aria-hidden="true"><i></i></div>
         </figure>
@@ -231,27 +366,55 @@
         <div class="features">
           <article class="feature">
             <h3>攻击图谱记忆</h3>
-            <p>资产、凭证、假设与漏洞存在本地 SQLite，上下文压缩也不会丢。</p>
+            <p>资产、凭证、假设与漏洞持久化在本地 SQLite，上下文压缩不丢状态，无硬编码轮数上限。</p>
           </article>
           <article class="feature">
             <h3>多身份越权矩阵</h3>
-            <p>一次调用，用 <code>admin</code>、<code>user_b</code>、未登录重放同一请求并对比响应差异。</p>
+            <p>一次调用，用 <code>admin</code>、<code>user_b</code>、未登录重放同一请求并自动对比状态码、字节与 JSON 差异。</p>
           </article>
           <article class="feature">
             <h3>扫描结果蒸馏</h3>
-            <p>subfinder、httpx、naabu、nuclei 的输出直接转成结构化资产，不再淹没上下文。</p>
+            <p>subfinder、httpx、naabu、nuclei 输出直接转成结构化图谱资产，大体积原始输出自动归档冷存储。</p>
           </article>
           <article class="feature">
             <h3>出口代理硬锁定</h3>
             <p>全链路锁定 SOCKS5/HTTP 隧道与远端 DNS；一旦断连立即掐断连接、清空临时目录并锁死直连。</p>
           </article>
           <article class="feature">
-            <h3>全自然语言驱动</h3>
-            <p>目标、代理、限速、工具安装、交互会话与报告导出，直接对话搞定，不用记参数。</p>
+            <h3>渐进式内置技能</h3>
+            <p>内置 <code>pwnterm-settings</code> 与 40 款工具适配器均采用三级按需加载，平时零冗余提示词开销。</p>
           </article>
           <article class="feature">
-            <h3>默认零端口</h3>
-            <p>纯本地终端界面。需要离开电脑时，用 <code>/remote</code> 通过 TLS 1.3 二维码配对手机。</p>
+            <h3>全自然语言驱动</h3>
+            <p>目标、代理、云端 <code>/remote</code> 部署与 HTML/ZIP 证据包导出均可直接对话完成；终端鼠标划选即复制。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="remote">
+      <div class="wrap split">
+        <h2 class="split-head"><i class="mark" aria-hidden="true"></i>平时纯 CLI，开启 <code>/remote</code> 即刻拥有安全中控。</h2>
+        <div class="remote-cards">
+          <article class="remote-card">
+            <span class="eyebrow">01 · 按需拉取前端包</span>
+            <h3>不启动就零体积负担</h3>
+            <p>正常使用 <code>pwnterm</code> 时零端口监听、零内置前端膨胀。首次开启 <code>/remote</code> 时才按需下载并 SHA-256 校验 Web 工作台至 <code>~/.pwnterm/web/</code>。</p>
+          </article>
+          <article class="remote-card">
+            <span class="eyebrow">02 · PWN-N 任务看板</span>
+            <h3>关键节点自动汇报</h3>
+            <p>每个任务自动分配 <code>PWN-1</code>、<code>PWN-2</code> 编号，支持父子任务拆解与 7 列状态流转；资产摸清、高危确认、阻塞待审与提交复核时自动写入时间线汇报。</p>
+          </article>
+          <article class="remote-card">
+            <span class="eyebrow">03 · 资产地图与证据库</span>
+            <h3>看资产与证据，而非代码 Diff</h3>
+            <p>专为网安设计：一眼看清存活主机、端口服务、技术栈与待测面，并排审计原始 HTTP 请求/响应报文、越权矩阵与可下载 <code>.zip</code> SHA-256 证据包。</p>
+          </article>
+          <article class="remote-card">
+            <span class="eyebrow">04 · 自建云中控 &amp; 远程控 CLI</span>
+            <h3>一句话 SSH 部署，反向加密连入</h3>
+            <p>把云服务器 SSH 发给 PwnTerm 即可自动部署 <code>pwnterm hub</code>（TLS 1.3 + PBKDF2 鉴权）。本机 CLI 通过 <code>pwn_rt_…</code> 令牌与证书指纹绑定反向连入，随时在网页上远程操控与审批 CLI。</p>
           </article>
         </div>
       </div>
@@ -265,19 +428,20 @@
             <thead>
               <tr>
                 <th scope="col"><span class="sr-only">维度</span></th>
-                <th scope="col">通用编程 CLI</th>
+                <th scope="col">通用编程 CLI / 代码看板</th>
                 <th scope="col">PwnTerm</th>
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">状态记忆</th><td>压缩后丢失</td><td>本地 SQLite 攻击图谱</td></tr>
-              <tr><th scope="row">越权验证</th><td>手写 curl 循环</td><td>一次回放矩阵调用</td></tr>
-              <tr><th scope="row">扫描输出</th><td>塞满上下文</td><td>自动蒸馏入库</td></tr>
-              <tr><th scope="row">出口代理</th><td>靠环境变量，断连易漏真 IP</td><td>套接字硬锁定 + 断连熔断清空</td></tr>
-              <tr><th scope="row">模型接入</th><td>绑定单一厂商</td><td>20+ 家，自动回退</td></tr>
+              <tr><th scope="row">核心视图</th><td>源码文件与 Git Diff</td><td>实时资产地图、原始 HTTP 报文与 SHA-256 证据库</td></tr>
+              <tr><th scope="row">状态记忆</th><td>压缩后易丢上下文</td><td>本地 SQLite 攻击图谱 + <code>PWN-N</code> 里程碑时间线</td></tr>
+              <tr><th scope="row">越权验证</th><td>手写 curl 循环</td><td>一次多角色回放矩阵调用</td></tr>
+              <tr><th scope="row">出口代理</th><td>靠环境变量，断连易漏真 IP</td><td>套接字硬锁定 SOCKS5/HTTP + 断连熔断清空</td></tr>
+              <tr><th scope="row">远程协作</th><td>仅本机终端或绑定厂商云</td><td>按需 <code>/remote</code> + 可自建 TLS 1.3 <code>pwnterm hub</code></td></tr>
+              <tr><th scope="row">模型接入</th><td>绑定单一厂商</td><td>20+ 家服务商与自定义网关，自动回退</td></tr>
             </tbody>
           </table>
-          <p class="cmp-note">通用编程 CLI：Claude Code、Codex、Pi。</p>
+          <p class="cmp-note">通用编程 CLI / 代码看板：Claude Code、Codex、Pi 及面向代码 Diff 的任务面板。</p>
         </div>
       </div>
     </section>
@@ -286,9 +450,9 @@
       <div class="wrap split">
         <h2 class="split-head"><i class="mark" aria-hidden="true"></i>三步就够。</h2>
         <ol class="steps">
-          <li><code>pwnterm</code><span>首次启动选一个模型。</span></li>
-          <li><code>“测一下 api.acme.com 的认证与越权”</code><span>直接说测什么，或一句话锁定 SOCKS5 出口代理——工具与图谱自动就绪。</span></li>
-          <li><code>“导出一份 HTML 报告”</code><span>终端划选即复制；测完直接对话生成报告。</span></li>
+          <li><code>pwnterm</code><span>首次启动在可视化列表里选一个模型。</span></li>
+          <li><code>“走 socks5h://127.0.0.1:1080 测 api.acme.com”</code><span>直接用自然语言描述目标或代理——自动建好 <code>PWN-N</code> 任务并锁定出口网关。</span></li>
+          <li><code>/remote</code><span>可选项：离开电脑时开启本机看板、手机 TLS 1.3 扫码，或一句话部署到你自己的云服务器远程控盘。</span></li>
         </ol>
       </div>
     </section>
@@ -305,20 +469,20 @@
         <h2 class="split-head"><i class="mark" aria-hidden="true"></i>常见问题</h2>
         <div class="faq-list">
           <details class="faq">
-            <summary>和 Claude Code、Codex 有什么不同？</summary>
-            <p class="faq-body">它们面向改代码。PwnTerm 把资产、身份角色与发现存进本地攻击图谱，自动蒸馏高噪扫描结果，一次调用完成多角色越权对比，并内置断连即锁的出口代理。</p>
+            <summary>PwnTerm 的看板和 Multica 等通用 Agent 看板有什么不同？</summary>
+            <p class="faq-body">同样拥有清晰的 <code>PWN-N</code> 任务编号、父子任务、关键节点汇报与在线 Runtime 远程交互控制，但核心交付物从代码 Git Diff 换成了网安原生的<strong>存活资产地图、待测攻击面、多身份越权回放对比与原始 HTTP + SHA-256 证据库</strong>。</p>
           </details>
           <details class="faq">
-            <summary>能接自己的 API 网关吗？</summary>
-            <p class="faq-body">可以。在 <code>/model</code> 里填入地址和 Key，模型列表会从 <code>/models</code> 自动拉取。</p>
+            <summary><code>/remote</code> 会让平时的 CLI 变重或默认监听端口吗？</summary>
+            <p class="faq-body">不会。平时直接运行 <code>pwnterm</code> 是零端口、零前端包体积的纯终端模式；只有在首次执行 <code>/remote</code> 或启动 <code>pwnterm hub</code> 时才按需下载并 SHA-256 校验 Web 工作台。</p>
           </details>
           <details class="faq">
-            <summary>出口代理中途断连会发生什么？</summary>
-            <p class="faq-body">立即中止正在执行的连接与子进程，清空临时目录并锁死直连出口，绝不回退本机真实 IP，直到重连或手动解除代理。</p>
+            <summary>云端 <code>pwnterm hub</code> 远程控制 CLI 是怎么保证加密与鉴权的？</summary>
+            <p class="faq-body">中控端强制 TLS 1.3、PBKDF2-HMAC-SHA256 账密登录、<code>HttpOnly; SameSite=Strict</code> 会话 Cookie 与防爆破锁定；CLI 端使用可随时吊销的 <code>pwn_rt_…</code> 令牌与证书 SHA-256 指纹绑定主动建立反向加密连接，操作机无需开放任何入站端口。</p>
           </details>
           <details class="faq">
-            <summary>会开端口或上报数据吗？</summary>
-            <p class="faq-body">不会。默认不监听端口、不发送遥测，本地数据保存在 <code>~/.pwnterm</code>，代理凭证默认仅驻留内存。<code>/remote</code> 需手动开启。</p>
+            <summary>配置项和 <code>/remote</code> 指引会占满模型的上下文提示词吗？</summary>
+            <p class="faq-body">不会。所有技能（包括内置的 <code>pwnterm-settings</code> 与 40 款工具适配器）均采用三级渐进式加载：基础提示词只保留一行摘要索引，只有当你在对话中真正需要配置代理或部署云端 <code>/remote</code> 时，Agent 才按需读取对应的子文档。</p>
           </details>
         </div>
       </div>

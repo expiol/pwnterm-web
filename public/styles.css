@@ -279,7 +279,7 @@ html[lang="zh-CN"] .hero h1 { letter-spacing: 0; line-height: 1.3; }
    scrolling steps through its four views (site.js adds .is-pinned). Elsewhere it is a
    plain figure with clickable tabs. */
 .showcase { position: relative; margin-top: 88px; }
-.showcase.is-pinned { height: 440vh; margin-top: 24px; }
+.showcase.is-pinned { height: 500vh; margin-top: 24px; }
 .showcase.is-pinned .showcase-pin {
   position: sticky; top: 0; height: 100vh;
   display: flex; flex-direction: column; justify-content: center;
@@ -361,6 +361,164 @@ html[lang="zh-CN"] .hero h1 { letter-spacing: 0; line-height: 1.3; }
 .c-amber { color: #f9e2af; }
 .c-dim { color: var(--t-dim); }
 .c-bold { color: #ffffff; font-weight: 600; }
+
+/* Embedded /remote Web Control Plane UI mockup inside showcase window */
+.ws-ui {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  height: 100%;
+  min-height: 440px;
+  background: #13141f;
+  color: #dbe0f5;
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+.ws-side {
+  background: #0f1019;
+  border-right: 1px solid #26283b;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ws-brand {
+  display: flex; align-items: center; justify-content: space-between;
+  font-family: var(--mono); font-weight: 600; font-size: 0.76rem; color: #fff;
+  padding-bottom: 10px; border-bottom: 1px solid #222436;
+}
+.ws-pill-tls {
+  font-size: 0.62rem; font-weight: 500; padding: 2px 6px; border-radius: 99px;
+  background: rgba(166, 227, 161, 0.14); color: #a6e3a1; border: 1px solid rgba(166, 227, 161, 0.3);
+}
+.ws-nav { display: flex; flex-direction: column; gap: 3px; }
+.ws-nav-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 8px; border-radius: 5px; color: #8f95b2; font-size: 0.74rem;
+}
+.ws-nav-item.is-on { background: #1e2133; color: #fff; font-weight: 500; }
+.ws-nav-item span:last-child { font-family: var(--mono); font-size: 0.66rem; color: #6c7293; }
+.ws-nav-item.is-on span:last-child { color: #89b4fa; }
+.ws-sec-label {
+  font-family: var(--mono); font-size: 0.62rem; text-transform: uppercase;
+  letter-spacing: 0.06em; color: #646a8a; margin-bottom: 4px;
+}
+.ws-rt {
+  display: flex; flex-direction: column; gap: 6px;
+}
+.ws-rt-card {
+  padding: 7px 8px; border-radius: 5px; background: #161826; border: 1px solid #23263a;
+}
+.ws-rt-top { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 0.69rem; color: #e2e6fa; }
+.ws-dot { width: 7px; height: 7px; border-radius: 50%; background: #a6e3a1; box-shadow: 0 0 8px rgba(166,227,161,0.7); flex-shrink: 0; }
+.ws-rt-sub { font-family: var(--mono); font-size: 0.62rem; color: #7a80a1; margin-top: 3px; }
+
+.ws-main {
+  display: flex; flex-direction: column; min-width: 0; overflow: auto;
+}
+.ws-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 16px; border-bottom: 1px solid #24273a; background: #161825;
+}
+.ws-top-title { font-weight: 600; font-size: 0.8rem; color: #fff; display: flex; align-items: center; gap: 8px; }
+.ws-top-meta { font-family: var(--mono); font-size: 0.68rem; color: #8a90b0; display: flex; gap: 10px; align-items: center; }
+.ws-btn {
+  font-family: var(--mono); font-size: 0.66rem; padding: 3px 8px; border-radius: 4px;
+  background: #2b3578; color: #e8ecff; border: 1px solid #4554b8;
+}
+
+.ws-board {
+  display: grid; grid-template-columns: repeat(4, minmax(175px, 1fr));
+  gap: 10px; padding: 12px 14px; flex: 1; align-content: start; overflow-x: auto;
+}
+.ws-col {
+  background: #171927; border: 1px solid #24273c; border-radius: 6px; padding: 9px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.ws-col-head {
+  display: flex; align-items: center; justify-content: space-between;
+  font-family: var(--mono); font-size: 0.67rem; color: #9aa0c0; padding-bottom: 4px;
+}
+.ws-col-head b { color: #dfe3f7; font-weight: 600; }
+.ws-card {
+  background: #1e2133; border: 1px solid #2d314b; border-radius: 5px; padding: 9px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.ws-card.is-active { border-color: #5364c9; box-shadow: 0 0 0 1px rgba(83,100,201,0.28); }
+.ws-card.is-crit { border-left: 2.5px solid #f38ba8; }
+.ws-card-key {
+  display: flex; align-items: center; justify-content: space-between;
+  font-family: var(--mono); font-size: 0.65rem; color: #89b4fa;
+}
+.ws-card-title { font-size: 0.74rem; font-weight: 500; color: #f1f3fc; line-height: 1.35; }
+.ws-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.ws-tag {
+  font-family: var(--mono); font-size: 0.6rem; padding: 1px 5px; border-radius: 3px;
+  background: #141624; color: #9ca3c7; border: 1px solid #292d45;
+}
+.ws-tag.crit { background: rgba(243,139,168,0.14); color: #f38ba8; border-color: rgba(243,139,168,0.35); }
+.ws-tag.ok { background: rgba(166,227,161,0.13); color: #a6e3a1; border-color: rgba(166,227,161,0.3); }
+.ws-tag.warn { background: rgba(249,226,175,0.13); color: #f9e2af; border-color: rgba(249,226,175,0.3); }
+.ws-note {
+  font-family: var(--mono); font-size: 0.62rem; color: #8d93b5;
+  border-top: 1px solid #282c44; padding-top: 5px;
+}
+.ws-bar {
+  margin: auto 14px 12px; padding: 8px 12px; border-radius: 6px;
+  background: #0f111b; border: 1px solid #2c3150;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-family: var(--mono); font-size: 0.68rem; color: #aeb5d9;
+}
+.ws-bar-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.ws-approve {
+  padding: 3px 8px; border-radius: 4px; background: rgba(166,227,161,0.16);
+  color: #a6e3a1; border: 1px solid rgba(166,227,161,0.4);
+}
+
+/* Assets & Raw Evidence Vault panel */
+.ws-vault {
+  display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 10px; padding: 12px 14px; flex: 1;
+}
+.ws-assets {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+}
+.ws-asset {
+  background: #181a29; border: 1px solid #262a40; border-radius: 5px; padding: 8px 10px;
+}
+.ws-asset-host { font-family: var(--mono); font-size: 0.7rem; font-weight: 600; color: #fff; display: flex; justify-content: space-between; }
+.ws-asset-meta { font-family: var(--mono); font-size: 0.62rem; color: #8b91b3; margin-top: 3px; }
+.ws-proof {
+  background: #171927; border: 1px solid #2a2e47; border-radius: 6px; padding: 10px 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.ws-proof-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding-bottom: 7px; border-bottom: 1px solid #252940;
+}
+.ws-http-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+}
+.ws-http {
+  background: #0f1019; border: 1px solid #23273d; border-radius: 5px; padding: 8px 10px;
+  font-family: var(--mono); font-size: 0.65rem; line-height: 1.45; color: #c7ceef;
+  white-space: pre-wrap; word-break: break-all;
+}
+.ws-http-label {
+  font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.05em;
+  color: #7980a3; margin-bottom: 4px; display: flex; justify-content: space-between;
+}
+
+/* Remote Control Plane architecture cards */
+.remote-cards {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 48px; border-top: 1px solid var(--ink);
+}
+.remote-card { padding: 24px 0 30px; border-bottom: 1px solid var(--rule); }
+.remote-card .eyebrow {
+  display: block; font-family: var(--mono); font-size: 0.72rem; color: var(--blue); margin-bottom: 6px;
+}
+.remote-card h3 { font-size: 1rem; letter-spacing: -0.01em; margin-bottom: 8px; }
+.remote-card p { font-size: 0.9rem; line-height: 1.7; color: var(--ink-2); }
 
 .term-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 26px; margin-top: 20px; }
 .term-tab {
@@ -509,11 +667,15 @@ html[lang="zh-CN"] .split-head, html[lang="zh-CN"] .closing h2 { letter-spacing:
   :root { --gutter: 20px; }
   .hero { padding-top: 32px; }
   .hero-art { height: 260px; }
-  .features, .providers { grid-template-columns: minmax(0, 1fr); }
+  .features, .remote-cards, .providers { grid-template-columns: minmax(0, 1fr); }
   .term { margin-top: 64px; }
   .term-panel:not(#p-gif) { aspect-ratio: auto; }
   .term-pre { font-size: 0.7rem; padding: 18px; }
   .term-tabs { justify-content: flex-start; gap: 6px 18px; }
+  .ws-ui { grid-template-columns: minmax(0, 1fr); }
+  .ws-side { display: none; }
+  .ws-assets, .ws-http-grid { grid-template-columns: minmax(0, 1fr); }
+  .ws-bar { flex-direction: column; align-items: flex-start; }
 
   .cmp { font-size: 0.82rem; }
   .cmp th, .cmp td { padding: 14px 12px 14px 0; }
