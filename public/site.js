@@ -82,6 +82,25 @@
     });
   });
 
+  // Language picker: close on outside click / Escape; keep the section anchor when switching.
+  var lang = document.querySelector('.lang');
+  if (lang) {
+    document.addEventListener('click', function (e) {
+      if (lang.open && !lang.contains(e.target)) lang.open = false;
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && lang.open) {
+        lang.open = false;
+        lang.querySelector('summary').focus();
+      }
+    });
+    lang.querySelectorAll('.lang-menu a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (location.hash) a.href = a.getAttribute('href').split('#')[0] + location.hash;
+      });
+    });
+  }
+
   // Header gains a border once the page scrolls.
   var header = document.querySelector('.site-header');
   if (header) {
