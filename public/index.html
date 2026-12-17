@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PwnTerm — Red-Team Agent for Terminal &amp; Board</title>
-  <meta name="description" content="PwnTerm is an open-source security agent for the terminal and board: persistent findings, repeatable access checks, observable sub-agents, and an optional /remote workspace.">
-  <meta name="keywords" content="PwnTerm, red-team agent, security agent, terminal, bug bounty, penetration testing, attack surface, evidence vault, pwnterm hub">
+  <title>PwnTerm — Red-Team Agent for Your Terminal</title>
+  <meta name="description" content="Open-source red-team CLI agent with local SQLite attack memory, multi-role auth replay, proxy kill-switch, and an optional /remote board and evidence vault.">
+  <meta name="keywords" content="PwnTerm, red-team agent, security CLI, penetration testing, BOLA replay, SOCKS5 kill-switch, evidence vault, pwnterm hub">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8">
   <meta name="author" content="PwnTerm Contributors">
@@ -26,8 +26,8 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PwnTerm">
-  <meta property="og:title" content="PwnTerm — Red-Team Agent for Terminal &amp; Board">
-  <meta property="og:description" content="Persistent findings, repeatable access checks, observable sub-agents, and an optional /remote board, asset map and evidence vault.">
+  <meta property="og:title" content="PwnTerm — Red-Team Agent for Your Terminal">
+  <meta property="og:description" content="Local SQLite attack graph, multi-role auth replay, proxy kill-switch, and an optional /remote board and evidence vault.">
   <meta property="og:url" content="https://pwnterm.sh/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-46c58ff4a71a.png">
   <meta property="og:image:width" content="1200">
@@ -37,11 +37,11 @@
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PwnTerm — Red-Team Agent for Terminal &amp; Board">
-  <meta name="twitter:description" content="A terminal security agent with persistent findings, repeatable access checks, observable sub-agents, and an optional /remote workspace.">
+  <meta name="twitter:title" content="PwnTerm — Red-Team Agent for Your Terminal">
+  <meta name="twitter:description" content="Local SQLite attack graph, multi-role auth replay, proxy kill-switch, and an optional /remote board.">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-46c58ff4a71a.png">
 
-  <!-- JSON-LD Structured Data: SoftwareApplication + WebSite + FAQPage -->
+  <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -51,7 +51,7 @@
         "@id": "https://pwnterm.sh/#website",
         "url": "https://pwnterm.sh/",
         "name": "PwnTerm",
-        "description": "Red-team agent for terminal and board with persistent findings, access checks and evidence",
+        "description": "Red-team CLI agent with local SQLite memory, auth replay, and optional /remote board",
         "inLanguage": ["en", "zh-CN"]
       },
       {
@@ -72,14 +72,12 @@
           "priceCurrency": "USD"
         },
         "featureList": [
-          "Persistent local engagement graph that survives context compaction",
-          "Repeatable multi-identity access checks with one-call comparison",
-          "Structured scanner ingest with cold archive for raw output",
-          "Proxy kill-switch that stops traffic and blocks direct egress on disconnect",
-          "Observable sub-agents with live steps in the CLI and /remote",
-          "Opt-in /remote board, asset map, evidence vault, and self-hosted hub",
-          "Progressive skills that auto-load the right guide and keep references on demand",
-          "Native terminal scrolling and text selection by default"
+          "Local SQLite attack graph",
+          "Multi-role authorization replay matrix",
+          "Structured scanner output ingest",
+          "Fail-closed SOCKS5/HTTP proxy kill-switch",
+          "Observable sub-agents and on-demand skills",
+          "Optional /remote PWN-N board, asset map, evidence vault, and self-hosted hub"
         ]
       },
       {
@@ -88,34 +86,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does /remote open ports or slow the CLI?",
+            "name": "Does /remote open ports by default?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. It is optional, and the workspace downloads only when used."
+              "text": "No. The CLI listens on zero ports; the web UI downloads only when you run /remote."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I host the board myself?",
+            "name": "Can I self-host the remote board?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Deploy pwnterm hub to your own server from chat, then steer the CLI from the browser."
+              "text": "Yes. Run pwnterm hub on any server or deploy it over SSH from chat."
             }
           },
           {
             "@type": "Question",
-            "name": "How do sub-agents and skills work?",
+            "name": "What happens if my proxy drops?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sub-agents inherit the session's tools and stream their steps. A small skill catalog auto-loads the right guide and keeps longer references on demand."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does it break terminal scrolling or text selection?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Trackpad scrolling, scrollback and text selection stay native by default."
+              "text": "Active sockets sever immediately, scratch files wipe, and direct egress stays locked."
             }
           }
         ]
@@ -131,8 +121,8 @@
     <div class="wrap nav">
       <a href="/" class="brand" aria-label="PwnTerm home">PwnTerm</a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#features">Capabilities</a>
-        <a href="#remote">/remote &amp; Hub</a>
+        <a href="#features">Features</a>
+        <a href="#remote">/remote</a>
         <a href="#compare">Compare</a>
         <a href="#models">Models</a>
         <a href="#faq">FAQ</a>
@@ -158,8 +148,8 @@
           <p class="wordmark" aria-hidden="true">pwnterm</p>
           <p class="hero-poem">assets &amp; raw evidence<br>that outlive<br>every session.</p>
           <div class="hero-marks" aria-hidden="true"><i></i><i class="is-ink"></i><span>+</span></div>
-          <h1>The <span class="nb">Red-Team</span> Agent for <span class="nb">Terminal &amp; Board</span>.</h1>
-          <p class="hero-sub">A terminal security agent that remembers the engagement, repeats access checks, and shows every step. Opt in to <code>/remote</code> for the board, asset map, and evidence vault.</p>
+          <h1>The <span class="nb">Red-Team</span> Agent for <span class="nb">Your Terminal</span>.</h1>
+          <p class="hero-sub">Local attack graph, multi-role replay, and an optional <code>/remote</code> board.</p>
           <div class="install" role="region" aria-label="Install">
             <div class="install-tabs" role="tablist" aria-label="Install method">
               <button class="install-tab active" role="tab" aria-selected="true" type="button" data-cmd="curl -fsSL https://pwnterm.sh/install.sh | sh">curl</button>
@@ -172,7 +162,7 @@
               <button class="copy-btn" type="button" data-copy-from="install-text" data-label="Copy" data-done="Copied" aria-label="Copy install command">Copy</button>
             </div>
           </div>
-          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v1.1.3</a> · macOS, Linux, Windows · zero ports by default</p>
+          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v1.1.3</a> · macOS, Linux, Windows</p>
         </div>
         <div class="hero-art" aria-hidden="true">
           <canvas id="halftone"></canvas>
@@ -183,16 +173,16 @@
       <div class="showcase" id="showcase">
       <div class="showcase-pin">
       <div class="wrap">
-        <figure class="term" aria-label="PwnTerm CLI and /remote security workspace showcase">
+        <figure class="term" aria-label="PwnTerm CLI and /remote workspace">
           <div class="term-window">
             <div class="term-bar">
               <span class="term-lights" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="term-title">pwnterm — terminal &amp; /remote security workspace</span>
+              <span class="term-title">pwnterm</span>
             </div>
 
             <!-- Panel 1: Live CLI Recording -->
             <div class="term-panel active" id="p-gif" role="tabpanel" aria-hidden="false">
-              <img src="/assets/pwnterm-demo-a74221d768c9.gif" alt="PwnTerm v1.1.3 CLI session: multi-tenant BOLA replay, a live authorization matrix, and an observable sub-agent evidence review" width="1060" height="680" class="demo-gif" decoding="async">
+              <img src="/assets/pwnterm-demo-a74221d768c9.gif" alt="PwnTerm CLI session executing multi-tenant BOLA replay and sub-agent verification" width="1060" height="680" class="demo-gif" decoding="async">
             </div>
 
             <!-- Panel 2: PWN-N Security Board & Live CLI Runtimes -->
@@ -202,13 +192,13 @@
                   <div class="ws-brand"><span>pwnterm /remote</span><span class="ws-pill-tls">TLS 1.3</span></div>
                   <div class="ws-nav">
                     <div class="ws-nav-item is-on"><span>Issues</span><span>5</span></div>
-                    <div class="ws-nav-item"><span>Attack surface</span><span>14</span></div>
+                    <div class="ws-nav-item"><span>Assets</span><span>14</span></div>
                     <div class="ws-nav-item"><span>Findings</span><span>3</span></div>
-                    <div class="ws-nav-item"><span>Evidence vault</span><span>3</span></div>
+                    <div class="ws-nav-item"><span>Evidence</span><span>3</span></div>
                     <div class="ws-nav-item"><span>Live CLI</span><span>●</span></div>
                   </div>
                   <div>
-                    <div class="ws-sec-label">Online Runtimes</div>
+                    <div class="ws-sec-label">Runtimes</div>
                     <div class="ws-rt">
                       <div class="ws-rt-card">
                         <div class="ws-rt-top"><i class="ws-dot"></i><span>macbook-pro</span></div>
@@ -223,15 +213,15 @@
                 </aside>
                 <div class="ws-main">
                   <div class="ws-top">
-                    <div class="ws-top-title"><span>Engagement Board</span><span class="ws-tag ok">14 Assets · 3 Verified Findings</span></div>
-                    <div class="ws-top-meta"><span>hub.redteam.internal</span><span class="ws-btn">+ New PWN Issue</span></div>
+                    <div class="ws-top-title"><span>Board</span><span class="ws-tag ok">14 Assets · 3 Findings</span></div>
+                    <div class="ws-top-meta"><span>hub.redteam.internal</span><span class="ws-btn">+ New Issue</span></div>
                   </div>
                   <div class="ws-board">
                     <div class="ws-col">
                       <div class="ws-col-head"><b>TODO</b><span>1</span></div>
                       <div class="ws-card">
                         <div class="ws-card-key"><span>PWN-4</span><span>sub of PWN-1</span></div>
-                        <div class="ws-card-title">Probe OIDC token exchange &amp; JWK rotation on sso.acme.test</div>
+                        <div class="ws-card-title">OIDC token exchange &amp; JWK rotation on sso.acme.test</div>
                         <div class="ws-tags"><span class="ws-tag">sso.acme.test</span><span class="ws-tag">2 endpoints</span></div>
                       </div>
                     </div>
@@ -239,23 +229,22 @@
                       <div class="ws-col-head"><b>IN PROGRESS</b><span>2</span></div>
                       <div class="ws-card is-active">
                         <div class="ws-card-key"><span>PWN-1</span><span>● macbook-pro</span></div>
-                        <div class="ws-card-title">External &amp; API authorization assessment for acme.test</div>
-                        <div class="ws-tags"><span class="ws-tag ok">14 hosts distilled</span><span class="ws-tag">socks5h pinned</span><span class="ws-tag">1 agent run · live steps</span></div>
-                        <div class="ws-note">✦ Milestone 2m ago: subfinder + httpx mapped 6 live APIs</div>
+                        <div class="ws-card-title">API auth assessment for acme.test</div>
+                        <div class="ws-tags"><span class="ws-tag ok">14 hosts</span><span class="ws-tag">socks5h</span><span class="ws-tag">1 sub-agent</span></div>
+                        <div class="ws-note">✦ 2m ago: mapped 6 live APIs</div>
                       </div>
                       <div class="ws-card">
                         <div class="ws-card-key"><span>PWN-5</span><span>● kali-jumpbox</span></div>
-                        <div class="ws-card-title">Verify webhook SSRF egress filter on /api/v1/hooks/test</div>
-                        <div class="ws-tags"><span class="ws-tag">L2 active</span></div>
+                        <div class="ws-card-title">Webhook SSRF filter check on /api/v1/hooks/test</div>
+                        <div class="ws-tags"><span class="ws-tag">L2</span></div>
                       </div>
                     </div>
                     <div class="ws-col">
-                      <div class="ws-col-head"><b>BLOCKED (APPROVAL)</b><span>1</span></div>
+                      <div class="ws-col-head"><b>BLOCKED</b><span>1</span></div>
                       <div class="ws-card">
                         <div class="ws-card-key"><span>PWN-3</span><span>L3 gate</span></div>
-                        <div class="ws-card-title">Validate Redis unauth config read on 10.24.0.8:6379</div>
+                        <div class="ws-card-title">Redis unauth check on 10.24.0.8:6379</div>
                         <div class="ws-tags"><span class="ws-tag warn">Awaiting [y/N/a]</span><span class="ws-tag">10.24.0.8</span></div>
-                        <div class="ws-note">⏸ Paused for operator approval on macbook-pro</div>
                       </div>
                     </div>
                     <div class="ws-col">
@@ -263,14 +252,13 @@
                       <div class="ws-card is-crit">
                         <div class="ws-card-key"><span>PWN-2</span><span>3 proofs</span></div>
                         <div class="ws-card-title">Cross-tenant BOLA on /api/v1/tenants/{id}/keys</div>
-                        <div class="ws-tags"><span class="ws-tag crit">CRITICAL</span><span class="ws-tag ok">HTTP diff + SHA256</span></div>
-                        <div class="ws-note">✓ Replay matrix verified · ready for sign-off</div>
+                        <div class="ws-tags"><span class="ws-tag crit">CRITICAL</span><span class="ws-tag ok">SHA-256</span></div>
                       </div>
                     </div>
                   </div>
                   <div class="ws-bar">
-                    <span>● Live CLI (macbook-pro) — Approval pending on PWN-3: session_exec("redis-cli -h 10.24.0.8 INFO server")</span>
-                    <span class="ws-bar-actions"><span class="ws-approve">Approve [y]</span><span class="ws-tag">Always [a]</span><span class="ws-tag">Steer CLI ↵</span></span>
+                    <span>● macbook-pro — PWN-3: session_exec("redis-cli -h 10.24.0.8 INFO server")</span>
+                    <span class="ws-bar-actions"><span class="ws-approve">Approve [y]</span><span class="ws-tag">Always [a]</span><span class="ws-tag">Steer ↵</span></span>
                   </div>
                 </div>
               </div>
@@ -280,55 +268,55 @@
             <div class="term-panel" id="p-evidence" role="tabpanel" aria-hidden="true">
               <div class="ws-ui">
                 <aside class="ws-side">
-                  <div class="ws-brand"><span>pwnterm /remote</span><span class="ws-pill-tls">EVIDENCE</span></div>
+                  <div class="ws-brand"><span>pwnterm /remote</span><span class="ws-pill-tls">VAULT</span></div>
                   <div class="ws-nav">
                     <div class="ws-nav-item"><span>Issues</span><span>5</span></div>
-                    <div class="ws-nav-item"><span>Attack surface</span><span>14</span></div>
+                    <div class="ws-nav-item"><span>Assets</span><span>14</span></div>
                     <div class="ws-nav-item"><span>Findings</span><span>3</span></div>
-                    <div class="ws-nav-item is-on"><span>Evidence vault</span><span>3</span></div>
+                    <div class="ws-nav-item is-on"><span>Evidence</span><span>3</span></div>
                     <div class="ws-nav-item"><span>Live CLI</span><span>●</span></div>
                   </div>
                   <div>
-                    <div class="ws-sec-label">Why Not Git Diffs?</div>
+                    <div class="ws-sec-label">Archive</div>
                     <div class="ws-rt-card">
-                      <div class="ws-rt-sub">Security assessments ship verified asset coverage, multi-role HTTP proofs, and SHA-256 evidence bundles — preserved across compaction.</div>
+                      <div class="ws-rt-top"><span>evidence-pwn-2.zip</span></div>
+                      <div class="ws-rt-sub">3 HTTP pairs · redacted · SHA-256</div>
                     </div>
                   </div>
                 </aside>
                 <div class="ws-main">
                   <div class="ws-top">
-                    <div class="ws-top-title"><span>Assets &amp; Verified Evidence Chain</span><span class="ws-tag crit">PWN-2 · CRITICAL BOLA</span></div>
-                    <div class="ws-top-meta"><span>SHA-256: 9f4c8b1e…d04a</span><span class="ws-btn">Export Evidence .zip</span></div>
+                    <div class="ws-top-title"><span>Assets &amp; Evidence</span><span class="ws-tag crit">PWN-2 · CRITICAL</span></div>
+                    <div class="ws-top-meta"><span>sha256:9f4c8b…d04a</span><span class="ws-btn">Export .zip</span></div>
                   </div>
                   <div class="ws-vault">
                     <div class="ws-assets">
                       <div class="ws-asset">
                         <div class="ws-asset-host"><span>api.acme.test:443</span><span class="ws-tag crit">1 Crit</span></div>
-                        <div class="ws-asset-meta">Go / HTTP/2 · 6 REST routes · JWT + Tenant-ID</div>
+                        <div class="ws-asset-meta">Go / H2 · 6 routes · JWT</div>
                       </div>
                       <div class="ws-asset">
-                        <div class="ws-asset-host"><span>sso.acme.test:443</span><span class="ws-tag warn">Testing</span></div>
-                        <div class="ws-asset-meta">OIDC Provider · /.well-known/openid-configuration</div>
+                        <div class="ws-asset-host"><span>sso.acme.test:443</span><span class="ws-tag warn">Active</span></div>
+                        <div class="ws-asset-meta">OIDC · /.well-known/openid-configuration</div>
                       </div>
                       <div class="ws-asset">
-                        <div class="ws-asset-host"><span>10.24.0.8:6379</span><span class="ws-tag ok">In Scope</span></div>
-                        <div class="ws-asset-meta">Redis 7.2 via socks5h tunnel · distilled from naabu</div>
+                        <div class="ws-asset-host"><span>10.24.0.8:6379</span><span class="ws-tag ok">Scoped</span></div>
+                        <div class="ws-asset-meta">Redis 7.2 · via socks5h</div>
                       </div>
                     </div>
                     <div class="ws-proof">
                       <div class="ws-proof-head">
-                        <div class="ws-top-title"><span class="ws-tag crit">CRITICAL</span><span>Cross-Tenant API Key Disclosure via traffic_replay_matrix</span></div>
-                        <div class="ws-tags"><span class="ws-tag">admin: 200 (96 B)</span><span class="ws-tag crit">user_b: 200 (96 B · LEAK)</span><span class="ws-tag">unauth: 401 (24 B)</span></div>
+                        <div class="ws-top-title"><span class="ws-tag crit">CRITICAL</span><span>Cross-Tenant API Key Read (traffic_replay_matrix)</span></div>
+                        <div class="ws-tags"><span class="ws-tag">admin: 200</span><span class="ws-tag crit">user_b: 200 (LEAK)</span><span class="ws-tag">unauth: 401</span></div>
                       </div>
                       <div class="ws-http-grid">
-                        <div class="ws-http"><div class="ws-http-label"><span>Raw Request (Role: user_b · Tenant 99)</span><span>19 ms</span></div>GET /api/v1/tenants/42/keys HTTP/1.1
+                        <div class="ws-http"><div class="ws-http-label"><span>Request (user_b · Tenant 99)</span><span>19 ms</span></div>GET /api/v1/tenants/42/keys HTTP/1.1
 Host: api.acme.test
-Authorization: Bearer eyJhbGciOi...&lt;REDACTED&gt;
-X-Request-Role: user_b</div>
-                        <div class="ws-http"><div class="ws-http-label"><span>Raw Response (200 OK · Tenant 42 Boundary Broken)</span><span>ev_82c1</span></div>HTTP/1.1 200 OK
+Authorization: Bearer eyJhbGciOi...&lt;REDACTED&gt;</div>
+                        <div class="ws-http"><div class="ws-http-label"><span>Response (200 OK · Tenant 42)</span><span>ev_82c1</span></div>HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"tenant_id":42,"keys":[{"id":"ak_live_91","scope":"billing:admin","secret":"sk_live_&lt;REDACTED&gt;"}]}</div>
+{"tenant_id":42,"keys":[{"id":"ak_live_91","secret":"sk_live_&lt;REDACTED&gt;"}]}</div>
                       </div>
                     </div>
                   </div>
@@ -338,9 +326,9 @@ Content-Type: application/json
 
             <!-- Panel 4: Multi-Role BOLA & Pinned Proxy Kill-Switch -->
             <div class="term-panel" id="p-bola" role="tabpanel" aria-hidden="true">
-<pre class="term-pre"><span class="c-cyan">❯</span> Route traffic via socks5h://127.0.0.1:1080 and test BOLA on /api/v1/tenants/42/keys
+<pre class="term-pre"><span class="c-cyan">❯</span> Pin socks5h://127.0.0.1:1080 and test BOLA on /api/v1/tenants/42/keys
 <span class="c-acc">●</span> <span class="c-bold">configure_runtime(proxy_url: socks5h://127.0.0.1:1080)</span> <span class="c-dim">· 4ms</span>
-  <span class="c-dim">⎿ Outbound proxy pinned · remote DNS active · fail-closed kill-switch armed</span>
+  <span class="c-dim">⎿ Proxy pinned · remote DNS · kill-switch armed</span>
 <span class="c-acc">●</span> <span class="c-bold">traffic_replay_matrix(GET https://api.acme.test/api/v1/tenants/42/keys)</span> <span class="c-dim">· 19ms</span>
 
 <span class="c-dim">┌────────┬────────┬──────────────────┬────────────┬─────────────────────────────────────┐</span>
@@ -350,28 +338,27 @@ Content-Type: application/json
 <span class="c-dim">│</span> <span class="c-acc">user_b</span> <span class="c-dim">│</span> 99     <span class="c-dim">│</span> 200 OK           <span class="c-dim">│</span> 96 B       <span class="c-dim">│</span> <span class="c-bold">Unauthorized read (api_keys leaked)</span> <span class="c-dim">│</span>
 <span class="c-dim">│</span> <span class="c-acc">unauth</span> <span class="c-dim">│</span> —      <span class="c-dim">│</span> 401 Unauthorized <span class="c-dim">│</span> 24 B       <span class="c-dim">│</span> Blocked                             <span class="c-dim">│</span>
 <span class="c-dim">└────────┴────────┴──────────────────┴────────────┴─────────────────────────────────────┘</span>
-<span class="c-red">[!] EGRESS PROXY DISCONNECTED → active sockets severed · scratchpad wiped · egress LOCKED</span></pre>
+<span class="c-red">[!] PROXY DROPPED → sockets severed · scratchpad wiped · egress LOCKED</span></pre>
             </div>
 
-            <!-- Panel 5: Cloud /remote & auto-loaded pwnterm-settings -->
+            <!-- Panel 5: Cloud /remote -->
             <div class="term-panel" id="p-remote" role="tabpanel" aria-hidden="true">
-<pre class="term-pre"><span class="c-cyan">❯</span> Deploy a remote Board hub to root@203.0.113.10 and link this CLI as macbook-pro
-<span class="c-acc">●</span> <span class="c-bold">Skill auto-loaded: pwnterm-settings</span> <span class="c-dim">· trigger: /remote · reference loaded on demand</span>
+<pre class="term-pre"><span class="c-cyan">❯</span> Deploy remote hub to root@203.0.113.10 and connect this CLI
+<span class="c-acc">●</span> <span class="c-bold">Skill: pwnterm-settings</span> <span class="c-dim">· loaded on demand</span>
 <span class="c-acc">●</span> <span class="c-bold">configure_runtime(remote_action: "deploy", cloud_ssh_host: "root@203.0.113.10")</span> <span class="c-dim">· 6.4s</span>
-  <span class="c-dim">⎿ Installed pwnterm + verified web bundle · generated ECDSA TLS 1.3 cert · started systemd pwnterm-hub</span>
-  <span class="c-dim">⎿ Reverse WSS bridge connected (pwn_rt_7c2f... · SHA-256 leaf cert pinned · 0 local open ports)</span>
+  <span class="c-dim">⎿ systemd pwnterm-hub started · TLS 1.3 · reverse WSS pinned (0 local ports)</span>
 
-<span class="c-acc">✓</span> <span class="c-bold">Cloud Security Hub Live:</span> https://203.0.113.10:8787  <span class="c-dim">(PBKDF2 login: admin)</span>
-  <span class="c-dim">• Synced PWN-1..PWN-5, 14 assets, 3 findings &amp; raw HTTP evidence chains</span>
-  <span class="c-dim">• Bidirectional Live CLI active — send prompts &amp; approve [y/N/a] from web or phone</span></pre>
+<span class="c-acc">✓</span> <span class="c-bold">Hub Live:</span> https://203.0.113.10:8787  <span class="c-dim">(user: admin)</span>
+  <span class="c-dim">• Synced PWN-1..5, 14 assets, 3 findings</span>
+  <span class="c-dim">• Live CLI ready for browser/mobile steering &amp; [y/N/a] approvals</span></pre>
             </div>
           </div>
           <div class="term-tabs" role="tablist" aria-label="Workspace views">
-            <button class="term-tab active" role="tab" aria-selected="true" aria-controls="p-gif" type="button" data-panel="p-gif">CLI demo</button>
-            <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-kanban" type="button" data-panel="p-kanban">PWN-N Board</button>
-            <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-evidence" type="button" data-panel="p-evidence">Assets &amp; evidence</button>
+            <button class="term-tab active" role="tab" aria-selected="true" aria-controls="p-gif" type="button" data-panel="p-gif">Demo</button>
+            <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-kanban" type="button" data-panel="p-kanban">Board</button>
+            <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-evidence" type="button" data-panel="p-evidence">Evidence</button>
             <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-bola" type="button" data-panel="p-bola">BOLA &amp; proxy</button>
-            <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-remote" type="button" data-panel="p-remote">Cloud /remote</button>
+            <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-remote" type="button" data-panel="p-remote">/remote</button>
           </div>
           <div class="term-progress" aria-hidden="true"><i></i></div>
         </figure>
@@ -382,31 +369,31 @@ Content-Type: application/json
 
     <section class="section" id="features">
       <div class="wrap split">
-        <h2 class="split-head"><i class="mark" aria-hidden="true"></i>Built for real engagements.</h2>
+        <h2 class="split-head"><i class="mark" aria-hidden="true"></i>Core capabilities.</h2>
         <div class="features">
           <article class="feature">
-            <h3>Engagement memory</h3>
-            <p>Assets, credentials and findings stay local and survive compaction.</p>
+            <h3>Attack memory</h3>
+            <p>Assets, identities, and findings persist in local SQLite.</p>
           </article>
           <article class="feature">
-            <h3>Access replay</h3>
-            <p>Replay a request as multiple identities and compare results in one call.</p>
+            <h3>Auth replay</h3>
+            <p>Replay one request across roles and diff responses in one call.</p>
           </article>
           <article class="feature">
             <h3>Scanner ingest</h3>
-            <p>Scanner output becomes structured assets; raw dumps stay archived.</p>
+            <p>Turn subfinder, httpx, naabu, and nuclei output into graph assets.</p>
           </article>
           <article class="feature">
             <h3>Proxy kill-switch</h3>
-            <p>Pin every tool to a proxy; a drop cuts traffic and blocks direct access.</p>
+            <p>Pin tools to SOCKS5/HTTP; disconnects cut sockets and lock egress.</p>
           </article>
           <article class="feature">
-            <h3>Observable sub-agents</h3>
-            <p>Delegate work, inherit session tools, and stream each step to the CLI and <code>/remote</code>.</p>
+            <h3>Live sub-agents</h3>
+            <p>Delegate parallel work with live step streaming.</p>
           </article>
           <article class="feature">
-            <h3>Progressive skills</h3>
-            <p>A compact catalog auto-loads the right guide; longer references stay on demand.</p>
+            <h3>On-demand skills</h3>
+            <p>40 tool adapters and guides load only when needed.</p>
           </article>
         </div>
       </div>
@@ -414,27 +401,27 @@ Content-Type: application/json
 
     <section class="section" id="remote">
       <div class="wrap split">
-        <h2 class="split-head"><i class="mark" aria-hidden="true"></i>Pure CLI by default. Optional <code>/remote</code> workspace.</h2>
+        <h2 class="split-head"><i class="mark" aria-hidden="true"></i>Optional <code>/remote</code>.</h2>
         <div class="remote-cards">
           <article class="remote-card">
             <span class="eyebrow">01 · ON DEMAND</span>
-            <h3>Zero weight until asked</h3>
-            <p>The default CLI opens no ports and loads no frontend. <code>/remote</code> downloads the workspace only when used.</p>
+            <h3>Zero default ports</h3>
+            <p>Pure CLI by default. The web UI downloads only when you run <code>/remote</code>.</p>
           </article>
           <article class="remote-card">
-            <span class="eyebrow">02 · BOARD</span>
-            <h3>Issues with milestones</h3>
-            <p><code>PWN-N</code> issues, sub-issues and a 7-column board, with milestones posted automatically.</p>
+            <span class="eyebrow">02 · PWN-N</span>
+            <h3>Issue board</h3>
+            <p>7-column board with sub-issues and automatic milestone notes.</p>
           </article>
           <article class="remote-card">
-            <span class="eyebrow">03 · EVIDENCE</span>
-            <h3>Assets and evidence</h3>
-            <p>Live hosts, ports and identities sit beside findings and raw HTTP proof.</p>
+            <span class="eyebrow">03 · PROOF</span>
+            <h3>Assets &amp; evidence</h3>
+            <p>Inspect live hosts, ports, raw HTTP pairs, and <code>.zip</code> bundles.</p>
           </article>
           <article class="remote-card">
-            <span class="eyebrow">04 · CLOUD HUB</span>
-            <h3>Self-hosted hub</h3>
-            <p>Give it a VPS SSH address and it deploys <code>pwnterm hub</code>; steer the CLI remotely with approvals.</p>
+            <span class="eyebrow">04 · HUB</span>
+            <h3>Self-hosted control</h3>
+            <p>Deploy <code>pwnterm hub</code> over SSH; steer and approve the CLI remotely.</p>
           </article>
         </div>
       </div>
@@ -442,63 +429,49 @@ Content-Type: application/json
 
     <section class="section" id="compare">
       <div class="wrap split">
-        <h2 class="split-head"><i class="mark" aria-hidden="true"></i>Not a coding agent.</h2>
+        <h2 class="split-head"><i class="mark" aria-hidden="true"></i>Not a coding CLI.</h2>
         <div>
           <table class="cmp">
             <thead>
               <tr>
-                <th scope="col"><span class="sr-only">Capability</span></th>
+                <th scope="col"><span class="sr-only">Dimension</span></th>
                 <th scope="col">Coding agents</th>
                 <th scope="col">PwnTerm</th>
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Remembers</th><td>Code changes</td><td>Assets, access checks and evidence</td></tr>
-              <tr><th scope="row">Shows</th><td>Diffs</td><td>Board, asset map and evidence</td></tr>
-              <tr><th scope="row">Runs</th><td>Local or vendor cloud</td><td>CLI or self-hosted hub</td></tr>
+              <tr><th scope="row">State</th><td>Source edits</td><td>SQLite attack graph</td></tr>
+              <tr><th scope="row">View</th><td>Git diffs</td><td>Board, assets &amp; HTTP evidence</td></tr>
+              <tr><th scope="row">Egress</th><td>Env vars, leaks on drop</td><td>Pinned proxy + kill-switch</td></tr>
+              <tr><th scope="row">Remote</th><td>Local or vendor cloud</td><td>CLI or self-hosted <code>pwnterm hub</code></td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <section class="section" id="workflow">
-      <div class="wrap split">
-        <h2 class="split-head"><i class="mark" aria-hidden="true"></i>Three steps.</h2>
-        <ol class="steps">
-          <li><code>pwnterm</code><span>Pick a model on first launch.</span></li>
-          <li><code>"Test api.acme.com through my proxy"</code><span>Describe the target or proxy in plain language; PwnTerm creates the issue and applies the policy.</span></li>
-          <li><code>/remote</code><span>Optional: open the board and evidence vault, or deploy <code>pwnterm hub</code> to your VPS.</span></li>
-        </ol>
-      </div>
-    </section>
-
     <section class="section" id="models">
       <div class="wrap split">
-        <h2 class="split-head"><i class="mark" aria-hidden="true"></i>Any model you use.</h2>
+        <h2 class="split-head"><i class="mark" aria-hidden="true"></i>Any model.</h2>
         <p class="providers">DeepSeek <i>/</i> Claude <i>/</i> OpenAI <i>/</i> Gemini <i>/</i> Ollama <i>/</i> vLLM <i>/</i> OpenRouter <i>/</i> Groq <i>/</i> Mistral <i>/</i> Bedrock <i>/</i> Vertex <i>/</i> <span>any OpenAI-compatible gateway</span></p>
       </div>
     </section>
 
     <section class="section" id="faq">
       <div class="wrap split">
-        <h2 class="split-head"><i class="mark" aria-hidden="true"></i>Questions</h2>
+        <h2 class="split-head"><i class="mark" aria-hidden="true"></i>FAQ</h2>
         <div class="faq-list">
           <details class="faq">
-            <summary>Does <code>/remote</code> open ports or slow the CLI?</summary>
-            <p class="faq-body">No. It is optional, and the workspace downloads only when used.</p>
+            <summary>Does <code>/remote</code> open ports by default?</summary>
+            <p class="faq-body">No. Nothing listens until you run <code>/remote</code>.</p>
           </details>
           <details class="faq">
-            <summary>Can I host the board myself?</summary>
-            <p class="faq-body">Yes. Deploy <code>pwnterm hub</code> to your own server from chat, then steer the CLI from the browser.</p>
+            <summary>Can I host the board on my own server?</summary>
+            <p class="faq-body">Yes. Give PwnTerm a VPS SSH address in chat to deploy <code>pwnterm hub</code> over TLS 1.3.</p>
           </details>
           <details class="faq">
-            <summary>How do sub-agents and skills work?</summary>
-            <p class="faq-body">Sub-agents inherit the session's tools and stream their steps. A small skill catalog auto-loads the right guide and keeps longer references on demand.</p>
-          </details>
-          <details class="faq">
-            <summary>Does it break terminal scrolling or text selection?</summary>
-            <p class="faq-body">No. Trackpad scrolling, scrollback and text selection stay native by default.</p>
+            <summary>What happens if my proxy disconnects?</summary>
+            <p class="faq-body">Active sockets stop, scratch files clear, and direct traffic stays blocked until you reconnect.</p>
           </details>
         </div>
       </div>
@@ -506,7 +479,7 @@ Content-Type: application/json
 
     <section class="closing">
       <div class="wrap">
-        <h2>Type <code>pwnterm</code> and start working.</h2>
+        <h2>Run <code>pwnterm</code>.</h2>
         <div class="install-row install-row--solo">
           <code class="install-code"><span class="ps1" aria-hidden="true">$</span><span id="cta-text">curl -fsSL https://pwnterm.sh/install.sh | sh</span></code>
           <button class="copy-btn" type="button" data-copy-from="cta-text" data-label="Copy" data-done="Copied" aria-label="Copy install command">Copy</button>
