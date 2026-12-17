@@ -17,8 +17,8 @@ REQUIRED_FILES = [
     "install.sh",
     "favicon.svg",
     "apple-touch-icon.png",
-    "og-image.png",
-    "assets/pwnterm-demo.gif",
+    "og-image-46c58ff4a71a.png",
+    "assets/pwnterm-demo-a74221d768c9.gif",
     "sitemap.xml",
     "robots.txt",
     "llms.txt",
@@ -32,7 +32,7 @@ REQUIRED_SEO_PATTERNS = [
     r'hreflang="en"',
     r'hreflang="zh-CN"',
     r'hreflang="x-default"',
-    r'property="og:image"\s+content="https://pwnterm\.sh/og-image\.png"',
+    r'property="og:image"\s+content="https://pwnterm\.sh/og-image-46c58ff4a71a\.png"',
     r'name="twitter:card"\s+content="summary_large_image"',
 ]
 

@@ -15,8 +15,10 @@ pwnterm-web/
 │   ├── zh/index.html           # Simplified Chinese landing page (/zh/)
 │   ├── styles.css              # Zero-dependency terminal UI stylesheet
 │   ├── install.sh              # POSIX one-line installer script (/install.sh)
-│   ├── assets/pwnterm-demo.gif # Terminal workflow demo
-│   ├── og-image.png            # 1200x630 social preview card
+│   ├── assets/pwnterm-demo-a74221d768c9.gif  # Terminal workflow demo
+│   ├── assets/pwnterm-demo.gif               # Legacy alias
+│   ├── og-image-46c58ff4a71a.png             # 1200x630 social preview card
+│   ├── og-image.png                          # Legacy alias
 │   ├── favicon.svg             # Vector terminal icon
 │   ├── apple-touch-icon.png    # 180x180 iOS icon
 │   ├── sitemap.xml             # Bilingual XML sitemap with xhtml:link alternates
