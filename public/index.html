@@ -61,7 +61,7 @@
         "applicationCategory": "DeveloperApplication",
         "applicationSubCategory": "Security & Penetration Testing CLI",
         "operatingSystem": "macOS, Linux, Windows",
-        "softwareVersion": "1.0.3",
+        "softwareVersion": "1.0.4",
         "url": "https://pwnterm.sh/",
         "downloadUrl": "https://github.com/expiol/pwnterm/releases/latest",
         "codeRepository": "https://github.com/expiol/pwnterm",
@@ -72,13 +72,13 @@
           "priceCurrency": "USD"
         },
         "featureList": [
-          "In-process HTTP, HTTPS CONNECT and SOCKS5 egress scope proxy",
+          "Natural-language target and exclusion binding into an in-process HTTP, HTTPS CONNECT and SOCKS5 egress scope proxy",
           "SQLite attack-graph world state surviving context compaction",
           "Multi-identity BOLA and IDOR traffic replay matrix",
           "Deterministic scanner output distillers for httpx, subfinder, naabu and nuclei",
-          "Context-aware dynamic 38-tool surface and 40 embedded red-team tool adapters",
+          "Context-aware dynamic 39-tool surface and 40 embedded red-team tool adapters",
           "Universal SSE thinking and token streaming across 20+ model providers",
-          "Opt-in TLS 1.3 QR-paired mobile remote companion"
+          "Live terminal drag-to-copy selection and opt-in TLS 1.3 QR-paired mobile remote companion"
         ]
       },
       {
@@ -162,7 +162,7 @@
               <button class="copy-btn" type="button" data-copy-from="install-text" data-label="Copy" data-done="Copied" aria-label="Copy install command">Copy</button>
             </div>
           </div>
-          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v1.0.3</a> · macOS, Linux, Windows</p>
+          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v1.0.4</a> · macOS, Linux, Windows</p>
         </div>
         <div class="hero-art" aria-hidden="true">
           <canvas id="halftone"></canvas>
@@ -295,12 +295,11 @@
 
     <section class="section" id="workflow">
       <div class="wrap split">
-        <h2 class="split-head"><i class="mark" aria-hidden="true"></i>Four steps.</h2>
+        <h2 class="split-head"><i class="mark" aria-hidden="true"></i>Three steps.</h2>
         <ol class="steps">
           <li><code>pwnterm</code><span>Pick a model on first launch.</span></li>
-          <li><code>/task create … scope=…</code><span>Bind the scope. The proxy is on.</span></li>
-          <li><code>❯ describe the target</code><span>Queue follow-ups while tools run.</span></li>
-          <li><code>/report</code><span>Export findings as Markdown or HTML.</span></li>
+          <li><code>"Test api.acme.com, skip /admin"</code><span>Plain language binds the scope and turns on the socket proxy.</span></li>
+          <li><code>"Export an HTML report"</code><span>Drag anywhere to copy. Ask in chat to export verified findings.</span></li>
         </ol>
       </div>
     </section>
