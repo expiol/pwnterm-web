@@ -7,7 +7,7 @@
   <meta name="description" content="PwnTerm is an open-source, pure-Go CLI red-team harness with an in-process network egress scope proxy, SQLite attack-graph world state, multi-identity BOLA replay matrix, scanner output distillers, and TLS 1.3 QR mobile pairing.">
   <meta name="keywords" content="PwnTerm, red team CLI, AI penetration testing, offensive security agent, egress scope proxy, BOLA IDOR testing, cybersecurity CLI harness, nuclei MCP, Go security tool">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="theme-color" content="#07090d">
+  <meta name="theme-color" content="#0b0b0c">
   <meta name="author" content="PwnTerm Contributors">
 
   <link rel="canonical" href="https://pwnterm.sh/">
@@ -17,6 +17,10 @@
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="/styles.css">
 
   <!-- Open Graph -->
@@ -112,84 +116,91 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
-    <div class="container nav-inner">
-      <a href="/" class="brand" aria-label="PwnTerm Home">
-        <span class="brand-glyph">&gt;_</span>
-        <span>PwnTerm</span>
-        <span class="brand-tag">v1.0.3</span>
+    <div class="wrap nav">
+      <a href="/" class="brand" aria-label="PwnTerm home">
+        <span class="brand-prompt" aria-hidden="true">&gt;_</span>
+        <span class="brand-name">pwnterm</span>
+        <span class="brand-ver">v1.0.3</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#architecture" class="hide-sm">Architecture</a>
-        <a href="#compare" class="hide-sm">Why PwnTerm</a>
-        <a href="#models" class="hide-sm">Models</a>
-        <a href="#faq" class="hide-sm">FAQ</a>
-        <a href="/zh/" class="lang-switch" hreflang="zh-CN">简体中文</a>
-        <a href="https://github.com/expiol/pwnterm" class="nav-btn" target="_blank" rel="noopener">
+        <a href="#architecture">Architecture</a>
+        <a href="#compare">Why PwnTerm</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#models">Models</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="/zh/" class="nav-lang" hreflang="zh-CN" lang="zh-CN">中文</a>
+        <a href="https://github.com/expiol/pwnterm" class="nav-gh" target="_blank" rel="noopener">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.1.79-.25.79-.56v-2.01c-3.2.7-3.87-1.38-3.87-1.38-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
           <span>GitHub</span>
         </a>
-      </nav>
+      </div>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero">
-      <div class="container">
-        <div class="hero-pill">
-          <span class="pulse-dot"></span>
-          <span>Pure Go Static Binary · Zero CGO · Egress Scope Enforced</span>
-        </div>
-        <h1>The <span class="hl">Security-Native</span> CLI Red-Team Harness.</h1>
-        <p class="hero-sub">
-          Type <code>pwnterm</code> and start working. Authorized target scope is enforced at the network socket layer, discovered assets and hypotheses persist in a local SQLite attack graph, multi-role BOLA checks replay in one call, and noisy scanner output is distilled automatically.
-        </p>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            Pure Go static binary <i>/</i> Zero CGO <i>/</i> Egress scope enforced
+          </p>
+          <h1>The <span class="hl">Security-Native</span> CLI <span class="nb">Red-Team</span> Harness.</h1>
+          <p class="hero-sub">
+            Type <code>pwnterm</code> and start working. Authorized target scope is enforced at the network socket layer, discovered assets and hypotheses persist in a local SQLite attack graph, multi-role BOLA checks replay in one call, and noisy scanner output is distilled automatically.
+          </p>
 
-        <div class="install-card" role="region" aria-label="Quick Install Commands">
-          <div class="install-tabs" role="tablist">
-            <button class="install-tab active" role="tab" aria-selected="true" data-cmd="curl -fsSL https://pwnterm.sh/install.sh | sh">macOS / Linux</button>
-            <button class="install-tab" role="tab" aria-selected="false" data-cmd="brew tap expiol/tap &amp;&amp; brew install pwnterm">Homebrew</button>
-            <button class="install-tab" role="tab" aria-selected="false" data-cmd="npm install -g pwnterm">npm</button>
-            <button class="install-tab" role="tab" aria-selected="false" data-cmd="go install github.com/expiol/pwnterm/cmd/pwnterm@latest">Go Install</button>
-          </div>
-          <div class="install-cmd-row">
-            <div class="install-code">
-              <span class="prompt-dollar">$</span><span id="install-text">curl -fsSL https://pwnterm.sh/install.sh | sh</span>
+          <div class="install" role="region" aria-label="Quick install commands">
+            <div class="install-tabs" role="tablist" aria-label="Install method">
+              <button class="install-tab active" role="tab" aria-selected="true" type="button" data-cmd="curl -fsSL https://pwnterm.sh/install.sh | sh">macOS / Linux</button>
+              <button class="install-tab" role="tab" aria-selected="false" type="button" data-cmd="brew tap expiol/tap &amp;&amp; brew install pwnterm">Homebrew</button>
+              <button class="install-tab" role="tab" aria-selected="false" type="button" data-cmd="npm install -g pwnterm">npm</button>
+              <button class="install-tab" role="tab" aria-selected="false" type="button" data-cmd="go install github.com/expiol/pwnterm/cmd/pwnterm@latest">Go</button>
             </div>
-            <button class="copy-btn" id="copy-install" type="button" aria-label="Copy install command">
-              <span id="copy-label">Copy</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="hero-meta">
-          <span>Then run: <strong>pwnterm</strong></span>
-          <span>·</span>
-          <span>Upgrade anytime: <strong>pwnterm update</strong></span>
-          <span>·</span>
-          <span>OS: <strong>macOS · Linux · Windows</strong></span>
-        </div>
-
-        <div class="showcase-wrap">
-          <div class="term-topbar">
-            <div class="term-dots" aria-hidden="true">
-              <span class="term-dot r"></span>
-              <span class="term-dot y"></span>
-              <span class="term-dot g"></span>
-            </div>
-            <div class="showcase-tabs" role="tablist" aria-label="Terminal feature views">
-              <button class="showcase-tab active" type="button" data-panel="p-gif">1. Live CLI Demo</button>
-              <button class="showcase-tab" type="button" data-panel="p-proxy">2. Egress Scope Proxy</button>
-              <button class="showcase-tab" type="button" data-panel="p-bola">3. Multi-Role BOLA Matrix</button>
-              <button class="showcase-tab" type="button" data-panel="p-remote">4. /remote TLS 1.3 QR</button>
+            <div class="install-row">
+              <code class="install-code"><span class="ps1" aria-hidden="true">$</span><span id="install-text">curl -fsSL https://pwnterm.sh/install.sh | sh</span></code>
+              <button class="copy-btn" type="button" data-copy-from="install-text" data-label="Copy" data-done="Copied" aria-label="Copy install command">Copy</button>
             </div>
           </div>
 
-          <div class="showcase-panel active" id="p-gif">
-            <img src="/assets/pwnterm-demo.gif" alt="PwnTerm interactive CLI session executing multi-tenant BOLA verification and rendering the live SQLite attack-graph situation board" width="1060" height="680" class="demo-gif">
+          <ul class="hero-meta">
+            <li>Then run <b>pwnterm</b></li>
+            <li>Upgrade with <b>pwnterm update</b></li>
+            <li><b>macOS · Linux · Windows</b></li>
+          </ul>
+        </div>
+
+        <dl class="spec" aria-label="At a glance">
+          <div class="spec-row"><dt>Built-in tool primitives</dt><dd>38</dd></div>
+          <div class="spec-row"><dt>On-demand red-team tool adapters</dt><dd>40</dd></div>
+          <div class="spec-row"><dt>Streaming model providers</dt><dd>20+</dd></div>
+          <div class="spec-row"><dt>Open ports by default</dt><dd>0</dd></div>
+          <div class="spec-row"><dt>Telemetry</dt><dd class="spec-word">none</dd></div>
+          <div class="spec-row"><dt>Runtime dependencies</dt><dd class="spec-word">one binary</dd></div>
+        </dl>
+      </div>
+
+      <div class="wrap">
+        <figure class="term" aria-label="PwnTerm terminal demo">
+          <div class="term-bar">
+            <span class="term-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div class="term-tabs" role="tablist" aria-label="Terminal feature views">
+              <button class="term-tab active" role="tab" aria-selected="true" aria-controls="p-gif" type="button" data-panel="p-gif"><span>01</span>Live demo</button>
+              <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-proxy" type="button" data-panel="p-proxy"><span>02</span>Egress scope proxy</button>
+              <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-bola" type="button" data-panel="p-bola"><span>03</span>BOLA matrix</button>
+              <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-remote" type="button" data-panel="p-remote"><span>04</span>/remote QR</button>
+            </div>
           </div>
 
-          <div class="showcase-panel" id="p-proxy">
+          <div class="term-panel active" id="p-gif" role="tabpanel">
+            <img src="/assets/pwnterm-demo.gif" alt="PwnTerm interactive CLI session executing multi-tenant BOLA verification and rendering the live SQLite attack-graph situation board" width="1060" height="680" class="demo-gif" loading="eager" decoding="async">
+          </div>
+          <div class="term-panel" id="p-proxy" role="tabpanel" hidden>
 <pre class="term-pre"><span class="c-acc">$ pwnterm</span>
 <span class="c-cyan">❯</span> /task create "staging-api-audit" scope=api.acme.test,!*/logout*,!*/billing/charge*
 <span class="c-dim">created and bound task tsk_8c21f9a0 (staging-api-audit) · egress gateway 127.0.0.1:54190</span>
@@ -203,8 +214,7 @@
 <span class="c-acc">●</span> <span class="c-bold">http_request(GET http://169.254.169.254/latest/meta-data/)</span> <span class="c-dim">· 1ms</span>
   <span class="c-red">⎿ HTTP/1.1 403 Egress Scope Policy — cloud metadata / link-local IP blocked at socket layer</span></pre>
           </div>
-
-          <div class="showcase-panel" id="p-bola">
+          <div class="term-panel" id="p-bola" role="tabpanel" hidden>
 <pre class="term-pre"><span class="c-cyan">❯</span> Test cross-tenant BOLA on /api/v1/tenants/42/keys across admin, user_b and unauth
 <span class="c-acc">●</span> <span class="c-bold">upsert_identity(role=admin)</span>  <span class="c-acc">●</span> <span class="c-bold">upsert_identity(role=user_b)</span>
 <span class="c-acc">●</span> <span class="c-bold">traffic_replay_matrix(GET https://api.acme.test/api/v1/tenants/42/keys)</span> <span class="c-dim">· 19ms</span>
@@ -220,8 +230,7 @@
 <span class="c-dim">│</span> <span class="c-acc">unauth</span> <span class="c-dim">│</span> —      <span class="c-dim">│</span> 401 Unauthorized <span class="c-dim">│</span> 24 B       <span class="c-dim">│</span> Blocked                             <span class="c-dim">│</span>
 <span class="c-dim">└────────┴────────┴──────────────────┴────────────┴─────────────────────────────────────┘</span></pre>
           </div>
-
-          <div class="showcase-panel" id="p-remote">
+          <div class="term-panel" id="p-remote" role="tabpanel" hidden>
 <pre class="term-pre"><span class="c-cyan">❯</span> /remote
 <span class="c-dim">╭─ Remote Companion (/remote) ──────────────────────────────────────────────────╮</span>
 <span class="c-dim">│</span> <span class="c-acc">❯ Enable Mobile / Remote Access (TLS 1.3 + QR Code)</span>                           <span class="c-dim">│</span>
@@ -232,52 +241,48 @@
 <span class="c-dim">  Scan the terminal QR code on your phone (Tailscale / LAN) — token exchanges</span>
 <span class="c-dim">  automatically into an HttpOnly session cookie and erases from URL history.</span></pre>
           </div>
-        </div>
+          <figcaption class="term-caption">fig. 1 — a scoped engagement inside <code>pwnterm</code></figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="section" id="architecture">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Security-Native Architecture</div>
-          <h2>Built for Real Offensive Engagements, Not Reskinned Prompts.</h2>
+      <div class="wrap">
+        <div class="sec-label"><span>01</span>Security-native architecture</div>
+        <div class="sec-head">
+          <h2>Built for real offensive engagements, not reskinned prompts.</h2>
           <p>Every subsystem in PwnTerm solves a failure mode that breaks generic coding agents during long-horizon penetration tests.</p>
         </div>
 
-        <div class="grid-3">
-          <article class="card">
-            <div class="card-icon">01 · EGRESS GATEWAY</div>
-            <h3>Network-Layer Scope Proxy</h3>
+        <div class="feat-grid">
+          <article class="feat">
+            <div class="feat-tag"><b>01</b>Egress gateway</div>
+            <h3>Network-layer scope proxy</h3>
             <p>Every <code>http_request</code>, <code>Bash</code> subprocess (<code>curl</code>, <code>nuclei</code>, <code>ffuf</code>, Python scripts), interactive session, and <code>stdio</code> MCP server routes through an in-process HTTP / CONNECT / SOCKS5 proxy. Out-of-scope hosts, <code>!exclude</code> paths, DNS-rebinding, and WAF <code>403/429</code> storms are blocked at the socket layer.</p>
           </article>
-
-          <article class="card">
-            <div class="card-icon">02 · WORLD GRAPH</div>
-            <h3>SQLite Attack-Graph Memory</h3>
+          <article class="feat">
+            <div class="feat-tag"><b>02</b>World graph</div>
+            <h3>SQLite attack-graph memory</h3>
             <p>Targets, assets, auth identities, hypotheses, verified findings, redacted HTTP traffic, and cold artifacts persist in <code>~/.pwnterm/platform.db</code>. When 300k-char transcripts compact, your attack surface and falsified dead-ends stay intact.</p>
           </article>
-
-          <article class="card">
-            <div class="card-icon">03 · AUTHZ WORKBENCH</div>
-            <h3>Multi-Role BOLA Replay Matrix</h3>
+          <article class="feat">
+            <div class="feat-tag"><b>03</b>Authz workbench</div>
+            <h3>Multi-role BOLA replay matrix</h3>
             <p>Register tenant tokens or cookies once with <code>upsert_identity</code> and invoke <code>traffic_replay_matrix</code> to replay any baseline request across <code>admin</code>, <code>user_b</code>, and <code>unauth</code>—computing status, byte-length, and JSON-key diffs in one turn.</p>
           </article>
-
-          <article class="card">
-            <div class="card-icon">04 · OUTPUT DISTILLERS</div>
-            <h3>Deterministic Scanner Distillation</h3>
+          <article class="feat">
+            <div class="feat-tag"><b>04</b>Output distillers</div>
+            <h3>Deterministic scanner distillation</h3>
             <p>High-noise outputs from <code>subfinder</code>, <code>httpx</code>, <code>naabu</code>, and <code>nuclei</code> automatically parse into structured World Graph assets while &gt;8 KB raw dumps archive to cold storage for byte-range reading via <code>read_artifact_slice</code>.</p>
           </article>
-
-          <article class="card">
-            <div class="card-icon">05 · DYNAMIC TOOL SURFACE</div>
-            <h3>Context-Aware Tool Pruning</h3>
+          <article class="feat">
+            <div class="feat-tag"><b>05</b>Dynamic tool surface</div>
+            <h3>Context-aware tool pruning</h3>
             <p>38 non-overlapping built-in primitives plus 40 on-demand red-team tool adapters (<code>tool_catalog</code>). PwnTerm mounts only 15–26 tools in unbound, report, or code-audit modes and unlocks all 38 during active engagements—saving ~50% schema tokens.</p>
           </article>
-
-          <article class="card">
-            <div class="card-icon">06 · ZERO-PORT DEFAULT</div>
-            <h3>Opt-In TLS 1.3 Mobile Companion</h3>
+          <article class="feat">
+            <div class="feat-tag"><b>06</b>Zero-port default</div>
+            <h3>Opt-in TLS 1.3 mobile companion</h3>
             <p>Pure terminal UI by default: rich Markdown tables, OSC 8 clickable URLs (<code>Ctrl+O</code>), SSH-ready OSC 52 drag-to-copy (<code>Alt+M</code> / <code>Ctrl+Y</code>), and zero open ports. Type <code>/remote</code> anytime to scan a TLS 1.3 QR code from your phone.</p>
           </article>
         </div>
@@ -285,52 +290,52 @@
     </section>
 
     <section class="section" id="compare">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Why PwnTerm</div>
-          <h2>Generic Coding Harness vs. PwnTerm</h2>
+      <div class="wrap">
+        <div class="sec-label"><span>02</span>Why PwnTerm</div>
+        <div class="sec-head">
+          <h2>Generic coding harness vs. PwnTerm</h2>
           <p>Why red-teamers and AppSec engineers outgrow prompt-wrapped coding CLIs.</p>
         </div>
 
-        <div class="table-wrap">
-          <table class="comp-table">
+        <div class="cmp-wrap">
+          <table class="cmp">
             <thead>
               <tr>
-                <th>Capability</th>
-                <th>Generic Coding CLI (Claude Code / Codex / Pi)</th>
-                <th class="pwn-col">PwnTerm (pwnterm.sh)</th>
+                <th scope="col">Capability</th>
+                <th scope="col">Generic coding CLI <small>Claude Code / Codex / Pi</small></th>
+                <th scope="col" class="is-pwn">PwnTerm <small>pwnterm.sh</small></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Target Scope Enforcement</strong></td>
-                <td class="dim-col">Prompt instructions only; a stray redirect or hallucinated flag can hit out-of-scope hosts or <code>/logout</code>.</td>
-                <td class="pwn-col"><strong>Hard socket-level enforcement</strong> via in-process HTTP / CONNECT / SOCKS5 Egress Scope Proxy + cloud metadata SSRF guard.</td>
+                <th scope="row">Target scope enforcement</th>
+                <td data-label="Generic coding CLI">Prompt instructions only; a stray redirect or hallucinated flag can hit out-of-scope hosts or <code>/logout</code>.</td>
+                <td data-label="PwnTerm" class="is-pwn"><strong>Hard socket-level enforcement</strong> via in-process HTTP / CONNECT / SOCKS5 Egress Scope Proxy + cloud metadata SSRF guard.</td>
               </tr>
               <tr>
-                <td><strong>Engagement State &amp; Loops</strong></td>
-                <td class="dim-col">Plain text chat log; loses discovered ports/endpoints after auto-compaction and repeats failed payloads.</td>
-                <td class="pwn-col"><strong>SQLite Attack-Graph World State</strong> + live Situation Board injecting falsified dead-ends on every turn.</td>
+                <th scope="row">Engagement state &amp; loops</th>
+                <td data-label="Generic coding CLI">Plain text chat log; loses discovered ports/endpoints after auto-compaction and repeats failed payloads.</td>
+                <td data-label="PwnTerm" class="is-pwn"><strong>SQLite Attack-Graph World State</strong> + live Situation Board injecting falsified dead-ends on every turn.</td>
               </tr>
               <tr>
-                <td><strong>IDOR / BOLA Verification</strong></td>
-                <td class="dim-col">Hand-rolls brittle shell curl loops; leaks raw bearer tokens into conversation context.</td>
-                <td class="pwn-col">First-class <code>upsert_identity</code> + <code>traffic_replay_matrix</code> with automatic credential redaction in stored traffic.</td>
+                <th scope="row">IDOR / BOLA verification</th>
+                <td data-label="Generic coding CLI">Hand-rolls brittle shell curl loops; leaks raw bearer tokens into conversation context.</td>
+                <td data-label="PwnTerm" class="is-pwn">First-class <code>upsert_identity</code> + <code>traffic_replay_matrix</code> with automatic credential redaction in stored traffic.</td>
               </tr>
               <tr>
-                <td><strong>Scanner Output Handling</strong></td>
-                <td class="dim-col">Raw stdout floods context window, degrading reasoning accuracy and burning tokens.</td>
-                <td class="pwn-col"><strong>Deterministic distillers</strong> ingest structured assets automatically; &gt;8 KB raw outputs slice on demand.</td>
+                <th scope="row">Scanner output handling</th>
+                <td data-label="Generic coding CLI">Raw stdout floods context window, degrading reasoning accuracy and burning tokens.</td>
+                <td data-label="PwnTerm" class="is-pwn"><strong>Deterministic distillers</strong> ingest structured assets automatically; &gt;8 KB raw outputs slice on demand.</td>
               </tr>
               <tr>
-                <td><strong>Model &amp; Safety Posture</strong></td>
-                <td class="dim-col">Often locked to a single vendor or hits false-positive refusal loops on authorized pentests.</td>
-                <td class="pwn-col">Auto-selects <code>aggressive</code> (local), <code>relaxed</code> (DeepSeek/Qwen/Kimi), or <code>guarded</code> (Claude/GPT/Gemini) templates with failover.</td>
+                <th scope="row">Model &amp; safety posture</th>
+                <td data-label="Generic coding CLI">Often locked to a single vendor or hits false-positive refusal loops on authorized pentests.</td>
+                <td data-label="PwnTerm" class="is-pwn">Auto-selects <code>aggressive</code> (local), <code>relaxed</code> (DeepSeek/Qwen/Kimi), or <code>guarded</code> (Claude/GPT/Gemini) templates with failover.</td>
               </tr>
               <tr>
-                <td><strong>Stepping Away from Desk</strong></td>
-                <td class="dim-col">Requires SSH + tmux on a tiny phone screen or unencrypted local web servers.</td>
-                <td class="pwn-col">Zero ports by default; <code>/remote</code> renders an instant <strong>TLS 1.3 terminal QR code</strong> for mobile viewing &amp; L3 approvals.</td>
+                <th scope="row">Stepping away from the desk</th>
+                <td data-label="Generic coding CLI">Requires SSH + tmux on a tiny phone screen or unencrypted local web servers.</td>
+                <td data-label="PwnTerm" class="is-pwn">Zero ports by default; <code>/remote</code> renders an instant <strong>TLS 1.3 terminal QR code</strong> for mobile viewing &amp; L3 approvals.</td>
               </tr>
             </tbody>
           </table>
@@ -339,96 +344,94 @@
     </section>
 
     <section class="section" id="workflow">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Zero-Friction UX</div>
-          <h2>From Zero to Active Engagement in 30 Seconds.</h2>
+      <div class="wrap">
+        <div class="sec-label"><span>03</span>Zero-friction UX</div>
+        <div class="sec-head">
+          <h2>From zero to active engagement in 30 seconds.</h2>
           <p>No config files to hand-write. No subcommand trees to memorize. Just run <code>pwnterm</code>.</p>
         </div>
 
-        <div class="steps-grid">
-          <div class="step-box">
-            <div class="step-num">STEP 01</div>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-num">01</div>
             <h3>Run <code>pwnterm</code></h3>
             <p>First launch opens the guided full-screen model picker. Pick DeepSeek, Claude, GPT, Ollama, or a custom gateway URL (auto-discovers <code>/models</code>).</p>
-          </div>
-          <div class="step-box">
-            <div class="step-num">STEP 02</div>
-            <h3>Bind Scope via <code>/task</code></h3>
+          </li>
+          <li class="step">
+            <div class="step-num">02</div>
+            <h3>Bind scope via <code>/task</code></h3>
             <p>Run <code>/task create "api-pentest" scope=api.target.com,!*/logout*</code> to spin up the SQLite graph and enforcing egress proxy.</p>
-          </div>
-          <div class="step-box">
-            <div class="step-num">STEP 03</div>
-            <h3>Stream &amp; Queue Live</h3>
+          </li>
+          <li class="step">
+            <div class="step-num">03</div>
+            <h3>Stream &amp; queue live</h3>
             <p>Watch live reasoning &amp; rich Markdown stream at 60 FPS. Queue follow-ups with <code>Enter</code> while tools run, or copy payloads with <code>Ctrl+Y</code>.</p>
-          </div>
-          <div class="step-box">
-            <div class="step-num">STEP 04</div>
+          </li>
+          <li class="step">
+            <div class="step-num">04</div>
             <h3>Export via <code>/report</code></h3>
             <p>Generate executive &amp; technical Markdown or standalone HTML penetration test reports straight from verified graph findings.</p>
-          </div>
-        </div>
+          </li>
+        </ol>
       </div>
     </section>
 
     <section class="section" id="models">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Universal Streaming Compatibility</div>
-          <h2>Every Major Frontier, Regional &amp; Local Model.</h2>
+      <div class="wrap">
+        <div class="sec-label"><span>04</span>Universal streaming compatibility</div>
+        <div class="sec-head">
+          <h2>Every major frontier, regional &amp; local model.</h2>
           <p>Full SSE token &amp; thinking stream support—including <code>reasoning_content</code>, Anthropic cryptographic thinking signatures, OpenAI <code>o1/o3/o4</code> reasoning parameters, inline <code>&lt;think&gt;</code> tags, and multi-gateway profile switching.</p>
         </div>
 
-        <div class="chip-cloud">
-          <span class="chip"><strong>DeepSeek</strong> (V4 / Flash / R1)</span>
-          <span class="chip"><strong>Anthropic Claude</strong> (Opus 4 / Sonnet 4)</span>
-          <span class="chip"><strong>OpenAI</strong> (GPT-4.1 / GPT-4o / o3 / o4-mini)</span>
-          <span class="chip"><strong>Google Gemini</strong> (2.5 Pro / Flash)</span>
-          <span class="chip"><strong>Ollama</strong> (Local GGUF)</span>
-          <span class="chip"><strong>vLLM &amp; llama.cpp</strong></span>
-          <span class="chip"><strong>OpenRouter</strong></span>
-          <span class="chip"><strong>Moonshot Kimi K2</strong></span>
-          <span class="chip"><strong>Alibaba Qwen / DashScope</strong></span>
-          <span class="chip"><strong>Zhipu GLM</strong></span>
-          <span class="chip"><strong>SiliconFlow</strong></span>
-          <span class="chip"><strong>xAI Grok</strong></span>
-          <span class="chip"><strong>Groq &amp; Mistral</strong></span>
-          <span class="chip"><strong>AWS Bedrock &amp; GCP Vertex</strong></span>
-          <span class="chip"><strong>Custom OneAPI / NewAPI / LiteLLM</strong> (Auto <code>/models</code>)</span>
-        </div>
+        <ul class="providers">
+          <li><b>DeepSeek</b><span>V4 / Flash / R1</span></li>
+          <li><b>Anthropic Claude</b><span>Opus 4 / Sonnet 4</span></li>
+          <li><b>OpenAI</b><span>GPT-4.1 / GPT-4o / o3 / o4-mini</span></li>
+          <li><b>Google Gemini</b><span>2.5 Pro / Flash</span></li>
+          <li><b>Ollama</b><span>Local GGUF</span></li>
+          <li><b>vLLM &amp; llama.cpp</b><span>Self-hosted</span></li>
+          <li><b>OpenRouter</b><span>Aggregator</span></li>
+          <li><b>Moonshot Kimi K2</b><span>Regional</span></li>
+          <li><b>Alibaba Qwen</b><span>DashScope</span></li>
+          <li><b>Zhipu GLM</b><span>Regional</span></li>
+          <li><b>SiliconFlow</b><span>Regional</span></li>
+          <li><b>xAI Grok</b><span>Frontier</span></li>
+          <li><b>Groq &amp; Mistral</b><span>Fast inference</span></li>
+          <li><b>AWS Bedrock &amp; GCP Vertex</b><span>Cloud</span></li>
+          <li class="is-custom"><b>Custom OneAPI / NewAPI / LiteLLM</b><span>Auto <code>/models</code> discovery</span></li>
+        </ul>
       </div>
     </section>
 
     <section class="section" id="faq">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">FAQ</div>
-          <h2>Frequently Asked Questions</h2>
+      <div class="wrap faq-grid">
+        <div class="faq-side">
+          <div class="sec-label"><span>05</span>FAQ</div>
+          <h2>Frequently asked questions</h2>
+          <p>Still unsure? Read the source on <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a>.</p>
         </div>
 
         <div class="faq-list">
-          <details class="faq-item" open>
+          <details class="faq" open>
             <summary>How is PwnTerm different from Claude Code, Codex CLI, or Pi?</summary>
             <div class="faq-body">
               Coding CLIs are engineered around editing local files—their only target boundary is a system prompt, and long scanner logs get wiped during context compaction. PwnTerm is purpose-built for offensive security: it enforces authorized scope at the network socket layer via an in-process HTTP/CONNECT/SOCKS5 Egress Scope Proxy, persists your engagement in a SQLite Attack-Graph, tests multi-role BOLA/IDOR in one call via <code>traffic_replay_matrix</code>, and automatically distills noisy scanner output.
             </div>
           </details>
-
-          <details class="faq-item">
+          <details class="faq">
             <summary>Can I connect multiple custom API gateways (OneAPI, NewAPI, LiteLLM, self-hosted vLLM)?</summary>
             <div class="faq-body">
               Yes. Run <code>/model</code> and select <strong>+ Add custom model / API gateway…</strong>. Enter your base URL and API key—PwnTerm automatically probes <code>GET &lt;base_url&gt;/models</code>, opens a searchable picker of live remote models, and saves each gateway under its own named profile so multiple custom endpoints coexist cleanly.
             </div>
           </details>
-
-          <details class="faq-item">
+          <details class="faq">
             <summary>Does PwnTerm listen on any network port or send telemetry by default?</summary>
             <div class="faq-body">
               Never. By default PwnTerm opens zero public ports and sends zero telemetry. All credentials (<code>0600</code> permissions) and SQLite engagement databases stay locally under <code>~/.pwnterm</code>. The <code>/remote</code> companion is 100% opt-in and protected by TLS 1.3, <code>HttpOnly</code> cookies, brute-force lockouts, and CIDR/Origin checks.
             </div>
           </details>
-
-          <details class="faq-item">
+          <details class="faq">
             <summary>Do I need CGO or external Python/Node runtimes to run PwnTerm?</summary>
             <div class="faq-body">
               No. PwnTerm is a single static pure-Go binary (using WASM-backed SQLite with <code>CGO_ENABLED=0</code>) across macOS (Apple Silicon &amp; Intel), Linux (x86_64 &amp; ARM64), and Windows. External security tools like <code>nuclei</code>, <code>httpx</code>, or <code>ffuf</code> can be installed on demand via <code>/tools</code> when needed.
@@ -437,67 +440,43 @@
         </div>
       </div>
     </section>
+
+    <section class="cta">
+      <div class="wrap cta-inner">
+        <h2>One line to install.<br><span>One word to start.</span></h2>
+        <div class="cta-cmd">
+          <code><span class="ps1" aria-hidden="true">$</span><span id="cta-text">curl -fsSL https://pwnterm.sh/install.sh | sh</span></code>
+          <button class="copy-btn" type="button" data-copy-from="cta-text" data-label="Copy" data-done="Copied" aria-label="Copy install command">Copy</button>
+        </div>
+        <div class="cta-links">
+          <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">Download a release →</a>
+          <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">Star on GitHub →</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>PwnTerm</strong> · Security-Native CLI Red-Team Harness · Only assess systems you are explicitly authorized to test.
+    <div class="auth-strip" role="note">
+      <div class="wrap"><b>Authorized use only.</b> Only assess systems you are explicitly authorized to test.</div>
+    </div>
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="brand-prompt" aria-hidden="true">&gt;_</span>
+        <div><strong>PwnTerm</strong><span>Security-Native CLI Red-Team Harness</span></div>
       </div>
-      <div class="footer-links">
+      <nav class="footer-links" aria-label="Footer">
         <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">Releases</a>
         <a href="/install.sh">install.sh</a>
         <a href="/llms.txt">llms.txt</a>
         <a href="/sitemap.xml">Sitemap</a>
-        <a href="/zh/" hreflang="zh-CN">简体中文</a>
-      </div>
+        <a href="/zh/" hreflang="zh-CN" lang="zh-CN">简体中文</a>
+      </nav>
     </div>
+    <div class="wordmark" aria-hidden="true">pwnterm</div>
   </footer>
 
-  <script>
-    (function () {
-      var installTabs = document.querySelectorAll('.install-tab');
-      var installText = document.getElementById('install-text');
-      var copyBtn = document.getElementById('copy-install');
-      var copyLabel = document.getElementById('copy-label');
-
-      installTabs.forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          installTabs.forEach(function (t) {
-            t.classList.remove('active');
-            t.setAttribute('aria-selected', 'false');
-          });
-          tab.classList.add('active');
-          tab.setAttribute('aria-selected', 'true');
-          installText.textContent = tab.getAttribute('data-cmd');
-        });
-      });
-
-      copyBtn.addEventListener('click', function () {
-        var cmd = installText.textContent;
-        navigator.clipboard.writeText(cmd).then(function () {
-          copyBtn.classList.add('copied');
-          copyLabel.textContent = '✓ Copied';
-          setTimeout(function () {
-            copyBtn.classList.remove('copied');
-            copyLabel.textContent = 'Copy';
-          }, 1800);
-        });
-      });
-
-      var showTabs = document.querySelectorAll('.showcase-tab');
-      var panels = document.querySelectorAll('.showcase-panel');
-      showTabs.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          showTabs.forEach(function (b) { b.classList.remove('active'); });
-          panels.forEach(function (p) { p.classList.remove('active'); });
-          btn.classList.add('active');
-          var target = document.getElementById(btn.getAttribute('data-panel'));
-          if (target) target.classList.add('active');
-        });
-      });
-    })();
-  </script>
+  <script src="/site.js" defer></script>
 </body>
 </html>
