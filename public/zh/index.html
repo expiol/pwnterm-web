@@ -7,7 +7,7 @@
   <meta name="description" content="PwnTerm 是一款纯 Go 单二进制开源 CLI 红队攻防 Harness：内置进程级网络出口范围代理（Egress Scope Proxy）、SQLite 攻击图谱世界状态、多身份 BOLA/越权对比矩阵、高噪扫描输出蒸馏器与 TLS 1.3 扫码远程看盘。">
   <meta name="keywords" content="PwnTerm, 红队工具, AI 渗透测试, 网络安全 Agent, CLI Harness, 自动化渗透测试, 越权检测 BOLA IDOR, 安全智能体, Go 安全工具">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="theme-color" content="#0b0b0c">
+  <meta name="theme-color" content="#efede8">
   <meta name="author" content="PwnTerm Contributors">
 
   <link rel="canonical" href="https://pwnterm.sh/zh/">
@@ -19,8 +19,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
   <link rel="stylesheet" href="/styles.css">
 
   <!-- Open Graph -->
@@ -111,17 +111,12 @@
 
   <header class="site-header">
     <div class="wrap nav">
-      <a href="/zh/" class="brand" aria-label="PwnTerm 首页">
-        <span class="brand-prompt" aria-hidden="true">&gt;_</span>
-        <span class="brand-name">pwnterm</span>
-        <span class="brand-ver">v1.0.3</span>
-      </a>
+      <a href="/zh/" class="brand" aria-label="PwnTerm 首页">PwnTerm</a>
       <nav class="nav-links" aria-label="主导航">
-        <a href="#architecture">核心架构</a>
-        <a href="#compare">对比优势</a>
-        <a href="#workflow">上手流程</a>
-        <a href="#models">模型兼容</a>
-        <a href="#faq">常见问题</a>
+        <a href="#features">能力</a>
+        <a href="#compare">对比</a>
+        <a href="#models">模型</a>
+        <a href="#faq">问题</a>
       </nav>
       <div class="nav-actions">
         <details class="lang">
@@ -131,10 +126,7 @@
             <li><a href="/zh/" hreflang="zh-CN" lang="zh-CN" aria-current="page">简体中文<span>CN</span></a></li>
           </ul>
         </details>
-        <a href="https://github.com/expiol/pwnterm" class="nav-gh" target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.1.79-.25.79-.56v-2.01c-3.2.7-3.87-1.38-3.87-1.38-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-          <span>GitHub</span>
-        </a>
+        <a href="https://github.com/expiol/pwnterm" class="nav-gh" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </header>
@@ -142,76 +134,57 @@
   <main id="main">
     <section class="hero">
       <div class="wrap hero-grid">
+        <p class="hero-vert" aria-hidden="true">pwnterm.sh — egress 127.0.0.1:54190 — scope enforced</p>
         <div class="hero-copy">
-          <p class="kicker">
-            <span class="kicker-dot" aria-hidden="true"></span>
-            <span class="k">纯 Go 静态单二进制</span> <i aria-hidden="true">/</i> <span class="k">零 CGO 依赖</span> <i aria-hidden="true">/</i> <span class="k">网络层 Scope 强制拦截</span>
-          </p>
-          <h1><span class="hl">安全原生</span>的 CLI <span class="nb">红队攻防</span> Harness</h1>
-          <p class="hero-sub">
-            终端直接输入 <code>pwnterm</code> 即可开始工作。网络套接字层强制约束测试范围，SQLite 攻击图谱持久化资产与假设树，一行调用完成多角色 BOLA 越权矩阵对比，高噪扫描输出自动蒸馏入图。
-          </p>
-
-          <div class="install" role="region" aria-label="一键安装命令">
+          <p class="wordmark" aria-hidden="true">pwnterm</p>
+          <p class="hero-poem">范围拦在<br>套接字层，<br>不写在提示词里。</p>
+          <div class="hero-marks" aria-hidden="true"><i></i><i class="is-ink"></i><span>+</span></div>
+          <h1><span class="nb">安全原生</span>的 CLI <span class="nb">红队攻防</span> Harness</h1>
+          <p class="hero-sub">授权范围在套接字层强制执行，发现结果存进本地攻击图谱。一个静态 Go 二进制。</p>
+          <div class="install" role="region" aria-label="安装">
             <div class="install-tabs" role="tablist" aria-label="安装方式">
-              <button class="install-tab active" role="tab" aria-selected="true" type="button" data-cmd="curl -fsSL https://pwnterm.sh/install.sh | sh">macOS / Linux</button>
-              <button class="install-tab" role="tab" aria-selected="false" type="button" data-cmd="brew tap expiol/tap &amp;&amp; brew install pwnterm">Homebrew</button>
+              <button class="install-tab active" role="tab" aria-selected="true" type="button" data-cmd="curl -fsSL https://pwnterm.sh/install.sh | sh">curl</button>
+              <button class="install-tab" role="tab" aria-selected="false" type="button" data-cmd="brew tap expiol/tap &amp;&amp; brew install pwnterm">brew</button>
               <button class="install-tab" role="tab" aria-selected="false" type="button" data-cmd="npm install -g pwnterm">npm</button>
-              <button class="install-tab" role="tab" aria-selected="false" type="button" data-cmd="go install github.com/expiol/pwnterm/cmd/pwnterm@latest">Go 源码</button>
+              <button class="install-tab" role="tab" aria-selected="false" type="button" data-cmd="go install github.com/expiol/pwnterm/cmd/pwnterm@latest">go</button>
             </div>
             <div class="install-row">
               <code class="install-code"><span class="ps1" aria-hidden="true">$</span><span id="install-text">curl -fsSL https://pwnterm.sh/install.sh | sh</span></code>
               <button class="copy-btn" type="button" data-copy-from="install-text" data-label="复制" data-done="已复制" aria-label="复制安装命令">复制</button>
             </div>
           </div>
-
-          <ul class="hero-meta">
-            <li>启动只需 <b>pwnterm</b></li>
-            <li>一键更新 <b>pwnterm update</b></li>
-            <li><b>macOS · Linux · Windows</b></li>
-          </ul>
+          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v1.0.3</a> · macOS、Linux、Windows</p>
         </div>
-
-        <dl class="spec" aria-label="一览">
-          <div class="spec-row"><dt>内置核心工具</dt><dd>38</dd></div>
-          <div class="spec-row"><dt>按需安装的红队工具适配</dt><dd>40</dd></div>
-          <div class="spec-row"><dt>流式兼容的模型提供方</dt><dd>20+</dd></div>
-          <div class="spec-row"><dt>默认开放端口</dt><dd>0</dd></div>
-          <div class="spec-row"><dt>遥测数据</dt><dd class="spec-word">无</dd></div>
-          <div class="spec-row"><dt>运行依赖</dt><dd class="spec-word">单个二进制</dd></div>
-        </dl>
+        <div class="hero-art" aria-hidden="true">
+          <canvas id="halftone"></canvas>
+          <p class="art-caption">图 0 — &gt;_ 一格一个字符</p>
+        </div>
       </div>
 
       <div class="wrap">
         <figure class="term" aria-label="PwnTerm 终端演示">
-          <div class="term-bar">
-            <span class="term-lights" aria-hidden="true"><i></i><i></i><i></i></span>
-            <div class="term-tabs" role="tablist" aria-label="终端功能演示切换">
-              <button class="term-tab active" role="tab" aria-selected="true" aria-controls="p-gif" type="button" data-panel="p-gif"><span>01</span>实时演示</button>
-              <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-proxy" type="button" data-panel="p-proxy"><span>02</span>出口范围代理</button>
-              <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-bola" type="button" data-panel="p-bola"><span>03</span>越权矩阵</button>
-              <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-remote" type="button" data-panel="p-remote"><span>04</span>/remote 扫码</button>
+          <div class="term-window">
+            <div class="term-bar">
+              <span class="term-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="term-title">pwnterm</span>
             </div>
-          </div>
-
-          <div class="term-panel active" id="p-gif" role="tabpanel">
-            <img src="/assets/pwnterm-demo.gif" alt="PwnTerm 终端实战演示：绑定授权范围、执行多租户 BOLA 越权回放矩阵并查看 SQLite 实时态势看板" width="1060" height="680" class="demo-gif" loading="eager" decoding="async">
-          </div>
-          <div class="term-panel" id="p-proxy" role="tabpanel" hidden>
+            <div class="term-panel active" id="p-gif" role="tabpanel">
+              <img src="/assets/pwnterm-demo.gif" alt="PwnTerm 终端实战演示：绑定授权范围、执行多租户 BOLA 越权回放矩阵并查看 SQLite 实时态势看板" width="1060" height="680" class="demo-gif" decoding="async">
+            </div>
+            <div class="term-panel" id="p-proxy" role="tabpanel" hidden>
 <pre class="term-pre"><span class="c-acc">$ pwnterm</span>
-<span class="c-cyan">❯</span> /task create "staging-api-audit" scope=api.acme.test,!*/logout*,!*/billing/charge*
-<span class="c-dim">created and bound task tsk_8c21f9a0 (staging-api-audit) · egress gateway 127.0.0.1:54190</span>
-
-<span class="c-cyan">❯</span> 检查 api.acme.test 接口并验证重定向 SSRF 边界拦截
-<span class="c-dim">  ✦ Thought for 1.4s (318 chars)</span>
+<span class="c-cyan">❯</span> 对 api.acme.test 做认证面与 SSRF 检查，不要碰 /logout 和 /billing/charge
+<span class="c-dim">  ✦ Thought for 1.1s (284 chars)</span>
+<span class="c-acc">●</span> <span class="c-bold">configure_engagement(scope: api.acme.test · exclude: !*/logout*, !*/billing/charge*)</span> <span class="c-dim">· 3ms</span>
+  <span class="c-dim">⎿ 出口范围网关已激活 127.0.0.1:54190 · 39 个攻防工作台工具已自动挂载</span>
 <span class="c-acc">●</span> <span class="c-bold">Bash(curl -i https://api.acme.test/v1/profile)</span> <span class="c-dim">· 42ms · 自动脱敏入库 trf_019a</span>
   <span class="c-dim">⎿ HTTP/1.1 200 OK (Authorization 敏感头已自动脱敏落库)</span>
 <span class="c-acc">●</span> <span class="c-bold">Bash(curl -i https://api.acme.test/v1/logout)</span> <span class="c-dim">· 1ms</span>
   <span class="c-red">⎿ HTTP/1.1 403 Egress Scope Policy — 命中 !*/logout* 排除规则，网关层直接阻断</span>
 <span class="c-acc">●</span> <span class="c-bold">http_request(GET http://169.254.169.254/latest/meta-data/)</span> <span class="c-dim">· 1ms</span>
   <span class="c-red">⎿ HTTP/1.1 403 Egress Scope Policy — 云元数据 / 内网重绑定地址已在套接字层拦截</span></pre>
-          </div>
-          <div class="term-panel" id="p-bola" role="tabpanel" hidden>
+            </div>
+            <div class="term-panel" id="p-bola" role="tabpanel" hidden>
 <pre class="term-pre"><span class="c-cyan">❯</span> 验证 /api/v1/tenants/42/keys 在 admin、user_b 与未登录态下的跨租户越权
 <span class="c-acc">●</span> <span class="c-bold">upsert_identity(role=admin)</span>  <span class="c-acc">●</span> <span class="c-bold">upsert_identity(role=user_b)</span>
 <span class="c-acc">●</span> <span class="c-bold">traffic_replay_matrix(GET https://api.acme.test/api/v1/tenants/42/keys)</span> <span class="c-dim">· 19ms</span>
@@ -226,8 +199,8 @@
 <span class="c-dim">│</span> <span class="c-acc">user_b</span> <span class="c-dim">│</span> 99     <span class="c-dim">│</span> 200 OK           <span class="c-dim">│</span> 96 B       <span class="c-dim">│</span> <span class="c-bold">跨租户未授权读取（api_keys 泄露）  </span> <span class="c-dim">│</span>
 <span class="c-dim">│</span> <span class="c-acc">unauth</span> <span class="c-dim">│</span> —      <span class="c-dim">│</span> 401 Unauthorized <span class="c-dim">│</span> 24 B       <span class="c-dim">│</span> 已拦截                              <span class="c-dim">│</span>
 <span class="c-dim">└────────┴────────┴──────────────────┴────────────┴─────────────────────────────────────┘</span></pre>
-          </div>
-          <div class="term-panel" id="p-remote" role="tabpanel" hidden>
+            </div>
+            <div class="term-panel" id="p-remote" role="tabpanel" hidden>
 <pre class="term-pre"><span class="c-cyan">❯</span> /remote
 <span class="c-dim">╭─ Remote Companion (/remote) ──────────────────────────────────────────────────╮</span>
 <span class="c-dim">│</span> <span class="c-acc">❯ Enable Mobile / Remote Access (TLS 1.3 + QR Code)</span>                           <span class="c-dim">│</span>
@@ -237,241 +210,140 @@
 <span class="c-acc">✓</span> <span class="c-bold">Mobile TLS 1.3 Companion Live:</span> https://100.94.18.12:8787/#t=pt_9f2a...
 <span class="c-dim">  手机通过 Tailscale / 局域网扫描终端二维码即刻连接——一次性 #t= 密钥自动兑换为</span>
 <span class="c-dim">  HttpOnly 会话 Cookie 并从地址栏抹除，离开电脑也能随时查看攻击图谱与审批高危操作。</span></pre>
+            </div>
           </div>
-          <figcaption class="term-caption">图 1 — 在 <code>pwnterm</code> 中执行一次限定范围的授权测试</figcaption>
+          <div class="term-tabs" role="tablist" aria-label="终端演示切换">
+            <button class="term-tab active" role="tab" aria-selected="true" aria-controls="p-gif" type="button" data-panel="p-gif">演示</button>
+            <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-proxy" type="button" data-panel="p-proxy">范围代理</button>
+            <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-bola" type="button" data-panel="p-bola">越权矩阵</button>
+            <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-remote" type="button" data-panel="p-remote">/remote</button>
+          </div>
         </figure>
       </div>
     </section>
 
-    <section class="section" id="architecture">
-      <div class="wrap">
-        <div class="sec-label"><span>01</span>安全原生架构</div>
-        <div class="sec-head">
-          <h2>专为真实攻防打造，而非套壳 Prompt 的编程助手</h2>
-          <p>PwnTerm 从网络层、状态层到工具面，逐一解决通用 Coding CLI 在长周期渗透测试中的痛点。</p>
-        </div>
-
-        <div class="feat-grid">
-          <article class="feat">
-            <div class="feat-tag"><b>01</b>Egress gateway</div>
-            <h3>网络层出口范围代理</h3>
-            <p>内置进程级 HTTP / HTTPS <code>CONNECT</code> / <code>SOCKS5</code> 网关，自动接管 <code>http_request</code>、<code>Bash</code> 子进程（<code>curl</code>、<code>nuclei</code>、<code>ffuf</code>、Python 脚本）、持久化会话与 <code>stdio</code> MCP。越界域名、<code>!exclude</code> 危险路径、云元数据 SSRF 与 WAF <code>403/429</code> 风暴均在网络层硬阻断。</p>
+    <section class="section" id="features">
+      <div class="wrap split">
+        <h2 class="split-head"><i class="mark" aria-hidden="true"></i>为真实攻防而做。</h2>
+        <div class="features">
+          <article class="feature">
+            <h3>出口范围代理</h3>
+            <p>每个请求、子进程和 MCP 服务，都在套接字层按授权范围校验。</p>
           </article>
-          <article class="feat">
-            <div class="feat-tag"><b>02</b>World graph</div>
-            <h3>SQLite 攻击图谱世界状态</h3>
-            <p>资产、多角色凭证、假设树、漏洞证据、脱敏流量与冷制品全部持久化在本地 <code>~/.pwnterm/platform.db</code>。即使 300k 长会话自动压缩，已摸清的攻击面与已证伪的死胡同也绝不丢失或重复试错。</p>
+          <article class="feature">
+            <h3>攻击图谱记忆</h3>
+            <p>资产、身份和发现存在本地 SQLite，上下文压缩也不会丢。</p>
           </article>
-          <article class="feat">
-            <div class="feat-tag"><b>03</b>Authz workbench</div>
-            <h3>多身份 BOLA / IDOR 回放矩阵</h3>
-            <p>通过 <code>upsert_identity</code> 注册不同租户/角色凭证，调用 <code>traffic_replay_matrix</code> 即可一次重放 <code>admin</code>、<code>user_b</code> 与 <code>unauth</code> 请求，自动输出状态码、包长与 JSON 字段结构差异表。</p>
+          <article class="feature">
+            <h3>越权回放矩阵</h3>
+            <p>一次调用，用 <code>admin</code>、<code>user_b</code>、未登录三种身份重放并对比结果。</p>
           </article>
-          <article class="feat">
-            <div class="feat-tag"><b>04</b>Output distillers</div>
-            <h3>确定性扫描输出蒸馏器</h3>
-            <p>自动将 <code>subfinder</code>、<code>httpx</code>、<code>naabu</code>、<code>nuclei</code> 的高噪扫描输出蒸馏为结构化资产节点入图；超 8 KB 原始报文自动归档冷存储，通过 <code>read_artifact_slice</code> 按字节切片读取，保持模型上下文干净敏锐。</p>
+          <article class="feature">
+            <h3>扫描输出蒸馏</h3>
+            <p>httpx、subfinder、naabu、nuclei 的输出变成结构化资产，不再淹没上下文。</p>
           </article>
-          <article class="feat">
-            <div class="feat-tag"><b>05</b>Dynamic tool surface</div>
-            <h3>按会话场景动态裁剪工具面</h3>
-            <p>内置 38 个零重叠核心工具 + 40 个按需安装的红队工具适配包（<code>tool_catalog</code>）。未绑任务仅挂载 16 个核心工具，报告/代码审计挂载 15–26 个，实战渗透解锁全部 38 个工具，节省约 50% Schema Token。</p>
+          <article class="feature">
+            <h3>精简工具面</h3>
+            <p>按场景只挂载需要的工具，Schema Token 省一半左右。</p>
           </article>
-          <article class="feat">
-            <div class="feat-tag"><b>06</b>Terminal &amp; remote UX</div>
-            <h3>现代终端体验 + 按需扫码看盘</h3>
-            <p>支持毫秒级流式思考与富文本表格/代码卡片渲染、OSC 8 链接点击与 <code>Ctrl+O</code> 快捷打开、穿透 SSH 的 OSC 52 一键复制（<code>Ctrl+Y</code> / <code>Alt+M</code> 鼠标框选复制）；默认零端口监听，输入 <code>/remote</code> 即可手机 TLS 1.3 扫码远程看盘。</p>
+          <article class="feature">
+            <h3>默认零端口</h3>
+            <p>纯终端界面。需要时用 <code>/remote</code> 通过 TLS 1.3 配对手机。</p>
           </article>
         </div>
       </div>
     </section>
 
     <section class="section" id="compare">
-      <div class="wrap">
-        <div class="sec-label"><span>02</span>为什么选 PwnTerm</div>
-        <div class="sec-head">
-          <h2>通用 Coding Harness vs. PwnTerm</h2>
-          <p>为什么红队与安全工程师需要安全原生的底层运行时，而不是靠 Prompt 约束通用编程 Agent。</p>
-        </div>
-
-        <div class="cmp-wrap">
+      <div class="wrap split">
+        <h2 class="split-head"><i class="mark" aria-hidden="true"></i>不是套了渗透提示词的编程 CLI。</h2>
+        <div>
           <table class="cmp">
             <thead>
               <tr>
-                <th scope="col">核心维度</th>
-                <th scope="col">通用编程 CLI <small>Claude Code / Codex / Pi</small></th>
-                <th scope="col" class="is-pwn">PwnTerm <small>pwnterm.sh</small></th>
+                <th scope="col"><span class="sr-only">维度</span></th>
+                <th scope="col">通用编程 CLI</th>
+                <th scope="col">PwnTerm</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <th scope="row">授权范围（Scope）控制</th>
-                <td data-label="通用编程 CLI">仅靠系统提示词软约束；目标 302 跳转或扫描器参数失误极易误打生产注销接口或第三方域名。</td>
-                <td data-label="PwnTerm" class="is-pwn"><strong>网络套接字层硬拦截</strong>：进程内 HTTP / CONNECT / SOCKS5 出口代理强制校验域名、<code>!exclude</code> 路径与内网重绑定。</td>
-              </tr>
-              <tr>
-                <th scope="row">长任务记忆与防死循环</th>
-                <td data-label="通用编程 CLI">纯文本聊天历史；上下文压缩后丢失早期端口/资产记录，容易对同一 WAF 拦截点反复撞墙。</td>
-                <td data-label="PwnTerm" class="is-pwn"><strong>SQLite 攻击图谱世界状态</strong>：每轮动态注入 <code>&lt;Live Situation Board&gt;</code> 与已证伪死胡同清单。</td>
-              </tr>
-              <tr>
-                <th scope="row">多角色越权（BOLA/IDOR）</th>
-                <td data-label="通用编程 CLI">每次手拼临时 curl 脚本，且容易把明文 Cookie / Bearer Token 暴露在上下文与日志中。</td>
-                <td data-label="PwnTerm" class="is-pwn">原生 <code>upsert_identity</code> + <code>traffic_replay_matrix</code> 一键对比多角色响应差异，存储层自动脱敏凭证。</td>
-              </tr>
-              <tr>
-                <th scope="row">高噪安全工具输出</th>
-                <td data-label="通用编程 CLI">几万行扫描输出直接塞进上下文窗口，迅速撑爆 Token 并严重拉低后续推理质量。</td>
-                <td data-label="PwnTerm" class="is-pwn"><strong>确定性蒸馏器</strong>自动提取有效资产入库，超 8 KB 原始制品转入冷存储按需切片读取。</td>
-              </tr>
-              <tr>
-                <th scope="row">模型兼容与安全姿态</th>
-                <td data-label="通用编程 CLI">往往绑定单一厂商，或在合法授权渗透测试中频繁触发商业模型误拒答。</td>
-                <td data-label="PwnTerm" class="is-pwn">按本地 / 国产 / 海外模型自动切换 <code>aggressive</code> / <code>relaxed</code> / <code>guarded</code> 模板，支持多配置故障自动回退。</td>
-              </tr>
-              <tr>
-                <th scope="row">离开电脑远程监控</th>
-                <td data-label="通用编程 CLI">只能手机连 SSH 看局促的 tmux，或自行暴露缺乏鉴权防护的 Web 端口。</td>
-                <td data-label="PwnTerm" class="is-pwn">默认零端口；输入 <code>/remote</code> 即在终端渲染 <strong>TLS 1.3 配对二维码</strong>，手机扫码免输密码远程看盘与审批。</td>
-              </tr>
+              <tr><th scope="row">授权范围</th><td>提示词里的一句话</td><td>套接字层强制拦截</td></tr>
+              <tr><th scope="row">记忆</th><td>压缩后丢失</td><td>本地攻击图谱</td></tr>
+              <tr><th scope="row">越权测试</th><td>手写 curl 循环</td><td>一次回放矩阵调用</td></tr>
+              <tr><th scope="row">扫描输出</th><td>塞满上下文</td><td>蒸馏成资产</td></tr>
+              <tr><th scope="row">模型</th><td>绑定单一厂商</td><td>20+ 家，自动回退</td></tr>
             </tbody>
           </table>
+          <p class="cmp-note">通用编程 CLI：Claude Code、Codex、Pi。</p>
         </div>
       </div>
     </section>
 
     <section class="section" id="workflow">
-      <div class="wrap">
-        <div class="sec-label"><span>03</span>零摩擦上手</div>
-        <div class="sec-head">
-          <h2>从安装到进入实战，只需一个命令 <code>pwnterm</code></h2>
-          <p>无需手写配置文件，无需死记复杂参数——所有操作都在流畅的终端交互界面中一步完成。</p>
-        </div>
-
+      <div class="wrap split">
+        <h2 class="split-head"><i class="mark" aria-hidden="true"></i>四步上手。</h2>
         <ol class="steps">
-          <li class="step">
-            <div class="step-num">01</div>
-            <h3>输入 <code>pwnterm</code></h3>
-            <p>首次启动自动弹出模型连接向导，支持 DeepSeek、Claude、GPT、本地 Ollama 或自定义网关（自动拉取 <code>/models</code> 模型列表）。</p>
-          </li>
-          <li class="step">
-            <div class="step-num">02</div>
-            <h3><code>/task</code> 绑定范围</h3>
-            <p>执行 <code>/task create "api-audit" scope=api.target.com,!*/logout*</code> 即刻建立图谱并激活网络出口范围网关。</p>
-          </li>
-          <li class="step">
-            <div class="step-num">03</div>
-            <h3>实时流式与排队交互</h3>
-            <p>毫秒级实时展示模型思考流与富文本 Markdown 回复；工具执行中可随时按 <code>Enter</code> 追加排队指令，<code>Ctrl+Y</code> 一键复制代码块。</p>
-          </li>
-          <li class="step">
-            <div class="step-num">04</div>
-            <h3><code>/report</code> 导出报告</h3>
-            <p>直接基于攻击图谱中已验证的漏洞证据与脱敏流量，一键导出结构化 Markdown 或独立 HTML 渗透测试报告。</p>
-          </li>
+          <li><code>pwnterm</code><span>首次启动选一个模型。</span></li>
+          <li><code>/task create … scope=…</code><span>绑定授权范围，代理随即生效。</span></li>
+          <li><code>❯ 描述目标</code><span>工具运行时可以继续排队追问。</span></li>
+          <li><code>/report</code><span>导出 Markdown 或 HTML 报告。</span></li>
         </ol>
       </div>
     </section>
 
     <section class="section" id="models">
-      <div class="wrap">
-        <div class="sec-label"><span>04</span>全协议流式兼容</div>
-        <div class="sec-head">
-          <h2>全协议流式兼容 20+ 国内外模型与自建网关</h2>
-          <p>完整兼容 DeepSeek <code>reasoning_content</code> 多轮工具调用、Claude 签名思考流、OpenAI <code>o1/o3/o4</code> 推理参数、Ollama <code>&lt;think&gt;</code> 标签拆解以及多套自定义中转网关并存切换。</p>
-        </div>
-
-        <ul class="providers">
-          <li><b>DeepSeek</b><span>V4 / Flash / R1</span></li>
-          <li><b>Anthropic Claude</b><span>Opus 4 / Sonnet 4</span></li>
-          <li><b>OpenAI</b><span>GPT-4.1 / GPT-4o / o3 / o4-mini</span></li>
-          <li><b>Google Gemini</b><span>2.5 Pro / Flash</span></li>
-          <li><b>Ollama</b><span>本地离线模型</span></li>
-          <li><b>vLLM &amp; llama.cpp</b><span>自建部署</span></li>
-          <li><b>OpenRouter</b><span>聚合网关</span></li>
-          <li><b>Moonshot Kimi K2</b><span>月之暗面</span></li>
-          <li><b>通义千问 Qwen</b><span>阿里云 DashScope</span></li>
-          <li><b>智谱 GLM</b><span>智谱 AI</span></li>
-          <li><b>SiliconFlow</b><span>硅基流动</span></li>
-          <li><b>xAI Grok</b><span>海外前沿</span></li>
-          <li><b>Groq &amp; Mistral</b><span>高速推理</span></li>
-          <li><b>AWS Bedrock &amp; GCP Vertex</b><span>云厂商</span></li>
-          <li class="is-custom"><b>自定义 OneAPI / NewAPI / LiteLLM</b><span>自动发现 <code>/models</code></span></li>
-        </ul>
+      <div class="wrap split">
+        <h2 class="split-head"><i class="mark" aria-hidden="true"></i>你用的模型都能接。</h2>
+        <p class="providers">DeepSeek <i>/</i> Claude <i>/</i> OpenAI <i>/</i> Gemini <i>/</i> Ollama <i>/</i> vLLM <i>/</i> llama.cpp <i>/</i> OpenRouter <i>/</i> Kimi <i>/</i> 通义千问 <i>/</i> 智谱 GLM <i>/</i> 硅基流动 <i>/</i> Grok <i>/</i> Groq <i>/</i> Mistral <i>/</i> Bedrock <i>/</i> Vertex <i>/</i> <span>任意 OpenAI 兼容网关</span></p>
       </div>
     </section>
 
     <section class="section" id="faq">
-      <div class="wrap faq-grid">
-        <div class="faq-side">
-          <div class="sec-label"><span>05</span>FAQ</div>
-          <h2>常见问题</h2>
-          <p>还有疑问？源码都在 <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a> 上。</p>
-        </div>
-
+      <div class="wrap split">
+        <h2 class="split-head"><i class="mark" aria-hidden="true"></i>常见问题</h2>
         <div class="faq-list">
-          <details class="faq" open>
-            <summary>PwnTerm 和 Claude Code、Codex CLI、Pi 等通用编程工具的核心差异是什么？</summary>
-            <div class="faq-body">
-              通用编程 CLI 围绕“改本地代码”设计，目标边界只写在提示词里，长扫描日志在上下文压缩后会丢失。PwnTerm 则是安全原生运行时：进程内 HTTP / CONNECT / SOCKS5 出口代理在网络层强制拦截越界请求，SQLite 攻击图谱持久保存资产、凭证、假设与漏洞，内置 <code>traffic_replay_matrix</code> 多角色越权验证矩阵与确定性扫描器蒸馏器。
-            </div>
+          <details class="faq">
+            <summary>和 Claude Code、Codex 有什么不同？</summary>
+            <p class="faq-body">它们改代码，授权范围只写在提示词里。PwnTerm 在网络层强制执行范围，并把整个测试过程记在本地攻击图谱里。</p>
           </details>
           <details class="faq">
-            <summary>可以同时配置多个自定义中转站（OneAPI / NewAPI / LiteLLM / 自建 vLLM）吗？</summary>
-            <div class="faq-body">
-              完全支持。在会话中输入 <code>/model</code> 选择 <strong>+ Add custom model / API gateway…</strong>，填入网关地址与 API Key 后，PwnTerm 会自动请求远端 <code>/models</code> 接口拉取真实可用模型列表供直接勾选，并自动按域名/端口保存为独立 Profile，多套网关可随时一键切换。
-            </div>
+            <summary>能接自己的 API 网关吗？</summary>
+            <p class="faq-body">可以。在 <code>/model</code> 里填入地址和 Key，模型列表从 <code>/models</code> 自动拉取。</p>
           </details>
           <details class="faq">
-            <summary>PwnTerm 默认会开放端口或收集遥测数据吗？</summary>
-            <div class="faq-body">
-              绝不。默认运行于零开放端口、零遥测的纯本地 CLI 模式，所有凭证（<code>0600</code> 权限）与 SQLite 攻防数据库仅存放在本机 <code>~/.pwnterm</code> 目录。<code>/remote</code> 远程看板完全按需手动开启，并强制启用 TLS 1.3 加密、<code>HttpOnly</code> 会话 Cookie、防爆破锁定与 CIDR/Origin 校验。
-            </div>
+            <summary>会开端口或上报数据吗？</summary>
+            <p class="faq-body">不会。默认不监听端口、不发送遥测，凭证和数据都在 <code>~/.pwnterm</code>。<code>/remote</code> 需要手动开启。</p>
           </details>
           <details class="faq">
-            <summary>运行 PwnTerm 需要依赖 CGO、Python 或 Node 环境吗？</summary>
-            <div class="faq-body">
-              不需要。PwnTerm 编译为单个静态纯 Go 二进制文件（内置无 CGO 的纯 Go SQLite 引擎），在 macOS（Apple Silicon / Intel）、Linux（x86_64 / ARM64）和 Windows 上开箱即用；<code>nuclei</code>、<code>httpx</code>、<code>ffuf</code> 等外部安全工具可在会话内按需通过 <code>/tools</code> 适配安装。
-            </div>
+            <summary>运行需要什么环境？</summary>
+            <p class="faq-body">什么都不用装。一个静态 Go 二进制，支持 macOS、Linux、Windows。</p>
           </details>
         </div>
       </div>
     </section>
 
-    <section class="cta">
-      <div class="wrap cta-inner">
-        <h2>一行安装，<br><span>一个词开工。</span></h2>
-        <div class="cta-cmd">
-          <code><span class="ps1" aria-hidden="true">$</span><span id="cta-text">curl -fsSL https://pwnterm.sh/install.sh | sh</span></code>
+    <section class="closing">
+      <div class="wrap">
+        <h2>输入 <code>pwnterm</code>，开始工作。</h2>
+        <div class="install-row install-row--solo">
+          <code class="install-code"><span class="ps1" aria-hidden="true">$</span><span id="cta-text">curl -fsSL https://pwnterm.sh/install.sh | sh</span></code>
           <button class="copy-btn" type="button" data-copy-from="cta-text" data-label="复制" data-done="已复制" aria-label="复制安装命令">复制</button>
-        </div>
-        <div class="cta-links">
-          <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">下载发行版 →</a>
-          <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">在 GitHub 上 Star →</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="auth-strip" role="note">
-      <div class="wrap"><b>仅限授权使用。</b>请只在获得明确授权的目标上使用。</div>
-    </div>
     <div class="wrap footer-inner">
-      <div class="footer-brand">
-        <span class="brand-prompt" aria-hidden="true">&gt;_</span>
-        <div><strong>PwnTerm</strong><span>安全原生 CLI 红队攻防 Harness</span></div>
-      </div>
+      <p>请只在获得授权的目标上使用。</p>
       <nav class="footer-links" aria-label="页脚">
         <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">版本下载</a>
         <a href="/install.sh">install.sh</a>
         <a href="/llms.txt">llms.txt</a>
-        <a href="/sitemap.xml">Sitemap</a>
         <a href="/" hreflang="en" lang="en">English</a>
       </nav>
     </div>
-    <div class="wordmark" aria-hidden="true">pwnterm</div>
   </footer>
 
   <script src="/site.js" defer></script>
