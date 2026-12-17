@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PwnTerm — Red-Team CLI Agent, Asset Map &amp; Evidence Kanban</title>
-  <meta name="description" content="PwnTerm is an open-source Go red-team CLI agent with a local SQLite attack graph, multi-role BOLA replay matrix, fail-closed SOCKS5/HTTP proxy pinning, and an opt-in /remote PWN-N Kanban, Asset Map, Evidence Vault, and self-hosted Cloud Hub.">
-  <meta name="keywords" content="PwnTerm, red team CLI, AI penetration testing, offensive security agent, BOLA IDOR testing, SOCKS5 kill switch, attack graph Kanban, evidence vault, pwnterm hub">
+  <meta name="description" content="PwnTerm is an open-source Go red-team CLI agent with a local SQLite attack graph, multi-role BOLA replay matrix, fail-closed proxy pinning, observable MCP-aware sub-agents, auto-routed progressive skills, and an opt-in /remote PWN-N Kanban, Asset Map, Evidence Vault, and self-hosted Cloud Hub.">
+  <meta name="keywords" content="PwnTerm, red team CLI, AI penetration testing, offensive security agent, BOLA IDOR testing, SOCKS5 kill switch, attack graph Kanban, evidence vault, pwnterm hub, observable subagents, MCP subagents, progressive skills">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8">
   <meta name="author" content="PwnTerm Contributors">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PwnTerm">
   <meta property="og:title" content="PwnTerm — Red-Team CLI Agent &amp; Security Control Plane">
-  <meta property="og:description" content="Pure Go CLI by default. Opt-in /remote PWN-N Kanban, live Asset Map, raw HTTP Evidence Vault, and self-hosted TLS 1.3 Cloud Hub when away from your terminal.">
+  <meta property="og:description" content="Pure Go CLI by default with observable MCP-aware sub-agents and auto-routed progressive skills. Opt-in /remote PWN-N Kanban, live Asset Map, raw HTTP Evidence Vault, and self-hosted TLS 1.3 Cloud Hub.">
   <meta property="og:url" content="https://pwnterm.sh/">
   <meta property="og:image" content="https://pwnterm.sh/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -38,7 +38,7 @@
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="PwnTerm — Red-Team CLI Agent &amp; Security Control Plane">
-  <meta name="twitter:description" content="Local SQLite attack graph, multi-role BOLA matrix, fail-closed proxy pinning, and opt-in /remote Kanban, Asset Map &amp; Evidence Vault.">
+  <meta name="twitter:description" content="Local SQLite attack graph, multi-role BOLA matrix, fail-closed proxy pinning, observable sub-agents, and opt-in /remote Kanban, Asset Map &amp; Evidence Vault.">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image.png">
 
   <!-- JSON-LD Structured Data: SoftwareApplication + WebSite + FAQPage -->
@@ -61,7 +61,7 @@
         "applicationCategory": "DeveloperApplication",
         "applicationSubCategory": "Security & Penetration Testing CLI",
         "operatingSystem": "macOS, Linux, Windows",
-        "softwareVersion": "1.1.0",
+        "softwareVersion": "1.1.3",
         "url": "https://pwnterm.sh/",
         "downloadUrl": "https://github.com/expiol/pwnterm/releases/latest",
         "codeRepository": "https://github.com/expiol/pwnterm",
@@ -78,7 +78,9 @@
           "Fail-closed SOCKS5 and HTTP outbound proxy pinning with remote DNS and disconnect kill-switch",
           "Opt-in /remote PWN-N 7-column Kanban, Attack-Surface Asset Map, and SHA-256 Raw Evidence Vault",
           "Self-hosted TLS 1.3 Cloud Hub (pwnterm hub) with reverse encrypted WebSocket CLI control and SSH auto-deploy",
-          "Progressive on-demand skill system including built-in pwnterm-settings and 40 tool adapters"
+          "Observable general-purpose sub-agents with inherited MCP tools and live tool-step streaming into the CLI and /remote",
+          "Trigger-routed progressive skills (pwnterm-settings, pwnterm-dev, 40 tool adapters) with auto-loaded top-level guides and on-demand references",
+          "Native terminal trackpad scrolling, scrollback and text selection by default; drag-to-copy is optional"
         ]
       },
       {
@@ -107,6 +109,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes. Run pwnterm hub on any server — or give PwnTerm your VPS SSH host in natural language to auto-deploy systemd + TLS 1.3 + PBKDF2 auth. Your local CLI connects outbound over a TLS 1.3 reverse WebSocket (pwn_rt_ token + SHA-256 cert pinning) so you can inspect assets/evidence and steer or approve [y/N/a] prompts from anywhere without opening inbound ports on your laptop."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do PwnTerm sub-agents and progressive skills work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PwnTerm uses one general-purpose sub-agent per delegated task. It inherits the session's connected MCP tools, streams its tool steps to the CLI spinner and /remote, and keeps its final report on the parent PWN-N issue. Skills are routed progressively: a compact catalog is always present, the highest-priority trigger-matched top-level SKILL.md (for example pwnterm-settings or pwnterm-dev) auto-loads, and longer reference files load only on demand."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does PwnTerm break trackpad scrolling or native terminal text selection?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Native trackpad scrolling, terminal scrollback and text selection are the default. Mouse drag-to-copy is an optional shortcut and is off by default, not a mode you must stay in."
             }
           }
         ]
@@ -150,7 +168,7 @@
           <p class="hero-poem">assets &amp; raw evidence<br>that outlive<br>every session.</p>
           <div class="hero-marks" aria-hidden="true"><i></i><i class="is-ink"></i><span>+</span></div>
           <h1>The <span class="nb">Red-Team</span> Agent for <span class="nb">Terminal &amp; Board</span>.</h1>
-          <p class="hero-sub">Pure Go CLI by default — SQLite attack graph, multi-role BOLA replay, and fail-closed proxy pinning. Opt-in <code>/remote</code> brings a <code>PWN-N</code> Kanban, live Asset Map, raw HTTP Evidence Vault, and remote CLI control.</p>
+          <p class="hero-sub">Pure Go CLI by default — SQLite attack graph, multi-role BOLA replay, fail-closed proxy pinning, and observable MCP-aware sub-agents. Opt-in <code>/remote</code> brings a <code>PWN-N</code> Kanban, live Asset Map, raw HTTP Evidence Vault, and remote CLI control.</p>
           <div class="install" role="region" aria-label="Install">
             <div class="install-tabs" role="tablist" aria-label="Install method">
               <button class="install-tab active" role="tab" aria-selected="true" type="button" data-cmd="curl -fsSL https://pwnterm.sh/install.sh | sh">curl</button>
@@ -163,7 +181,7 @@
               <button class="copy-btn" type="button" data-copy-from="install-text" data-label="Copy" data-done="Copied" aria-label="Copy install command">Copy</button>
             </div>
           </div>
-          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v1.1.0</a> · macOS, Linux, Windows · zero ports by default</p>
+          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v1.1.3</a> · macOS, Linux, Windows · zero ports by default</p>
         </div>
         <div class="hero-art" aria-hidden="true">
           <canvas id="halftone"></canvas>
@@ -183,7 +201,7 @@
 
             <!-- Panel 1: Live CLI Recording -->
             <div class="term-panel active" id="p-gif" role="tabpanel" aria-hidden="false">
-              <img src="/assets/pwnterm-demo.gif" alt="PwnTerm interactive CLI session executing multi-tenant BOLA verification and rendering the live SQLite attack-graph situation board" width="1060" height="680" class="demo-gif" decoding="async">
+              <img src="/assets/pwnterm-demo.gif" alt="PwnTerm v1.1.3 CLI session: multi-tenant BOLA replay, a live authorization matrix, and an observable sub-agent evidence review" width="1060" height="680" class="demo-gif" decoding="async">
             </div>
 
             <!-- Panel 2: PWN-N Security Kanban & Live CLI Runtimes -->
@@ -192,10 +210,11 @@
                 <aside class="ws-side">
                   <div class="ws-brand"><span>pwnterm /remote</span><span class="ws-pill-tls">TLS 1.3</span></div>
                   <div class="ws-nav">
-                    <div class="ws-nav-item is-on"><span>PWN-N Board</span><span>5</span></div>
-                    <div class="ws-nav-item"><span>Attack Assets</span><span>14</span></div>
-                    <div class="ws-nav-item"><span>Evidence Vault</span><span>3</span></div>
-                    <div class="ws-nav-item"><span>Live CLI Stream</span><span>●</span></div>
+                    <div class="ws-nav-item is-on"><span>Issues</span><span>5</span></div>
+                    <div class="ws-nav-item"><span>Attack surface</span><span>14</span></div>
+                    <div class="ws-nav-item"><span>Findings</span><span>3</span></div>
+                    <div class="ws-nav-item"><span>Evidence vault</span><span>3</span></div>
+                    <div class="ws-nav-item"><span>Live CLI</span><span>●</span></div>
                   </div>
                   <div>
                     <div class="ws-sec-label">Online Runtimes</div>
@@ -230,7 +249,7 @@
                       <div class="ws-card is-active">
                         <div class="ws-card-key"><span>PWN-1</span><span>● macbook-pro</span></div>
                         <div class="ws-card-title">External &amp; API authorization assessment for acme.test</div>
-                        <div class="ws-tags"><span class="ws-tag ok">14 hosts distilled</span><span class="ws-tag">socks5h pinned</span></div>
+                        <div class="ws-tags"><span class="ws-tag ok">14 hosts distilled</span><span class="ws-tag">socks5h pinned</span><span class="ws-tag">1 agent run · live steps</span></div>
                         <div class="ws-note">✦ Milestone 2m ago: subfinder + httpx mapped 6 live APIs</div>
                       </div>
                       <div class="ws-card">
@@ -272,10 +291,11 @@
                 <aside class="ws-side">
                   <div class="ws-brand"><span>pwnterm /remote</span><span class="ws-pill-tls">EVIDENCE</span></div>
                   <div class="ws-nav">
-                    <div class="ws-nav-item"><span>PWN-N Board</span><span>5</span></div>
-                    <div class="ws-nav-item"><span>Attack Assets</span><span>14</span></div>
-                    <div class="ws-nav-item is-on"><span>Evidence Vault</span><span>3</span></div>
-                    <div class="ws-nav-item"><span>Live CLI Stream</span><span>●</span></div>
+                    <div class="ws-nav-item"><span>Issues</span><span>5</span></div>
+                    <div class="ws-nav-item"><span>Attack surface</span><span>14</span></div>
+                    <div class="ws-nav-item"><span>Findings</span><span>3</span></div>
+                    <div class="ws-nav-item is-on"><span>Evidence vault</span><span>3</span></div>
+                    <div class="ws-nav-item"><span>Live CLI</span><span>●</span></div>
                   </div>
                   <div>
                     <div class="ws-sec-label">Why Not Git Diffs?</div>
@@ -342,10 +362,10 @@ Content-Type: application/json
 <span class="c-red">[!] EGRESS PROXY DISCONNECTED → active sockets severed · scratchpad wiped · egress LOCKED</span></pre>
             </div>
 
-            <!-- Panel 5: Cloud /remote & Progressive pwnterm-settings -->
+            <!-- Panel 5: Cloud /remote & auto-loaded pwnterm-settings -->
             <div class="term-panel" id="p-remote" role="tabpanel" aria-hidden="true">
 <pre class="term-pre"><span class="c-cyan">❯</span> Deploy a remote Kanban hub to root@203.0.113.10 and link this CLI as macbook-pro
-<span class="c-acc">●</span> <span class="c-bold">Skill(skill_name: "pwnterm-settings", file: "references/remote-and-hub.md")</span> <span class="c-dim">· progressive load</span>
+<span class="c-acc">●</span> <span class="c-bold">Skill auto-loaded: pwnterm-settings</span> <span class="c-dim">· trigger: /remote · reference loaded on demand</span>
 <span class="c-acc">●</span> <span class="c-bold">configure_runtime(remote_action: "deploy", cloud_ssh_host: "root@203.0.113.10")</span> <span class="c-dim">· 6.4s</span>
   <span class="c-dim">⎿ Installed pwnterm + verified web bundle · generated ECDSA TLS 1.3 cert · started systemd pwnterm-hub</span>
   <span class="c-dim">⎿ Reverse WSS bridge connected (pwn_rt_7c2f... · SHA-256 leaf cert pinned · 0 local open ports)</span>
@@ -390,12 +410,20 @@ Content-Type: application/json
             <p>Lock all tools to a SOCKS5 or HTTP tunnel with remote DNS; drops sever sockets, wipe scratch files and lock direct egress.</p>
           </article>
           <article class="feature">
-            <h3>Progressive skills</h3>
-            <p>Built-in <code>pwnterm-settings</code> and 40 tool adapters load in 3 stages on demand — keeping the base prompt razor-thin.</p>
+            <h3>Observable sub-agents</h3>
+            <p>One general-purpose sub-agent can be delegated per task. It inherits the session's connected MCP tools, streams its live tool steps into the CLI and <code>/remote</code>, and keeps its final report on the parent <code>PWN-N</code> issue.</p>
           </article>
           <article class="feature">
-            <h3>Plain-language UX</h3>
-            <p>Targets, tunnels, rate limits, cloud <code>/remote</code> deploy and HTML/ZIP evidence bundles — ask in chat, drag anywhere to copy.</p>
+            <h3>Auto-routed progressive skills</h3>
+            <p>A compact skill catalog is always available; trigger-matched guides such as <code>pwnterm-settings</code> and <code>pwnterm-dev</code> auto-load, while longer reference files stay on demand. 40 tool adapters remain installable.</p>
+          </article>
+          <article class="feature">
+            <h3>Native terminal feel</h3>
+            <p>Trackpad scrolling, scrollback and terminal text selection stay native by default. Mouse drag-to-copy is an optional shortcut rather than a mode the terminal must live in.</p>
+          </article>
+          <article class="feature">
+            <h3>Natural-language operations</h3>
+            <p>Targets, tunnels, rate limits, cloud <code>/remote</code> deploy and HTML/ZIP evidence bundles all work from chat, without memorizing CLI flags.</p>
           </article>
         </div>
       </div>
@@ -424,6 +452,16 @@ Content-Type: application/json
             <span class="eyebrow">04 · CLOUD HUB &amp; LIVE CLI</span>
             <h3>Self-hosted SaaS over TLS 1.3</h3>
             <p>Give PwnTerm a VPS SSH address in chat to auto-deploy <code>pwnterm hub</code>. Your CLIs dial outbound over TLS 1.3 reverse WebSockets (<code>pwn_rt_…</code> + cert pinning) for live remote steering and <code>[y/N/a]</code> approvals.</p>
+          </article>
+          <article class="remote-card">
+            <span class="eyebrow">05 · OBSERVABLE AGENT RUNS</span>
+            <h3>Delegated work, live steps</h3>
+            <p>Each sub-agent run inherits connected MCP tools and reports its tool steps into the live CLI and <code>/remote</code>. Runs are tracked per issue with status, current tool and final report under <strong>Agents</strong>.</p>
+          </article>
+          <article class="remote-card">
+            <span class="eyebrow">06 · SKILL AUTO-ROUTING</span>
+            <h3>Relevant guides arrive on time</h3>
+            <p>Ask about <code>/remote</code>, a proxy, hub deployment or <code>PWN-N</code> and the matching top-level <code>SKILL.md</code> auto-loads. Deeper reference files are fetched only when needed.</p>
           </article>
         </div>
       </div>
@@ -492,6 +530,14 @@ Content-Type: application/json
           <details class="faq">
             <summary>What happens if my pinned outbound proxy drops mid-scan?</summary>
             <p class="faq-body">All active tool sockets and subprocesses sever immediately, scratch files wipe, and direct egress stays locked (zero local IP fallback) until you reconnect or explicitly clear the proxy.</p>
+          </details>
+          <details class="faq">
+            <summary>How do sub-agents and progressive skills work?</summary>
+            <p class="faq-body">PwnTerm delegates to one general-purpose sub-agent that inherits the session's connected MCP tools and streams tool steps to the terminal spinner and <code>/remote</code>; each run stays visible as an AgentRun on the parent issue. Skills are routed progressively: a compact catalog is always present, the highest-priority trigger-matched top-level <code>SKILL.md</code> auto-loads, and reference files such as <code>references/remote-and-hub.md</code> load only on demand.</p>
+          </details>
+          <details class="faq">
+            <summary>Does PwnTerm break trackpad scrolling or native terminal text selection?</summary>
+            <p class="faq-body">No. Native trackpad scrolling, terminal scrollback and text selection are the default. Mouse drag-to-copy is an optional shortcut and is off by default; it is not required for reading or selecting output.</p>
           </details>
         </div>
       </div>
