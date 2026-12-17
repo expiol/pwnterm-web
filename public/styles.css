@@ -289,12 +289,12 @@ html[lang="zh-CN"] .hero h1 { letter-spacing: 0; line-height: 1.3; }
 .showcase.is-pinned .showcase-pin > .wrap { width: 100%; max-width: none; padding: 0 24px; }
 
 .term { margin: 0 auto; max-width: 1060px; }
-.showcase.is-pinned .term { max-width: 1680px; }
+.showcase.is-pinned .term { max-width: 1240px; }
 
 .showcase.is-pinned .term-window {
   display: grid;
   grid-template-rows: 34px minmax(0, 1fr);
-  height: calc(100vh - 64px - 84px);
+  height: min(calc(100vh - 200px), calc(min(100vw - 48px, 1240px) * 0.6));
   border-radius: 12px;
   transform: perspective(1600px) rotateX(calc(var(--rx, 0) * 1deg)) scale(var(--sc, 1));
   transform-origin: 50% 0%;
@@ -313,7 +313,7 @@ html[lang="zh-CN"] .hero h1 { letter-spacing: 0; line-height: 1.3; }
   width: 100%; height: 100%; max-width: 1240px;
   object-fit: contain; object-position: left top;
 }
-.showcase.is-pinned .term-pre { font-size: clamp(0.82rem, 0.98vw, 1.05rem); line-height: 1.22; padding: 36px 40px; }
+.showcase.is-pinned .term-pre { font-size: clamp(0.8rem, 0.9vw, 0.95rem); line-height: 1.22; padding: 36px 40px; }
 
 .term-progress { display: none; }
 .showcase.is-pinned .term-progress {

@@ -81,7 +81,7 @@
       var r = sc.getBoundingClientRect(), vh = window.innerHeight;
       var enter = clamp(1 - r.top / vh);                 // 0 when it appears, 1 when it pins
       var e = enter * enter * (3 - 2 * enter);       // even ease, so the zoom tracks the scroll
-      win.style.setProperty('--sc', (0.7 + 0.3 * e).toFixed(4));
+      win.style.setProperty('--sc', (0.8 + 0.2 * e).toFixed(4));
       win.style.setProperty('--rx', (18 * (1 - e)).toFixed(3));
       var q = clamp(-r.top / (r.height - vh));           // progress while pinned
       if (prog) prog.style.setProperty('--q', q.toFixed(4));
