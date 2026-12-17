@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PwnTerm — 终端原生红队 Agent、资产地图与证据链看板</title>
-  <meta name="description" content="PwnTerm 是一款纯 Go 单二进制开源终端红队 Agent：内置本地 SQLite 攻击图谱、多身份越权回放矩阵、断连即锁的 SOCKS5/HTTP 出口代理、可观测的 MCP 子 Agent 与自动路由的渐进式技能，以及按需开启的 /remote PWN-N 任务看板、资产地图、完整证据库与自建云端中控。">
-  <meta name="keywords" content="PwnTerm, 红队工具, AI 渗透测试, 网络安全 Agent, PWN-N 任务看板, 资产测绘与证据链, 越权检测 BOLA IDOR, SOCKS5 代理锁定, pwnterm hub, 可观测子 Agent, MCP 子 Agent, 渐进式技能">
+  <title>PwnTerm — 终端红队 Agent 与安全看板</title>
+  <meta name="description" content="PwnTerm 是一个开源终端安全 Agent：本地保留项目记忆、可重复验证越权、实时展示子 Agent 步骤；/remote 按需提供任务看板、资产地图与证据库。">
+  <meta name="keywords" content="PwnTerm, 红队 Agent, 安全 Agent, 终端, 漏洞赏金, 渗透测试, 攻击面, 证据库, pwnterm hub">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8">
   <meta name="author" content="PwnTerm Contributors">
@@ -26,8 +26,8 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PwnTerm">
-  <meta property="og:title" content="PwnTerm — 终端原生红队 Agent 与安全作战看板">
-  <meta property="og:description" content="默认零端口纯 Go 终端，支持可观测 MCP 子 Agent 与自动路由的渐进式技能；按需执行 /remote 开启 PWN-N 任务看板、实时资产地图、原始 HTTP 证据库与自建 TLS 1.3 云端远程控盘。">
+  <meta property="og:title" content="PwnTerm — 终端红队 Agent 与安全看板">
+  <meta property="og:description" content="保留项目记忆、重复验证越权、实时展示子 Agent 步骤；按需开启 /remote 任务看板、资产地图与证据库。">
   <meta property="og:url" content="https://pwnterm.sh/zh/">
   <meta property="og:image" content="https://pwnterm.sh/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -37,8 +37,8 @@
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PwnTerm — 终端原生红队 Agent 与安全作战看板">
-  <meta name="twitter:description" content="本地 SQLite 攻击图谱、多身份越权矩阵、断连熔断出口代理、可观测子 Agent，以及按需加载的 /remote PWN-N 任务看板、资产面与完整证据链。">
+  <meta name="twitter:title" content="PwnTerm — 终端红队 Agent 与安全看板">
+  <meta name="twitter:description" content="终端安全 Agent：项目记忆、越权验证、可见子 Agent，以及按需开启的 /remote 工作台。">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image.png">
 
   <!-- JSON-LD 结构化数据 -->
@@ -51,7 +51,7 @@
         "@id": "https://pwnterm.sh/zh/#website",
         "url": "https://pwnterm.sh/zh/",
         "name": "PwnTerm",
-        "description": "终端原生红队 Agent、资产地图与证据链看板",
+        "description": "终端红队 Agent、任务看板与证据库",
         "inLanguage": "zh-CN"
       },
       {
@@ -72,14 +72,14 @@
           "priceCurrency": "USD"
         },
         "featureList": [
-          "本地 SQLite 攻击图谱，跨上下文压缩保留资产、身份、假设、漏洞与证据",
-          "多身份 BOLA/IDOR 回放矩阵，一次对比状态码、字节数与 JSON 结构",
-          "subfinder、httpx、naabu、nuclei 输出蒸馏与冷归档",
-          "出口 SOCKS5/HTTP 代理硬锁定，断连熔断清空且零直连回退",
-          "按需 /remote PWN-N 看板、实时资产地图与 SHA-256 证据库",
-          "可观测通用子 Agent：继承 MCP 工具，工具步骤实时透传到 CLI 与 /remote",
-          "自动路由渐进式技能：技能目录常驻、触发匹配的 SKILL.md 自动加载、引用文件按需读取",
-          "默认保留终端原生触控板滚动与文本选择，拖拽复制为可选项"
+          "本地项目图谱，压缩上下文也不丢",
+          "多身份越权回放，一次对比结果",
+          "扫描输出结构化入库，原始结果冷归档",
+          "代理熔断：断连即停流量并阻止直连",
+          "可观测子 Agent：CLI 与 /remote 实时显示步骤",
+          "按需开启的 /remote 看板、资产地图、证据库与自建中控",
+          "渐进式技能：自动加载匹配指南，长文档按需读取",
+          "默认保留终端原生滚动与文本选择"
         ]
       },
       {
@@ -88,42 +88,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "PwnTerm 和通用编程 CLI 或代码看板（Claude Code / Multica）有什么区别？",
+            "name": "/remote 会默认监听端口或拖慢 CLI 吗？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "通用编程工具围绕源码和 Git Diff 设计。PwnTerm 原生面向红队攻防：核心视图是实时发现的攻击面资产（主机、端口、存活 API、多角色凭证）以及带完整复现证据链的漏洞库（原始 HTTP 请求/响应对、多租户越权对比、SHA-256 归档与 .zip 证据包），并内置断连即熔断的出口代理锁定。"
+              "text": "不会。它是可选项，只有使用时才下载工作台。"
             }
           },
           {
             "@type": "Question",
-            "name": "/remote 网页看板会拖慢正常 CLI 启动或默认开放端口吗？",
+            "name": "能自建看板吗？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "完全不会。PwnTerm 默认是零监听端口、零前端包体积负担的纯终端二进制；只有在首次执行 /remote 或启动 pwnterm hub 时，才会按需拉取并 SHA-256 校验 Web 工作台缓存到 ~/.pwnterm/web/。"
+              "text": "可以。在对话里把 VPS SSH 发给 PwnTerm 即可部署 pwnterm hub，再从浏览器远程控制 CLI。"
             }
           },
           {
             "@type": "Question",
-            "name": "如何把看板部署到自己的云服务器并远程操控本机 CLI？",
+            "name": "子 Agent 和技能怎么工作？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "可以直接在对话中把云服务器的 SSH 信息发给 PwnTerm，自动完成 pwnterm hub + systemd + TLS 1.3 部署并连上；本机 CLI 通过 pwn_rt_ 令牌与证书 SHA-256 指纹绑定建立反向加密 WebSocket，无需在操作机开放任何公网入站端口，即可在网页或手机上查看资产证据、下发指令与审批 [y/N/a]。"
+              "text": "子 Agent 继承会话工具，并实时显示步骤；精简技能目录会自动加载匹配的指南，长文档按需读取。"
             }
           },
           {
             "@type": "Question",
-            "name": "PwnTerm 的子 Agent 和渐进式技能是怎么工作的？",
+            "name": "会影响终端原生滚动或选择吗？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "PwnTerm 为委派任务提供一个通用子 Agent：它继承当前会话已连接的 MCP 工具，把内部工具步骤实时透传到 CLI 和 /remote，并把最终报告挂回父级 PWN-N 问题。技能则采用渐进式路由：系统提示词保留精简技能目录，按优先级匹配到触发词后自动加载对应顶层 SKILL.md（如 pwnterm-settings、pwnterm-dev），更长的引用文件只在需要时读取。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "PwnTerm 会影响终端原生触控板滚动和文本选择吗？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "不会。默认使用终端原生触控板滚动、scrollback 和文本选择；鼠标拖拽复制只是可选快捷方式，默认关闭，并不是必须常驻的模式。"
+              "text": "不会。默认保留触控板滚动、scrollback 和文本选择。"
             }
           }
         ]
@@ -161,13 +153,13 @@
   <main id="main">
     <section class="hero">
       <div class="wrap hero-grid">
-        <p class="hero-vert" aria-hidden="true">pwnterm.sh — cli · pwn-n kanban · asset map · evidence vault</p>
+        <p class="hero-vert" aria-hidden="true">pwnterm.sh — cli · pwn-n board · asset map · evidence vault</p>
         <div class="hero-copy">
           <p class="wordmark" aria-hidden="true">pwnterm</p>
           <p class="hero-poem">资产与证据链<br>落进本地图谱，<br>压缩也不丢。</p>
           <div class="hero-marks" aria-hidden="true"><i></i><i class="is-ink"></i><span>+</span></div>
           <h1>终端与看板一体的<span class="nb">原生红队</span> Agent</h1>
-          <p class="hero-sub">默认纯 Go 终端运行：本地 SQLite 攻击图谱、多身份越权回放、断连即锁的出口代理，以及可观测的 MCP 子 Agent。按需开启 <code>/remote</code>，即刻获得 <code>PWN-N</code> 任务看板、实时资产地图、原始 HTTP 证据库与跨端 CLI 远程控盘。</p>
+          <p class="hero-sub">一个记得住项目、能重复验证越权、并把每一步展示出来的终端安全 Agent。按需开启 <code>/remote</code>，获得任务看板、资产地图与证据库。</p>
           <div class="install" role="region" aria-label="安装">
             <div class="install-tabs" role="tablist" aria-label="安装方式">
               <button class="install-tab active" role="tab" aria-selected="true" type="button" data-cmd="curl -fsSL https://pwnterm.sh/install.sh | sh">curl</button>
@@ -393,36 +385,28 @@ Content-Type: application/json
         <h2 class="split-head"><i class="mark" aria-hidden="true"></i>为真实攻防而做。</h2>
         <div class="features">
           <article class="feature">
-            <h3>攻击图谱记忆</h3>
-            <p>资产、凭证、假设与漏洞持久化在本地 SQLite，上下文压缩不丢状态，无硬编码轮数上限。</p>
+            <h3>项目记忆</h3>
+            <p>资产、凭证与发现保存在本地，压缩上下文也不丢。</p>
           </article>
           <article class="feature">
-            <h3>多身份越权矩阵</h3>
-            <p>一次调用，用 <code>admin</code>、<code>user_b</code>、未登录重放同一请求并自动对比状态码、字节与 JSON 差异。</p>
+            <h3>越权回放</h3>
+            <p>用多个身份重放同一请求，一次对比结果。</p>
           </article>
           <article class="feature">
-            <h3>扫描结果蒸馏</h3>
-            <p>subfinder、httpx、naabu、nuclei 输出直接转成结构化图谱资产，大体积原始输出自动归档冷存储。</p>
+            <h3>扫描结果整理</h3>
+            <p>扫描输出变成结构化资产，原始结果归档保存。</p>
           </article>
           <article class="feature">
-            <h3>出口代理硬锁定</h3>
-            <p>全链路锁定 SOCKS5/HTTP 隧道与远端 DNS；一旦断连立即掐断连接、清空临时目录并锁死直连。</p>
+            <h3>代理熔断</h3>
+            <p>所有工具锁定到代理；代理断开会切断流量并阻止直连。</p>
           </article>
           <article class="feature">
-            <h3>可观测子 Agent</h3>
-            <p>每个委派任务都使用同一个通用子 Agent：继承当前会话的 MCP 工具，把内部工具步骤实时透传到 CLI 与 <code>/remote</code>，并把最终报告挂回父级 <code>PWN-N</code> 问题。</p>
+            <h3>可见的子 Agent</h3>
+            <p>把任务委派出去，继承会话工具，并把每一步实时显示在 CLI 与 <code>/remote</code>。</p>
           </article>
           <article class="feature">
-            <h3>自动路由的渐进式技能</h3>
-            <p>始终保留精简技能目录；命中触发词后自动加载 <code>pwnterm-settings</code>、<code>pwnterm-dev</code> 等顶层指南，长引用文件只在需要时读取，40 款工具适配器仍可按需安装。</p>
-          </article>
-          <article class="feature">
-            <h3>原生终端体验</h3>
-            <p>默认保留终端原生触控板滚动、scrollback 和文本选择；鼠标拖拽复制只是可选快捷键，而不是必须常驻的模式。</p>
-          </article>
-          <article class="feature">
-            <h3>全自然语言驱动</h3>
-            <p>目标、代理、云端 <code>/remote</code> 部署与 HTML/ZIP 证据包导出均可直接对话完成，不必记 CLI 参数。</p>
+            <h3>渐进式技能</h3>
+            <p>精简技能目录自动加载匹配指南，更长的文档只在需要时读取。</p>
           </article>
         </div>
       </div>
@@ -430,37 +414,27 @@ Content-Type: application/json
 
     <section class="section" id="remote">
       <div class="wrap split">
-        <h2 class="split-head"><i class="mark" aria-hidden="true"></i>平时纯 CLI，开启 <code>/remote</code> 即刻拥有安全中控。</h2>
+        <h2 class="split-head"><i class="mark" aria-hidden="true"></i>平时纯 CLI，按需开启 <code>/remote</code> 工作台。</h2>
         <div class="remote-cards">
           <article class="remote-card">
-            <span class="eyebrow">01 · 按需拉取前端包</span>
-            <h3>不启动就零体积负担</h3>
-            <p>正常使用 <code>pwnterm</code> 时零端口监听、零内置前端膨胀。首次开启 <code>/remote</code> 时才按需下载并 SHA-256 校验 Web 工作台至 <code>~/.pwnterm/web/</code>。</p>
+            <span class="eyebrow">01 · 按需加载</span>
+            <h3>不用就不加载</h3>
+            <p>默认不监听端口、不加载前端；只有使用 <code>/remote</code> 时才下载工作台。</p>
           </article>
           <article class="remote-card">
-            <span class="eyebrow">02 · PWN-N 任务看板</span>
-            <h3>关键节点自动汇报</h3>
-            <p>每个任务自动分配 <code>PWN-1</code>、<code>PWN-2</code> 编号，支持父子任务拆解与 7 列状态流转；资产摸清、高危确认、阻塞待审与提交复核时自动写入时间线汇报。</p>
+            <span class="eyebrow">02 · 任务看板</span>
+            <h3>任务与子任务</h3>
+            <p><code>PWN-N</code> 任务、子任务与 7 列看板，关键节点自动记录。</p>
           </article>
           <article class="remote-card">
-            <span class="eyebrow">03 · 资产地图与证据库</span>
-            <h3>看资产与证据，而非代码 Diff</h3>
-            <p>专为网安设计：一眼看清存活主机、端口服务、技术栈与待测面，并排审计原始 HTTP 请求/响应报文、越权矩阵与可下载 <code>.zip</code> SHA-256 证据包。</p>
+            <span class="eyebrow">03 · 资产与证据</span>
+            <h3>资产与证据</h3>
+            <p>主机、端口和身份与漏洞、原始 HTTP 证据放在一起。</p>
           </article>
           <article class="remote-card">
-            <span class="eyebrow">04 · 自建云中控 &amp; 远程控 CLI</span>
-            <h3>一句话 SSH 部署，反向加密连入</h3>
-            <p>把云服务器 SSH 发给 PwnTerm 即可自动部署 <code>pwnterm hub</code>（TLS 1.3 + PBKDF2 鉴权）。本机 CLI 通过 <code>pwn_rt_…</code> 令牌与证书指纹绑定反向连入，随时在网页上远程操控与审批 CLI。</p>
-          </article>
-          <article class="remote-card">
-            <span class="eyebrow">05 · 可观测子 Agent</span>
-            <h3>委派出去的工作，过程可见</h3>
-            <p>每个子 Agent 运行都继承已连接的 MCP 工具，工具步骤实时进入 Live CLI 与 <code>/remote</code>；运行状态、当前工具与最终报告会挂在所属问题的 <strong>Agents</strong> 视图中。</p>
-          </article>
-          <article class="remote-card">
-            <span class="eyebrow">06 · 技能自动路由</span>
-            <h3>需要的指南，恰好在手边</h3>
-            <p>提到 <code>/remote</code>、代理、hub 部署或 <code>PWN-N</code> 时，匹配的顶层 <code>SKILL.md</code> 会自动加载；更长的引用文件只在真正需要时读取。</p>
+            <span class="eyebrow">04 · 自建云端</span>
+            <h3>自建云端</h3>
+            <p>给出 VPS SSH 地址即可部署 <code>pwnterm hub</code>，在浏览器远程控制 CLI 并审批。</p>
           </article>
         </div>
       </div>
@@ -468,26 +442,22 @@ Content-Type: application/json
 
     <section class="section" id="compare">
       <div class="wrap split">
-        <h2 class="split-head"><i class="mark" aria-hidden="true"></i>不是套了渗透提示词的编程 CLI。</h2>
+        <h2 class="split-head"><i class="mark" aria-hidden="true"></i>不是编程 Agent。</h2>
         <div>
           <table class="cmp">
             <thead>
               <tr>
                 <th scope="col"><span class="sr-only">维度</span></th>
-                <th scope="col">通用编程 CLI / 代码看板</th>
+                <th scope="col">通用编程 Agent</th>
                 <th scope="col">PwnTerm</th>
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">核心视图</th><td>源码文件与 Git Diff</td><td>实时资产地图、原始 HTTP 报文与 SHA-256 证据库</td></tr>
-              <tr><th scope="row">状态记忆</th><td>压缩后易丢上下文</td><td>本地 SQLite 攻击图谱 + <code>PWN-N</code> 里程碑时间线</td></tr>
-              <tr><th scope="row">越权验证</th><td>手写 curl 循环</td><td>一次多角色回放矩阵调用</td></tr>
-              <tr><th scope="row">出口代理</th><td>靠环境变量，断连易漏真 IP</td><td>套接字硬锁定 SOCKS5/HTTP + 断连熔断清空</td></tr>
-              <tr><th scope="row">远程协作</th><td>仅本机终端或绑定厂商云</td><td>按需 <code>/remote</code> + 可自建 TLS 1.3 <code>pwnterm hub</code></td></tr>
-              <tr><th scope="row">模型接入</th><td>绑定单一厂商</td><td>20+ 家服务商与自定义网关，自动回退</td></tr>
+              <tr><th scope="row">记住什么</th><td>代码变更</td><td>资产、越权验证与证据</td></tr>
+              <tr><th scope="row">看到什么</th><td>代码 Diff</td><td>任务板、资产地图与证据库</td></tr>
+              <tr><th scope="row">怎么运行</th><td>本机或厂商云</td><td>CLI 或自建云端中控</td></tr>
             </tbody>
           </table>
-          <p class="cmp-note">通用编程 CLI / 代码看板：Claude Code、Codex、Pi 及面向代码 Diff 的任务面板。</p>
         </div>
       </div>
     </section>
@@ -496,9 +466,9 @@ Content-Type: application/json
       <div class="wrap split">
         <h2 class="split-head"><i class="mark" aria-hidden="true"></i>三步就够。</h2>
         <ol class="steps">
-          <li><code>pwnterm</code><span>首次启动在可视化列表里选一个模型。</span></li>
-          <li><code>“走 socks5h://127.0.0.1:1080 测 api.acme.com”</code><span>直接用自然语言描述目标或代理——自动建好 <code>PWN-N</code> 任务并锁定出口网关。</span></li>
-          <li><code>/remote</code><span>可选项：离开电脑时开启本机看板、手机 TLS 1.3 扫码，或一句话部署到你自己的云服务器远程控盘。</span></li>
+          <li><code>pwnterm</code><span>首次启动选一个模型。</span></li>
+          <li><code>“走代理测 api.acme.com”</code><span>用自然语言描述目标或代理，自动创建任务并应用策略。</span></li>
+          <li><code>/remote</code><span>可选项：打开任务看板与证据库，或部署到自己的云服务器。</span></li>
         </ol>
       </div>
     </section>
@@ -506,7 +476,7 @@ Content-Type: application/json
     <section class="section" id="models">
       <div class="wrap split">
         <h2 class="split-head"><i class="mark" aria-hidden="true"></i>你用的模型都能接。</h2>
-        <p class="providers">DeepSeek <i>/</i> Claude <i>/</i> OpenAI <i>/</i> Gemini <i>/</i> Ollama <i>/</i> vLLM <i>/</i> llama.cpp <i>/</i> OpenRouter <i>/</i> Kimi <i>/</i> 通义千问 <i>/</i> 智谱 GLM <i>/</i> 硅基流动 <i>/</i> Grok <i>/</i> Groq <i>/</i> Mistral <i>/</i> Bedrock <i>/</i> Vertex <i>/</i> <span>任意 OpenAI 兼容网关</span></p>
+        <p class="providers">DeepSeek <i>/</i> Claude <i>/</i> OpenAI <i>/</i> Gemini <i>/</i> Ollama <i>/</i> vLLM <i>/</i> OpenRouter <i>/</i> Groq <i>/</i> Mistral <i>/</i> Bedrock <i>/</i> 通义千问 <i>/</i> 智谱 GLM <i>/</i> <span>任意 OpenAI 兼容网关</span></p>
       </div>
     </section>
 
@@ -515,24 +485,20 @@ Content-Type: application/json
         <h2 class="split-head"><i class="mark" aria-hidden="true"></i>常见问题</h2>
         <div class="faq-list">
           <details class="faq">
-            <summary>PwnTerm 的看板和 Multica 等通用 Agent 看板有什么不同？</summary>
-            <p class="faq-body">同样拥有清晰的 <code>PWN-N</code> 任务编号、父子任务、关键节点汇报与在线 Runtime 远程交互控制，但核心交付物从代码 Git Diff 换成了网安原生的<strong>存活资产地图、待测攻击面、多身份越权回放对比与原始 HTTP + SHA-256 证据库</strong>。</p>
+            <summary><code>/remote</code> 会默认监听端口或拖慢 CLI 吗？</summary>
+            <p class="faq-body">不会。它是可选项，只有使用时才下载工作台。</p>
           </details>
           <details class="faq">
-            <summary><code>/remote</code> 会让平时的 CLI 变重或默认监听端口吗？</summary>
-            <p class="faq-body">不会。平时直接运行 <code>pwnterm</code> 是零端口、零前端包体积的纯终端模式；只有在首次执行 <code>/remote</code> 或启动 <code>pwnterm hub</code> 时才按需下载并 SHA-256 校验 Web 工作台。</p>
+            <summary>能自建看板吗？</summary>
+            <p class="faq-body">可以。在对话里把 VPS SSH 发给 PwnTerm 即可部署 <code>pwnterm hub</code>，再从浏览器远程控制 CLI。</p>
           </details>
           <details class="faq">
-            <summary>云端 <code>pwnterm hub</code> 远程控制 CLI 是怎么保证加密与鉴权的？</summary>
-            <p class="faq-body">中控端强制 TLS 1.3、PBKDF2-HMAC-SHA256 账密登录、<code>HttpOnly; SameSite=Strict</code> 会话 Cookie 与防爆破锁定；CLI 端使用可随时吊销的 <code>pwn_rt_…</code> 令牌与证书 SHA-256 指纹绑定主动建立反向加密连接，操作机无需开放任何入站端口。</p>
+            <summary>子 Agent 和技能怎么工作？</summary>
+            <p class="faq-body">子 Agent 继承会话工具，并实时显示步骤；精简技能目录会自动加载匹配的指南，长文档按需读取。</p>
           </details>
           <details class="faq">
-            <summary>子 Agent 和渐进式技能是如何加载的？</summary>
-            <p class="faq-body">PwnTerm 委派任务时使用同一个通用子 Agent：它继承当前会话已连接的 MCP 工具，把工具步骤实时透传到终端与 <code>/remote</code>，并以 AgentRun 形式挂在父级问题上。技能采用渐进式路由：技能目录常驻，按优先级匹配到的顶层 <code>SKILL.md</code>（如 <code>pwnterm-settings</code>、<code>pwnterm-dev</code>）会自动加载，<code>references/*.md</code> 等长引用只在需要时读取。</p>
-          </details>
-          <details class="faq">
-            <summary>PwnTerm 会影响终端原生触控板滚动或文本选择吗？</summary>
-            <p class="faq-body">不会。默认使用终端原生触控板滚动、scrollback 和文本选择；鼠标拖拽复制只是可选快捷方式，默认关闭，不是必须常驻的模式。</p>
+            <summary>会影响终端原生滚动或选择吗？</summary>
+            <p class="faq-body">不会。默认保留触控板滚动、scrollback 和文本选择。</p>
           </details>
         </div>
       </div>
