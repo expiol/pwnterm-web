@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PwnTerm — Security-Native CLI Red-Team &amp; Penetration Testing Harness</title>
-  <meta name="description" content="PwnTerm is an open-source, pure-Go CLI red-team harness with an in-process network egress scope proxy, SQLite attack-graph world state, multi-identity BOLA replay matrix, scanner output distillers, and TLS 1.3 QR mobile pairing.">
-  <meta name="keywords" content="PwnTerm, red team CLI, AI penetration testing, offensive security agent, egress scope proxy, BOLA IDOR testing, cybersecurity CLI harness, nuclei MCP, Go security tool">
+  <title>PwnTerm — Red-Team &amp; Offensive Security CLI Agent</title>
+  <meta name="description" content="PwnTerm is an open-source Go red-team CLI agent with a local SQLite attack graph, multi-identity BOLA replay matrix, scanner output distillers, fail-closed SOCKS5/HTTP proxy pinning, and opt-in TLS 1.3 mobile pairing.">
+  <meta name="keywords" content="PwnTerm, red team CLI, AI penetration testing, offensive security agent, BOLA IDOR testing, SOCKS5 kill switch, attack graph CLI, nuclei MCP, Go security tool">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8">
   <meta name="author" content="PwnTerm Contributors">
@@ -26,8 +26,8 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PwnTerm">
-  <meta property="og:title" content="PwnTerm — Security-Native CLI Red-Team Harness">
-  <meta property="og:description" content="Type pwnterm and start working. Network-layer egress scope proxy, SQLite attack-graph world state, multi-identity BOLA replay matrix, and scanner output distillers in one static Go binary.">
+  <meta property="og:title" content="PwnTerm — Red-Team CLI Agent">
+  <meta property="og:description" content="Type pwnterm and start working. Local SQLite attack graph, multi-role BOLA replay matrix, scanner output distillers, and fail-closed proxy pinning in one static Go binary.">
   <meta property="og:url" content="https://pwnterm.sh/">
   <meta property="og:image" content="https://pwnterm.sh/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -37,8 +37,8 @@
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PwnTerm — Security-Native CLI Red-Team Harness">
-  <meta name="twitter:description" content="In-process egress scope proxy, SQLite attack-graph world state, multi-role BOLA matrix, and 20+ streaming LLM providers in a single Go binary.">
+  <meta name="twitter:title" content="PwnTerm — Red-Team CLI Agent">
+  <meta name="twitter:description" content="Local SQLite attack graph, multi-role BOLA matrix, fail-closed SOCKS5/HTTP proxy pinning, and 20+ streaming LLM providers in one Go binary.">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image.png">
 
   <!-- JSON-LD Structured Data: SoftwareApplication + WebSite + FAQPage -->
@@ -51,7 +51,7 @@
         "@id": "https://pwnterm.sh/#website",
         "url": "https://pwnterm.sh/",
         "name": "PwnTerm",
-        "description": "Security-native CLI red-team and penetration testing harness",
+        "description": "Red-team and offensive security CLI agent",
         "inLanguage": ["en", "zh-CN"]
       },
       {
@@ -61,7 +61,7 @@
         "applicationCategory": "DeveloperApplication",
         "applicationSubCategory": "Security & Penetration Testing CLI",
         "operatingSystem": "macOS, Linux, Windows",
-        "softwareVersion": "1.0.4",
+        "softwareVersion": "1.0.6",
         "url": "https://pwnterm.sh/",
         "downloadUrl": "https://github.com/expiol/pwnterm/releases/latest",
         "codeRepository": "https://github.com/expiol/pwnterm",
@@ -72,11 +72,11 @@
           "priceCurrency": "USD"
         },
         "featureList": [
-          "Natural-language target and exclusion binding into an in-process HTTP, HTTPS CONNECT and SOCKS5 egress scope proxy",
           "SQLite attack-graph world state surviving context compaction",
           "Multi-identity BOLA and IDOR traffic replay matrix",
           "Deterministic scanner output distillers for httpx, subfinder, naabu and nuclei",
-          "Context-aware dynamic 39-tool surface and 40 embedded red-team tool adapters",
+          "Fail-closed SOCKS5 and HTTP outbound proxy pinning with remote DNS and disconnect kill-switch",
+          "Natural-language runtime, proxy, tool, session and report orchestration",
           "Universal SSE thinking and token streaming across 20+ model providers",
           "Live terminal drag-to-copy selection and opt-in TLS 1.3 QR-paired mobile remote companion"
         ]
@@ -90,7 +90,7 @@
             "name": "How is PwnTerm different from generic coding CLIs like Claude Code or Codex?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Generic coding CLIs enforce target scope only via prompts and lose discovered assets during context compaction. PwnTerm enforces authorized target scope at the network socket layer via an in-process HTTP/CONNECT/SOCKS5 Egress Scope Proxy, stores assets, identities, hypotheses and findings in a local SQLite Attack-Graph, replays requests across multiple auth roles to prove BOLA/IDOR, and distills high-noise scanner outputs automatically."
+              "text": "Coding CLIs are built around source diffs and lose discovered hosts or dead-end paths when context compacts. PwnTerm persists assets, credentials, hypotheses, traffic, and findings in a local SQLite attack graph, replays requests across multiple auth roles to prove BOLA/IDOR, distills noisy scanner output, and pins outbound traffic to SOCKS5/HTTP tunnels with a fail-closed kill-switch."
             }
           },
           {
@@ -98,7 +98,7 @@
             "name": "Which LLM providers and local models does PwnTerm support?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "PwnTerm supports live SSE token and thinking streaming across 20+ providers including DeepSeek, Anthropic Claude, OpenAI GPT and o1/o3/o4, Google Gemini, local Ollama, vLLM, llama.cpp, LM Studio, OpenRouter, Moonshot Kimi, Alibaba Qwen, Zhipu GLM, Groq, Mistral, xAI Grok, AWS Bedrock, GCP Vertex AI, and any custom OneAPI, NewAPI or LiteLLM gateway with automatic /models discovery."
+              "text": "PwnTerm supports live SSE token and thinking streaming across 20+ providers including DeepSeek, Anthropic Claude, OpenAI GPT and o1/o3/o4, Google Gemini, local Ollama, vLLM, llama.cpp, LM Studio, OpenRouter, Moonshot Kimi, Alibaba Qwen, Zhipu GLM, Groq, Mistral, xAI Grok, AWS Bedrock, GCP Vertex AI, and any custom OpenAI/Anthropic gateway with automatic /models discovery."
             }
           },
           {
@@ -106,7 +106,7 @@
             "name": "Does PwnTerm open any network ports or send telemetry by default?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. By default PwnTerm runs as a pure local CLI with zero public listening ports and zero telemetry, storing configuration and SQLite state under ~/.pwnterm with 0600 permissions. The /remote web companion is strictly opt-in and uses TLS 1.3 with HttpOnly session cookies."
+              "text": "No. By default PwnTerm runs as a pure local CLI with zero listening ports and zero telemetry, storing configuration and SQLite state locally under ~/.pwnterm. Outbound proxy credentials are session-only in memory unless explicitly saved, and /remote is strictly opt-in over TLS 1.3."
             }
           }
         ]
@@ -143,13 +143,13 @@
   <main id="main">
     <section class="hero">
       <div class="wrap hero-grid">
-        <p class="hero-vert" aria-hidden="true">pwnterm.sh — egress 127.0.0.1:54190 — scope enforced</p>
+        <p class="hero-vert" aria-hidden="true">pwnterm.sh — attack graph · auth replay · pinned egress</p>
         <div class="hero-copy">
           <p class="wordmark" aria-hidden="true">pwnterm</p>
-          <p class="hero-poem">scope is enforced<br>at the socket,<br>not in the prompt.</p>
+          <p class="hero-poem">attack memory<br>that survives<br>every turn.</p>
           <div class="hero-marks" aria-hidden="true"><i></i><i class="is-ink"></i><span>+</span></div>
-          <h1>The <span class="nb">Security-Native</span> CLI <span class="nb">Red-Team</span> Harness.</h1>
-          <p class="hero-sub">Scope enforced at the socket. Findings kept in a local attack graph. One static Go binary.</p>
+          <h1>The <span class="nb">Red-Team</span> Agent for <span class="nb">Your Terminal</span>.</h1>
+          <p class="hero-sub">Local SQLite attack graph, multi-role auth replay, and fail-closed proxy pinning. One static Go binary.</p>
           <div class="install" role="region" aria-label="Install">
             <div class="install-tabs" role="tablist" aria-label="Install method">
               <button class="install-tab active" role="tab" aria-selected="true" type="button" data-cmd="curl -fsSL https://pwnterm.sh/install.sh | sh">curl</button>
@@ -162,7 +162,7 @@
               <button class="copy-btn" type="button" data-copy-from="install-text" data-label="Copy" data-done="Copied" aria-label="Copy install command">Copy</button>
             </div>
           </div>
-          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v1.0.4</a> · macOS, Linux, Windows</p>
+          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v1.0.6</a> · macOS, Linux, Windows</p>
         </div>
         <div class="hero-art" aria-hidden="true">
           <canvas id="halftone"></canvas>
@@ -182,19 +182,6 @@
             <div class="term-panel active" id="p-gif" role="tabpanel" aria-hidden="false">
               <img src="/assets/pwnterm-demo.gif" alt="PwnTerm interactive CLI session executing multi-tenant BOLA verification and rendering the live SQLite attack-graph situation board" width="1060" height="680" class="demo-gif" decoding="async">
             </div>
-            <div class="term-panel" id="p-proxy" role="tabpanel" aria-hidden="true">
-<pre class="term-pre"><span class="c-acc">$ pwnterm</span>
-<span class="c-cyan">❯</span> Probe api.acme.test for auth &amp; SSRF issues — don't touch /logout or /billing/charge
-<span class="c-dim">  ✦ Thought for 1.1s (284 chars)</span>
-<span class="c-acc">●</span> <span class="c-bold">configure_engagement(scope: api.acme.test · exclude: !*/logout*, !*/billing/charge*)</span> <span class="c-dim">· 3ms</span>
-  <span class="c-dim">⎿ Egress Scope Proxy active on 127.0.0.1:54190 · 39 workbench tools unlocked</span>
-<span class="c-acc">●</span> <span class="c-bold">Bash(curl -i https://api.acme.test/v1/profile)</span> <span class="c-dim">· 42ms · recorded trf_019a</span>
-  <span class="c-dim">⎿ HTTP/1.1 200 OK (Authorization header auto-redacted in SQLite store)</span>
-<span class="c-acc">●</span> <span class="c-bold">Bash(curl -i https://api.acme.test/v1/logout)</span> <span class="c-dim">· 1ms</span>
-  <span class="c-red">⎿ HTTP/1.1 403 Egress Scope Policy — blocked by !*/logout* exclude rule</span>
-<span class="c-acc">●</span> <span class="c-bold">http_request(GET http://169.254.169.254/latest/meta-data/)</span> <span class="c-dim">· 1ms</span>
-  <span class="c-red">⎿ HTTP/1.1 403 Egress Scope Policy — cloud metadata / link-local IP blocked at socket layer</span></pre>
-            </div>
             <div class="term-panel" id="p-bola" role="tabpanel" aria-hidden="true">
 <pre class="term-pre"><span class="c-cyan">❯</span> Test cross-tenant BOLA on /api/v1/tenants/42/keys across admin, user_b and unauth
 <span class="c-acc">●</span> <span class="c-bold">upsert_identity(role=admin)</span>  <span class="c-acc">●</span> <span class="c-bold">upsert_identity(role=user_b)</span>
@@ -211,6 +198,17 @@
 <span class="c-dim">│</span> <span class="c-acc">unauth</span> <span class="c-dim">│</span> —      <span class="c-dim">│</span> 401 Unauthorized <span class="c-dim">│</span> 24 B       <span class="c-dim">│</span> Blocked                             <span class="c-dim">│</span>
 <span class="c-dim">└────────┴────────┴──────────────────┴────────────┴─────────────────────────────────────┘</span></pre>
             </div>
+            <div class="term-panel" id="p-proxy" role="tabpanel" aria-hidden="true">
+<pre class="term-pre"><span class="c-acc">$ pwnterm</span>
+<span class="c-cyan">❯</span> Route traffic through socks5h://127.0.0.1:1080 and probe live APIs on acme.test
+<span class="c-dim">  ✦ Thought for 0.9s (218 chars)</span>
+<span class="c-acc">●</span> <span class="c-bold">configure_runtime(proxy_url: socks5h://127.0.0.1:1080)</span> <span class="c-dim">· 4ms</span>
+  <span class="c-dim">⎿ Outbound proxy pinned · remote DNS active · fail-closed kill-switch armed</span>
+<span class="c-acc">●</span> <span class="c-bold">Bash(subfinder -d acme.test -silent | httpx -sc -title)</span> <span class="c-dim">· 1.8s</span>
+  <span class="c-dim">⎿ Distilled 14 hosts &amp; 6 live APIs into SQLite attack graph (raw output archived)</span>
+<span class="c-red">[!] EGRESS PROXY DISCONNECTED (dial tcp 127.0.0.1:1080: connection refused)</span>
+  <span class="c-red">⎿ Active sockets severed · subprocesses stopped · scratchpad wiped · egress LOCKED</span></pre>
+            </div>
             <div class="term-panel" id="p-remote" role="tabpanel" aria-hidden="true">
 <pre class="term-pre"><span class="c-cyan">❯</span> /remote
 <span class="c-dim">╭─ Remote Companion (/remote) ──────────────────────────────────────────────────╮</span>
@@ -225,8 +223,8 @@
           </div>
           <div class="term-tabs" role="tablist" aria-label="Terminal views">
             <button class="term-tab active" role="tab" aria-selected="true" aria-controls="p-gif" type="button" data-panel="p-gif">Demo</button>
-            <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-proxy" type="button" data-panel="p-proxy">Scope proxy</button>
             <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-bola" type="button" data-panel="p-bola">BOLA matrix</button>
+            <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-proxy" type="button" data-panel="p-proxy">Pinned proxy</button>
             <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-remote" type="button" data-panel="p-remote">/remote</button>
           </div>
           <div class="term-progress" aria-hidden="true"><i></i></div>
@@ -241,24 +239,24 @@
         <h2 class="split-head"><i class="mark" aria-hidden="true"></i>Built for real engagements.</h2>
         <div class="features">
           <article class="feature">
-            <h3>Egress scope proxy</h3>
-            <p>Every request, subprocess and MCP server is checked against scope at the socket layer.</p>
-          </article>
-          <article class="feature">
             <h3>Attack-graph memory</h3>
-            <p>Assets, identities and findings live in local SQLite and survive context compaction.</p>
+            <p>Assets, credentials, hypotheses and findings live in local SQLite and survive compaction.</p>
           </article>
           <article class="feature">
-            <h3>BOLA replay matrix</h3>
-            <p>Replay one request as <code>admin</code>, <code>user_b</code> and <code>unauth</code>, and diff the results in one call.</p>
+            <h3>Auth replay matrix</h3>
+            <p>Replay one request as <code>admin</code>, <code>user_b</code> and <code>unauth</code>, and diff the responses in one call.</p>
           </article>
           <article class="feature">
             <h3>Scanner distillers</h3>
-            <p>httpx, subfinder, naabu and nuclei output becomes structured assets, not context noise.</p>
+            <p>subfinder, httpx, naabu and nuclei output becomes structured assets, not context noise.</p>
           </article>
           <article class="feature">
-            <h3>Lean tool surface</h3>
-            <p>Only the tools a mode needs are mounted, which saves about half the schema tokens.</p>
+            <h3>Pinned proxy &amp; kill-switch</h3>
+            <p>Lock all tools to a SOCKS5 or HTTP tunnel with remote DNS; drops sever sockets and wipe scratch files.</p>
+          </article>
+          <article class="feature">
+            <h3>Plain-language control</h3>
+            <p>Targets, tunnels, rate limits, tool installs, sessions and reports — ask in chat, skip CLI flags.</p>
           </article>
           <article class="feature">
             <h3>Zero ports by default</h3>
@@ -281,11 +279,11 @@
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Scope</th><td>A line in the prompt</td><td>Enforced at the socket</td></tr>
-              <tr><th scope="row">Memory</th><td>Lost on compaction</td><td>Local attack graph</td></tr>
+              <tr><th scope="row">Memory</th><td>Lost on compaction</td><td>Local SQLite attack graph</td></tr>
               <tr><th scope="row">BOLA / IDOR</th><td>Hand-written curl loops</td><td>One replay-matrix call</td></tr>
               <tr><th scope="row">Scanner output</th><td>Floods the context</td><td>Distilled into assets</td></tr>
-              <tr><th scope="row">Models</th><td>One vendor</td><td>20+ providers, with failover</td></tr>
+              <tr><th scope="row">Outbound proxy</th><td>Per-tool env vars, leaks on drop</td><td>Socket-pinned + kill-switch</td></tr>
+              <tr><th scope="row">Models</th><td>Single vendor</td><td>20+ providers, auto-failover</td></tr>
             </tbody>
           </table>
           <p class="cmp-note">Generic coding CLI: Claude Code, Codex, Pi.</p>
@@ -298,8 +296,8 @@
         <h2 class="split-head"><i class="mark" aria-hidden="true"></i>Three steps.</h2>
         <ol class="steps">
           <li><code>pwnterm</code><span>Pick a model on first launch.</span></li>
-          <li><code>"Test api.acme.com, skip /admin"</code><span>Plain language binds the scope and turns on the socket proxy.</span></li>
-          <li><code>"Export an HTML report"</code><span>Drag anywhere to copy. Ask in chat to export verified findings.</span></li>
+          <li><code>"Check api.acme.com for auth &amp; BOLA bugs"</code><span>Say what to test or pin a SOCKS5 tunnel — tools and graph state wire up automatically.</span></li>
+          <li><code>"Export an HTML report"</code><span>Drag anywhere to copy. Export verified findings straight from chat.</span></li>
         </ol>
       </div>
     </section>
@@ -317,19 +315,19 @@
         <div class="faq-list">
           <details class="faq">
             <summary>How is it different from Claude Code or Codex?</summary>
-            <p class="faq-body">They edit code and keep scope in a prompt. PwnTerm enforces scope at the network layer and remembers the engagement in a local attack graph.</p>
+            <p class="faq-body">They are built for source diffs. PwnTerm keeps discovered assets, auth roles and findings in a local attack graph, distills noisy scanner output, replays multi-role traffic in one call, and pins outbound tunnels with a fail-closed kill-switch.</p>
           </details>
           <details class="faq">
             <summary>Can I use my own API gateway?</summary>
-            <p class="faq-body">Yes. Add a base URL and key in <code>/model</code>; models are discovered from <code>/models</code>.</p>
+            <p class="faq-body">Yes. Add a base URL and key in <code>/model</code>; models are discovered automatically from <code>/models</code>.</p>
+          </details>
+          <details class="faq">
+            <summary>What happens if my outbound proxy drops?</summary>
+            <p class="faq-body">All active tool sockets and subprocesses stop immediately, scratch files clear, and direct traffic stays locked until you reconnect or explicitly clear the proxy.</p>
           </details>
           <details class="faq">
             <summary>Does it open ports or send telemetry?</summary>
-            <p class="faq-body">No. Nothing listens and nothing is sent. Credentials and data stay in <code>~/.pwnterm</code>; <code>/remote</code> is opt-in.</p>
-          </details>
-          <details class="faq">
-            <summary>What does it need to run?</summary>
-            <p class="faq-body">Nothing else. One static Go binary for macOS, Linux and Windows.</p>
+            <p class="faq-body">No. Nothing listens and nothing is sent. Local state stays in <code>~/.pwnterm</code>; <code>/remote</code> is opt-in.</p>
           </details>
         </div>
       </div>
@@ -348,7 +346,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>Only test systems you are authorized to test.</p>
+      <p>For authorized security testing only.</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">Releases</a>

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PwnTerm — 安全原生 CLI 红队自动化与渗透测试 Harness</title>
-  <meta name="description" content="PwnTerm 是一款纯 Go 单二进制开源 CLI 红队攻防 Harness：内置进程级网络出口范围代理（Egress Scope Proxy）、SQLite 攻击图谱世界状态、多身份 BOLA/越权对比矩阵、高噪扫描输出蒸馏器与 TLS 1.3 扫码远程看盘。">
-  <meta name="keywords" content="PwnTerm, 红队工具, AI 渗透测试, 网络安全 Agent, CLI Harness, 自动化渗透测试, 越权检测 BOLA IDOR, 安全智能体, Go 安全工具">
+  <title>PwnTerm — 终端里的原生红队与渗透测试 Agent</title>
+  <meta name="description" content="PwnTerm 是一款纯 Go 单二进制开源终端红队 Agent：内置本地 SQLite 攻击图谱记忆、多身份越权回放矩阵、扫描器输出蒸馏、断连即锁的 SOCKS5/HTTP 出口代理与 TLS 1.3 手机扫码看盘。">
+  <meta name="keywords" content="PwnTerm, 红队工具, AI 渗透测试, 网络安全 Agent, CLI Agent, 自动化渗透测试, 越权检测 BOLA IDOR, SOCKS5 代理锁定, Go 安全工具">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8">
   <meta name="author" content="PwnTerm Contributors">
@@ -26,8 +26,8 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PwnTerm">
-  <meta property="og:title" content="PwnTerm — 安全原生 CLI 红队自动化与渗透测试 Harness">
-  <meta property="og:description" content="终端输入 pwnterm 即可开始工作：网络层强制约束测试范围、SQLite 攻击图谱持久化攻防记忆、多角色越权回放矩阵、扫描器输出自动蒸馏与 TLS 1.3 手机扫码远程看盘。">
+  <meta property="og:title" content="PwnTerm — 终端里的原生红队 Agent">
+  <meta property="og:description" content="输入 pwnterm 直接开干：本地 SQLite 攻击图谱、多身份越权回放矩阵、扫描输出蒸馏、断连即锁的出口代理。一个静态 Go 二进制。">
   <meta property="og:url" content="https://pwnterm.sh/zh/">
   <meta property="og:image" content="https://pwnterm.sh/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -37,8 +37,8 @@
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PwnTerm — 安全原生 CLI 红队自动化 Harness">
-  <meta name="twitter:description" content="纯 Go 单文件二进制：内置出口范围代理、SQLite 攻击图谱、多角色越权矩阵与 20+ 模型流式兼容。">
+  <meta name="twitter:title" content="PwnTerm — 终端里的原生红队 Agent">
+  <meta name="twitter:description" content="纯 Go 单文件二进制：本地 SQLite 攻击图谱、多身份越权矩阵、断连即锁的出口代理与 20+ 模型流式兼容。">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image.png">
 
   <!-- JSON-LD 结构化数据 -->
@@ -51,7 +51,7 @@
         "@id": "https://pwnterm.sh/zh/#website",
         "url": "https://pwnterm.sh/zh/",
         "name": "PwnTerm",
-        "description": "安全原生 CLI 红队自动化与渗透测试 Harness",
+        "description": "终端里的原生红队与渗透测试 Agent",
         "inLanguage": "zh-CN"
       },
       {
@@ -61,7 +61,7 @@
         "applicationCategory": "DeveloperApplication",
         "applicationSubCategory": "网络安全与红队渗透测试 CLI",
         "operatingSystem": "macOS, Linux, Windows",
-        "softwareVersion": "1.0.4",
+        "softwareVersion": "1.0.6",
         "url": "https://pwnterm.sh/zh/",
         "downloadUrl": "https://github.com/expiol/pwnterm/releases/latest",
         "codeRepository": "https://github.com/expiol/pwnterm",
@@ -78,10 +78,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "PwnTerm 和 Claude Code / Codex / Pi 等通用编程 Harness 有什么本质区别？",
+            "name": "PwnTerm 和 Claude Code / Codex / Pi 等通用编程 CLI 有什么不同？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "通用编程 CLI 仅靠系统提示词约束测试边界，且长对话压缩后容易丢失已发现的资产与失败路径。PwnTerm 在网络套接字层内置 HTTP / CONNECT / SOCKS5 出口范围代理拦截越界流量与云元数据 SSRF，使用本地 SQLite 攻击图谱持久化资产、多身份凭证、假设树与漏洞证据，内置多角色越权回放矩阵（traffic_replay_matrix）与高噪扫描器输出蒸馏器。"
+              "text": "通用编程 CLI 围绕改代码设计，长对话压缩后容易丢失已发现的资产与失败路径。PwnTerm 用本地 SQLite 攻击图谱持久化资产、身份凭证、假设与漏洞证据，内置多角色越权回放矩阵与高噪扫描器输出蒸馏，并支持全链路锁定 SOCKS5/HTTP 出口代理（断连即掐断连接并锁死直连）。"
             }
           },
           {
@@ -89,7 +89,7 @@
             "name": "支持哪些大模型与自建/中转 API 网关？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "原生支持 DeepSeek、Claude、OpenAI GPT 与 o1/o3/o4、Gemini、本地 Ollama / vLLM / llama.cpp、Moonshot Kimi、通义千问 Qwen、智谱 GLM、SiliconFlow、OpenRouter 等 20+ 服务商的全链路思考流与正文流式渲染，并支持在 /model 中添加多套自定义 OneAPI / NewAPI / LiteLLM 网关（自动请求 /models 拉取可用模型列表）。"
+              "text": "原生支持 DeepSeek、Claude、OpenAI GPT 与 o1/o3/o4、Gemini、本地 Ollama / vLLM / llama.cpp、Kimi、通义千问、智谱 GLM、硅基流动、OpenRouter 等 20+ 服务商的全链路流式渲染，并可在 /model 中添加自定义网关（自动拉取 /models 模型列表）。"
             }
           },
           {
@@ -97,7 +97,7 @@
             "name": "默认会监听网络端口或上传遥测数据吗？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "完全不会。PwnTerm 默认是零开放端口、零遥测的纯本地终端工具，API Key（0600 权限）与 SQLite 攻防数据库全部保存在本机 ~/.pwnterm。仅在主动执行 /remote 时才会按需开启本机免密面板或 TLS 1.3 手机扫码远程伴侣。"
+              "text": "不会。PwnTerm 默认是零开放端口、零遥测的纯本地终端工具，数据保存在本机 ~/.pwnterm，代理凭证默认仅驻留内存。仅在主动执行 /remote 时才会按需开启本机面板或 TLS 1.3 手机扫码伴侣。"
             }
           }
         ]
@@ -134,13 +134,13 @@
   <main id="main">
     <section class="hero">
       <div class="wrap hero-grid">
-        <p class="hero-vert" aria-hidden="true">pwnterm.sh — egress 127.0.0.1:54190 — scope enforced</p>
+        <p class="hero-vert" aria-hidden="true">pwnterm.sh — attack graph · auth replay · pinned egress</p>
         <div class="hero-copy">
           <p class="wordmark" aria-hidden="true">pwnterm</p>
-          <p class="hero-poem">范围拦在<br>套接字层，<br>不写在提示词里。</p>
+          <p class="hero-poem">攻防状态<br>落进本地图谱，<br>压缩也不丢。</p>
           <div class="hero-marks" aria-hidden="true"><i></i><i class="is-ink"></i><span>+</span></div>
-          <h1><span class="nb">安全原生</span>的 CLI <span class="nb">红队攻防</span> Harness</h1>
-          <p class="hero-sub">授权范围在套接字层强制执行，发现结果存进本地攻击图谱。一个静态 Go 二进制。</p>
+          <h1>终端里的<span class="nb">原生红队</span> Agent</h1>
+          <p class="hero-sub">本地 SQLite 攻击图谱、多身份越权回放、断连即锁的出口代理。一个静态 Go 二进制。</p>
           <div class="install" role="region" aria-label="安装">
             <div class="install-tabs" role="tablist" aria-label="安装方式">
               <button class="install-tab active" role="tab" aria-selected="true" type="button" data-cmd="curl -fsSL https://pwnterm.sh/install.sh | sh">curl</button>
@@ -153,7 +153,7 @@
               <button class="copy-btn" type="button" data-copy-from="install-text" data-label="复制" data-done="已复制" aria-label="复制安装命令">复制</button>
             </div>
           </div>
-          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v1.0.4</a> · macOS、Linux、Windows</p>
+          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v1.0.6</a> · macOS、Linux、Windows</p>
         </div>
         <div class="hero-art" aria-hidden="true">
           <canvas id="halftone"></canvas>
@@ -171,20 +171,7 @@
               <span class="term-title">pwnterm</span>
             </div>
             <div class="term-panel active" id="p-gif" role="tabpanel" aria-hidden="false">
-              <img src="/assets/pwnterm-demo.gif" alt="PwnTerm 终端实战演示：绑定授权范围、执行多租户 BOLA 越权回放矩阵并查看 SQLite 实时态势看板" width="1060" height="680" class="demo-gif" decoding="async">
-            </div>
-            <div class="term-panel" id="p-proxy" role="tabpanel" aria-hidden="true">
-<pre class="term-pre"><span class="c-acc">$ pwnterm</span>
-<span class="c-cyan">❯</span> 对 api.acme.test 做认证面与 SSRF 检查，不要碰 /logout 和 /billing/charge
-<span class="c-dim">  ✦ Thought for 1.1s (284 chars)</span>
-<span class="c-acc">●</span> <span class="c-bold">configure_engagement(scope: api.acme.test · exclude: !*/logout*, !*/billing/charge*)</span> <span class="c-dim">· 3ms</span>
-  <span class="c-dim">⎿ 出口范围网关已激活 127.0.0.1:54190 · 39 个攻防工作台工具已自动挂载</span>
-<span class="c-acc">●</span> <span class="c-bold">Bash(curl -i https://api.acme.test/v1/profile)</span> <span class="c-dim">· 42ms · 自动脱敏入库 trf_019a</span>
-  <span class="c-dim">⎿ HTTP/1.1 200 OK (Authorization 敏感头已自动脱敏落库)</span>
-<span class="c-acc">●</span> <span class="c-bold">Bash(curl -i https://api.acme.test/v1/logout)</span> <span class="c-dim">· 1ms</span>
-  <span class="c-red">⎿ HTTP/1.1 403 Egress Scope Policy — 命中 !*/logout* 排除规则，网关层直接阻断</span>
-<span class="c-acc">●</span> <span class="c-bold">http_request(GET http://169.254.169.254/latest/meta-data/)</span> <span class="c-dim">· 1ms</span>
-  <span class="c-red">⎿ HTTP/1.1 403 Egress Scope Policy — 云元数据 / 内网重绑定地址已在套接字层拦截</span></pre>
+              <img src="/assets/pwnterm-demo.gif" alt="PwnTerm 终端实战演示：多租户 BOLA 越权回放矩阵与 SQLite 实时态势看板" width="1060" height="680" class="demo-gif" decoding="async">
             </div>
             <div class="term-panel" id="p-bola" role="tabpanel" aria-hidden="true">
 <pre class="term-pre"><span class="c-cyan">❯</span> 验证 /api/v1/tenants/42/keys 在 admin、user_b 与未登录态下的跨租户越权
@@ -202,6 +189,17 @@
 <span class="c-dim">│</span> <span class="c-acc">unauth</span> <span class="c-dim">│</span> —      <span class="c-dim">│</span> 401 Unauthorized <span class="c-dim">│</span> 24 B       <span class="c-dim">│</span> 已拦截                              <span class="c-dim">│</span>
 <span class="c-dim">└────────┴────────┴──────────────────┴────────────┴─────────────────────────────────────┘</span></pre>
             </div>
+            <div class="term-panel" id="p-proxy" role="tabpanel" aria-hidden="true">
+<pre class="term-pre"><span class="c-acc">$ pwnterm</span>
+<span class="c-cyan">❯</span> 出口走 socks5h://127.0.0.1:1080，探测 acme.test 的存活子域与 API 接口
+<span class="c-dim">  ✦ Thought for 0.9s (218 chars)</span>
+<span class="c-acc">●</span> <span class="c-bold">configure_runtime(proxy_url: socks5h://127.0.0.1:1080)</span> <span class="c-dim">· 4ms</span>
+  <span class="c-dim">⎿ 出口代理已锁定 · 远端 DNS 解析生效 · 断连熔断（Fail-Closed）已就绪</span>
+<span class="c-acc">●</span> <span class="c-bold">Bash(subfinder -d acme.test -silent | httpx -sc -title)</span> <span class="c-dim">· 1.8s</span>
+  <span class="c-dim">⎿ 已自动蒸馏 14 个主机与 6 个存活接口写入 SQLite 攻击图谱（原始输出归档冷存储）</span>
+<span class="c-red">[!] EGRESS PROXY DISCONNECTED (dial tcp 127.0.0.1:1080: connection refused)</span>
+  <span class="c-red">⎿ 已掐断全部活动连接与子进程 · 临时目录已清空 · 出口流量保持锁定（零真 IP 回退）</span></pre>
+            </div>
             <div class="term-panel" id="p-remote" role="tabpanel" aria-hidden="true">
 <pre class="term-pre"><span class="c-cyan">❯</span> /remote
 <span class="c-dim">╭─ Remote Companion (/remote) ──────────────────────────────────────────────────╮</span>
@@ -211,13 +209,13 @@
 <span class="c-dim">╰───────────────────────────────────────────────────────────────────────────────╯</span>
 <span class="c-acc">✓</span> <span class="c-bold">Mobile TLS 1.3 Companion Live:</span> https://100.94.18.12:8787/#t=pt_9f2a...
 <span class="c-dim">  手机通过 Tailscale / 局域网扫描终端二维码即刻连接——一次性 #t= 密钥自动兑换为</span>
-<span class="c-dim">  HttpOnly 会话 Cookie 并从地址栏抹除，离开电脑也能随时查看攻击图谱与审批高危操作。</span></pre>
+<span class="c-dim">  HttpOnly 会话 Cookie 并从地址栏抹除，离开电脑也能随时查看图谱与审批操作。</span></pre>
             </div>
           </div>
           <div class="term-tabs" role="tablist" aria-label="终端演示切换">
             <button class="term-tab active" role="tab" aria-selected="true" aria-controls="p-gif" type="button" data-panel="p-gif">演示</button>
-            <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-proxy" type="button" data-panel="p-proxy">范围代理</button>
             <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-bola" type="button" data-panel="p-bola">越权矩阵</button>
+            <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-proxy" type="button" data-panel="p-proxy">出口代理</button>
             <button class="term-tab" role="tab" aria-selected="false" aria-controls="p-remote" type="button" data-panel="p-remote">/remote</button>
           </div>
           <div class="term-progress" aria-hidden="true"><i></i></div>
@@ -232,28 +230,28 @@
         <h2 class="split-head"><i class="mark" aria-hidden="true"></i>为真实攻防而做。</h2>
         <div class="features">
           <article class="feature">
-            <h3>出口范围代理</h3>
-            <p>每个请求、子进程和 MCP 服务，都在套接字层按授权范围校验。</p>
-          </article>
-          <article class="feature">
             <h3>攻击图谱记忆</h3>
-            <p>资产、身份和发现存在本地 SQLite，上下文压缩也不会丢。</p>
+            <p>资产、凭证、假设与漏洞存在本地 SQLite，上下文压缩也不会丢。</p>
           </article>
           <article class="feature">
-            <h3>越权回放矩阵</h3>
-            <p>一次调用，用 <code>admin</code>、<code>user_b</code>、未登录三种身份重放并对比结果。</p>
+            <h3>多身份越权矩阵</h3>
+            <p>一次调用，用 <code>admin</code>、<code>user_b</code>、未登录重放同一请求并对比响应差异。</p>
           </article>
           <article class="feature">
-            <h3>扫描输出蒸馏</h3>
-            <p>httpx、subfinder、naabu、nuclei 的输出变成结构化资产，不再淹没上下文。</p>
+            <h3>扫描结果蒸馏</h3>
+            <p>subfinder、httpx、naabu、nuclei 的输出直接转成结构化资产，不再淹没上下文。</p>
           </article>
           <article class="feature">
-            <h3>精简工具面</h3>
-            <p>按场景只挂载需要的工具，Schema Token 省一半左右。</p>
+            <h3>出口代理硬锁定</h3>
+            <p>全链路锁定 SOCKS5/HTTP 隧道与远端 DNS；一旦断连立即掐断连接、清空临时目录并锁死直连。</p>
+          </article>
+          <article class="feature">
+            <h3>全自然语言驱动</h3>
+            <p>目标、代理、限速、工具安装、交互会话与报告导出，直接对话搞定，不用记参数。</p>
           </article>
           <article class="feature">
             <h3>默认零端口</h3>
-            <p>纯终端界面。需要时用 <code>/remote</code> 通过 TLS 1.3 配对手机。</p>
+            <p>纯本地终端界面。需要离开电脑时，用 <code>/remote</code> 通过 TLS 1.3 二维码配对手机。</p>
           </article>
         </div>
       </div>
@@ -272,11 +270,11 @@
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">授权范围</th><td>提示词里的一句话</td><td>套接字层强制拦截</td></tr>
-              <tr><th scope="row">记忆</th><td>压缩后丢失</td><td>本地攻击图谱</td></tr>
-              <tr><th scope="row">越权测试</th><td>手写 curl 循环</td><td>一次回放矩阵调用</td></tr>
-              <tr><th scope="row">扫描输出</th><td>塞满上下文</td><td>蒸馏成资产</td></tr>
-              <tr><th scope="row">模型</th><td>绑定单一厂商</td><td>20+ 家，自动回退</td></tr>
+              <tr><th scope="row">状态记忆</th><td>压缩后丢失</td><td>本地 SQLite 攻击图谱</td></tr>
+              <tr><th scope="row">越权验证</th><td>手写 curl 循环</td><td>一次回放矩阵调用</td></tr>
+              <tr><th scope="row">扫描输出</th><td>塞满上下文</td><td>自动蒸馏入库</td></tr>
+              <tr><th scope="row">出口代理</th><td>靠环境变量，断连易漏真 IP</td><td>套接字硬锁定 + 断连熔断清空</td></tr>
+              <tr><th scope="row">模型接入</th><td>绑定单一厂商</td><td>20+ 家，自动回退</td></tr>
             </tbody>
           </table>
           <p class="cmp-note">通用编程 CLI：Claude Code、Codex、Pi。</p>
@@ -289,7 +287,7 @@
         <h2 class="split-head"><i class="mark" aria-hidden="true"></i>三步就够。</h2>
         <ol class="steps">
           <li><code>pwnterm</code><span>首次启动选一个模型。</span></li>
-          <li><code>“测 api.acme.com，别碰 /admin”</code><span>一句话划定边界，套接字代理与攻击图谱自动生效。</span></li>
+          <li><code>“测一下 api.acme.com 的认证与越权”</code><span>直接说测什么，或一句话锁定 SOCKS5 出口代理——工具与图谱自动就绪。</span></li>
           <li><code>“导出一份 HTML 报告”</code><span>终端划选即复制；测完直接对话生成报告。</span></li>
         </ol>
       </div>
@@ -308,19 +306,19 @@
         <div class="faq-list">
           <details class="faq">
             <summary>和 Claude Code、Codex 有什么不同？</summary>
-            <p class="faq-body">它们改代码，授权范围只写在提示词里。PwnTerm 在网络层强制执行范围，并把整个测试过程记在本地攻击图谱里。</p>
+            <p class="faq-body">它们面向改代码。PwnTerm 把资产、身份角色与发现存进本地攻击图谱，自动蒸馏高噪扫描结果，一次调用完成多角色越权对比，并内置断连即锁的出口代理。</p>
           </details>
           <details class="faq">
             <summary>能接自己的 API 网关吗？</summary>
-            <p class="faq-body">可以。在 <code>/model</code> 里填入地址和 Key，模型列表从 <code>/models</code> 自动拉取。</p>
+            <p class="faq-body">可以。在 <code>/model</code> 里填入地址和 Key，模型列表会从 <code>/models</code> 自动拉取。</p>
+          </details>
+          <details class="faq">
+            <summary>出口代理中途断连会发生什么？</summary>
+            <p class="faq-body">立即中止正在执行的连接与子进程，清空临时目录并锁死直连出口，绝不回退本机真实 IP，直到重连或手动解除代理。</p>
           </details>
           <details class="faq">
             <summary>会开端口或上报数据吗？</summary>
-            <p class="faq-body">不会。默认不监听端口、不发送遥测，凭证和数据都在 <code>~/.pwnterm</code>。<code>/remote</code> 需要手动开启。</p>
-          </details>
-          <details class="faq">
-            <summary>运行需要什么环境？</summary>
-            <p class="faq-body">什么都不用装。一个静态 Go 二进制，支持 macOS、Linux、Windows。</p>
+            <p class="faq-body">不会。默认不监听端口、不发送遥测，本地数据保存在 <code>~/.pwnterm</code>，代理凭证默认仅驻留内存。<code>/remote</code> 需手动开启。</p>
           </details>
         </div>
       </div>

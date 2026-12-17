@@ -197,7 +197,7 @@
   var ctx = cv.getContext('2d');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var BLUE = '58,73,162', INK = '27,28,36';
-  var HI = '#%@&8B', MID = '+*=x:', BAND = 'SCOPE ENFORCED · 127.0.0.1:54190 · EGRESS · ';
+  var HI = '#%@&8B', MID = '+*=x:', BAND = 'PWNTERM.SH · ATTACK GRAPH · PINNED EGRESS · ';
   var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
   var T_DOT = 0.2, T_MID = 0.47, T_HI = 0.7, FADE = 0.07;
   var SPEED = 18, WIDTH = 2.0, LIFE = 2.2, PERIOD = 3800, FRAME = 1000 / 40;
