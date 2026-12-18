@@ -1,6 +1,6 @@
 # PwnTerm (https://pwnterm.sh)
 
-> PwnTerm is an open-source Go red-team CLI agent (single static binary, v1.1.6). Local SQLite attack graph, token-native context budgets, compact TUI with DSH-style cache-hit footer, multi-role BOLA/IDOR replay, scanner output distillers, fail-closed SOCKS5/HTTP proxy pinning, and an optional `/remote` workspace (`PWN-N` board, asset map, raw HTTP evidence vault, and self-hosted `pwnterm hub`).
+> PwnTerm is an open-source Go red-team CLI agent (single static binary, v1.2.0). Local SQLite attack graph, token-native context budgets, compact TUI with DSH-style cache-hit footer, multi-role BOLA/IDOR replay, scanner output distillers, fail-closed SOCKS5/HTTP proxy pinning, and an optional `/remote` workspace (`PWN-N` board, asset map, raw HTTP evidence vault, and self-hosted `pwnterm hub`).
 
 ## Quick Install
 
@@ -23,6 +23,10 @@
 7. **Observable General-Purpose Sub-Agents**: One unified sub-agent inherits connected MCP tools, streams live tool steps into the CLI spinner and `/remote` live stream, and records AgentRuns with status, tool count, token usage, and final report under the parent `PWN-N` issue.
 8. **Auto-Routed Progressive Skills**: A compact skill catalog is always present; the highest-priority trigger-matched top-level `SKILL.md` (including `pwnterm-settings`, `pwnterm-dev` for source builds and releases, and `skill-creator`) auto-loads, while `references/*.md` and other long files are read only on demand. Installed tool-adapter skills and 40 embedded adapters remain available.
 9. **Native Terminal UX**: Trackpad scrolling, terminal scrollback and text selection stay native by default; optional drag-to-copy is opt-in.
+10. **Claude Code-Style Background Tasks & Interrupts**: `Esc` interrupts the current turn and terminates the command process group; `Ctrl+B` moves a running foreground Bash command or sub-agent to the background in place. Models can use `run_in_background` for long scans/servers/parallel work and wait with `TaskGet(wait_ms)`; `/jobs` lists, inspects and kills tasks. Background sub-agents are bounded by concurrency, wall-clock and turn limits.
+11. **Evidence-Grade Exports & DB Maintenance**: `pwnterm report bundle` / `/report zip` produces a ZIP with findings/assets/evidence JSON, captured HTTP traffic, raw artifact blobs, a per-file SHA-256 `manifest.json` and `sha256sums.txt`; `pwnterm backup` verifies and snapshots the SQLite DB; `pwnterm prune` applies retention. `--debug` / `PWNTERM_LOG_FILE` emits redacted API logs and privacy-preserving traces.
+12. **Hardened Provider & Cloud Protocols**: Amazon Bedrock Messages API (SigV4 body hash), Google Vertex AI rawPredict/streamRawPredict (ADC/service-account JWT) and Azure AI Foundry are supported with fail-closed configuration; provider-first key/endpoint routing prevents cross-provider credential use.
+13. **Open Source (MIT)**: MIT `LICENSE`, `SECURITY.md` private disclosure policy, `CONTRIBUTING.md`, changelog and issue/PR templates are in the repository; releases run test/race/lint/Web UI gates and the Web UI ships with Vitest coverage and CI.
 
 ## Links
 
