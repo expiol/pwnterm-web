@@ -19,7 +19,7 @@ REQUIRED_FILES = [
     "favicon.svg",
     "apple-touch-icon.png",
     "og-image-19617851e8d0.png",
-    "assets/pwnterm-demo-8a49404b4c63.gif",
+    "assets/pwnterm-demo-640a46c849b9.gif",
     "sitemap.xml",
     "robots.txt",
     "llms.txt",
