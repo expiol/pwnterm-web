@@ -356,7 +356,10 @@
   }
 
   function loop(now) {
-    if (!visible || reduce) { running = false; return; }
+    // Not built yet (fonts still loading): stop instead of reading `tip` before it
+    // exists. An exception here would leave `running` stuck at true, and boot()'s
+    // kick() would then never start the animation.
+    if (!visible || reduce || !base) { running = false; return; }
     running = true;
     if (now - lastFrame >= FRAME) {
       lastFrame = now;
@@ -366,7 +369,7 @@
     requestAnimationFrame(loop);
   }
 
-  function kick() { if (!running && visible && !reduce) requestAnimationFrame(loop); }
+  function kick() { if (!running && visible && !reduce && base) requestAnimationFrame(loop); }
 
   function boot() {
     if (!build()) return;
@@ -375,8 +378,13 @@
     kick();
   }
 
+  // Wait briefly for the web font, but never let a slow or blocked font host keep the
+  // art blank: draw() reads `font` every frame, so the glyphs switch once it arrives.
   var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  fontsReady.then(boot);
+  var booted = false;
+  function bootOnce() { if (!booted) { booted = true; boot(); } }
+  fontsReady.then(bootOnce, bootOnce);
+  setTimeout(bootOnce, 1000);
 
   var resizeT;
   window.addEventListener('resize', function () {
