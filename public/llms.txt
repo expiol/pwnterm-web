@@ -1,6 +1,6 @@
 # PwnTerm (https://pwnterm.sh)
 
-> PwnTerm (v2.0.6) is an open-source red-team CLI agent distributed as a single static binary for macOS, Linux, and Windows.
+> PwnTerm (v2.1.0) is an open-source red-team CLI agent distributed as a single static binary for macOS, Linux, and Windows.
 
 ## Install
 
@@ -20,7 +20,7 @@
 5. **Multi-Role Auth Replay**: Replay one request across `admin`, `user`, and unauthenticated roles in one call to prove BOLA/IDOR diffs.
 6. **Verifiable Evidence Bundles**: Completion requires linked HTTP or command proof, exported as an offline-verifiable ZIP (`pwnterm report bundle` · `pwnterm verify-bundle`).
 7. **Untrusted Target Isolation**: Strips terminal control sequences and blocks target-triggered reads of host credentials (`~/.ssh`, cloud keys).
-8. **Optional `/remote` Board**: Zero open ports by default; opt in anytime for a local or self-hosted `pwnterm hub` board, asset map, and evidence vault.
+8. **Optional `/remote` Board & Multi-Node Fleet**: Zero open ports by default; opt in anytime to coordinate local and remote machines (attack boxes, jumpboxes/relays, and OOB callback hosts over zero-port SSH `pwnterm drone --stdio` or reverse WSS) from one board, asset map, and evidence vault.
 
 ## Links
 

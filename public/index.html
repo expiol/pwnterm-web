@@ -61,7 +61,7 @@
         "applicationCategory": "DeveloperApplication",
         "applicationSubCategory": "Security & Penetration Testing CLI",
         "operatingSystem": "macOS, Linux, Windows",
-        "softwareVersion": "2.0.6",
+        "softwareVersion": "2.1.0",
         "url": "https://pwnterm.sh/",
         "downloadUrl": "https://github.com/expiol/pwnterm/releases/latest",
         "codeRepository": "https://github.com/expiol/pwnterm",
@@ -170,7 +170,7 @@
               <button class="copy-btn" type="button" data-copy-from="install-text" data-label="Copy" data-done="Copied" aria-label="Copy install command">Copy</button>
             </div>
           </div>
-          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v2.0.6</a> · macOS, Linux, Windows</p>
+          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v2.1.0</a> · macOS, Linux, Windows</p>
         </div>
         <div class="hero-art" aria-hidden="true">
           <canvas id="halftone"></canvas>
@@ -281,17 +281,18 @@ Content-Type: application/json
                     <div class="ws-nav-item"><span>Findings</span><span>3</span></div>
                     <div class="ws-nav-item"><span>Evidence</span><span>3</span></div>
                     <div class="ws-nav-item"><span>Live CLI</span><span>●</span></div>
+                    <div class="ws-nav-item"><span>Fleet</span><span>3</span></div>
                   </div>
                   <div>
-                    <div class="ws-sec-label">Runtimes</div>
+                    <div class="ws-sec-label">Fleet</div>
                     <div class="ws-rt">
                       <div class="ws-rt-card">
                         <div class="ws-rt-top"><i class="ws-dot"></i><span>macbook-pro</span></div>
-                        <div class="ws-rt-sub">socks5h://10.8.0.1:1080 · PWN-2</div>
+                        <div class="ws-rt-sub">coordinator · PWN-1</div>
                       </div>
                       <div class="ws-rt-card">
                         <div class="ws-rt-top"><i class="ws-dot"></i><span>kali-jumpbox</span></div>
-                        <div class="ws-rt-sub">reverse wss · SHA-256 pinned</div>
+                        <div class="ws-rt-sub">relay · ssh zero-port · 10.24.0.0/16</div>
                       </div>
                     </div>
                   </div>
@@ -443,7 +444,7 @@ Content-Type: application/json
           </details>
           <details class="faq">
             <summary>Does it open ports, send telemetry, or lock into one vendor?</summary>
-            <p class="faq-body">No. Nothing listens and nothing is sent by default. Connect any of 20+ model providers or local Ollama/vLLM endpoints.</p>
+            <p class="faq-body">No. Nothing listens and nothing is sent by default. Connect any of 20+ model providers or local Ollama/vLLM endpoints — and if you work across jumpboxes or remote workers, opt in to <code>/remote</code> to orchestrate zero-key nodes from one workspace.</p>
           </details>
         </div>
       </div>

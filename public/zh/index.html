@@ -61,7 +61,7 @@
         "applicationCategory": "DeveloperApplication",
         "applicationSubCategory": "网络安全与红队渗透测试 CLI",
         "operatingSystem": "macOS, Linux, Windows",
-        "softwareVersion": "2.0.6",
+        "softwareVersion": "2.1.0",
         "url": "https://pwnterm.sh/zh/",
         "downloadUrl": "https://github.com/expiol/pwnterm/releases/latest",
         "codeRepository": "https://github.com/expiol/pwnterm",
@@ -170,7 +170,7 @@
               <button class="copy-btn" type="button" data-copy-from="install-text" data-label="复制" data-done="已复制" aria-label="复制安装命令">复制</button>
             </div>
           </div>
-          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v2.0.6</a> · macOS、Linux、Windows</p>
+          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v2.1.0</a> · macOS、Linux、Windows</p>
         </div>
         <div class="hero-art" aria-hidden="true">
           <canvas id="halftone"></canvas>
@@ -281,17 +281,18 @@ Content-Type: application/json
                     <div class="ws-nav-item"><span>漏洞</span><span>3</span></div>
                     <div class="ws-nav-item"><span>证据</span><span>3</span></div>
                     <div class="ws-nav-item"><span>实时 CLI</span><span>●</span></div>
+                    <div class="ws-nav-item"><span>节点集群</span><span>3</span></div>
                   </div>
                   <div>
-                    <div class="ws-sec-label">在线节点</div>
+                    <div class="ws-sec-label">节点集群</div>
                     <div class="ws-rt">
                       <div class="ws-rt-card">
                         <div class="ws-rt-top"><i class="ws-dot"></i><span>macbook-pro</span></div>
-                        <div class="ws-rt-sub">socks5h://10.8.0.1:1080 · PWN-2</div>
+                        <div class="ws-rt-sub">主控节点 · PWN-1</div>
                       </div>
                       <div class="ws-rt-card">
                         <div class="ws-rt-top"><i class="ws-dot"></i><span>kali-jumpbox</span></div>
-                        <div class="ws-rt-sub">反向 WSS · SHA-256 指纹绑定</div>
+                        <div class="ws-rt-sub">内网跳板 · SSH 零端口 · 10.24.0.0/16</div>
                       </div>
                     </div>
                   </div>
@@ -443,7 +444,7 @@ Content-Type: application/json
           </details>
           <details class="faq">
             <summary>默认会监听端口、上传遥测或绑定单一模型厂商吗？</summary>
-            <p class="faq-body">不会。默认零监听端口、零遥测，纯本地运行；支持 DeepSeek、Claude、OpenAI、Gemini、本地 Ollama/vLLM 及任意兼容网关等 20+ 服务商。</p>
+            <p class="faq-body">不会。默认零监听端口、零遥测，纯本地运行；支持 DeepSeek、Claude、OpenAI、Gemini、本地 Ollama/vLLM 及任意兼容网关等 20+ 服务商。涉及多台攻击机或内网跳板时，也可按需开启 <code>/remote</code> 在一个页面统管免密钥边缘节点。</p>
           </details>
         </div>
       </div>
