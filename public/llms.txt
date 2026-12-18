@@ -1,6 +1,6 @@
 # PwnTerm (https://pwnterm.sh)
 
-> PwnTerm (v2.1.0) is an open-source red-team CLI agent distributed as a single static binary for macOS, Linux, and Windows.
+> PwnTerm (v2.1.1) is an open-source red-team CLI agent for macOS, Linux, and Windows.
 
 ## Install
 
@@ -11,16 +11,14 @@
 - Go: `go install github.com/expiol/pwnterm/cmd/pwnterm@latest`
 - Run: `pwnterm`
 
-## Core Capabilities
+## Features
 
-1. **Engagement Memory & Crash Resume**: Assets, identities, hypotheses, and findings survive context compaction; `pwnterm resume` recovers interrupted runs without repeating destructive actions.
-2. **Enforced Rules of Engagement (`--roe`)**: Binds allowed targets, off-limits paths, and time windows; out-of-scope requests are blocked before dialing.
-3. **Fail-Closed Proxy Kill-Switch**: Pins tools, subprocesses, and sessions to `socks5` / `http` with remote DNS; disconnects sever active sockets and lock direct egress.
-4. **Interactive PTY & Callback Listeners**: Persistent PTY/tmux shells, SSH/debugger sessions, and local listeners alongside structured scanner ingest (`subfinder`, `httpx`, `naabu`, `nuclei`, `nmap`).
-5. **Multi-Role Auth Replay**: Replay one request across `admin`, `user`, and unauthenticated roles in one call to prove BOLA/IDOR diffs.
-6. **Verifiable Evidence Bundles**: Completion requires linked HTTP or command proof, exported as an offline-verifiable ZIP (`pwnterm report bundle` · `pwnterm verify-bundle`).
-7. **Untrusted Target Isolation**: Strips terminal control sequences and blocks target-triggered reads of host credentials (`~/.ssh`, cloud keys).
-8. **Optional `/remote` Board & Multi-Node Fleet**: Zero open ports by default; opt in anytime to coordinate local and remote machines (attack boxes, jumpboxes/relays, and OOB callback hosts over zero-port SSH `pwnterm drone --stdio` or reverse WSS) from one board, asset map, and evidence vault.
+1. **Persistent Attack Memory**: Discovered assets, credentials, tested hypotheses, and dead ends survive context compaction; interrupted runs resume cleanly.
+2. **Multi-Role Auth Comparison**: Replay a request across admin, user, and unauthenticated sessions in one step to spot authorization bugs.
+3. **Live Shells & Listeners**: Persistent interactive shells, SSH/debugger sessions, and callback listeners with automatic scanner asset distillation.
+4. **Scope & Proxy Kill-Switch**: Blocks off-limits targets before connecting; if a pinned proxy drops, active connections close and direct traffic locks immediately.
+5. **Real Proof for Every Result**: Findings include captured requests, responses, and one-click reproduction commands, exportable as a self-contained evidence zip.
+6. **Optional `/remote` Multi-Machine Workspace**: Zero open ports by default; open `/remote` anytime to view the board, assets, and proofs, or coordinate multiple remote machines and jumpboxes from one page.
 
 ## Links
 

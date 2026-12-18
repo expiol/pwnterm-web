@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PwnTerm — Red-Team Agent for Your Terminal</title>
-  <meta name="description" content="Open-source red-team CLI agent with persistent engagement memory, crash resume, interactive PTY sessions, multi-role BOLA replay, and fail-closed proxy pinning.">
+  <meta name="description" content="Open-source red-team CLI agent that remembers assets and credentials, compares multi-role access, locks proxy and scope, and backs findings with real proof.">
   <meta name="keywords" content="PwnTerm, red-team agent, security CLI, penetration testing, BOLA replay, SOCKS5 kill-switch, attack graph, Go security tool">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PwnTerm">
   <meta property="og:title" content="PwnTerm — Red-Team Agent for Your Terminal">
-  <meta property="og:description" content="Persistent engagement memory, interactive PTY sessions, multi-role auth replay, and fail-closed proxy pinning in one binary.">
+  <meta property="og:description" content="Remembers the engagement, locks your proxy and scope, and backs every finding with proof.">
   <meta property="og:url" content="https://pwnterm.sh/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
   <meta property="og:image:width" content="1200">
@@ -38,7 +38,7 @@
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="PwnTerm — Red-Team Agent for Your Terminal">
-  <meta name="twitter:description" content="Persistent engagement memory, interactive PTY sessions, multi-role auth replay, and fail-closed proxy pinning.">
+  <meta name="twitter:description" content="Remembers the engagement, locks your proxy and scope, and backs every finding with proof.">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
 
   <!-- JSON-LD Structured Data -->
@@ -51,7 +51,7 @@
         "@id": "https://pwnterm.sh/#website",
         "url": "https://pwnterm.sh/",
         "name": "PwnTerm",
-        "description": "Red-team CLI agent with local SQLite attack graph, multi-role auth replay, and fail-closed proxy pinning",
+        "description": "Red-team CLI agent with persistent attack memory, multi-role auth comparison, and proxy kill-switch",
         "inLanguage": ["en", "zh-CN"]
       },
       {
@@ -61,7 +61,7 @@
         "applicationCategory": "DeveloperApplication",
         "applicationSubCategory": "Security & Penetration Testing CLI",
         "operatingSystem": "macOS, Linux, Windows",
-        "softwareVersion": "2.1.0",
+        "softwareVersion": "2.1.1",
         "url": "https://pwnterm.sh/",
         "downloadUrl": "https://github.com/expiol/pwnterm/releases/latest",
         "codeRepository": "https://github.com/expiol/pwnterm",
@@ -89,7 +89,7 @@
             "name": "How is PwnTerm different from coding agents like Claude Code or Codex?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Coding agents track file edits and lose discovered hosts or dead-end paths when context compacts. PwnTerm stores assets, credentials, hypotheses, and raw HTTP proofs in a local SQLite attack graph that persists across turns."
+              "text": "Coding agents track file edits and lose discovered hosts or dead-end paths when context compacts. PwnTerm keeps assets, credentials, tested hypotheses, and HTTP proofs persisted locally across the entire engagement."
             }
           },
           {
@@ -156,7 +156,7 @@
           <p class="hero-poem">attack memory<br>that survives<br>every turn.</p>
           <div class="hero-marks" aria-hidden="true"><i></i><i class="is-ink"></i><span>+</span></div>
           <h1>The <span class="nb">Red-Team</span> Agent for <span class="nb">Your Terminal</span>.</h1>
-          <p class="hero-sub">Persistent engagement memory, interactive PTY sessions, enforced scope &amp; proxy kill-switch, and verifiable evidence.</p>
+          <p class="hero-sub">Remembers the engagement, locks your proxy and scope, and backs every finding with proof.</p>
           <div class="install" role="region" aria-label="Install">
             <div class="install-tabs" role="tablist" aria-label="Install method">
               <button class="install-tab active" role="tab" aria-selected="true" type="button" data-cmd="curl -fsSL https://pwnterm.sh/install.sh | sh">curl</button>
@@ -170,7 +170,7 @@
               <button class="copy-btn" type="button" data-copy-from="install-text" data-label="Copy" data-done="Copied" aria-label="Copy install command">Copy</button>
             </div>
           </div>
-          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v2.1.0</a> · macOS, Linux, Windows</p>
+          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v2.1.1</a> · macOS, Linux, Windows</p>
         </div>
         <div class="hero-art" aria-hidden="true">
           <canvas id="halftone"></canvas>
@@ -190,24 +190,24 @@
 
             <!-- Panel 1: Live CLI Recording -->
             <div class="term-panel active" id="p-gif" role="tabpanel" aria-hidden="false">
-              <img src="/assets/pwnterm-demo-640a46c849b9.gif" alt="PwnTerm v2.0.0 CLI session executing multi-tenant BOLA replay, scope exclusion, and verified finding report" width="1060" height="680" class="demo-gif" decoding="async">
+              <img src="/assets/pwnterm-demo-dd9c50240276.gif" alt="PwnTerm CLI session testing cross-tenant authorization, skipping excluded paths, and recording findings" width="1060" height="680" class="demo-gif" decoding="async">
             </div>
 
-            <!-- Panel 2: Multi-Role BOLA & Pinned Proxy Kill-Switch -->
+            <!-- Panel 2: Multi-Role Auth & Proxy Kill-Switch -->
             <div class="term-panel" id="p-bola" role="tabpanel" aria-hidden="true">
-<pre class="term-pre"><span class="c-cyan">❯</span> Pin socks5h://127.0.0.1:1080 and test BOLA on /api/v1/tenants/42/keys
-<span class="c-acc">●</span> <span class="c-bold">configure_runtime(proxy_url: socks5h://127.0.0.1:1080)</span> <span class="c-dim">· 4ms</span>
-  <span class="c-dim">⎿ Proxy pinned · remote DNS · kill-switch armed</span>
-<span class="c-acc">●</span> <span class="c-bold">traffic_replay_matrix(GET https://api.acme.test/api/v1/tenants/42/keys)</span> <span class="c-dim">· 19ms</span>
+<pre class="term-pre"><span class="c-cyan">❯</span> Use proxy 127.0.0.1:1080 and check cross-tenant access on /api/v1/tenants/42/keys
+<span class="c-acc">●</span> <span class="c-bold">Proxy pinned (127.0.0.1:1080)</span> <span class="c-dim">· 4ms</span>
+  <span class="c-dim">⎿ Tool traffic routed · kill-switch active</span>
+<span class="c-acc">●</span> <span class="c-bold">Multi-role replay (GET https://api.acme.test/api/v1/tenants/42/keys)</span> <span class="c-dim">· 19ms</span>
 
 <span class="c-dim">┌────────┬────────┬──────────────────┬────────────┬─────────────────────────────────────┐</span>
 <span class="c-dim">│</span> <span class="c-cyan">Role  </span> <span class="c-dim">│</span> <span class="c-cyan">Tenant</span> <span class="c-dim">│</span> <span class="c-cyan">Status          </span> <span class="c-dim">│</span> <span class="c-cyan">Body Bytes</span> <span class="c-dim">│</span> <span class="c-cyan">Verdict                            </span> <span class="c-dim">│</span>
 <span class="c-dim">├────────┼────────┼──────────────────┼────────────┼─────────────────────────────────────┤</span>
 <span class="c-dim">│</span> <span class="c-acc">admin </span> <span class="c-dim">│</span> 42     <span class="c-dim">│</span> 200 OK           <span class="c-dim">│</span> 96 B       <span class="c-dim">│</span> Baseline owner                      <span class="c-dim">│</span>
-<span class="c-dim">│</span> <span class="c-acc">user_b</span> <span class="c-dim">│</span> 99     <span class="c-dim">│</span> 200 OK           <span class="c-dim">│</span> 96 B       <span class="c-dim">│</span> <span class="c-bold">Unauthorized read (api_keys leaked)</span> <span class="c-dim">│</span>
+<span class="c-dim">│</span> <span class="c-acc">user_b</span> <span class="c-dim">│</span> 99     <span class="c-dim">│</span> 200 OK           <span class="c-dim">│</span> 96 B       <span class="c-dim">│</span> <span class="c-bold">Unauthorized read (keys exposed)   </span> <span class="c-dim">│</span>
 <span class="c-dim">│</span> <span class="c-acc">unauth</span> <span class="c-dim">│</span> —      <span class="c-dim">│</span> 401 Unauthorized <span class="c-dim">│</span> 24 B       <span class="c-dim">│</span> Blocked                             <span class="c-dim">│</span>
 <span class="c-dim">└────────┴────────┴──────────────────┴────────────┴─────────────────────────────────────┘</span>
-<span class="c-red">[!] PROXY DROPPED → sockets severed · scratchpad wiped · egress LOCKED</span></pre>
+<span class="c-red">[!] PROXY DROPPED → connections closed · direct traffic locked</span></pre>
             </div>
 
             <!-- Panel 3: Assets & Raw HTTP Evidence Vault -->
@@ -226,7 +226,7 @@
                     <div class="ws-sec-label">Archive</div>
                     <div class="ws-rt-card">
                       <div class="ws-rt-top"><span>evidence-pwn-2.zip</span></div>
-                      <div class="ws-rt-sub">3 HTTP pairs · redacted · SHA-256 manifest</div>
+                      <div class="ws-rt-sub">3 HTTP pairs · redacted · curl repro</div>
                     </div>
                   </div>
                 </aside>
@@ -252,7 +252,7 @@
                     </div>
                     <div class="ws-proof">
                       <div class="ws-proof-head">
-                        <div class="ws-top-title"><span class="ws-tag crit">CRITICAL</span><span>Cross-Tenant API Key Read (traffic_replay_matrix)</span></div>
+                        <div class="ws-top-title"><span class="ws-tag crit">CRITICAL</span><span>Cross-Tenant API Key Read</span></div>
                         <div class="ws-tags"><span class="ws-tag">admin: 200</span><span class="ws-tag crit">user_b: 200 (LEAK)</span><span class="ws-tag">unauth: 401</span></div>
                       </div>
                       <div class="ws-http-grid">
@@ -328,7 +328,7 @@ Content-Type: application/json
                     <div class="ws-col">
                       <div class="ws-col-head"><b>BLOCKED</b><span>1</span></div>
                       <div class="ws-card">
-                        <div class="ws-card-key"><span>PWN-3</span><span>L3 gate</span></div>
+                        <div class="ws-card-key"><span>PWN-3</span><span>Approval</span></div>
                         <div class="ws-card-title">Redis unauth check on 10.24.0.8:6379</div>
                         <div class="ws-tags"><span class="ws-tag warn">Awaiting [y/N/a]</span><span class="ws-tag">10.24.0.8</span></div>
                       </div>
@@ -338,7 +338,7 @@ Content-Type: application/json
                       <div class="ws-card is-crit">
                         <div class="ws-card-key"><span>PWN-2</span><span>3 proofs</span></div>
                         <div class="ws-card-title">Cross-tenant BOLA on /api/v1/tenants/{id}/keys</div>
-                        <div class="ws-tags"><span class="ws-tag crit">CRITICAL</span><span class="ws-tag ok">SHA-256</span></div>
+                        <div class="ws-tags"><span class="ws-tag crit">CRITICAL</span><span class="ws-tag ok">Verified</span></div>
                       </div>
                     </div>
                   </div>
@@ -368,28 +368,28 @@ Content-Type: application/json
         <h2 class="split-head"><i class="mark" aria-hidden="true"></i>Core capabilities.</h2>
         <div class="features">
           <article class="feature">
-            <h3>Memory &amp; resume</h3>
-            <p>Assets and findings survive compaction; resume interrupted runs cleanly.</p>
+            <h3>Attack memory</h3>
+            <p>Assets, credentials, and dead ends stay across compaction; resume anytime.</p>
           </article>
           <article class="feature">
-            <h3>Auth replay</h3>
-            <p>Replay one request across roles and diff responses in one call.</p>
+            <h3>Auth comparison</h3>
+            <p>Compare admin, user, and unauthenticated responses in one step.</p>
           </article>
           <article class="feature">
-            <h3>PTY &amp; callbacks</h3>
-            <p>Persistent PTY/tmux shells, SSH/debugger sessions, and listeners.</p>
+            <h3>Live shells</h3>
+            <p>Keep interactive shells, SSH sessions, and callback listeners running.</p>
           </article>
           <article class="feature">
-            <h3>Scope &amp; kill-switch</h3>
-            <p>Enforce target rules and SOCKS5/HTTP pinning; drops lock egress.</p>
+            <h3>Proxy kill-switch</h3>
+            <p>Block off-limits targets; if your proxy drops, direct traffic locks.</p>
           </article>
           <article class="feature">
-            <h3>Verified proof</h3>
-            <p>Completion requires real traffic or output evidence in an offline-verifiable zip.</p>
+            <h3>Real proof</h3>
+            <p>Every finding carries captured traffic and a ready-to-run repro command.</p>
           </article>
           <article class="feature">
-            <h3>Target isolation</h3>
-            <p>Strips terminal tricks and blocks target-triggered reads of host keys.</p>
+            <h3>Multi-machine</h3>
+            <p>Opt in to <code>/remote</code> to coordinate local and remote boxes from one page.</p>
           </article>
         </div>
       </div>
@@ -432,7 +432,7 @@ Content-Type: application/json
         <div class="faq-list">
           <details class="faq">
             <summary>How is PwnTerm different from Claude Code, Codex, or Pi?</summary>
-            <p class="faq-body">Coding agents revolve around file edits and lose discovered hosts or dead-end paths when context compacts. PwnTerm persists assets, credentials, hypotheses, and raw HTTP proofs in a local SQLite attack graph across the entire engagement.</p>
+            <p class="faq-body">Coding agents revolve around file edits and lose discovered hosts or dead-end paths when context compacts. PwnTerm keeps assets, credentials, hypotheses, and HTTP proofs persisted locally across the entire engagement.</p>
           </details>
           <details class="faq">
             <summary>Can't a coding agent just run nuclei, httpx, or curl in Bash?</summary>

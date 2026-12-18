@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PwnTerm — 终端里的红队 Agent</title>
-  <meta name="description" content="开源终端红队 Agent：持久攻防记忆与断点恢复、交互式 PTY 会话、多角色 BOLA 越权回放、授权边界与出口代理断连熔断。">
+  <meta name="description" content="开源终端红队 Agent：记住资产与凭证、多身份越权对比、代理断连熔断，每条结论自带真实证据。">
   <meta name="keywords" content="PwnTerm, 红队 Agent, 终端安全工具, 渗透测试, BOLA 越权回放, SOCKS5 代理熔断, 攻击图谱, Go 安全工具">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PwnTerm">
   <meta property="og:title" content="PwnTerm — 终端里的红队 Agent">
-  <meta property="og:description" content="持久攻防记忆、交互式 PTY 会话、多角色越权回放与代理断连熔断，一个静态二进制。">
+  <meta property="og:description" content="记住整场测试的资产与凭证，管住代理与边界，每条结论都带真实证据。">
   <meta property="og:url" content="https://pwnterm.sh/zh/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
   <meta property="og:image:width" content="1200">
@@ -38,7 +38,7 @@
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="PwnTerm — 终端里的红队 Agent">
-  <meta name="twitter:description" content="持久攻防记忆、交互式 PTY 会话、多角色越权回放与代理断连熔断。">
+  <meta name="twitter:description" content="记住整场测试的资产与凭证，管住代理与边界，每条结论都带真实证据。">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
 
   <!-- JSON-LD 结构化数据 -->
@@ -51,7 +51,7 @@
         "@id": "https://pwnterm.sh/zh/#website",
         "url": "https://pwnterm.sh/zh/",
         "name": "PwnTerm",
-        "description": "终端红队 Agent：本地 SQLite 攻击图谱、多角色越权回放与出口代理熔断",
+        "description": "终端红队 Agent：持久攻防记忆、多身份越权对比与代理断连熔断",
         "inLanguage": "zh-CN"
       },
       {
@@ -61,7 +61,7 @@
         "applicationCategory": "DeveloperApplication",
         "applicationSubCategory": "网络安全与红队渗透测试 CLI",
         "operatingSystem": "macOS, Linux, Windows",
-        "softwareVersion": "2.1.0",
+        "softwareVersion": "2.1.1",
         "url": "https://pwnterm.sh/zh/",
         "downloadUrl": "https://github.com/expiol/pwnterm/releases/latest",
         "codeRepository": "https://github.com/expiol/pwnterm",
@@ -89,7 +89,7 @@
             "name": "和 Claude Code、Codex、Pi 等编程 Agent 有什么本质区别？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "编程 Agent 围绕文件编辑和 Git Diff 设计，长对话压缩后容易丢失已探测过的资产与死路。PwnTerm 把主机、接口、多角色凭证、假设与原始 HTTP 证据写入本地 SQLite 攻击图谱，跨轮次持久保留。"
+              "text": "编程 Agent 围绕文件编辑和 Git Diff 设计，长对话压缩后容易丢失已探测过的资产与死路。PwnTerm 把主机、接口、多角色凭证、假设与请求证据持久保存在本地，跨轮次全程保留。"
             }
           },
           {
@@ -156,7 +156,7 @@
           <p class="hero-poem">攻防状态<br>落进本地图谱，<br>压缩也不丢。</p>
           <div class="hero-marks" aria-hidden="true"><i></i><i class="is-ink"></i><span>+</span></div>
           <h1>终端里的<span class="nb">红队</span> Agent</h1>
-          <p class="hero-sub">持久攻防记忆、交互式 PTY 会话、授权边界与代理熔断、可离线校验的交付证据。</p>
+          <p class="hero-sub">记住整场测试的资产与凭证，管住代理与边界，每条结论都带真实证据。</p>
           <div class="install" role="region" aria-label="安装">
             <div class="install-tabs" role="tablist" aria-label="安装方式">
               <button class="install-tab active" role="tab" aria-selected="true" type="button" data-cmd="curl -fsSL https://pwnterm.sh/install.sh | sh">curl</button>
@@ -170,7 +170,7 @@
               <button class="copy-btn" type="button" data-copy-from="install-text" data-label="复制" data-done="已复制" aria-label="复制安装命令">复制</button>
             </div>
           </div>
-          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v2.1.0</a> · macOS、Linux、Windows</p>
+          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v2.1.1</a> · macOS、Linux、Windows</p>
         </div>
         <div class="hero-art" aria-hidden="true">
           <canvas id="halftone"></canvas>
@@ -190,24 +190,24 @@
 
             <!-- Panel 1: 终端实录 GIF -->
             <div class="term-panel active" id="p-gif" role="tabpanel" aria-hidden="false">
-              <img src="/assets/pwnterm-demo-640a46c849b9.gif" alt="PwnTerm v2.0.0 终端演示：多租户 BOLA 越权回放、范围排除与漏洞证据归档" width="1060" height="680" class="demo-gif" decoding="async">
+              <img src="/assets/pwnterm-demo-dd9c50240276.gif" alt="PwnTerm 终端演示：跨租户越权验证、禁测路径跳过与漏洞记录" width="1060" height="680" class="demo-gif" decoding="async">
             </div>
 
-            <!-- Panel 2: 多身份越权矩阵 & 出口代理断连熔断 -->
+            <!-- Panel 2: 多身份越权对比 & 代理断连熔断 -->
             <div class="term-panel" id="p-bola" role="tabpanel" aria-hidden="true">
-<pre class="term-pre"><span class="c-cyan">❯</span> 锁定 socks5h://127.0.0.1:1080，测试 /api/v1/tenants/42/keys 跨租户越权
-<span class="c-acc">●</span> <span class="c-bold">configure_runtime(proxy_url: socks5h://127.0.0.1:1080)</span> <span class="c-dim">· 4ms</span>
-  <span class="c-dim">⎿ 代理已锁定 · 远端 DNS · 断连熔断已启用</span>
-<span class="c-acc">●</span> <span class="c-bold">traffic_replay_matrix(GET https://api.acme.test/api/v1/tenants/42/keys)</span> <span class="c-dim">· 19ms</span>
+<pre class="term-pre"><span class="c-cyan">❯</span> 走本地代理 127.0.0.1:1080，测试 /api/v1/tenants/42/keys 有没有跨租户越权
+<span class="c-acc">●</span> <span class="c-bold">代理已锁定 (127.0.0.1:1080)</span> <span class="c-dim">· 4ms</span>
+  <span class="c-dim">⎿ 测试流量已接管 · 断连熔断已开启</span>
+<span class="c-acc">●</span> <span class="c-bold">多身份重放对比 (GET https://api.acme.test/api/v1/tenants/42/keys)</span> <span class="c-dim">· 19ms</span>
 
 <span class="c-dim">┌────────┬────────┬──────────────────┬────────────┬─────────────────────────────────────┐</span>
 <span class="c-dim">│</span> <span class="c-cyan">Role  </span> <span class="c-dim">│</span> <span class="c-cyan">Tenant</span> <span class="c-dim">│</span> <span class="c-cyan">Status          </span> <span class="c-dim">│</span> <span class="c-cyan">Body Bytes</span> <span class="c-dim">│</span> <span class="c-cyan">Verdict                            </span> <span class="c-dim">│</span>
 <span class="c-dim">├────────┼────────┼──────────────────┼────────────┼─────────────────────────────────────┤</span>
 <span class="c-dim">│</span> <span class="c-acc">admin </span> <span class="c-dim">│</span> 42     <span class="c-dim">│</span> 200 OK           <span class="c-dim">│</span> 96 B       <span class="c-dim">│</span> 租户所有者基线                      <span class="c-dim">│</span>
-<span class="c-dim">│</span> <span class="c-acc">user_b</span> <span class="c-dim">│</span> 99     <span class="c-dim">│</span> 200 OK           <span class="c-dim">│</span> 96 B       <span class="c-dim">│</span> <span class="c-bold">跨租户未授权读取（api_keys 泄露）  </span> <span class="c-dim">│</span>
+<span class="c-dim">│</span> <span class="c-acc">user_b</span> <span class="c-dim">│</span> 99     <span class="c-dim">│</span> 200 OK           <span class="c-dim">│</span> 96 B       <span class="c-dim">│</span> <span class="c-bold">跨租户未授权读取（密钥泄露）        </span> <span class="c-dim">│</span>
 <span class="c-dim">│</span> <span class="c-acc">unauth</span> <span class="c-dim">│</span> —      <span class="c-dim">│</span> 401 Unauthorized <span class="c-dim">│</span> 24 B       <span class="c-dim">│</span> 已拦截                              <span class="c-dim">│</span>
 <span class="c-dim">└────────┴────────┴──────────────────┴────────────┴─────────────────────────────────────┘</span>
-<span class="c-red">[!] 代理断连 → 连接已掐断 · 临时目录已清空 · 出口锁死</span></pre>
+<span class="c-red">[!] 代理掉线 → 活动连接已切断 · 直连出口已锁死</span></pre>
             </div>
 
             <!-- Panel 3: 资产地图与原始 HTTP 证据库 -->
@@ -226,7 +226,7 @@
                     <div class="ws-sec-label">归档包</div>
                     <div class="ws-rt-card">
                       <div class="ws-rt-top"><span>evidence-pwn-2.zip</span></div>
-                      <div class="ws-rt-sub">3 组 HTTP 报文 · 已脱敏 · SHA-256 清单</div>
+                      <div class="ws-rt-sub">3 组 HTTP 报文 · 已脱敏 · 一键复现</div>
                     </div>
                   </div>
                 </aside>
@@ -252,7 +252,7 @@
                     </div>
                     <div class="ws-proof">
                       <div class="ws-proof-head">
-                        <div class="ws-top-title"><span class="ws-tag crit">CRITICAL</span><span>跨租户 API Key 读取 (traffic_replay_matrix)</span></div>
+                        <div class="ws-top-title"><span class="ws-tag crit">CRITICAL</span><span>跨租户 API Key 读取</span></div>
                         <div class="ws-tags"><span class="ws-tag">admin: 200</span><span class="ws-tag crit">user_b: 200 (泄露)</span><span class="ws-tag">unauth: 401</span></div>
                       </div>
                       <div class="ws-http-grid">
@@ -328,7 +328,7 @@ Content-Type: application/json
                     <div class="ws-col">
                       <div class="ws-col-head"><b>BLOCKED</b><span>1</span></div>
                       <div class="ws-card">
-                        <div class="ws-card-key"><span>PWN-3</span><span>L3 门禁</span></div>
+                        <div class="ws-card-key"><span>PWN-3</span><span>待确认</span></div>
                         <div class="ws-card-title">10.24.0.8:6379 Redis 未授权验证</div>
                         <div class="ws-tags"><span class="ws-tag warn">待批 [y/N/a]</span><span class="ws-tag">10.24.0.8</span></div>
                       </div>
@@ -338,7 +338,7 @@ Content-Type: application/json
                       <div class="ws-card is-crit">
                         <div class="ws-card-key"><span>PWN-2</span><span>3 项证据</span></div>
                         <div class="ws-card-title">/api/v1/tenants/{id}/keys 跨租户密钥读取</div>
-                        <div class="ws-tags"><span class="ws-tag crit">CRITICAL</span><span class="ws-tag ok">SHA-256</span></div>
+                        <div class="ws-tags"><span class="ws-tag crit">CRITICAL</span><span class="ws-tag ok">已验证</span></div>
                       </div>
                     </div>
                   </div>
@@ -368,28 +368,28 @@ Content-Type: application/json
         <h2 class="split-head"><i class="mark" aria-hidden="true"></i>核心能力。</h2>
         <div class="features">
           <article class="feature">
-            <h3>记忆与恢复</h3>
-            <p>资产与漏洞跨压缩持久保留，中断后一键接续不重跑破坏操作。</p>
+            <h3>攻防记忆</h3>
+            <p>资产、凭证与死路全程保留，长对话压缩不丢，中断随时续跑。</p>
           </article>
           <article class="feature">
-            <h3>越权回放</h3>
-            <p>一次调用，多身份重放请求并对比响应差异。</p>
+            <h3>越权对比</h3>
+            <p>一次请求对比管理员、普通用户与未登录态，直接定位权限差异。</p>
           </article>
           <article class="feature">
-            <h3>交互终端</h3>
-            <p>原生持久 PTY/tmux 会话、调试器与异步回调监听。</p>
+            <h3>持久终端</h3>
+            <p>一直挂着交互式 Shell、SSH 会话与回调监听，不用反复重连。</p>
           </article>
           <article class="feature">
-            <h3>边界与代理熔断</h3>
-            <p>强制目标范围与时间窗，SOCKS5/HTTP 掉线即锁死直连出口。</p>
+            <h3>代理熔断</h3>
+            <p>越界目标直接拦截；代理一旦掉线立刻断网锁死，不漏真实 IP。</p>
           </article>
           <article class="feature">
-            <h3>可校验证据包</h3>
-            <p>完结必须绑定真实报文或输出，导出离线可校验的 ZIP 证据包。</p>
+            <h3>真实证据</h3>
+            <p>每条结果都带完整请求响应与一键复现命令，随时导出复核。</p>
           </article>
           <article class="feature">
-            <h3>目标防注入</h3>
-            <p>剥离终端控制序列，阻止目标响应诱导读取宿主机私钥与凭据。</p>
+            <h3>多机协同</h3>
+            <p>需要时打开 <code>/remote</code>，一个网页同时指挥本机与远端跳板机。</p>
           </article>
         </div>
       </div>
@@ -432,7 +432,7 @@ Content-Type: application/json
         <div class="faq-list">
           <details class="faq">
             <summary>和 Claude Code、Codex、Pi 等编程 Agent 有什么本质区别？</summary>
-            <p class="faq-body">编程 Agent 围绕文件编辑和 Git Diff 设计，长对话压缩后容易丢失已探测过的资产与死路。PwnTerm 把主机、接口、多角色凭证、假设与原始 HTTP 证据写入本地 SQLite 攻击图谱，跨轮次持久保留。</p>
+            <p class="faq-body">编程 Agent 围绕文件编辑和 Git Diff 设计，长对话压缩后容易丢失已探测过的资产与死路。PwnTerm 把主机、接口、多角色凭证、假设与请求证据持久保存在本地，跨轮次全程保留。</p>
           </details>
           <details class="faq">
             <summary>编程 Agent 也能在 Bash 里跑 nuclei、httpx 或 curl，差别在哪？</summary>
