@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PwnTerm — 终端里的红队 Agent</title>
-  <meta name="description" content="开源 Go 终端红队 Agent：本地 SQLite 攻击图谱、多角色 BOLA 越权回放、扫描器输出蒸馏与断连即锁的 SOCKS5/HTTP 出口代理。">
+  <meta name="description" content="开源终端红队 Agent：持久攻防记忆与断点恢复、交互式 PTY 会话、多角色 BOLA 越权回放、授权边界与出口代理断连熔断。">
   <meta name="keywords" content="PwnTerm, 红队 Agent, 终端安全工具, 渗透测试, BOLA 越权回放, SOCKS5 代理熔断, 攻击图谱, Go 安全工具">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PwnTerm">
   <meta property="og:title" content="PwnTerm — 终端里的红队 Agent">
-  <meta property="og:description" content="本地 SQLite 攻击图谱、多角色越权回放、扫描输出蒸馏与代理断连熔断，一个静态 Go 二进制。">
+  <meta property="og:description" content="持久攻防记忆、交互式 PTY 会话、多角色越权回放与代理断连熔断，一个静态二进制。">
   <meta property="og:url" content="https://pwnterm.sh/zh/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-46c58ff4a71a.png">
   <meta property="og:image:width" content="1200">
@@ -38,7 +38,7 @@
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="PwnTerm — 终端里的红队 Agent">
-  <meta name="twitter:description" content="本地 SQLite 攻击图谱、多角色越权回放、扫描输出蒸馏与代理断连熔断。">
+  <meta name="twitter:description" content="持久攻防记忆、交互式 PTY 会话、多角色越权回放与代理断连熔断。">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-46c58ff4a71a.png">
 
   <!-- JSON-LD 结构化数据 -->
@@ -61,7 +61,7 @@
         "applicationCategory": "DeveloperApplication",
         "applicationSubCategory": "网络安全与红队渗透测试 CLI",
         "operatingSystem": "macOS, Linux, Windows",
-        "softwareVersion": "1.2.1",
+        "softwareVersion": "2.0.0",
         "url": "https://pwnterm.sh/zh/",
         "downloadUrl": "https://github.com/expiol/pwnterm/releases/latest",
         "codeRepository": "https://github.com/expiol/pwnterm",
@@ -72,11 +72,11 @@
           "priceCurrency": "USD"
         },
         "featureList": [
-          "抗上下文压缩的本地 SQLite 攻击图谱",
+          "抗上下文压缩的攻防记忆与中断断点恢复",
+          "授权边界（范围、禁测路径、时间窗）与出口代理断连熔断",
+          "持久 PTY/tmux 交互会话与本地异步回调监听",
           "多角色越权回放矩阵（BOLA / IDOR）",
-          "高噪扫描器输出蒸馏与冷归档",
-          "套接字层 SOCKS5/HTTP 出口代理锁定与断连熔断",
-          "可观测子 Agent 与按需渐进加载技能",
+          "证据驱动的任务完结与离线可校验 ZIP 证据包",
           "兼容 20+ 模型服务商与本地/自定义网关"
         ]
       },
@@ -156,7 +156,7 @@
           <p class="hero-poem">攻防状态<br>落进本地图谱，<br>压缩也不丢。</p>
           <div class="hero-marks" aria-hidden="true"><i></i><i class="is-ink"></i><span>+</span></div>
           <h1>终端里的<span class="nb">红队</span> Agent</h1>
-          <p class="hero-sub">本地 SQLite 攻击图谱、多角色越权回放与断连熔断的出口代理。</p>
+          <p class="hero-sub">持久攻防记忆、交互式 PTY 会话、授权边界与代理熔断、可离线校验的交付证据。</p>
           <div class="install" role="region" aria-label="安装">
             <div class="install-tabs" role="tablist" aria-label="安装方式">
               <button class="install-tab active" role="tab" aria-selected="true" type="button" data-cmd="curl -fsSL https://pwnterm.sh/install.sh | sh">curl</button>
@@ -170,7 +170,7 @@
               <button class="copy-btn" type="button" data-copy-from="install-text" data-label="复制" data-done="已复制" aria-label="复制安装命令">复制</button>
             </div>
           </div>
-          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v1.2.1</a> · macOS、Linux、Windows</p>
+          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v2.0.0</a> · macOS、Linux、Windows</p>
         </div>
         <div class="hero-art" aria-hidden="true">
           <canvas id="halftone"></canvas>
@@ -342,7 +342,7 @@ Content-Type: application/json
                     </div>
                   </div>
                   <div class="ws-bar">
-                    <span>● macbook-pro — PWN-3: session_exec("redis-cli -h 10.24.0.8 INFO server")</span>
+                    <span>● macbook-pro — PWN-3: session_send("redis-cli -h 10.24.0.8 INFO server")</span>
                     <span class="ws-bar-actions"><span class="ws-approve">允许 [y]</span><span class="ws-tag">始终允许 [a]</span><span class="ws-tag">发指令 ↵</span></span>
                   </div>
                 </div>
@@ -367,28 +367,28 @@ Content-Type: application/json
         <h2 class="split-head"><i class="mark" aria-hidden="true"></i>核心能力。</h2>
         <div class="features">
           <article class="feature">
-            <h3>攻击记忆</h3>
-            <p>资产、身份与漏洞落盘本地 SQLite，上下文压缩也不丢。</p>
+            <h3>记忆与恢复</h3>
+            <p>资产与漏洞跨压缩持久保留，中断后一键接续不重跑破坏操作。</p>
           </article>
           <article class="feature">
             <h3>越权回放</h3>
             <p>一次调用，多身份重放请求并对比响应差异。</p>
           </article>
           <article class="feature">
-            <h3>扫描蒸馏</h3>
-            <p>subfinder、httpx、naabu、nuclei 输出自动结构化入库。</p>
+            <h3>交互终端</h3>
+            <p>原生持久 PTY/tmux 会话、调试器与异步回调监听。</p>
           </article>
           <article class="feature">
-            <h3>代理熔断</h3>
-            <p>全链路锁定 SOCKS5/HTTP，断连即掐断连接并锁死直连。</p>
+            <h3>边界与代理熔断</h3>
+            <p>强制目标范围与时间窗，SOCKS5/HTTP 掉线即锁死直连出口。</p>
           </article>
           <article class="feature">
-            <h3>可观测子 Agent</h3>
-            <p>并行委派子任务并实时同步步骤，40 款工具指南按需读取。</p>
+            <h3>可校验证据包</h3>
+            <p>完结必须绑定真实报文或输出，导出离线可校验的 ZIP 证据包。</p>
           </article>
           <article class="feature">
-            <h3>可选看板视图</h3>
-            <p>默认零开放端口；仅在需要时按需打开本地或自建看板。</p>
+            <h3>目标防注入</h3>
+            <p>剥离终端控制序列，阻止目标响应诱导读取宿主机私钥与凭据。</p>
           </article>
         </div>
       </div>
@@ -407,11 +407,11 @@ Content-Type: application/json
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">记忆</th><td>代码修改，压缩易丢资产</td><td>本地 SQLite 攻击图谱</td></tr>
-              <tr><th scope="row">扫描输出</th><td>原始大文本塞满上下文</td><td>结构化蒸馏 + 冷归档</td></tr>
+              <tr><th scope="row">记忆</th><td>代码修改，压缩易丢资产</td><td>持久攻击图谱 + 断点恢复</td></tr>
+              <tr><th scope="row">终端会话</th><td>单次临时子进程</td><td>持久 PTY/tmux + 回调监听</td></tr>
               <tr><th scope="row">越权验证</th><td>手写 curl 循环</td><td>一次调用多身份回放矩阵</td></tr>
-              <tr><th scope="row">网络出口</th><td>环境变量，断连易漏真 IP</td><td>套接字锁定代理 + 断连熔断</td></tr>
-              <tr><th scope="row">交付证据</th><td>Git Diff</td><td>资产面、原始 HTTP 报文与 SHA-256 证据包</td></tr>
+              <tr><th scope="row">边界与出口</th><td>环境变量，断连易漏真 IP</td><td>强制授权范围 + 代理断连熔断</td></tr>
+              <tr><th scope="row">交付证据</th><td>Git Diff 与口头结论</td><td>绑定真实报文与可离线校验 ZIP</td></tr>
             </tbody>
           </table>
         </div>

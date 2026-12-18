@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PwnTerm — Red-Team Agent for Your Terminal</title>
-  <meta name="description" content="Open-source Go red-team CLI agent with a local SQLite attack graph, multi-role BOLA replay matrix, scanner output distillers, and fail-closed SOCKS5/HTTP proxy pinning.">
+  <meta name="description" content="Open-source red-team CLI agent with persistent engagement memory, crash resume, interactive PTY sessions, multi-role BOLA replay, and fail-closed proxy pinning.">
   <meta name="keywords" content="PwnTerm, red-team agent, security CLI, penetration testing, BOLA replay, SOCKS5 kill-switch, attack graph, Go security tool">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PwnTerm">
   <meta property="og:title" content="PwnTerm — Red-Team Agent for Your Terminal">
-  <meta property="og:description" content="Local SQLite attack graph, multi-role auth replay, scanner output distillers, and fail-closed proxy pinning in one Go binary.">
+  <meta property="og:description" content="Persistent engagement memory, interactive PTY sessions, multi-role auth replay, and fail-closed proxy pinning in one binary.">
   <meta property="og:url" content="https://pwnterm.sh/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-46c58ff4a71a.png">
   <meta property="og:image:width" content="1200">
@@ -38,7 +38,7 @@
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="PwnTerm — Red-Team Agent for Your Terminal">
-  <meta name="twitter:description" content="Local SQLite attack graph, multi-role auth replay, scanner output distillers, and fail-closed proxy pinning.">
+  <meta name="twitter:description" content="Persistent engagement memory, interactive PTY sessions, multi-role auth replay, and fail-closed proxy pinning.">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-46c58ff4a71a.png">
 
   <!-- JSON-LD Structured Data -->
@@ -61,7 +61,7 @@
         "applicationCategory": "DeveloperApplication",
         "applicationSubCategory": "Security & Penetration Testing CLI",
         "operatingSystem": "macOS, Linux, Windows",
-        "softwareVersion": "1.2.1",
+        "softwareVersion": "2.0.0",
         "url": "https://pwnterm.sh/",
         "downloadUrl": "https://github.com/expiol/pwnterm/releases/latest",
         "codeRepository": "https://github.com/expiol/pwnterm",
@@ -72,12 +72,12 @@
           "priceCurrency": "USD"
         },
         "featureList": [
-          "Local SQLite attack graph that survives context compaction",
+          "Persistent engagement memory and crash resume without re-running destructive steps",
+          "Enforced Rules of Engagement (scope, off-limits paths, time windows) and fail-closed proxy kill-switch",
+          "Persistent PTY/tmux interactive sessions and local callback listeners",
           "Multi-role authorization replay matrix for BOLA and IDOR verification",
-          "Deterministic scanner output distillers with cold artifact archiving",
-          "Socket-pinned SOCKS5/HTTP outbound proxy with fail-closed kill-switch",
-          "Observable sub-agents and on-demand progressive skills",
-          "20+ streaming LLM providers and custom gateways"
+          "Evidence-gated findings and offline-verifiable ZIP bundles",
+          "20+ streaming LLM providers and local or custom gateways"
         ]
       },
       {
@@ -156,7 +156,7 @@
           <p class="hero-poem">attack memory<br>that survives<br>every turn.</p>
           <div class="hero-marks" aria-hidden="true"><i></i><i class="is-ink"></i><span>+</span></div>
           <h1>The <span class="nb">Red-Team</span> Agent for <span class="nb">Your Terminal</span>.</h1>
-          <p class="hero-sub">Local SQLite attack graph, multi-role auth replay, and fail-closed proxy pinning.</p>
+          <p class="hero-sub">Persistent engagement memory, interactive PTY sessions, enforced scope &amp; proxy kill-switch, and verifiable evidence.</p>
           <div class="install" role="region" aria-label="Install">
             <div class="install-tabs" role="tablist" aria-label="Install method">
               <button class="install-tab active" role="tab" aria-selected="true" type="button" data-cmd="curl -fsSL https://pwnterm.sh/install.sh | sh">curl</button>
@@ -170,7 +170,7 @@
               <button class="copy-btn" type="button" data-copy-from="install-text" data-label="Copy" data-done="Copied" aria-label="Copy install command">Copy</button>
             </div>
           </div>
-          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v1.2.1</a> · macOS, Linux, Windows</p>
+          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v2.0.0</a> · macOS, Linux, Windows</p>
         </div>
         <div class="hero-art" aria-hidden="true">
           <canvas id="halftone"></canvas>
@@ -342,7 +342,7 @@ Content-Type: application/json
                     </div>
                   </div>
                   <div class="ws-bar">
-                    <span>● macbook-pro — PWN-3: session_exec("redis-cli -h 10.24.0.8 INFO server")</span>
+                    <span>● macbook-pro — PWN-3: session_send("redis-cli -h 10.24.0.8 INFO server")</span>
                     <span class="ws-bar-actions"><span class="ws-approve">Approve [y]</span><span class="ws-tag">Always [a]</span><span class="ws-tag">Steer ↵</span></span>
                   </div>
                 </div>
@@ -367,28 +367,28 @@ Content-Type: application/json
         <h2 class="split-head"><i class="mark" aria-hidden="true"></i>Core capabilities.</h2>
         <div class="features">
           <article class="feature">
-            <h3>Attack memory</h3>
-            <p>Assets, identities, and findings persist in local SQLite across compaction.</p>
+            <h3>Memory &amp; resume</h3>
+            <p>Assets and findings survive compaction; resume interrupted runs cleanly.</p>
           </article>
           <article class="feature">
             <h3>Auth replay</h3>
             <p>Replay one request across roles and diff responses in one call.</p>
           </article>
           <article class="feature">
-            <h3>Scanner ingest</h3>
-            <p>Turn subfinder, httpx, naabu, and nuclei output into graph assets.</p>
+            <h3>PTY &amp; callbacks</h3>
+            <p>Persistent PTY/tmux shells, SSH/debugger sessions, and listeners.</p>
           </article>
           <article class="feature">
-            <h3>Proxy kill-switch</h3>
-            <p>Pin tools to SOCKS5/HTTP; disconnects cut sockets and lock egress.</p>
+            <h3>Scope &amp; kill-switch</h3>
+            <p>Enforce target rules and SOCKS5/HTTP pinning; drops lock egress.</p>
           </article>
           <article class="feature">
-            <h3>Live sub-agents</h3>
-            <p>Delegate parallel work with live step streaming and 40 on-demand skills.</p>
+            <h3>Verified proof</h3>
+            <p>Completion requires real traffic or output evidence in an offline-verifiable zip.</p>
           </article>
           <article class="feature">
-            <h3>Optional web board</h3>
-            <p>Zero open ports by default; open a local or self-hosted board only when needed.</p>
+            <h3>Target isolation</h3>
+            <p>Strips terminal tricks and blocks target-triggered reads of host keys.</p>
           </article>
         </div>
       </div>
@@ -407,11 +407,11 @@ Content-Type: application/json
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Memory</th><td>Source edits, lost on compaction</td><td>SQLite attack graph</td></tr>
-              <tr><th scope="row">Scanners</th><td>Raw output floods context</td><td>Distilled assets + cold archive</td></tr>
+              <tr><th scope="row">Memory</th><td>Source edits, lost on compaction</td><td>Persistent attack graph + crash resume</td></tr>
+              <tr><th scope="row">Sessions</th><td>One-shot subshells</td><td>Persistent PTY/tmux + callback listeners</td></tr>
               <tr><th scope="row">Auth bugs</th><td>Ad-hoc curl loops</td><td>One-call multi-role replay matrix</td></tr>
-              <tr><th scope="row">Egress</th><td>Env vars, leaks on drop</td><td>Socket-pinned proxy + kill-switch</td></tr>
-              <tr><th scope="row">Proof</th><td>Git diffs</td><td>Assets, raw HTTP pairs &amp; SHA-256 zip</td></tr>
+              <tr><th scope="row">Boundaries</th><td>Env vars, leaks on drop</td><td>Enforced RoE + fail-closed proxy</td></tr>
+              <tr><th scope="row">Proof</th><td>Git diffs &amp; prose</td><td>Linked HTTP/output proof &amp; verifiable zip</td></tr>
             </tbody>
           </table>
         </div>
