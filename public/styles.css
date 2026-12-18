@@ -279,7 +279,7 @@ html[lang="zh-CN"] .hero h1 { letter-spacing: 0; line-height: 1.3; }
    scrolling steps through its four views (site.js adds .is-pinned). Elsewhere it is a
    plain figure with clickable tabs. */
 .showcase { position: relative; margin-top: 88px; }
-.showcase.is-pinned { height: 500vh; margin-top: 24px; }
+.showcase.is-pinned { height: 440vh; margin-top: 24px; }
 .showcase.is-pinned .showcase-pin {
   position: sticky; top: 0; height: 100vh;
   display: flex; flex-direction: column; justify-content: center;
