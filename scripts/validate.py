@@ -18,8 +18,8 @@ REQUIRED_FILES = [
     "install.ps1",
     "favicon.svg",
     "apple-touch-icon.png",
-    "og-image-46c58ff4a71a.png",
-    "assets/pwnterm-demo-a74221d768c9.gif",
+    "og-image-19617851e8d0.png",
+    "assets/pwnterm-demo-8a49404b4c63.gif",
     "sitemap.xml",
     "robots.txt",
     "llms.txt",
@@ -33,7 +33,7 @@ REQUIRED_SEO_PATTERNS = [
     r'hreflang="en"',
     r'hreflang="zh-CN"',
     r'hreflang="x-default"',
-    r'property="og:image"\s+content="https://pwnterm\.sh/og-image-46c58ff4a71a\.png"',
+    r'property="og:image"\s+content="https://pwnterm\.sh/og-image-19617851e8d0\.png"',
     r'name="twitter:card"\s+content="summary_large_image"',
 ]
 
