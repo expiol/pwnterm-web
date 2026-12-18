@@ -1,6 +1,6 @@
 # PwnTerm (https://pwnterm.sh)
 
-> PwnTerm is an open-source Go red-team CLI agent (single static binary, v1.1.4). Local SQLite attack graph, multi-role BOLA/IDOR replay, scanner output distillers, fail-closed SOCKS5/HTTP proxy pinning, and an optional `/remote` workspace (`PWN-N` board, asset map, raw HTTP evidence vault, and self-hosted `pwnterm hub`).
+> PwnTerm is an open-source Go red-team CLI agent (single static binary, v1.1.5). Local SQLite attack graph, token-native context budgets, multi-role BOLA/IDOR replay, scanner output distillers, fail-closed SOCKS5/HTTP proxy pinning, and an optional `/remote` workspace (`PWN-N` board, asset map, raw HTTP evidence vault, and self-hosted `pwnterm hub`).
 
 ## Quick Install
 
