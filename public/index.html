@@ -160,6 +160,7 @@
           <div class="install" role="region" aria-label="Install">
             <div class="install-tabs" role="tablist" aria-label="Install method">
               <button class="install-tab active" role="tab" aria-selected="true" type="button" data-cmd="curl -fsSL https://pwnterm.sh/install.sh | sh">curl</button>
+              <button class="install-tab" role="tab" aria-selected="false" type="button" data-ps="PS>" data-cmd="irm https://pwnterm.sh/install.ps1 | iex">powershell</button>
               <button class="install-tab" role="tab" aria-selected="false" type="button" data-cmd="brew tap expiol/tap &amp;&amp; brew install pwnterm">brew</button>
               <button class="install-tab" role="tab" aria-selected="false" type="button" data-cmd="npm install -g pwnterm">npm</button>
               <button class="install-tab" role="tab" aria-selected="false" type="button" data-cmd="go install github.com/expiol/pwnterm/cmd/pwnterm@latest">go</button>
@@ -466,6 +467,7 @@ Content-Type: application/json
         <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">Releases</a>
         <a href="/install.sh">install.sh</a>
+        <a href="/install.ps1">install.ps1</a>
         <a href="/llms.txt">llms.txt</a>
         <a href="/zh/" hreflang="zh-CN" lang="zh-CN">简体中文</a>
       </nav>

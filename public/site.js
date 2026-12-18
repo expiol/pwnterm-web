@@ -33,9 +33,30 @@
   }
 
   var installText = document.getElementById('install-text');
-  wireTablist('.install-tab', function (tab) {
-    if (installText) installText.textContent = tab.getAttribute('data-cmd');
-  });
+  var installPrompt = installText && installText.previousElementSibling;
+  var ctaText = document.getElementById('cta-text');
+  var ctaPrompt = ctaText && ctaText.previousElementSibling;
+
+  function applyInstallTab(tab) {
+    var cmd = tab.getAttribute('data-cmd');
+    var ps = tab.getAttribute('data-ps') || '$';
+    if (installText) installText.textContent = cmd;
+    if (installPrompt) installPrompt.textContent = ps;
+  }
+
+  wireTablist('.install-tab', applyInstallTab);
+
+  // Auto-select PowerShell one-liner when visiting from Windows.
+  if (/Win/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '')) {
+    var psTab = document.querySelector('.install-tab[data-ps="PS>"]');
+    var allInstallTabs = Array.prototype.slice.call(document.querySelectorAll('.install-tab'));
+    if (psTab && allInstallTabs.length) {
+      activate(allInstallTabs, psTab);
+      applyInstallTab(psTab);
+      if (ctaText) ctaText.textContent = psTab.getAttribute('data-cmd');
+      if (ctaPrompt) ctaPrompt.textContent = 'PS>';
+    }
+  }
 
   // Terminal showcase. Tabs switch views; on wide screens (and without reduced motion)
   // the section is pinned and scroll position drives the view instead.

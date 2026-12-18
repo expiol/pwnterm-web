@@ -5,6 +5,7 @@
 ## Quick Install
 
 - macOS / Linux (one-line): `curl -fsSL https://pwnterm.sh/install.sh | sh`
+- Windows PowerShell (one-line): `irm https://pwnterm.sh/install.ps1 | iex`
 - Homebrew: `brew tap expiol/tap && brew install pwnterm`
 - npm: `npm install -g pwnterm`
 - Go: `go install github.com/expiol/pwnterm/cmd/pwnterm@latest`
@@ -27,6 +28,7 @@
 
 - Website (English): https://pwnterm.sh/
 - Website (简体中文): https://pwnterm.sh/zh/
-- Installer Script: https://pwnterm.sh/install.sh
+- Installer Script (macOS / Linux): https://pwnterm.sh/install.sh
+- Installer Script (Windows PowerShell): https://pwnterm.sh/install.ps1
 - GitHub Repository: https://github.com/expiol/pwnterm
 - Releases & Binaries: https://github.com/expiol/pwnterm/releases

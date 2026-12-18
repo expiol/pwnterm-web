@@ -15,6 +15,7 @@ REQUIRED_FILES = [
     "zh/index.html",
     "styles.css",
     "install.sh",
+    "install.ps1",
     "favicon.svg",
     "apple-touch-icon.png",
     "og-image-46c58ff4a71a.png",
@@ -71,7 +72,12 @@ def main() -> None:
     if sh_check.returncode != 0:
         fail(f"public/install.sh failed POSIX syntax check: {sh_check.stderr}")
 
-    print(f"[OK] Validated {len(REQUIRED_FILES)} files, SEO tags, JSON-LD schemas, and install.sh syntax.")
+    ps_text = (PUBLIC / "install.ps1").read_text(encoding="utf-8")
+    for token in ["Get-FileHash", "checksums.txt", "pwnterm-windows-", "SetEnvironmentVariable"]:
+        if token not in ps_text:
+            fail(f"public/install.ps1 missing required installer guard: {token}")
+
+    print(f"[OK] Validated {len(REQUIRED_FILES)} files, SEO tags, JSON-LD schemas, install.sh, and install.ps1.")
 
 
 if __name__ == "__main__":
