@@ -1,6 +1,6 @@
 # PwnTerm (https://pwnterm.sh)
 
-> PwnTerm (v2.0.3) is an open-source red-team CLI agent distributed as a single static binary for macOS, Linux, and Windows.
+> PwnTerm (v2.0.4) is an open-source red-team CLI agent distributed as a single static binary for macOS, Linux, and Windows.
 
 ## Install
 
