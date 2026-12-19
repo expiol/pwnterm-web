@@ -1,28 +1,48 @@
-# PwnTerm (https://pwnterm.sh)
+# PwnTerm
 
-> PwnTerm (v2.1.1) is an open-source red-team CLI agent for macOS, Linux, and Windows.
+> Remembers the engagement, locks your proxy and scope, and backs every finding with proof. Open-source red-team CLI agent (v2.1.1) for macOS, Linux and Windows. Free, MIT license.
 
-## Install
+PwnTerm is used from a terminal: install it with one of the commands below, then run `pwnterm`.
+Use it only against systems you are authorized to test.
 
-- macOS / Linux: `curl -fsSL https://pwnterm.sh/install.sh | sh`
-- Windows PowerShell: `irm https://pwnterm.sh/install.ps1 | iex`
-- Homebrew: `brew tap expiol/tap && brew install pwnterm`
-- npm: `npm install -g pwnterm`
-- Go: `go install github.com/expiol/pwnterm/cmd/pwnterm@latest`
-- Run: `pwnterm`
+```sh
+# macOS / Linux
+curl -fsSL https://pwnterm.sh/install.sh | sh
+# Windows (PowerShell)
+irm https://pwnterm.sh/install.ps1 | iex
+# Homebrew
+brew tap expiol/tap && brew install pwnterm
+# npm
+npm install -g pwnterm
+# Go
+go install github.com/expiol/pwnterm/cmd/pwnterm@latest
+```
 
-## Features
+## Pages
 
-1. **Persistent Attack Memory**: Discovered assets, credentials, tested hypotheses, and dead ends survive context compaction; interrupted runs resume cleanly.
-2. **Multi-Role Auth Comparison**: Replay a request across admin, user, and unauthenticated sessions in one step to spot authorization bugs.
-3. **Live Shells & Listeners**: Persistent interactive shells, SSH/debugger sessions, and callback listeners with automatic scanner asset distillation.
-4. **Scope & Proxy Kill-Switch**: Blocks off-limits targets before connecting; if a pinned proxy drops, active connections close and direct traffic locks immediately.
-5. **Real Proof for Every Result**: Findings include captured requests, responses, and one-click reproduction commands, exportable as a self-contained evidence zip.
-6. **Optional `/remote` Multi-Machine Workspace**: Zero open ports by default; open `/remote` anytime to view the board, assets, and proofs, or coordinate multiple remote machines and jumpboxes from one page.
+- [Homepage (Markdown)](https://pwnterm.sh/index.md): install, core capabilities, comparison with coding agents, supported models, FAQ.
+- [Homepage](https://pwnterm.sh/): the same content as HTML.
+- [首页（Markdown，简体中文）](https://pwnterm.sh/zh/index.md): Chinese version of the homepage.
 
-## Links
+## Docs
 
-- Website (English): https://pwnterm.sh/
-- Website (简体中文): https://pwnterm.sh/zh/
-- GitHub Repository: https://github.com/expiol/pwnterm
-- Releases: https://github.com/expiol/pwnterm/releases
+- [README](https://github.com/expiol/pwnterm#readme): usage, configuration and commands of the CLI.
+- [README (简体中文)](https://github.com/expiol/pwnterm/blob/main/README.zh-CN.md): Chinese README.
+- [Changelog](https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md): what changed in each release.
+- [Releases](https://github.com/expiol/pwnterm/releases): prebuilt binaries for every platform.
+
+## Capabilities
+
+- **Attack memory**: Assets, credentials, and dead ends stay across compaction; resume anytime.
+- **Auth comparison**: Compare admin, user, and unauthenticated responses in one step.
+- **Live shells**: Keep interactive shells, SSH sessions, and callback listeners running.
+- **Proxy kill-switch**: Block off-limits targets; if your proxy drops, direct traffic locks.
+- **Real proof**: Every finding carries captured traffic and a ready-to-run repro command.
+- **Multi-machine**: Opt in to `/remote` to coordinate local and remote boxes from one page.
+
+## Optional
+
+- [AI catalog](https://pwnterm.sh/.well-known/ai-catalog.json): machine-readable list of the agent-facing resources above.
+- [install.sh](https://pwnterm.sh/install.sh): macOS / Linux installer script.
+- [install.ps1](https://pwnterm.sh/install.ps1): Windows PowerShell installer script.
+- [License (MIT)](https://github.com/expiol/pwnterm/blob/main/LICENSE)

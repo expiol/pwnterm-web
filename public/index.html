@@ -14,6 +14,9 @@
   <link rel="alternate" hreflang="en" href="https://pwnterm.sh/">
   <link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/">
   <link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/">
+  <link rel="alternate" type="text/markdown" href="/index.md" title="Markdown">
+  <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -52,7 +55,10 @@
         "url": "https://pwnterm.sh/",
         "name": "PwnTerm",
         "description": "Red-team CLI agent with persistent attack memory, multi-role auth comparison, and proxy kill-switch",
-        "inLanguage": ["en", "zh-CN"]
+        "inLanguage": [
+          "en",
+          "zh-CN"
+        ]
       },
       {
         "@type": "SoftwareApplication",
@@ -69,15 +75,28 @@
         "offers": {
           "@type": "Offer",
           "price": "0",
-          "priceCurrency": "USD"
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
         },
         "featureList": [
-          "Persistent engagement memory and crash resume without re-running destructive steps",
-          "Enforced Rules of Engagement (scope, off-limits paths, time windows) and fail-closed proxy kill-switch",
-          "Persistent PTY/tmux interactive sessions and local callback listeners",
-          "Multi-role authorization replay matrix for BOLA and IDOR verification",
-          "Evidence-gated findings and offline-verifiable ZIP bundles",
-          "20+ streaming LLM providers and local or custom gateways"
+          "Attack memory: Assets, credentials, and dead ends stay across compaction; resume anytime.",
+          "Auth comparison: Compare admin, user, and unauthenticated responses in one step.",
+          "Live shells: Keep interactive shells, SSH sessions, and callback listeners running.",
+          "Proxy kill-switch: Block off-limits targets; if your proxy drops, direct traffic locks.",
+          "Real proof: Every finding carries captured traffic and a ready-to-run repro command.",
+          "Multi-machine: Opt in to /remote to coordinate local and remote boxes from one page."
+        ],
+        "license": "https://github.com/expiol/pwnterm/blob/main/LICENSE",
+        "isAccessibleForFree": true,
+        "softwareHelp": {
+          "@type": "CreativeWork",
+          "url": "https://github.com/expiol/pwnterm#readme"
+        },
+        "installUrl": "https://pwnterm.sh/install.sh",
+        "releaseNotes": "https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md",
+        "sameAs": [
+          "https://github.com/expiol/pwnterm",
+          "https://www.npmjs.com/package/pwnterm"
         ]
       },
       {
@@ -86,10 +105,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How is PwnTerm different from coding agents like Claude Code or Codex?",
+            "name": "How is PwnTerm different from Claude Code, Codex, or Pi?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Coding agents track file edits and lose discovered hosts or dead-end paths when context compacts. PwnTerm keeps assets, credentials, tested hypotheses, and HTTP proofs persisted locally across the entire engagement."
+              "text": "Coding agents revolve around file edits and lose discovered hosts or dead-end paths when context compacts. PwnTerm keeps assets, credentials, hypotheses, and HTTP proofs persisted locally across the entire engagement."
             }
           },
           {
@@ -97,23 +116,23 @@
             "name": "Can't a coding agent just run nuclei, httpx, or curl in Bash?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Raw scanner output floods a coding agent's context window, and ad-hoc curl loops miss subtle authorization diffs. PwnTerm distills subfinder, httpx, naabu, and nuclei output into structured graph assets (archiving raw dumps out of context) and replays requests across admin, user, and unauthenticated roles in one call."
+              "text": "Raw scanner output floods a coding agent's context window, and ad-hoc curl scripts miss subtle authorization diffs. PwnTerm distills subfinder, httpx, naabu, and nuclei output into structured assets (archiving raw dumps out of context) and replays requests across admin, user, and unauthenticated roles in one call."
             }
           },
           {
             "@type": "Question",
-            "name": "How does PwnTerm prevent out-of-scope requests or real-IP leaks?",
+            "name": "How does it prevent out-of-scope traffic or real-IP leaks?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Coding agents rely on per-command environment variables that tools often bypass. PwnTerm routes tools and subprocesses through a socket-level egress gateway: out-of-scope hosts are blocked, and if a pinned SOCKS5/HTTP proxy drops, active sockets sever and direct egress locks immediately."
+              "text": "Coding agents rely on per-command environment variables that subprocesses often bypass. PwnTerm routes tools through a socket-level egress gateway: out-of-scope hosts are blocked, and if a pinned SOCKS5/HTTP proxy drops, active sockets sever and direct egress locks immediately."
             }
           },
           {
             "@type": "Question",
-            "name": "Does it open ports, send telemetry, or lock into one model vendor?",
+            "name": "Does it open ports, send telemetry, or lock into one vendor?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. It runs locally with zero listening ports and zero telemetry by default, and connects to 20+ model providers including DeepSeek, Claude, OpenAI, Gemini, local Ollama/vLLM, and custom gateways."
+              "text": "No. Nothing listens and nothing is sent by default. Connect any of 20+ model providers or local Ollama/vLLM endpoints — and if you work across jumpboxes or remote workers, opt in to /remote to orchestrate zero-key nodes from one workspace."
             }
           }
         ]
@@ -133,6 +152,7 @@
         <a href="#compare">Compare</a>
         <a href="#models">Models</a>
         <a href="#faq">FAQ</a>
+        <a href="https://github.com/expiol/pwnterm#readme" class="nav-docs" target="_blank" rel="noopener">Docs</a>
       </nav>
       <div class="nav-actions">
         <details class="lang">
@@ -170,7 +190,7 @@
               <button class="copy-btn" type="button" data-copy-from="install-text" data-label="Copy" data-done="Copied" aria-label="Copy install command">Copy</button>
             </div>
           </div>
-          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v2.1.1</a> · macOS, Linux, Windows</p>
+          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v2.1.1</a> · macOS, Linux, Windows · <a href="https://github.com/expiol/pwnterm/blob/main/LICENSE" target="_blank" rel="noopener">Free · MIT</a></p>
         </div>
         <div class="hero-art" aria-hidden="true">
           <canvas id="halftone"></canvas>
@@ -457,6 +477,20 @@ Content-Type: application/json
           <code class="install-code"><span class="ps1" aria-hidden="true">$</span><span id="cta-text">curl -fsSL https://pwnterm.sh/install.sh | sh</span></code>
           <button class="copy-btn" type="button" data-copy-from="cta-text" data-label="Copy" data-done="Copied" aria-label="Copy install command">Copy</button>
         </div>
+        <details class="install-more">
+          <summary>All install methods</summary>
+          <pre class="install-all"><code class="language-sh"><span class="c-dim"># macOS / Linux</span>
+curl -fsSL https://pwnterm.sh/install.sh | sh
+<span class="c-dim"># Windows (PowerShell)</span>
+irm https://pwnterm.sh/install.ps1 | iex
+<span class="c-dim"># Homebrew</span>
+brew tap expiol/tap &amp;&amp; brew install pwnterm
+<span class="c-dim"># npm</span>
+npm install -g pwnterm
+<span class="c-dim"># Go</span>
+go install github.com/expiol/pwnterm/cmd/pwnterm@latest</code></pre>
+        </details>
+        <p class="closing-meta">Free and open source (MIT) · <a href="https://github.com/expiol/pwnterm#readme" target="_blank" rel="noopener">Docs</a> · <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a></p>
       </div>
     </section>
   </main>
@@ -470,6 +504,10 @@ Content-Type: application/json
         <a href="/install.sh">install.sh</a>
         <a href="/install.ps1">install.ps1</a>
         <a href="/llms.txt">llms.txt</a>
+        <a href="https://github.com/expiol/pwnterm#readme" target="_blank" rel="noopener" data-agent>Docs</a>
+        <a href="/index.md" type="text/markdown" data-agent>Markdown</a>
+        <a href="/.well-known/ai-catalog.json" type="application/ai-catalog+json" data-agent>AI catalog</a>
+        <a href="/sitemap.xml" data-agent>sitemap.xml</a>
         <a href="/zh/" hreflang="zh-CN" lang="zh-CN">简体中文</a>
       </nav>
     </div>

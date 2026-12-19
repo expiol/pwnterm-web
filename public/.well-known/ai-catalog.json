@@ -1,0 +1,51 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "PwnTerm",
+    "identifier": "https://pwnterm.sh"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:pwnterm.sh:site:llms-txt",
+      "displayName": "PwnTerm llms.txt",
+      "type": "text/plain",
+      "url": "https://pwnterm.sh/llms.txt",
+      "description": "Described index of the site and install commands for agents."
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:home.en:markdown",
+      "displayName": "PwnTerm homepage (Markdown, English)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/index.md",
+      "description": "The homepage as Markdown: install, capabilities, comparison, models, FAQ."
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:home.zh-cn:markdown",
+      "displayName": "PwnTerm homepage (Markdown, 简体中文)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/zh/index.md",
+      "description": "首页的 Markdown 版本：安装、能力、对比、模型、常见问题。"
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:pwnterm:docs",
+      "displayName": "PwnTerm documentation (README)",
+      "type": "text/html",
+      "url": "https://github.com/expiol/pwnterm#readme",
+      "description": "Usage, configuration and commands of the PwnTerm CLI."
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:pwnterm.install-sh:installer",
+      "displayName": "PwnTerm CLI installer (macOS / Linux)",
+      "type": "text/x-shellscript",
+      "url": "https://pwnterm.sh/install.sh",
+      "description": "POSIX shell installer for the pwnterm CLI: curl -fsSL https://pwnterm.sh/install.sh | sh"
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:pwnterm.install-ps1:installer",
+      "displayName": "PwnTerm CLI installer (Windows)",
+      "type": "text/plain",
+      "url": "https://pwnterm.sh/install.ps1",
+      "description": "PowerShell installer: irm https://pwnterm.sh/install.ps1 | iex"
+    }
+  ]
+}

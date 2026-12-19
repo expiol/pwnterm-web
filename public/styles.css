@@ -638,6 +638,37 @@ html[lang="zh-CN"] .split-head, html[lang="zh-CN"] .closing h2 { letter-spacing:
 .closing h2 code { font-size: 0.82em; }
 .install-row--solo { width: 100%; max-width: 520px; text-align: left; }
 
+/* Every install method as plain text (agents read it from the raw HTML) */
+.install-more { width: 100%; max-width: 520px; margin-top: -12px; text-align: left; }
+.install-more summary {
+  display: inline-flex; align-items: center; gap: 8px; list-style: none; cursor: pointer;
+  font: 400 0.74rem/1.4 var(--mono); color: var(--ink-3);
+}
+.install-more summary::-webkit-details-marker { display: none; }
+.install-more summary::before { content: "+"; color: var(--ink-3); }
+.install-more[open] summary::before { content: "\2212"; color: var(--blue); }
+.install-more summary:hover { color: var(--ink); }
+.install-all {
+  margin-top: 12px; padding: 16px 18px; overflow-x: auto;
+  background: var(--t-bg); color: var(--t-fg); border-radius: 4px;
+  font: 400 0.8rem/1.7 var(--mono); white-space: pre;
+}
+.install-all code { font: inherit; color: inherit; background: none; padding: 0; }
+.closing-meta { margin-top: -8px; font-family: var(--mono); font-size: 0.74rem; color: var(--ink-3); }
+.closing-meta a { border-bottom: 1px solid var(--rule-2); }
+.closing-meta a:hover { color: var(--blue); border-color: var(--blue); }
+@media (max-width: 640px) { .install-all { font-size: 0.72rem; padding: 14px; } }
+
+/* 404 */
+.nf { min-height: calc(100vh - 160px); display: flex; align-items: center; }
+.nf .wrap { width: 100%; display: grid; gap: 22px; padding-top: 120px; padding-bottom: 96px; }
+.nf .nf-code { font-family: var(--dots); font-weight: 700; font-size: clamp(5rem, 16vw, 10rem); line-height: 0.8; color: var(--blue); }
+.nf h1 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 500; letter-spacing: -0.01em; }
+.nf p { color: var(--ink-2); max-width: 520px; }
+.nf-links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: var(--mono); font-size: 0.8rem; }
+.nf-links a { border-bottom: 1px solid var(--rule-2); }
+.nf-links a:hover { color: var(--blue); border-color: var(--blue); }
+
 /* Footer */
 
 .site-footer { border-top: 1px solid var(--rule); color: var(--ink-3); font-size: 0.78rem; }

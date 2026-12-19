@@ -14,6 +14,9 @@
   <link rel="alternate" hreflang="en" href="https://pwnterm.sh/">
   <link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/">
   <link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/">
+  <link rel="alternate" type="text/markdown" href="/zh/index.md" title="Markdown">
+  <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -69,15 +72,28 @@
         "offers": {
           "@type": "Offer",
           "price": "0",
-          "priceCurrency": "USD"
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
         },
         "featureList": [
-          "抗上下文压缩的攻防记忆与中断断点恢复",
-          "授权边界（范围、禁测路径、时间窗）与出口代理断连熔断",
-          "持久 PTY/tmux 交互会话与本地异步回调监听",
-          "多角色越权回放矩阵（BOLA / IDOR）",
-          "证据驱动的任务完结与离线可校验 ZIP 证据包",
-          "兼容 20+ 模型服务商与本地/自定义网关"
+          "攻防记忆: 资产、凭证与死路全程保留，长对话压缩不丢，中断随时续跑。",
+          "越权对比: 一次请求对比管理员、普通用户与未登录态，直接定位权限差异。",
+          "持久终端: 一直挂着交互式 Shell、SSH 会话与回调监听，不用反复重连。",
+          "代理熔断: 越界目标直接拦截；代理一旦掉线立刻断网锁死，不漏真实 IP。",
+          "真实证据: 每条结果都带完整请求响应与一键复现命令，随时导出复核。",
+          "多机协同: 需要时打开 /remote，一个网页同时指挥本机与远端跳板机。"
+        ],
+        "license": "https://github.com/expiol/pwnterm/blob/main/LICENSE",
+        "isAccessibleForFree": true,
+        "softwareHelp": {
+          "@type": "CreativeWork",
+          "url": "https://github.com/expiol/pwnterm/blob/main/README.zh-CN.md"
+        },
+        "installUrl": "https://pwnterm.sh/install.sh",
+        "releaseNotes": "https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md",
+        "sameAs": [
+          "https://github.com/expiol/pwnterm",
+          "https://www.npmjs.com/package/pwnterm"
         ]
       },
       {
@@ -113,7 +129,7 @@
             "name": "默认会监听端口、上传遥测或绑定单一模型厂商吗？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "不会。默认零监听端口、零遥测，纯本地运行；支持 DeepSeek、Claude、OpenAI、Gemini、本地 Ollama/vLLM 及任意兼容网关等 20+ 服务商。"
+              "text": "不会。默认零监听端口、零遥测，纯本地运行；支持 DeepSeek、Claude、OpenAI、Gemini、本地 Ollama/vLLM 及任意兼容网关等 20+ 服务商。涉及多台攻击机或内网跳板时，也可按需开启 /remote 在一个页面统管免密钥边缘节点。"
             }
           }
         ]
@@ -133,6 +149,7 @@
         <a href="#compare">对比</a>
         <a href="#models">模型</a>
         <a href="#faq">问题</a>
+        <a href="https://github.com/expiol/pwnterm/blob/main/README.zh-CN.md" class="nav-docs" target="_blank" rel="noopener">文档</a>
       </nav>
       <div class="nav-actions">
         <details class="lang">
@@ -170,7 +187,7 @@
               <button class="copy-btn" type="button" data-copy-from="install-text" data-label="复制" data-done="已复制" aria-label="复制安装命令">复制</button>
             </div>
           </div>
-          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v2.1.1</a> · macOS、Linux、Windows</p>
+          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v2.1.1</a> · macOS、Linux、Windows · <a href="https://github.com/expiol/pwnterm/blob/main/LICENSE" target="_blank" rel="noopener">免费 · MIT</a></p>
         </div>
         <div class="hero-art" aria-hidden="true">
           <canvas id="halftone"></canvas>
@@ -457,6 +474,20 @@ Content-Type: application/json
           <code class="install-code"><span class="ps1" aria-hidden="true">$</span><span id="cta-text">curl -fsSL https://pwnterm.sh/install.sh | sh</span></code>
           <button class="copy-btn" type="button" data-copy-from="cta-text" data-label="复制" data-done="已复制" aria-label="复制安装命令">复制</button>
         </div>
+        <details class="install-more">
+          <summary>全部安装方式</summary>
+          <pre class="install-all"><code class="language-sh"><span class="c-dim"># macOS / Linux</span>
+curl -fsSL https://pwnterm.sh/install.sh | sh
+<span class="c-dim"># Windows（PowerShell）</span>
+irm https://pwnterm.sh/install.ps1 | iex
+<span class="c-dim"># Homebrew</span>
+brew tap expiol/tap &amp;&amp; brew install pwnterm
+<span class="c-dim"># npm</span>
+npm install -g pwnterm
+<span class="c-dim"># Go</span>
+go install github.com/expiol/pwnterm/cmd/pwnterm@latest</code></pre>
+        </details>
+        <p class="closing-meta">免费开源（MIT）· <a href="https://github.com/expiol/pwnterm/blob/main/README.zh-CN.md" target="_blank" rel="noopener">文档</a> · <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志</a></p>
       </div>
     </section>
   </main>
@@ -470,6 +501,10 @@ Content-Type: application/json
         <a href="/install.sh">install.sh</a>
         <a href="/install.ps1">install.ps1</a>
         <a href="/llms.txt">llms.txt</a>
+        <a href="https://github.com/expiol/pwnterm/blob/main/README.zh-CN.md" target="_blank" rel="noopener" data-agent>文档</a>
+        <a href="/zh/index.md" type="text/markdown" data-agent>Markdown</a>
+        <a href="/.well-known/ai-catalog.json" type="application/ai-catalog+json" data-agent>AI 目录</a>
+        <a href="/sitemap.xml" data-agent>sitemap.xml</a>
         <a href="/" hreflang="en" lang="en">English</a>
       </nav>
     </div>
