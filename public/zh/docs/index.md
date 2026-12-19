@@ -26,10 +26,10 @@ go install github.com/expiol/pwnterm/cmd/pwnterm@latest
 
 终端输入 `pwnterm` 即可进入交互界面。常用子命令与斜杠命令：
 
-- `pwnterm` / `pwnterm resume` — 启动交互式终端或从检查点恢复任务（`--task PWN-1`）。
-- `pwnterm run --prompt "..."` — 无头自动化模式（支持 `--output-format json|stream-json`、`--scope`、`--proxy`）。
-- `pwnterm verify --capsule <dir|zip>` — 离线校验漏洞证据胶囊哈希完整性（加 `--replay` 可向在线目标重放复核）。
-- `pwnterm plugin <subcmd>` — 插件全生命周期管理（`examples`、`demo`、`use`、`init`、`doctor`、`pack`、`keygen`、`trust`、`lock`）。
+- `pwnterm` / `pwnterm resume --last` — 启动交互式终端或从检查点恢复任务（`--task PWN-1`）。
+- `pwnterm -p "..."` — 非交互单次执行模式（支持 `--json`、`--roe`、`--proxy`）。
+- `pwnterm proof export` / `pwnterm proof replay` — 导出并在线重放免凭证证据胶囊；`pwnterm verify-bundle <zip>` 离线校验证据包哈希完整性。
+- `pwnterm plugin <subcmd>` — 插件全生命周期管理（`examples`、`demo`、`use`、`inspect`、`doctor`、`pack`、`keygen`、`sign`、`verify`）。
 - `pwnterm drone` / `pwnterm hub` — 启动免密钥边缘执行节点或 TLS 1.3 多机控制中心。
 - `/model`、`/proxy`、`/browser`、`/plugin`、`/remote`、`/compact`、`/export`、`/update` — 交互式运行时控制。
 
@@ -55,7 +55,7 @@ PwnTerm 严格区分“模型猜测”与“服务端真值”：
 
 1. **候选线索（`candidate`）：** 模型的初步怀疑或单次异常观测仅进入候选队列（`finding_candidates`），绝不直接虚增正式漏洞计数。
 2. **已验证门禁反证（`control`）：** 目标正常拦截的 `401/403`、租户隔离与归属校验被记录为有效安全门禁（`security_controls`），与真漏洞清晰剥离。
-3. **验证器确认漏洞（`verified`）：** 内置纯 Go 确定性在线验证器（`authz_diff`、`idor_object_probe`、`oob_canary`、`reflection_context`、`state_transition`）自动对目标重放基线请求、越权请求与负向对照请求。仅当出现可复现的权限/状态差异时才晋升为正式漏洞，并封存含 `manifest.json` SHA-256 清单、脱敏原始报文与一键复现脚本的 **证据胶囊（Proof Capsule）**，支持 `pwnterm verify --capsule` 离线审计或在线重放。
+3. **验证器确认漏洞（`verified`）：** 内置纯 Go 确定性在线验证器（`authz_diff`、`idor_object_probe`、`oob_canary`、`reflection_context`、`state_transition`）自动对目标重放基线请求、越权请求与负向对照请求。仅当出现可复现的权限/状态差异时才晋升为正式漏洞，并封存免凭证 SHA-256 签封的 **证据胶囊（Proof Capsule）**，支持 `pwnterm proof replay` 修复回归重放与 `pwnterm verify-bundle` 离线审计。
 
 ## 05. 战术 Playbook 与 OpenAPI 覆盖率矩阵 {#playbooks}
 

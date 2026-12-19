@@ -318,7 +318,7 @@ pwnterm proof replay bola-keys.capsule.json --identities-file roles.yaml
             <li><strong>Web 与 API 核心漏洞类（10 类）：</strong>BOLA / IDOR 对象级越权、认证边界与绕过、备份与未授权暴露、SSRF、SQL 注入、XSS（反射/存储/DOM）、文件上传与路径穿越 / LFI、JWT 缺陷、GraphQL 鉴权与内省、并发竞争（Race / TOCTOU）。</li>
             <li><strong>LLM 大模型红队测试类（第 11 类）：</strong>覆盖提示词注入、越狱、RAG 知识库投毒、系统提示词窃取、工具/MCP 越权调用与不安全输出处理（对齐 OWASP LLM Top 10 与 MITRE ATLAS）。</li>
             <li><strong>OpenAPI 接口 &times; 角色覆盖率矩阵：</strong>通过 <code>sync_recon</code> 导入 OpenAPI 3 / Swagger 2 文档后，自动按真实携带角色标识的流量统计 <code>(HTTP 方法, 路由模板) &times; (已注册角色 + 未登录态)</code> 覆盖率网格。</li>
-            <li><strong>脱敏证据包与三套报告预设：</strong>支持 <code>standard</code>（标准版）、<code>executive</code>（高管摘要版，彻底隐去原始报文与凭证细节）与 <code>technical</code>（附带完整证据台账、覆盖率矩阵与攻击路径真值评级）三种报告模板；导出 ZIP 包自动脱敏 `identities.json` 并支持 `pwnterm verify-bundle` 离线验签。</li>
+            <li><strong>脱敏证据包与三套报告预设：</strong>支持 <code>standard</code>（标准版）、<code>executive</code>（高管摘要版，彻底隐去原始报文与凭证细节）与 <code>technical</code>（附带完整证据台账、覆盖率矩阵与攻击路径真值评级）三种报告模板；导出 ZIP 包自动脱敏 <code>identities.json</code> 并支持 <code>pwnterm verify-bundle</code> 离线验签。</li>
           </ul>
         </section>
 
@@ -405,7 +405,7 @@ printf '%s\n' "$PWN_RT_TOKEN" | pwnterm drone --connect wss://hub.example.test:8
             </table>
           </div>
 
-          <h3>OS 内核沙箱边界与 `v3.5` 一键体验工作流</h3>
+          <h3>OS 内核沙箱边界与 <code>v3.5</code> 一键体验工作流</h3>
           <p>启动签名二进制插件时，<code>internal/sandbox</code> 会构造真实规范化路径的默认拒绝沙箱配置：仅只读挂载系统运行时与插件包目录、仅允许写入插件私有临时目录，且仅在清单显式声明 <code>permissions.network</code>（同时宿主机出口熔断未锁死）时开放受限网络。<code>v3.5</code> 内置了完整的离线示例目录、Ed25519 密钥签名打包与逐项就绪诊断工具：</p>
 
           <div class="doc-code">

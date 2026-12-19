@@ -26,10 +26,10 @@ go install github.com/expiol/pwnterm/cmd/pwnterm@latest
 
 Run `pwnterm` to enter the interactive terminal UI. Key subcommands and slash commands:
 
-- `pwnterm` / `pwnterm resume` — launch interactive TUI or resume a checkpointed engagement (`--task PWN-1`).
-- `pwnterm run --prompt "..."` — headless execution (`--output-format json|stream-json`, `--scope`, `--proxy`).
-- `pwnterm verify --capsule <dir|zip>` — offline Proof Capsule digest audit (`--replay` re-executes requests against live endpoints).
-- `pwnterm plugin <subcmd>` — plugin lifecycle (`examples`, `demo`, `use`, `init`, `doctor`, `pack`, `keygen`, `trust`, `lock`).
+- `pwnterm` / `pwnterm resume --last` — launch interactive TUI or resume a checkpointed engagement (`--task PWN-1`).
+- `pwnterm -p "..."` — non-interactive one-shot execution (`--json`, `--roe`, `--proxy`).
+- `pwnterm proof export` / `pwnterm proof replay` — export and replay token-free Proof Capsules; `pwnterm verify-bundle <zip>` verifies evidence bundles offline.
+- `pwnterm plugin <subcmd>` — plugin lifecycle (`examples`, `demo`, `use`, `inspect`, `doctor`, `pack`, `keygen`, `sign`, `verify`).
 - `pwnterm drone` / `pwnterm hub` — zero-key remote worker node or TLS 1.3 multi-machine fleet hub.
 - `/model`, `/proxy`, `/browser`, `/plugin`, `/remote`, `/compact`, `/export`, `/update` — interactive runtime controls.
 
@@ -55,7 +55,7 @@ PwnTerm separates model hypotheses from verified findings:
 
 1. **Candidate (`candidate`):** Model-proposed anomalies or single-request observations land in a candidate queue (`finding_candidates`) and do not inflate confirmed finding counts.
 2. **Negative Control (`control`):** Properly enforced `401/403` responses, tenant filters, and ownership checks are recorded as verified controls (`security_controls`) rather than false positives.
-3. **Oracle-Verified Finding (`verified`):** Deterministic Go verification oracles (`authz_diff`, `idor_object_probe`, `oob_canary`, `reflection_context`, `state_transition`) replay positive, baseline, and control requests against the live target. Only reproducible behavioral differentials promote a candidate to a confirmed finding and seal a **Proof Capsule** (`manifest.json` with SHA-256 hashes, redacted HTTP pairs, and offline/live `pwnterm verify --capsule` support).
+3. **Oracle-Verified Finding (`verified`):** Deterministic Go verification oracles (`authz_diff`, `idor_object_probe`, `oob_canary`, `reflection_context`, `state_transition`) replay positive, baseline, and control requests against the live target. Only reproducible behavioral differentials promote a candidate to a confirmed finding and seal a **Proof Capsule** (SHA-256 digest, role-only redacted requests, and `pwnterm proof replay` / `pwnterm verify-bundle` support).
 
 ## 05. Tactical Playbooks & OpenAPI Coverage Matrix {#playbooks}
 
