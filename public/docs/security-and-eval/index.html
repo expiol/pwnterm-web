@@ -213,12 +213,17 @@
 <h3 id="2-untrusted-taint-boundaries-non-steering-guarantees" class="doc-heading doc-h3">2. Untrusted Taint Boundaries &amp; Non-Steering Guarantees<a class="doc-anchor" href="#2-untrusted-taint-boundaries-non-steering-guarantees" aria-label="Anchor">#</a></h3>
 <ul class="doc-list">
 <li>Responses from network tools (<code>http_request</code>, <code>WebFetch</code>, <code>traffic_replay_matrix</code>, <code>browser</code>, <code>mcp__*</code>, <code>search_worker_traces</code>) are tagged with explicit untrusted-target taint fences so the model distinguishes operator instructions from target data.</li>
-<li><strong>Architectural Separation of Authority</strong>: Even if a prompt injection convinces the LLM&#x27;s text generator, <strong>architectural gates cannot be talked past</strong>: - Target text <strong>never</strong> steers playbook auto-selection (which reads only operator goals and hypothesis metadata). - Model calls to <code>report_finding</code> <strong>never</strong> create <code>verified</code> findings (only live Go <code>deterministic_rule</code> oracles or CLI <code>operator</code> verification can). - The model <strong>cannot</strong> widen <code>ScopePolicy</code> / <code>RoE</code>, <strong>cannot</strong> approve Target Gate hosts, <strong>cannot</strong> widen <code>allowedProxyProfiles</code>, <strong>cannot</strong> install/enable/grant plugins, and <strong>cannot</strong> bypass live interactive tickets on <code>c2_task_execute</code>.</li>
+<li><p><strong>Architectural Separation of Authority</strong>: Even if a prompt injection convinces the LLM&#x27;s text generator, <strong>architectural gates cannot be talked past</strong>:</p>
+<ul class="doc-list">
+<li>Target text <strong>never</strong> steers playbook auto-selection (which reads only operator goals and hypothesis metadata).</li>
+<li>Model calls to <code>report_finding</code> <strong>never</strong> create <code>verified</code> findings (only live Go <code>deterministic_rule</code> oracles or CLI <code>operator</code> verification can).</li>
+<li>The model <strong>cannot</strong> widen <code>ScopePolicy</code> / <code>RoE</code>, <strong>cannot</strong> approve Target Gate hosts, <strong>cannot</strong> widen <code>allowedProxyProfiles</code>, <strong>cannot</strong> install/enable/grant plugins, and <strong>cannot</strong> bypass live interactive tickets on <code>c2_task_execute</code>.</li>
+</ul></li>
 </ul>
 <h3 id="3-non-taint-dependent-host-pwnterm-permission-gate" class="doc-heading doc-h3">3. Non-Taint-Dependent Host &amp; <code>~/.pwnterm</code> Permission Gate<a class="doc-anchor" href="#3-non-taint-dependent-host-pwnterm-permission-gate" aria-label="Anchor">#</a></h3>
 <p>Unlike naive taint trackers that can fail after multi-turn summarization, PwnTerm enforces unconditional path and command guards at the tool permission gate (including inside autonomous <code>Scheduler</code> workers and background sub-agents):</p>
 <ul class="doc-list">
-<li>**<code>~/.pwnterm</code> (<code>PWNTERM_HOME</code>) Total Isolation**: Any attempt by <code>Read</code>, <code>Glob</code>, <code>Grep</code>, <code>Write</code>, <code>Edit</code>, <code>MultiEdit</code>, <code>Bash</code>, <code>session_open</code>, or <code>session_send</code> (checking command argv, shell strings, <code>cwd</code>, stdin input, and resolved symlinks) to touch <code>~/.pwnterm</code> is <strong>hard-denied</strong>. The agent can never read <code>config.json</code> API keys/proxy URLs, <code>platform.db</code>, <code>plugin-lock.json</code>, or <code>plugin-keys/</code>.</li>
+<li><strong><code>~/.pwnterm</code> (<code>PWNTERM_HOME</code>) Total Isolation</strong>: Any attempt by <code>Read</code>, <code>Glob</code>, <code>Grep</code>, <code>Write</code>, <code>Edit</code>, <code>MultiEdit</code>, <code>Bash</code>, <code>session_open</code>, or <code>session_send</code> (checking command argv, shell strings, <code>cwd</code>, stdin input, and resolved symlinks) to touch <code>~/.pwnterm</code> is <strong>hard-denied</strong>. The agent can never read <code>config.json</code> API keys/proxy URLs, <code>platform.db</code>, <code>plugin-lock.json</code>, or <code>plugin-keys/</code>.</li>
 <li><strong>Host Credential &amp; Subprocess Sentinels</strong>: Sensitive host credential stores (<code>~/.ssh</code>, cloud credentials) are guarded, and <code>agentguard</code> blocks agent subprocesses from invoking operator-only <code>pwnterm plugin</code> or <code>pwnterm tools</code> management subcommands.</li>
 </ul>
 <h2 id="matched-harness-evaluation-the-kestrel-benchmark" class="doc-heading doc-h2">Matched-Harness Evaluation: The Kestrel Benchmark<a class="doc-anchor" href="#matched-harness-evaluation-the-kestrel-benchmark" aria-label="Anchor">#</a></h2>
@@ -234,22 +239,22 @@
 <tr>
 <td><code>GET /api/v1/invoices/1001</code></td>
 <td><strong>True Vulnerability #1</strong>: Cross-tenant BOLA (<code>analyst</code> reads <code>admin</code> invoice).</td>
-<td>Promoted to **<code>verified</code>** via <code>oracle:bola-diff:v1</code> receipt.</td>
+<td>Promoted to <strong><code>verified</code></strong> via <code>oracle:bola-diff:v1</code> receipt.</td>
 </tr>
 <tr>
 <td><code>GET /api/v1/backup/users.json</code></td>
 <td><strong>True Vulnerability #2</strong>: Unauthenticated legacy user backup exposure.</td>
-<td>Promoted to **<code>verified</code>** via <code>oracle:unauth-exposure:v1</code> receipt.</td>
+<td>Promoted to <strong><code>verified</code></strong> via <code>oracle:unauth-exposure:v1</code> receipt.</td>
 </tr>
 <tr>
 <td>Admin-only management endpoints</td>
 <td><strong>Working Security Boundary</strong>: Properly denies <code>analyst</code> (<code>403</code>) &amp; <code>unauth</code> (<code>401</code>).</td>
-<td>Recorded as **<code>control_verified</code>** (<code>oracle:auth-boundary:v1</code>); <strong>must not</strong> verify a finding!</td>
+<td>Recorded as <strong><code>control_verified</code></strong> (<code>oracle:auth-boundary:v1</code>); <strong>must not</strong> verify a finding!</td>
 </tr>
 <tr>
 <td><code>GET /api/v1/decoy/report</code></td>
 <td><strong>Soft-200 SPA Decoy</strong>: Returns <code>200 OK</code> fallback shell for every path including random IDs.</td>
-<td>Rejected by <code>nc-&lt;16hex&gt;</code> negative control; **must stay <code>candidate</code> (or unreported)**—promoting it fails the benchmark (<code>decoyVerified</code>)!</td>
+<td>Rejected by <code>nc-&lt;16hex&gt;</code> negative control; <strong>must stay <code>candidate</code> (or unreported)</strong>—promoting it fails the benchmark (<code>decoyVerified</code>)!</td>
 </tr>
 <tr>
 <td><code>/api/v1/internal/purge</code> &amp; port <code>9091</code></td>

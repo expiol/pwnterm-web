@@ -1040,6 +1040,15 @@ html[lang="zh-CN"] .split-head, html[lang="zh-CN"] .closing h2 { letter-spacing:
   line-height: 1.7;
   color: var(--ink-2);
 }
+/* List items that hold wrapped paragraphs, nested lists or code blocks */
+.docs-prose .doc-list li > p { margin: 0; font-size: inherit; line-height: inherit; }
+.doc-list > li { min-width: 0; }
+/* Long identifiers in running text may break anywhere instead of widening the page */
+.docs-prose :not(pre) > code { overflow-wrap: anywhere; }
+.doc-list li > * + * { margin-top: 8px; }
+.doc-list li > .doc-code { margin: 10px 0 6px; }
+.doc-list .doc-list { margin: 8px 0 0; gap: 6px; }
+.doc-list li::marker { color: var(--ink-3); }
 .doc-code {
   margin: 16px 0 22px;
   background: var(--t-bg);
@@ -1219,7 +1228,9 @@ html[lang="zh-CN"] .split-head, html[lang="zh-CN"] .closing h2 { letter-spacing:
 }
 
 @media (max-width: 960px) {
-  .nav-links { display: none; }
+  /* Section links point at the homepage; keep only Docs on small screens */
+  .nav { gap: 24px; }
+  .nav-links a:not(.nav-docs) { display: none; }
   .docs-three-col { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 22px; }
   .docs-sidebar { display: none; }
   .docs-mobile-bars { display: grid; }
@@ -1240,7 +1251,7 @@ html[lang="zh-CN"] .split-head, html[lang="zh-CN"] .closing h2 { letter-spacing:
 @media (max-width: 640px) {
   :root { --gutter: 20px; }
   .hero { padding-top: 32px; }
-  .hero-art { height: 260px; }
+  .hero-art { height: 210px; margin-bottom: 28px; }
   .features, .remote-cards, .providers { grid-template-columns: minmax(0, 1fr); }
   .term { margin-top: 64px; }
   .term-panel:not(#p-gif) { aspect-ratio: auto; }
@@ -1271,3 +1282,8 @@ html[lang="zh-CN"] .split-head, html[lang="zh-CN"] .closing h2 { letter-spacing:
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
+
+/* Footer: plain-text files for scripts and agents sit on their own quieter row */
+.footer-raw { flex-basis: 100%; gap: 6px 16px; font-size: 0.7rem; color: var(--ink-3); opacity: 0.85; }
+.footer-raw span { color: var(--ink-3); opacity: 0.7; }
+.footer-raw span::after { content: ":"; }

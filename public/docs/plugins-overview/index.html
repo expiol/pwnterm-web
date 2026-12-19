@@ -235,37 +235,37 @@
 <th>Requirements</th>
 </tr></thead><tbody>
 <tr>
-<td>**<code>c2-mock</code>**</td>
+<td><strong><code>c2-mock</code></strong></td>
 <td><code>c2-adapter</code></td>
 <td>Deterministic in-memory <code>pwnterm-c2/1</code> drill adapter (<code>c2_list_sessions</code>, per-call approval tickets, <code>mock:crash</code> / <code>mock:slow</code> / <code>mock:reject</code> fault paths).</td>
 <td>None (zero network, offline).</td>
 </tr>
 <tr>
-<td>**<code>c2-caldera</code>**</td>
+<td><strong><code>c2-caldera</code></strong></td>
 <td><code>c2-adapter</code></td>
 <td>First-party MITRE Caldera REST API v2 bridge (<code>/api/v2/agents</code>, abilities, operations; <code>command_kind=shell|ability</code>).</td>
 <td><code>CALDERA_API_KEY</code> (+ optional <code>CALDERA_URL</code>; <code>127.0.0.1:8888</code> allowlisted by default).</td>
 </tr>
 <tr>
-<td>**<code>c2-sliver</code>**</td>
+<td><strong><code>c2-sliver</code></strong></td>
 <td><code>c2-adapter</code></td>
 <td>Validates a real Sliver operator <code>.cfg</code> (<code>SLIVER_CONFIG</code>) in memory without logging keys and talks to an operator HTTP/JSON Sliver bridge.</td>
 <td><code>SLIVER_CONFIG</code> (+ optional <code>SLIVER_BRIDGE_URL</code>, <code>SLIVER_BRIDGE_TOKEN</code>).</td>
 </tr>
 <tr>
-<td>**<code>mcp-cve-kb</code>**</td>
+<td><strong><code>mcp-cve-kb</code></strong></td>
 <td><code>stdio-mcp</code></td>
 <td>Offline CVE lookup &amp; search over a bundled fixture (<code>mcp__mcp-cve-kb__lookup-cve</code>, <code>mcp__mcp-cve-kb__search-cves</code>; undeclared write tools automatically dropped).</td>
 <td>None (zero network, builtin stdio).</td>
 </tr>
 <tr>
-<td>**<code>playbook-authz-review</code>**</td>
+<td><strong><code>playbook-authz-review</code></strong></td>
 <td><code>playbook</code></td>
 <td>Operator-reviewed IDOR/BOLA privilege-boundary methodology loaded on demand as <code>plugin:playbook-authz-review</code>.</td>
 <td>None (read-only content pack).</td>
 </tr>
 <tr>
-<td>**<code>report-executive-brief</code>**</td>
+<td><strong><code>report-executive-brief</code></strong></td>
 <td><code>report</code></td>
 <td>Safe placeholder-only executive brief template rendered via <code>pwnterm plugin render</code> (no script execution).</td>
 <td>None (operator CLI render).</td>

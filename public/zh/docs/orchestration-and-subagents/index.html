@@ -200,7 +200,7 @@
 
       <div class="docs-prose">
 <p>复杂的安全评估很少是单线程顺序走到底的：你可能希望一边让侦察子任务梳理 <code>api.acme.test</code> 的几十个接口，一边让浏览器子任务测试 <code>app.acme.test</code> 的导出功能；同时如果某个前置假设（例如“旧备份接口泄露了内部员工邮箱”）已经被证伪，下游依赖它的后续利用链就绝不该再浪费 Token 去盲目尝试。</p>
-<p>PwnTerm 通过 <strong>无环假设前置依赖图（DAG）</strong>、<strong>非阻塞 L3 分支审批</strong>、**上下文强绑定的子 Agent（<code>Agent</code> / <code>browser_agent</code>）<strong> 以及 </strong>脱敏 Worker 轨迹检索（<code>search_worker_traces</code>）** 实现了高纪律性的并行编排。</p>
+<p>PwnTerm 通过 <strong>无环假设前置依赖图（DAG）</strong>、<strong>非阻塞 L3 分支审批</strong>、<strong>上下文强绑定的子 Agent（<code>Agent</code> / <code>browser_agent</code>）</strong> 以及 <strong>脱敏 Worker 轨迹检索（<code>search_worker_traces</code>）</strong> 实现了高纪律性的并行编排。</p>
 <h2 id="无环假设前置依赖图-hypotheses-depends-on-json" class="doc-heading doc-h2">无环假设前置依赖图 (<code>hypotheses.depends_on_json</code>)<a class="doc-anchor" href="#无环假设前置依赖图-hypotheses-depends-on-json" aria-label="Anchor">#</a></h2>
 <p>通过 <code>propose_hypothesis</code> 创建在 <code>platform.db</code> 中的每条攻击假设，都可以声明同任务内不可变的前置假设 ID 列表（<code>depends_on</code>）：</p>
 <div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>[H1: 未授权备份接口泄露员工邮箱] ──(在线验证器确认!)──► [H2: 用泄露邮箱尝试 OIDC 令牌交换]
@@ -214,7 +214,7 @@
 <li><strong>仅认“可信真值证据”解锁下游</strong>：调度器在认领下游假设（如 <code>H2</code>）前，要求其全部前置假设（<code>H1</code>）必须拥有<strong>可信验证权威</strong>（<code>operator</code> 人工确认或内置 <code>oracle:*:v1</code> 收据）支撑的证据——大模型仅仅口头调用 <code>update_hypothesis(status=&quot;confirmed&quot;)</code> 而无真值证据时，<strong>绝不会</strong>解锁下游高阶分支！</li>
 <li><strong>证伪自动级联剪枝</strong>：一旦上游前置假设（如 <code>H3</code>）最终判定为 <code>falsified</code>（证伪），所有依赖它的下游待测分支自动级联标记为 <code>falsified</code>，彻底消灭无效推理空转。</li>
 <li><strong>Target Gate 联动与重启自愈</strong>：若分支目标主机正处于通配符 <code>target_approvals</code> 的 <code>pending</code> 待批状态，调度器会安静等待而非报错标记失败；进程异常重启后会自动把残留的 <code>running</code> 分支安全重置回 <code>pending</code>。</li>
-<li>**攻击路径真值分级（<code>EvidenceGrade</code>）**：调用 <code>attack_paths</code> 生成多跳攻击链时，服务端实时计算每跳假设的真值来源，明确标出 <code>evidence_backed</code>（全链路实证支撑）与 <code>possible</code>（含未实证推演环节）。</li>
+<li><strong>攻击路径真值分级（<code>EvidenceGrade</code>）</strong>：调用 <code>attack_paths</code> 生成多跳攻击链时，服务端实时计算每跳假设的真值来源，明确标出 <code>evidence_backed</code>（全链路实证支撑）与 <code>possible</code>（含未实证推演环节）。</li>
 </ol>
 <h2 id="非阻塞-l3-分支审批与实时-steer-纠偏" class="doc-heading doc-h2">非阻塞 L3 分支审批与实时 Steer 纠偏<a class="doc-anchor" href="#非阻塞-l3-分支审批与实时-steer-纠偏" aria-label="Anchor">#</a></h2>
 <p>当某个并行自主分支走到需要高权限审批的动作（RoE 定义的 L3 级别动作，例如写入型验证或敏感操作）时，PwnTerm <strong>仅冻结该单一分支</strong>，其他并行侦察与只读验证分支继续全速推进：</p>
@@ -230,15 +230,23 @@ pwnterm approval decide &lt;approval-id&gt; --approve --note &quot;已与测试�
 <p>当主会话通过 <code>Agent</code> 或 <code>browser_agent</code> 派生专项子任务时：</p>
 <ul class="doc-list">
 <li><strong>独立对话窗口，共享 SQLite 世界图</strong>：子 Agent 在全新的干净上下文中完成高频试错，把确认的资产、网关流量与候选漏洞写回共享的 <code>platform.db</code>，主会话只接收精炼结论，保持主上下文清爽。</li>
-<li>**基于 Go <code>context.Context</code> 的任务级强隔离**： - 哪怕前台 TUI 当前显示的是范围较宽的任务 <code>PWN-1</code>（甚至未绑定 UI 任务），后台运行的 <code>Agent(task_id=&quot;PWN-2&quot;)</code> 所派生的每一个 <code>Bash</code> 回环代理令牌（<code>&lt;taskID&gt;:&lt;token&gt;@</code>）、<code>session_open</code> 终端、<code>WebFetch</code> 与受控浏览器会话，都严格锁定在 <code>PWN-2</code> 的狭窄 RoE、<code>~/.pwnterm</code> 宿主机守卫与代理白名单之下，绝不串权。 - 已授权给该任务的只读 MCP 插件工具也会自动对同任务子 Agent 可用。</li>
+<li><p><strong>基于 Go <code>context.Context</code> 的任务级强隔离</strong>：</p>
+<ul class="doc-list">
+<li>哪怕前台 TUI 当前显示的是范围较宽的任务 <code>PWN-1</code>（甚至未绑定 UI 任务），后台运行的 <code>Agent(task_id=&quot;PWN-2&quot;)</code> 所派生的每一个 <code>Bash</code> 回环代理令牌（<code>&lt;taskID&gt;:&lt;token&gt;@</code>）、<code>session_open</code> 终端、<code>WebFetch</code> 与受控浏览器会话，都严格锁定在 <code>PWN-2</code> 的狭窄 RoE、<code>~/.pwnterm</code> 宿主机守卫与代理白名单之下，绝不串权。</li>
+<li>已授权给该任务的只读 MCP 插件工具也会自动对同任务子 Agent 可用。</li>
+</ul></li>
 </ul>
 <h2 id="跨-worker-脱敏工作轨迹检索-search-worker-traces" class="doc-heading doc-h2">跨 Worker 脱敏工作轨迹检索 (<code>search_worker_traces</code>)<a class="doc-anchor" href="#跨-worker-脱敏工作轨迹检索-search-worker-traces" aria-label="Anchor">#</a></h2>
-<p>当多个调度器分支与子 Agent 并行探索同一目标时，Worker B 往往需要知道 *“刚才别的分支有没有测过 <code>/api/v1/oauth/token</code>？观察到了什么响应头？”*。</p>
+<p>当多个调度器分支与子 Agent 并行探索同一目标时，Worker B 往往需要知道 <em>“刚才别的分支有没有测过 <code>/api/v1/oauth/token</code>？观察到了什么响应头？”</em>。</p>
 <h3 id="worker-traces-的安全共享设计-schema-v17" class="doc-heading doc-h3"><code>worker_traces</code> 的安全共享设计（Schema v17）<a class="doc-anchor" href="#worker-traces-的安全共享设计-schema-v17" aria-label="Anchor">#</a></h3>
 <ol class="doc-list">
 <li><strong>有界摘要自动落库</strong>：调度器规划器（<code>planner</code>）、分支执行器（<code>branch_worker</code>）与子 Agent（<code>subagent</code>）的每次工具调用都会通过 <code>OnToolCall</code> 钩子记录摘要（输入上限 <code>800</code> 字符、输出 <code>1,500</code> 字符、错误 <code>600</code> 字符；每任务滚动保留最新 <code>2,000</code> 条，不设无限原始 I/O 列）。</li>
 <li><strong>落盘前强制凭据擦除</strong>：写入 SQLite 之前自动擦除 <code>Authorization</code>、<code>Cookie</code>、Bearer/JWT/API Key、密码、URL <code>user:pass@</code>、PEM 私钥以及图片二进制数据。</li>
-<li>**同任务只读检索与防注入提示（<code>search_worker_traces</code>）**： - 支持按 <code>worker_kind</code>、<code>tool</code>、<code>worker_ref</code>、<code>hypothesis_id</code>、<code>agent_run_id</code> 与关键词过滤。 - 严格拒绝跨任务查询（绑定 <code>PWN-2</code> 的 Worker 绝无可能搜出 <code>PWN-1</code> 的记录），并在返回结果头部显式附加 **<code>UNTRUSTED</code> 不可信目标数据警示**，防止工具回显中的恶意网页文本跨 Worker 传染劫持。</li>
+<li><p><strong>同任务只读检索与防注入提示（<code>search_worker_traces</code>）</strong>：</p>
+<ul class="doc-list">
+<li>支持按 <code>worker_kind</code>、<code>tool</code>、<code>worker_ref</code>、<code>hypothesis_id</code>、<code>agent_run_id</code> 与关键词过滤。</li>
+<li>严格拒绝跨任务查询（绑定 <code>PWN-2</code> 的 Worker 绝无可能搜出 <code>PWN-1</code> 的记录），并在返回结果头部显式附加 <strong><code>UNTRUSTED</code> 不可信目标数据警示</strong>，防止工具回显中的恶意网页文本跨 Worker 传染劫持。</li>
+</ul></li>
 </ol>
       </div>
 

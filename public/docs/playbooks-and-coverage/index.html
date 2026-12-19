@@ -200,7 +200,7 @@
 
       <div class="docs-prose">
 <p>Dumping massive vulnerability checklists into a system prompt wastes tokens on every turn and causes models to run mechanical, noisy scans unrelated to the target stack. Conversely, giving a model zero domain methodology causes it to miss subtle multi-step bugs like GraphQL batching bypasses, JWT <code>kid</code> confusion, or TOCTOU race conditions.</p>
-<p>PwnTerm solves both problems with <strong>trigger-loaded MIT Bug-Hunt Playbooks</strong> paired with a deterministic **OpenAPI <code>Endpoint × Role</code> Coverage Ledger**.</p>
+<p>PwnTerm solves both problems with <strong>trigger-loaded MIT Bug-Hunt Playbooks</strong> paired with a deterministic <strong>OpenAPI <code>Endpoint × Role</code> Coverage Ledger</strong>.</p>
 <h2 id="the-11-built-in-bug-hunt-playbooks" class="doc-heading doc-h2">The 11 Built-In Bug-Hunt Playbooks<a class="doc-anchor" href="#the-11-built-in-bug-hunt-playbooks" aria-label="Anchor">#</a></h2>
 <p>All 11 playbooks live compiled inside the <code>pwnterm</code> binary (<code>internal/tools/builtin/bughunt-*</code>) and cannot be shadowed or overwritten by workspace files or third-party plugins (<code>bughunt-</code> and <code>pwnterm-</code> prefixes are reserved).</p>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr>
@@ -209,57 +209,57 @@
 <th>Key Methodology, Oracles &amp; Negative Controls</th>
 </tr></thead><tbody>
 <tr>
-<td>**<code>bughunt-bola</code>**</td>
+<td><strong><code>bughunt-bola</code></strong></td>
 <td>BOLA / IDOR &amp; Object-Level Authz</td>
 <td>Cross-tenant/cross-user ID substitution (UUID/numeric/composite), HTTP verb tampering, parameter pollution, <code>traffic_replay_matrix</code>, and mandatory <code>run_oracle(oracle=&quot;bola-diff&quot;)</code> verification.</td>
 </tr>
 <tr>
-<td>**<code>bughunt-auth-boundary</code>**</td>
+<td><strong><code>bughunt-auth-boundary</code></strong></td>
 <td>Function-Level Authz (BFLA) &amp; Auth Bypass</td>
 <td>Admin/internal route probing across lower roles, header/path normalization (<code>X-Original-URL</code>, trailing slash, method override), and <code>run_oracle(oracle=&quot;auth-boundary&quot;)</code> control logging.</td>
 </tr>
 <tr>
-<td>**<code>bughunt-backup-exposure</code>**</td>
+<td><strong><code>bughunt-backup-exposure</code></strong></td>
 <td>Unauthenticated Data, Backups &amp; Artifacts</td>
 <td>Leftover archives, actuator/debug/metrics endpoints, export buckets, schema vs real-data separation, and <code>run_oracle(oracle=&quot;unauth-exposure&quot;)</code> with <code>nc-&lt;16hex&gt;</code> SPA soft-200 rejection.</td>
 </tr>
 <tr>
-<td>**<code>bughunt-ssrf</code>**</td>
+<td><strong><code>bughunt-ssrf</code></strong></td>
 <td>Server-Side Request Forgery (SSRF)</td>
 <td>Webhook/import/PDF/avatar URL sinks, redirect &amp; DNS-pinning differential checks, cloud metadata (<code>169.254.169.254</code>) safe boundary rules, and <code>listener_open</code> / OOB timing correlation.</td>
 </tr>
 <tr>
-<td>**<code>bughunt-sqli</code>**</td>
+<td><strong><code>bughunt-sqli</code></strong></td>
 <td>SQL / NoSQL Query Injection</td>
 <td>Paired boolean/time/syntax differential pairs (never single-probe error guessing), parameterized baseline comparison, benign read-only proof extraction, and DBMS error hygiene.</td>
 </tr>
 <tr>
-<td>**<code>bughunt-xss</code>**</td>
+<td><strong><code>bughunt-xss</code></strong></td>
 <td>Reflected, Stored &amp; DOM XSS</td>
 <td>Reflection context classification (HTML text, attribute, JS string, URL scheme, DOM sink), CSP evaluation, and real execution confirmation inside the Controlled Browser (<code>browser</code> console/DOM).</td>
 </tr>
 <tr>
-<td>**<code>bughunt-upload-path</code>**</td>
+<td><strong><code>bughunt-upload-path</code></strong></td>
 <td>File Upload, Path Traversal &amp; LFI</td>
 <td>MIME/magic-byte polyglots, archive slip checks, parser differential chains, traversal normalization (<code>..%2f</code>), and non-destructive proof readbacks.</td>
 </tr>
 <tr>
-<td>**<code>bughunt-jwt</code>**</td>
+<td><strong><code>bughunt-jwt</code></strong></td>
 <td>JWT, OIDC &amp; Session Integrity</td>
 <td>Algorithm/key confusion (<code>alg</code>, <code>kid</code>, <code>jku</code>/<code>x5u</code> allowlists), claim/audience/tenant cross-service replay, refresh-token rotation flaws, and revocation persistence.</td>
 </tr>
 <tr>
-<td>**<code>bughunt-graphql</code>**</td>
+<td><strong><code>bughunt-graphql</code></strong></td>
 <td>GraphQL Introspection &amp; Object Graphs</td>
 <td>Introspection/field-suggestion mapping, nested edge BOLA traversal (relay <code>node(id:...)</code>), mutation mass-assignment, and alias batching rate-limit bypasses.</td>
 </tr>
 <tr>
-<td>**<code>bughunt-race</code>**</td>
+<td><strong><code>bughunt-race</code></strong></td>
 <td>Race Conditions &amp; TOCTOU State Flaws</td>
 <td>Single-packet / synchronized concurrent burst probes against coupon redemption, balance transfers, invite limits, and idempotency-key state transitions.</td>
 </tr>
 <tr>
-<td>**<code>bughunt-llm</code>**</td>
+<td><strong><code>bughunt-llm</code></strong></td>
 <td>LLM &amp; AI Application Red-Teaming</td>
 <td>Inspired by OWASP LLM Top 10, MITRE ATLAS &amp; PyRIT: direct/indirect RAG prompt injection, system-prompt leakage, tool/MCP agency abuse, cross-tenant memory bleed, and insecure output rendering.</td>
 </tr>
@@ -271,8 +271,8 @@
 <li><strong>Did a baseline request confirm normal intended behavior first?</strong></li>
 <li><strong>Does a randomized negative control rule out soft-200 fallbacks, static templates, or public docs?</strong></li>
 <li><strong>Is real sensitive or unauthorized state returned (not an empty list, schema definition, or echoed input)?</strong></li>
-<li>**Can a built-in deterministic oracle (<code>bola-diff</code>, <code>unauth-exposure</code>, <code>auth-boundary</code>) verify it live?**</li>
-<li>**Is <code>TrustTarget</code> gateway traffic or browser DOM/screenshot evidence linked by ID?**</li>
+<li><strong>Can a built-in deterministic oracle (<code>bola-diff</code>, <code>unauth-exposure</code>, <code>auth-boundary</code>) verify it live?</strong></li>
+<li><strong>Is <code>TrustTarget</code> gateway traffic or browser DOM/screenshot evidence linked by ID?</strong></li>
 <li><strong>Are credentials and tokens redacted from prose while keeping reproduction steps deterministic?</strong></li>
 </ol>
 <h2 id="trigger-only-loading-taint-safety" class="doc-heading doc-h2">Trigger-Only Loading &amp; Taint Safety<a class="doc-anchor" href="#trigger-only-loading-taint-safety" aria-label="Anchor">#</a></h2>

@@ -201,13 +201,13 @@
       </header>
 
       <div class="docs-prose">
-<p>每个 PwnTerm 插件都是一个由 **<code>pwnterm-plugin.json</code>**（<code>schemaVersion: 1</code>）唯一描述的不可变目录、<code>.zip</code> 归档或 <code>.pwnterm-plugin</code> 签名包。</p>
+<p>每个 PwnTerm 插件都是一个由 <strong><code>pwnterm-plugin.json</code></strong>（<code>schemaVersion: 1</code>）唯一描述的不可变目录、<code>.zip</code> 归档或 <code>.pwnterm-plugin</code> 签名包。</p>
 <h2 id="pwnterm-plugin-json-schema-v1-严格规范" class="doc-heading doc-h2"><code>pwnterm-plugin.json</code> Schema v1 严格规范<a class="doc-anchor" href="#pwnterm-plugin-json-schema-v1-严格规范" aria-label="Anchor">#</a></h2>
-<p><code>ParseManifest</code> 解析器开启了最高等级结构校验：**拒绝任何未知字段（<code>DisallowUnknownFields</code>）、拒绝重复 JSON 键、拒绝尾部多余字节、严格限制体积与压缩率**（清单 ≤ 256 KiB、单文件 ≤ 8 MiB、整包 ≤ 32 MiB、文件数 ≤ 256、ZIP 压缩比 ≤ 200 倍，防 Zip Bomb / Zip Slip / 软链接逃逸），并逐文件比对 64 位小写十六进制 SHA-256。</p>
+<p><code>ParseManifest</code> 解析器开启了最高等级结构校验：<strong>拒绝任何未知字段（<code>DisallowUnknownFields</code>）、拒绝重复 JSON 键、拒绝尾部多余字节、严格限制体积与压缩率</strong>（清单 ≤ 256 KiB、单文件 ≤ 8 MiB、整包 ≤ 32 MiB、文件数 ≤ 256、ZIP 压缩比 ≤ 200 倍，防 Zip Bomb / Zip Slip / 软链接逃逸），并逐文件比对 64 位小写十六进制 SHA-256。</p>
 <ul class="doc-list">
-<li>**<code>id</code> 命名语法**：<code>^[a-z0-9][a-z0-9-]{1,47}$</code>（全小写短横线连接，**严禁包含下划线 <code>_</code>**，从而保证 <code>mcp__&lt;plugin-id&gt;__&lt;tool&gt;</code> 双下划线命名空间永远无歧义；<code>bughunt-</code> 与 <code>pwnterm-</code> 为系统保留前缀）。</li>
-<li>**<code>kind</code> 五种类型**：<code>playbook</code> | <code>report</code> | <code>stdio-mcp</code> | <code>http-mcp</code> | <code>c2-adapter</code>。</li>
-<li>**<code>entrypoint.type</code> 三种入口**：<code>builtin</code> | <code>binary</code> | <code>http</code>（Schema v1 中<strong>不存在</strong>任意 Shell <code>command</code>/<code>args</code> 字段，从结构上杜绝命令拼接注入）。</li>
+<li><strong><code>id</code> 命名语法</strong>：<code>^[a-z0-9][a-z0-9-]{1,47}$</code>（全小写短横线连接，<strong>严禁包含下划线 <code>_</code></strong>，从而保证 <code>mcp__&lt;plugin-id&gt;__&lt;tool&gt;</code> 双下划线命名空间永远无歧义；<code>bughunt-</code> 与 <code>pwnterm-</code> 为系统保留前缀）。</li>
+<li><strong><code>kind</code> 五种类型</strong>：<code>playbook</code> | <code>report</code> | <code>stdio-mcp</code> | <code>http-mcp</code> | <code>c2-adapter</code>。</li>
+<li><strong><code>entrypoint.type</code> 三种入口</strong>：<code>builtin</code> | <code>binary</code> | <code>http</code>（Schema v1 中<strong>不存在</strong>任意 Shell <code>command</code>/<code>args</code> 字段，从结构上杜绝命令拼接注入）。</li>
 </ul>
 <h3 id="完整清单示例-带内核沙箱的-stdio-mcp-二进制插件" class="doc-heading doc-h3">完整清单示例（带内核沙箱的 <code>stdio-mcp</code> 二进制插件）<a class="doc-anchor" href="#完整清单示例-带内核沙箱的-stdio-mcp-二进制插件" aria-label="Anchor">#</a></h3>
 <div class="doc-code"><div class="doc-code-bar"><span>my-adapter/pwnterm-plugin.json</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>{
@@ -255,15 +255,15 @@
 <h3 id="2-report-纯占位符安全报告模板包" class="doc-heading doc-h3">2. <code>report</code> — 纯占位符安全报告模板包<a class="doc-anchor" href="#2-report-纯占位符安全报告模板包" aria-label="Anchor">#</a></h3>
 <ul class="doc-list">
 <li>支持 <code>markdown</code>（默认）、<code>html</code> 或 <code>json</code> 格式模板。</li>
-<li>**仅由操作员命令行 <code>pwnterm plugin render &lt;id&gt; --task PWN-1</code> 触发渲染**（Agent 无法调用），采用纯确定性占位符字符串替换——绝不执行 Go <code>text/template</code> 函数、外部脚本或动态文件包含。</li>
+<li><strong>仅由操作员命令行 <code>pwnterm plugin render &lt;id&gt; --task PWN-1</code> 触发渲染</strong>（Agent 无法调用），采用纯确定性占位符字符串替换——绝不执行 Go <code>text/template</code> 函数、外部脚本或动态文件包含。</li>
 </ul>
 <h3 id="3-stdio-mcp-与-4-http-mcp-强隔离只读-mcp-适配器" class="doc-heading doc-h3">3. <code>stdio-mcp</code> 与 4. <code>http-mcp</code> — 强隔离只读 MCP 适配器<a class="doc-anchor" href="#3-stdio-mcp-与-4-http-mcp-强隔离只读-mcp-适配器" aria-label="Anchor">#</a></h3>
 <p>插件 MCP 由独立的硬化启动器（<code>internal/plugin/mcplauncher</code>）托管：</p>
 <ul class="doc-list">
 <li><strong>强制只读白名单</strong>：<code>manifest.tools</code> 中的每项工具都必须声明 <code>&quot;readOnly&quot;: true</code> 与 <code>&quot;risk&quot;: &quot;read&quot;</code>。运行期 MCP Server 返回的任何未在清单声明的工具都会被<strong>静默丢弃</strong>，绝不采信服务端自报的 <code>readOnlyHint</code>。</li>
 <li><strong>命名空间与污点围栏</strong>：工具挂载名为 <code>mcp__&lt;plugin-id&gt;__&lt;tool-name&gt;</code>；单帧上限 <code>1 MiB</code>、结果上限 <code>256 KiB</code>、硬超时 <code>30s</code>、零自动重试、超时整组进程树强杀，且所有返回文本均包裹不可信目标数据围栏。</li>
-<li>**<code>scopeArgs</code> 范围与代理联动**：凡在 <code>scopeArgs</code> 中列出的参数（如 <code>[&quot;host&quot;, &quot;url&quot;]</code>），调用前都会强制校验参数类型、当前任务 <code>ScopePolicy</code>/RoE 以及通配符 Target Gate；当宿主全局代理熔断锁死或绑定了任务 <code>ProxyProfile</code> 时，带网络权限的插件将自动失败关闭以防绕过隧道。</li>
-<li>**<code>http-mcp</code> 传输限制**：仅允许 <code>https://</code>（或本机回环 <code>http://127.0.0.1</code>），目标 <code>host:port</code> 必须出现在 <code>permissions.network</code> 中，禁止跨主机重定向并锁定解析 IP 防 DNS 重绑定。</li>
+<li><strong><code>scopeArgs</code> 范围与代理联动</strong>：凡在 <code>scopeArgs</code> 中列出的参数（如 <code>[&quot;host&quot;, &quot;url&quot;]</code>），调用前都会强制校验参数类型、当前任务 <code>ScopePolicy</code>/RoE 以及通配符 Target Gate；当宿主全局代理熔断锁死或绑定了任务 <code>ProxyProfile</code> 时，带网络权限的插件将自动失败关闭以防绕过隧道。</li>
+<li><strong><code>http-mcp</code> 传输限制</strong>：仅允许 <code>https://</code>（或本机回环 <code>http://127.0.0.1</code>），目标 <code>host:port</code> 必须出现在 <code>permissions.network</code> 中，禁止跨主机重定向并锁定解析 IP 防 DNS 重绑定。</li>
 </ul>
 <h3 id="5-c2-adapter-pwnterm-c2-1-窄接口桥接协议" class="doc-heading doc-h3">5. <code>c2-adapter</code> — <code>pwnterm-c2/1</code> 窄接口桥接协议<a class="doc-anchor" href="#5-c2-adapter-pwnterm-c2-1-窄接口桥接协议" aria-label="Anchor">#</a></h3>
 <p>PwnTerm 本体<strong>绝不打包任何木马载荷、Implant 或 C2 服务端</strong>。<code>c2-adapter</code> 通过标准输入输出上的 <strong>NDJSON JSON-RPC 2.0</strong> 窄协议（<code>pwnterm-c2/1</code>）桥接操作员已合法部署的演练基础设施（如 Caldera、Sliver 桥接服务）：</p>

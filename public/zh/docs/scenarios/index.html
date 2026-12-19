@@ -182,7 +182,9 @@
 <li><a href="#场景三-多代理分流-客户白名单专线-本地-burp-suite-抓包">场景三：多代理分流（客户白名单专线 + 本地 Burp Suite 抓包）</a></li>
 <li class="is-sub"><a href="#实战步骤-3">实战步骤</a></li>
 <li><a href="#场景四-零模型密钥下放的跨公网-内网跳板机协同">场景四：零模型密钥下放的跨公网 / 内网跳板机协同</a></li>
-<li class="is-sub"><a href="#实战步骤-4">实战步骤</a></li></ul></details>
+<li class="is-sub"><a href="#实战步骤-4">实战步骤</a></li>
+<li><a href="#场景五-研发移交与修复后-ci-免凭证回归重放-proof-capsule">场景五：研发移交与修复后 CI 免凭证回归重放 (Proof Capsule)</a></li>
+<li class="is-sub"><a href="#实战步骤-5">实战步骤</a></li></ul></details>
       </div>
 
       <header class="docs-page-head">
@@ -208,7 +210,13 @@
 <ol class="doc-list">
 <li><strong>导入 OpenAPI 与三组角色凭证</strong>： 启动 <code>pwnterm</code>，在对话中贴入 <code>openapi.json</code> 地址与三组测试 Token。PwnTerm 自动建好 <code>PWN-1</code>、把三组身份写入 <code>identities</code> 表，并通过 <code>sync_recon(openapi_json=...)</code> 将 60 条路径模板导入 <code>assets</code>。</li>
 <li><strong>基于覆盖率账本系统性推进</strong>： 先用 <code>/mode recon</code> 低成本梳理接口鉴权元数据，再切回 <code>/mode attack</code>。Agent 调用 <code>list_untested_assets</code> 读取 <code>60 接口 × 4 身份（含 unauth）= 240</code> 个待测单元格，逐一推进而非随机乱撞。</li>
-<li><strong>矩阵重放 + 在线验证器实证</strong>： - 在 <code>GET /api/v1/orgs/100/invoices/9001</code> 上，<code>traffic_replay_matrix</code> 显示 <code>org_admin -&gt; 200</code>、<code>tenant_b_admin -&gt; 200</code>、<code>unauth -&gt; 401</code>。 - Agent 先登记 <code>candidate</code> 候选，随即调用 <code>run_oracle(oracle=&quot;bola-diff&quot;, owner=&quot;org_admin&quot;, attacker=&quot;tenant_b_admin&quot;, owner_field=&quot;org_id&quot;, owner_value=&quot;100&quot;)</code>。 - 验证器实时重放三方请求，并自动请求随机不存在资源 <code>/api/v1/orgs/100/invoices/nc-a81f04c92d11e07b</code> 确认返回 <code>404</code> 而非通用 <code>200</code> 壳页面，签发 <code>oracle:bola-diff:v1</code> 收据将漏洞晋升为 **<code>verified</code>**。 - 在管理接口 <code>POST /api/v1/admin/users</code> 上，<code>run_oracle(oracle=&quot;auth-boundary&quot;, ...)</code> 验证低权限角色均被 <code>403</code> 正常拦截且其 Token 在 <code>/api/v1/profile</code> 依然存活，记为 **<code>control_verified</code>（有效安全门禁）**，不产生任何误报噪声。</li>
+<li><p><strong>矩阵重放 + 在线验证器实证</strong>：</p>
+<ul class="doc-list">
+<li>在 <code>GET /api/v1/orgs/100/invoices/9001</code> 上，<code>traffic_replay_matrix</code> 显示 <code>org_admin -&gt; 200</code>、<code>tenant_b_admin -&gt; 200</code>、<code>unauth -&gt; 401</code>。</li>
+<li>Agent 先登记 <code>candidate</code> 候选，随即调用 <code>run_oracle(oracle=&quot;bola-diff&quot;, owner=&quot;org_admin&quot;, attacker=&quot;tenant_b_admin&quot;, owner_field=&quot;org_id&quot;, owner_value=&quot;100&quot;)</code>。</li>
+<li>验证器实时重放三方请求，并自动请求随机不存在资源 <code>/api/v1/orgs/100/invoices/nc-a81f04c92d11e07b</code> 确认返回 <code>404</code> 而非通用 <code>200</code> 壳页面，签发 <code>oracle:bola-diff:v1</code> 收据将漏洞晋升为 <strong><code>verified</code></strong>。</li>
+<li>在管理接口 <code>POST /api/v1/admin/users</code> 上，<code>run_oracle(oracle=&quot;auth-boundary&quot;, ...)</code> 验证低权限角色均被 <code>403</code> 正常拦截且其 Token 在 <code>/api/v1/profile</code> 依然存活，记为 <strong><code>control_verified</code>（有效安全门禁）</strong>，不产生任何误报噪声。</li>
+</ul></li>
 <li><strong>一键交付</strong>：执行 <code>/report markdown technical</code>，输出包含完整验证收据与 <code>60 × 4</code> 接口覆盖率附录的深度技术报告。</li>
 </ol>
 <hr class="doc-hr">
@@ -216,17 +224,36 @@
 <p><strong>目标：</strong> 评估受 Okta Passkey / 硬件密钥 MFA 保护的前端应用 <code>https://app.acme.test</code>——纯无头脚本无法独立完成首次强认证登录。</p>
 <h3 id="实战步骤-2" class="doc-heading doc-h3">实战步骤<a class="doc-anchor" href="#实战步骤-2" aria-label="Anchor">#</a></h3>
 <ol class="doc-list">
-<li>**开启 <code>/remote</code> 并启动命名持久化浏览器配置**： 在 TUI 执行 <code>/remote local</code> 打开本地 Web 工作台，让 Agent 使用持久化 Profile 打开目标登录页： ``<code>json {&quot;action&quot;: &quot;open&quot;, &quot;url&quot;: &quot;https://app.acme.test&quot;, &quot;profile&quot;: &quot;acme-okta-admin&quot;} </code>`<code> 受控 Chrome 全程锁定在任务范围网关下（含 </code>--proxy-bypass-list=&lt;-loopback&gt;<code>），任何跨域埋点或跳出范围的 </code>302` 重定向均被网关自动拦截。</li>
+<li><p><strong>开启 <code>/remote</code> 并启动命名持久化浏览器配置</strong>： 在 TUI 执行 <code>/remote local</code> 打开本地 Web 工作台，让 Agent 使用持久化 Profile 打开目标登录页：</p>
+<div class="doc-code"><div class="doc-code-bar"><span>json</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>{&quot;action&quot;: &quot;open&quot;, &quot;url&quot;: &quot;https://app.acme.test&quot;, &quot;profile&quot;: &quot;acme-okta-admin&quot;}</code></pre></div>
+<p>受控 Chrome 全程锁定在任务范围网关下（含 <code>--proxy-bypass-list=&lt;-loopback&gt;</code>），任何跨域埋点或跳出范围的 <code>302</code> 重定向均被网关自动拦截。</p></li>
 <li><strong>Web 界面一键人工接管（Take Control）完成 MFA</strong>： 切到网页端 <strong>受控浏览器（Browser）</strong> 视图，点击 <strong>人工接管（Take Control）</strong> 获取 5 分钟独占租约（接管期间 Agent 的一切页面点击/关闭动作会被确定性挂起拒绝，绝不会在你输验证码一半时乱跳页面）。在实时画面中完成 SSO + MFA 登录，在页面可疑组件上点击打一个坐标批注（<em>“重点测修改席位数触发的 GraphQL 变更请求”</em>），点击 <strong>释放接管（Release Control）</strong>。</li>
-<li>**提取 <code>HttpOnly</code> 会话并委派 <code>browser_agent</code>**： Agent 读取你的坐标批注（<code>browser(action=&quot;annotations&quot;)</code>），通过 CDP <code>browser(action=&quot;cookies&quot;)</code> 导出包含 <code>HttpOnly</code> 在内的完整登录态同步进 <code>upsert_identity</code>，并委派 <code>browser_agent</code> 深入验证前端路由与接口；同时本地 300 帧录屏回放器可随时拖动复盘每一步页面变化。</li>
+<li><strong>提取 <code>HttpOnly</code> 会话并委派 <code>browser_agent</code></strong>： Agent 读取你的坐标批注（<code>browser(action=&quot;annotations&quot;)</code>），通过 CDP <code>browser(action=&quot;cookies&quot;)</code> 导出包含 <code>HttpOnly</code> 在内的完整登录态同步进 <code>upsert_identity</code>，并委派 <code>browser_agent</code> 深入验证前端路由与接口；同时本地 300 帧录屏回放器可随时拖动复盘每一步页面变化。</li>
 </ol>
 <hr class="doc-hr">
 <h2 id="场景三-多代理分流-客户白名单专线-本地-burp-suite-抓包" class="doc-heading doc-h2">场景三：多代理分流（客户白名单专线 + 本地 Burp Suite 抓包）<a class="doc-anchor" href="#场景三-多代理分流-客户白名单专线-本地-burp-suite-抓包" aria-label="Anchor">#</a></h2>
 <p><strong>目标：</strong> 常规探测流量必须走客户加白过的 WireGuard SOCKS5 出口（<code>socks5h://10.8.0.1:1080</code>），而构造精细 PoC 时希望按需切到本地 Burp Suite（<code>http://127.0.0.1:8080</code>）留存审计，且任一隧道掉线绝不能漏出本机直连 IP。</p>
 <h3 id="实战步骤-3" class="doc-heading doc-h3">实战步骤<a class="doc-anchor" href="#实战步骤-3" aria-label="Anchor">#</a></h3>
 <ol class="doc-list">
-<li>**在 <code>~/.pwnterm/config.json</code> 定义命名代理配置**： ``<code>json title=&quot;~/.pwnterm/config.json（片段）&quot; { &quot;proxyProfiles&quot;: { &quot;wg-exit&quot;: { &quot;url&quot;: &quot;socks5h://${WG_SOCKS_USER}:${WG_SOCKS_PASS}@10.8.0.1:1080&quot;, &quot;remoteDns&quot;: true, &quot;allowedTasks&quot;: [&quot;PWN-3&quot;], &quot;description&quot;: &quot;客户白名单 WireGuard 远端解析出口&quot; }, &quot;burp-local&quot;: { &quot;url&quot;: &quot;http://127.0.0.1:8080&quot;, &quot;allowedTasks&quot;: [&quot;PWN-3&quot;], &quot;description&quot;: &quot;本地 Burp Suite 抓包监听&quot; } } } </code>`<code> </code>${WG_SOCKS_USER}<code> 等环境变量仅在内存解析，启动 </code>Bash<code>/PTY 子进程前会被自动从环境变量表中剥离，模型无法通过 </code>env` 偷看代理密码。</li>
-<li><strong>绑定任务默认路由与允许白名单</strong>： ``<code>text /proxy task set --default wg-exit --allow wg-exit,burp-local </code>``</li>
+<li><p><strong>在 <code>~/.pwnterm/config.json</code> 定义命名代理配置</strong>：</p>
+<div class="doc-code"><div class="doc-code-bar"><span>~/.pwnterm/config.json（片段）</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>{
+  &quot;proxyProfiles&quot;: {
+    &quot;wg-exit&quot;: {
+      &quot;url&quot;: &quot;socks5h://${WG_SOCKS_USER}:${WG_SOCKS_PASS}@10.8.0.1:1080&quot;,
+      &quot;remoteDns&quot;: true,
+      &quot;allowedTasks&quot;: [&quot;PWN-3&quot;],
+      &quot;description&quot;: &quot;客户白名单 WireGuard 远端解析出口&quot;
+    },
+    &quot;burp-local&quot;: {
+      &quot;url&quot;: &quot;http://127.0.0.1:8080&quot;,
+      &quot;allowedTasks&quot;: [&quot;PWN-3&quot;],
+      &quot;description&quot;: &quot;本地 Burp Suite 抓包监听&quot;
+    }
+  }
+}</code></pre></div>
+<p><code>${WG_SOCKS_USER}</code> 等环境变量仅在内存解析，启动 <code>Bash</code>/PTY 子进程前会被自动从环境变量表中剥离，模型无法通过 <code>env</code> 偷看代理密码。</p></li>
+<li><p><strong>绑定任务默认路由与允许白名单</strong>：</p>
+<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>/proxy task set --default wg-exit --allow wg-exit,burp-local</code></pre></div></li>
 <li><strong>按需切换与独立断连熔断</strong>： 常规调用默认走 <code>wg-exit</code>；需要进 Burp 时工具只需传 <code>proxy_profile: &quot;burp-local&quot;</code>。若 <code>burp-local</code> 未启动或中途关闭，仅该Profile 路由立即失败关闭（绝不回退直连或串流到其他代理），修好后执行 <code>/proxy profile reconnect burp-local</code> 即可恢复。</li>
 </ol>
 <hr class="doc-hr">
@@ -234,27 +261,34 @@
 <p><strong>目标：</strong> 用本地笔记本做主控（独享大模型 API Key 与 <code>platform.db</code>），同时指挥一台公网侦察 VPS（<code>recon-vps</code>）与一台仅能 SSH 登录的 DMZ 内网跳板机（<code>dmz-pivot</code>）测试内网 <code>10.24.0.0/16</code> 资产。</p>
 <h3 id="实战步骤-4" class="doc-heading doc-h3">实战步骤<a class="doc-anchor" href="#实战步骤-4" aria-label="Anchor">#</a></h3>
 <ol class="doc-list">
-<li><strong>零端口 SSH 纳管与 TLS 指纹反向接入</strong>： ``<code>bash title=&quot;主控端与边缘节点接入&quot; # 方式 A：SSH 零开放端口纳管（自动推送同架构二进制并托管 </code>pwnterm drone --stdio`） pwnterm node add dmz-pivot --ssh operator@203.0.113.45:22 --tags internal,dmz</li>
+<li><p><strong>零端口 SSH 纳管与 TLS 指纹反向接入</strong>：</p>
+<div class="doc-code"><div class="doc-code-bar"><span>主控端与边缘节点接入</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code># 方式 A：SSH 零开放端口纳管（自动推送同架构二进制并托管 `pwnterm drone --stdio`）
+pwnterm node add dmz-pivot --ssh operator@203.0.113.45:22 --tags internal,dmz
+
+# 方式 B：公网 VPS 反向连接自托管 Hub（标准输入传 Token 防 ps 泄露 + SHA-256 证书指纹锁死）
+printf &#x27;%s\n&#x27; &quot;$PWN_RT_TOKEN&quot; | pwnterm drone \
+  --connect wss://hub.example.test:8787 \
+  --tls-fingerprint sha256:4b9e...c01a \
+  --token-stdin --name recon-vps --tags external</code></pre></div></li>
+<li><strong>单跳与二跳穿透（<code>node</code> + <code>via</code>）双端审计</strong>： 外网测绘指定 <code>node=&quot;recon-vps&quot;</code>；内网探测指定 <code>node=&quot;dmz-pivot&quot;</code>（或 <code>node=&quot;deep-box&quot;, via=&quot;dmz-pivot&quot;</code>）。主控预检与边缘 Drone 会双重校验版本化 <code>RoESyncPayload</code>，所有跨节点放行与拦截尝试均不可篡改地记入 <strong>Relay Audit</strong> 审计台账，并可在 <code>/remote</code> 分屏终端实时并行监看。</li>
 </ol>
-<p># 方式 B：公网 VPS 反向连接自托管 Hub（标准输入传 Token 防 ps 泄露 + SHA-256 证书指纹锁死） printf &#x27;%s\n&#x27; &quot;$PWN_RT_TOKEN&quot; | pwnterm drone \ --connect wss://hub.example.test:8787 \ --tls-fingerprint sha256:4b9e...c01a \ --token-stdin --name recon-vps --tags external</p>
-<div class="doc-code"><div class="doc-code-bar"><span>代码</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>2. **单跳与二跳穿透（`node` + `via`）双端审计**：
-   外网测绘指定 `node=&quot;recon-vps&quot;`；内网探测指定 `node=&quot;dmz-pivot&quot;`（或 `node=&quot;deep-box&quot;, via=&quot;dmz-pivot&quot;`）。主控预检与边缘 Drone 会双重校验版本化 `RoESyncPayload`，所有跨节点放行与拦截尝试均不可篡改地记入 **Relay Audit** 审计台账，并可在 `/remote` 分屏终端实时并行监看。
-
----
-
-## 场景五：研发移交与修复后 CI 免凭证回归重放 (`Proof Capsule`)
-
-**目标：** 在不向研发团队泄露任何测试账号 Token 或敏感响应报文的前提下，交付可一键验证修复效果的回归用例。
-
-### 实战步骤
-
-1. **导出零凭证证据胶囊**：</code></pre></div>
-<p>pwnterm proof export --finding fnd_8aaddd0ceaf7 -o capsules/fnd-bola-invoices.json</p>
-<div class="doc-code"><div class="doc-code-bar"><span>代码</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>   胶囊内仅保留角色符号名（`org_admin`、`tenant_b_admin`、`unauth`）、脱敏 URL、锁定的 `nc-&lt;16hex&gt;` 负对照路径、断言条件与 SHA-256 摘要，**零 Token、零 Cookie、零响应体**。
-2. **研发修复后在 CI 中注入临时环境变量一键重放**：</code></pre></div>
-<p>ADMIN_TOK=&quot;...&quot; TENANT_B_TOK=&quot;...&quot; \ pwnterm proof replay capsules/fnd-bola-invoices.json \ --identities-file ./roles.json --task PWN-1</p>
-<div class="doc-code"><div class="doc-code-bar"><span>代码</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>   - 返回码 `0`（`PASS`）：越权**依然存在**（两次一致性重放均复现），流水线直接阻断上线！
-   - 返回码 `10`（`FIXED`）：越权请求已被拦截，且所有者基线与负对照均正常，确认修复有效！</code></pre></div>
+<hr class="doc-hr">
+<h2 id="场景五-研发移交与修复后-ci-免凭证回归重放-proof-capsule" class="doc-heading doc-h2">场景五：研发移交与修复后 CI 免凭证回归重放 (<code>Proof Capsule</code>)<a class="doc-anchor" href="#场景五-研发移交与修复后-ci-免凭证回归重放-proof-capsule" aria-label="Anchor">#</a></h2>
+<p><strong>目标：</strong> 在不向研发团队泄露任何测试账号 Token 或敏感响应报文的前提下，交付可一键验证修复效果的回归用例。</p>
+<h3 id="实战步骤-5" class="doc-heading doc-h3">实战步骤<a class="doc-anchor" href="#实战步骤-5" aria-label="Anchor">#</a></h3>
+<ol class="doc-list">
+<li><p><strong>导出零凭证证据胶囊</strong>：</p>
+<div class="doc-code"><div class="doc-code-bar"><span>bash</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>pwnterm proof export --finding fnd_8aaddd0ceaf7 -o capsules/fnd-bola-invoices.json</code></pre></div>
+<p>胶囊内仅保留角色符号名（<code>org_admin</code>、<code>tenant_b_admin</code>、<code>unauth</code>）、脱敏 URL、锁定的 <code>nc-&lt;16hex&gt;</code> 负对照路径、断言条件与 SHA-256 摘要，<strong>零 Token、零 Cookie、零响应体</strong>。</p></li>
+<li><p><strong>研发修复后在 CI 中注入临时环境变量一键重放</strong>：</p>
+<div class="doc-code"><div class="doc-code-bar"><span>bash</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>ADMIN_TOK=&quot;...&quot; TENANT_B_TOK=&quot;...&quot; \
+  pwnterm proof replay capsules/fnd-bola-invoices.json \
+    --identities-file ./roles.json --task PWN-1</code></pre></div>
+<ul class="doc-list">
+<li>返回码 <code>0</code>（<code>PASS</code>）：越权<strong>依然存在</strong>（两次一致性重放均复现），流水线直接阻断上线！</li>
+<li>返回码 <code>10</code>（<code>FIXED</code>）：越权请求已被拦截，且所有者基线与负对照均正常，确认修复有效！</li>
+</ul></li>
+</ol>
       </div>
 
       <nav class="docs-pager" aria-label="Pagination">
@@ -274,6 +308,8 @@
 <li class="is-sub"><a href="#实战步骤-3">实战步骤</a></li>
 <li><a href="#场景四-零模型密钥下放的跨公网-内网跳板机协同">场景四：零模型密钥下放的跨公网 / 内网跳板机协同</a></li>
 <li class="is-sub"><a href="#实战步骤-4">实战步骤</a></li>
+<li><a href="#场景五-研发移交与修复后-ci-免凭证回归重放-proof-capsule">场景五：研发移交与修复后 CI 免凭证回归重放 (Proof Capsule)</a></li>
+<li class="is-sub"><a href="#实战步骤-5">实战步骤</a></li>
       </ul>
     </aside>
   </main>

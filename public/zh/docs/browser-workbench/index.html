@@ -235,9 +235,9 @@
 <td>稳定标签页 ID（<code>tab-1</code>、<code>tab-2</code>…），支持跨标签切换截图与禁关最后一个标签保护。</td>
 </tr>
 <tr>
-<td>**存储与 <code>HttpOnly</code> Cookie**</td>
+<td><strong>存储与 <code>HttpOnly</code> Cookie</strong></td>
 <td><code>storage</code>、<code>cookies</code>、<code>cookie_set</code>、<code>cookie_delete</code></td>
-<td><code>storage</code> 读取页面级 <code>localStorage</code>/<code>sessionStorage</code>；<code>cookies</code> 通过底层 CDP 导出/写入/删除最多 512 条 Cookie（**包含前端 JS 读不到的 <code>HttpOnly</code> 会话 Cookie**，且不在公开时间线回显密文），一键喂给 <code>upsert_identity</code> 供后续矩阵越权测试复用。</td>
+<td><code>storage</code> 读取页面级 <code>localStorage</code>/<code>sessionStorage</code>；<code>cookies</code> 通过底层 CDP 导出/写入/删除最多 512 条 Cookie（<strong>包含前端 JS 读不到的 <code>HttpOnly</code> 会话 Cookie</strong>，且不在公开时间线回显密文），一键喂给 <code>upsert_identity</code> 供后续矩阵越权测试复用。</td>
 </tr>
 <tr>
 <td><strong>网络/控制台与文件传输</strong></td>
@@ -259,10 +259,23 @@
 <h2 id="web-工作台实时画面-人工接管租约与本地录屏回放" class="doc-heading doc-h2">Web 工作台实时画面、人工接管租约与本地录屏回放<a class="doc-anchor" href="#web-工作台实时画面-人工接管租约与本地录屏回放" aria-label="Anchor">#</a></h2>
 <p>开启 <code>/remote</code>（或 <code>pwnterm hub</code>）进入 <strong>受控浏览器（Browser）</strong> 视图，即可实现丝滑的人机接力：</p>
 <ol class="doc-list">
-<li>**鉴权实时画面流（<code>~1 fps</code>，<code>Cache-Control: no-store</code>）**：实时展示本机与远端 Drone 节点上的受控浏览器视口画面、当前 URL 与标题。</li>
-<li>**5 分钟独占人工接管租约（<code>Take Control</code> / <code>Release Control</code>）<strong>： - 点击 </strong>接管控制（Take Control）** 立即锁定 5 分钟操作员租约（<code>POST .../control</code>）。 - 接管期间，你可在网页上直接鼠标点击画面坐标、输入文字、发送回车/Tab/方向键或滚动页面（<code>POST .../input</code>），轻松搞定图形验证码、扫码登录或硬件 MFA。 - <strong>硬互斥防抢鼠标</strong>：只要操作员租约处于激活态，Agent 发起的一切页面操作与 <code>close</code> 请求都会被确定性拦截（返回租约占用提示），绝不会在你登录途中乱跳页面；租约到期或手动释放后自动交还 Agent。</li>
-<li><strong>坐标打点批注与 500 事件隐私时间线</strong>： - 在网页画面任意位置点击添加批注图钉，Agent 调用 <code>browser(action=&quot;annotations&quot;)</code> 即可精准理解你指出的可疑点。 - 500 条动作时间线自动剥离所有输入的明文密码、Cookie 值与 <code>evaluate</code> 返回内容，仅保留安全摘要与关键截图缩略图。</li>
-<li><strong>本地 300 帧录屏环形回放器</strong>： - 本地活跃标签页默认通过 CDP <code>Page.startScreencast</code>（JPEG 质量 60，<code>≤1280×900</code>）录制进有界内存环（上限 <code>300 帧</code> / <code>5 分钟</code> / <code>20 MiB</code>，设 <code>PWNTERM_BROWSER_RECORDING=0</code> 可关闭）。 - 支持网页端播放/暂停、逐帧步进，或点击任意时间线事件一键跳转到对应时刻画面。</li>
+<li><strong>鉴权实时画面流（<code>~1 fps</code>，<code>Cache-Control: no-store</code>）</strong>：实时展示本机与远端 Drone 节点上的受控浏览器视口画面、当前 URL 与标题。</li>
+<li><p><strong>5 分钟独占人工接管租约（<code>Take Control</code> / <code>Release Control</code>）</strong>：</p>
+<ul class="doc-list">
+<li>点击 <strong>接管控制（Take Control）</strong> 立即锁定 5 分钟操作员租约（<code>POST .../control</code>）。</li>
+<li>接管期间，你可在网页上直接鼠标点击画面坐标、输入文字、发送回车/Tab/方向键或滚动页面（<code>POST .../input</code>），轻松搞定图形验证码、扫码登录或硬件 MFA。</li>
+<li><strong>硬互斥防抢鼠标</strong>：只要操作员租约处于激活态，Agent 发起的一切页面操作与 <code>close</code> 请求都会被确定性拦截（返回租约占用提示），绝不会在你登录途中乱跳页面；租约到期或手动释放后自动交还 Agent。</li>
+</ul></li>
+<li><p><strong>坐标打点批注与 500 事件隐私时间线</strong>：</p>
+<ul class="doc-list">
+<li>在网页画面任意位置点击添加批注图钉，Agent 调用 <code>browser(action=&quot;annotations&quot;)</code> 即可精准理解你指出的可疑点。</li>
+<li>500 条动作时间线自动剥离所有输入的明文密码、Cookie 值与 <code>evaluate</code> 返回内容，仅保留安全摘要与关键截图缩略图。</li>
+</ul></li>
+<li><p><strong>本地 300 帧录屏环形回放器</strong>：</p>
+<ul class="doc-list">
+<li>本地活跃标签页默认通过 CDP <code>Page.startScreencast</code>（JPEG 质量 60，<code>≤1280×900</code>）录制进有界内存环（上限 <code>300 帧</code> / <code>5 分钟</code> / <code>20 MiB</code>，设 <code>PWNTERM_BROWSER_RECORDING=0</code> 可关闭）。</li>
+<li>支持网页端播放/暂停、逐帧步进，或点击任意时间线事件一键跳转到对应时刻画面。</li>
+</ul></li>
 </ol>
 <h2 id="远端跳板机受控浏览器与流量回传-trafficbuffer" class="doc-heading doc-h2">远端跳板机受控浏览器与流量回传 (<code>TrafficBuffer</code>)<a class="doc-anchor" href="#远端跳板机受控浏览器与流量回传-trafficbuffer" aria-label="Anchor">#</a></h2>
 <p>给 <code>browser(action=&quot;open&quot;)</code> 传入 <code>node: &quot;dmz-pivot&quot;</code> 即可在远端免密钥 Drone 节点上启动受控 Chrome，完整支持 <code>v3.1+</code> 动作对齐（按键、弹窗、控制台、HAR、8 MiB 内文件上传下载、按任务哈希隔离的持久化 Profile，以及网页端跨节点实时观看与人工接管）。单跳 Drone 浏览器网关捕获的明文 HTTP 报文会自动缓存在 128 条容量的 <code>TrafficBuffer</code> 中，随每次动作与会话关闭自动批量脱敏回传并持久化至主控机的 <code>platform.db</code>（<code>source = &quot;remote_browser&quot;</code>）。</p>

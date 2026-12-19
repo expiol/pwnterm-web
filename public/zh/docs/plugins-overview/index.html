@@ -204,7 +204,7 @@
 <li><strong>仅限操作员管控（零模型自安装）</strong>：只有人类操作员能安装、启用、禁用或把插件授权给某个任务。运行时哨兵（<code>internal/plugin/agentguard.go</code>）会直接拦截大模型在 <code>Bash</code> 或持久终端内偷调 <code>pwnterm plugin ...</code> 或 <code>pwnterm tools ...</code> 的任何企图；哪怕开启 <code>--yes</code> 或 <code>bypassPermissions</code> 也绝不能自动扩大任务的 <code>allowedPlugins</code> 白名单。</li>
 <li><strong>无自动升级、无远程暗装市场、零安装钩子脚本</strong>：插件包以不可变快照形式解压至 <code>~/.pwnterm/plugins/packages/&lt;id&gt;/&lt;version&gt;/</code>，所有文件摘要与公钥指纹原子固化在 <code>0600</code> 权限的 <code>~/.pwnterm/plugin-lock.json</code> 中；安装过程绝不执行任何 <code>postinstall</code> 脚本。</li>
 <li><strong>可执行类插件强制验签</strong>：纯内容包（<code>playbook</code>、<code>report</code>）强制绑定 SHA-256 哈希；凡涉及进程或网络调用的可执行类型（<code>stdio-mcp</code>、<code>http-mcp</code>、<code>c2-adapter</code>）在安装和每次启用时都<strong>必须通过密码学数字签名校验</strong>（Ed25519 / minisign）。</li>
-<li><strong>第三方二进制强制关进 OS 内核沙箱</strong>：任何 <code>entrypoint.type = &quot;binary&quot;</code> 的二进制插件**只能在 macOS Seatbelt（<code>/usr/bin/sandbox-exec</code>）或 Linux <code>bubblewrap</code>（<code>bwrap</code>）默认拒绝内核沙箱中启动**；若当前环境无可用沙箱后端则直接失败关闭，绝不裸跑。</li>
+<li><strong>第三方二进制强制关进 OS 内核沙箱</strong>：任何 <code>entrypoint.type = &quot;binary&quot;</code> 的二进制插件<strong>只能在 macOS Seatbelt（<code>/usr/bin/sandbox-exec</code>）或 Linux <code>bubblewrap</code>（<code>bwrap</code>）默认拒绝内核沙箱中启动</strong>；若当前环境无可用沙箱后端则直接失败关闭，绝不裸跑。</li>
 </ol>
 <h2 id="四层串联授权门禁" class="doc-heading doc-h2">四层串联授权门禁<a class="doc-anchor" href="#四层串联授权门禁" aria-label="Anchor">#</a></h2>
 <p>在任何一轮对话中，一个插件想要加载内容或响应工具调用，必须同时穿过四道独立关卡：</p>
@@ -234,37 +234,37 @@
 <th>外部依赖要求</th>
 </tr></thead><tbody>
 <tr>
-<td>**<code>c2-mock</code>**</td>
+<td><strong><code>c2-mock</code></strong></td>
 <td><code>c2-adapter</code></td>
 <td>确定性纯内存 <code>pwnterm-c2/1</code> 演练适配器，支持演练会话查询、逐次审批卡片及 <code>mock:crash</code> / <code>mock:slow</code> / <code>mock:reject</code> 故障状态机。</td>
 <td>无（零网络、纯离线）。</td>
 </tr>
 <tr>
-<td>**<code>c2-caldera</code>**</td>
+<td><strong><code>c2-caldera</code></strong></td>
 <td><code>c2-adapter</code></td>
 <td>MITRE Caldera REST API v2 官方参考适配器（对接 <code>/api/v2/agents</code>、abilities、operations；支持 <code>shell</code> 与 <code>ability</code> 两种下发模式）。</td>
 <td><code>CALDERA_API_KEY</code>（默认白名单 <code>127.0.0.1:8888</code>，可按需改清单）。</td>
 </tr>
 <tr>
-<td>**<code>c2-sliver</code>**</td>
+<td><strong><code>c2-sliver</code></strong></td>
 <td><code>c2-adapter</code></td>
 <td>在内存中校验真实 Sliver 操作员 <code>.cfg</code> 配置文件（绝不落盘或打印私钥/Token）并对接操作员自建的 HTTP/JSON Sliver 桥接服务。</td>
 <td><code>SLIVER_CONFIG</code>（可选 <code>SLIVER_BRIDGE_URL</code>、<code>SLIVER_BRIDGE_TOKEN</code>）。</td>
 </tr>
 <tr>
-<td>**<code>mcp-cve-kb</code>**</td>
+<td><strong><code>mcp-cve-kb</code></strong></td>
 <td><code>stdio-mcp</code></td>
 <td>离线 CVE 知识库只读 MCP 适配器，暴露 <code>mcp__mcp-cve-kb__lookup-cve</code> 与 <code>search-cves</code>（同时演示未在清单声明的写工具如何被自动丢弃）。</td>
 <td>无（零网络、内置子命令）。</td>
 </tr>
 <tr>
-<td>**<code>playbook-authz-review</code>**</td>
+<td><strong><code>playbook-authz-review</code></strong></td>
 <td><code>playbook</code></td>
 <td>经审计的 IDOR/BOLA 权限边界排查战术包，授权后由 Agent 按 <code>plugin:playbook-authz-review</code> 按需加载。</td>
 <td>无（纯只读战术内容包）。</td>
 </tr>
 <tr>
-<td>**<code>report-executive-brief</code>**</td>
+<td><strong><code>report-executive-brief</code></strong></td>
 <td><code>report</code></td>
 <td>纯占位符替换的安全高管简报模板，由操作员通过 <code>pwnterm plugin render</code> 渲染输出（零脚本执行）。</td>
 <td>无（操作员 CLI 渲染）。</td>
@@ -289,8 +289,8 @@ pwnterm plugin inspect c2-mock --task PWN-1</code></pre></div>
 <p>启用后直接用自然语言对 Agent 说：<em>“用 CVE 知识库插件查一下 CVE-2021-44228”</em> 或 <em>“列出 c2-mock 当前的会话”</em> 即可触发调用。</p>
 <h2 id="自定义包一键启用-plugin-use-与排障神器-plugin-doctor" class="doc-heading doc-h2">自定义包一键启用 (<code>plugin use</code>) 与排障神器 (<code>plugin doctor</code>)<a class="doc-anchor" href="#自定义包一键启用-plugin-use-与排障神器-plugin-doctor" aria-label="Anchor">#</a></h2>
 <ul class="doc-list">
-<li>**<code>pwnterm plugin use &lt;id|目录|zip|.pwnterm-plugin&gt; --task PWN-1 [--dry-run]</code>**：自动识别目标形态，幂等串联“验签 → 安装（若是路径或单文件包）→ 全局启用 → 写入任务白名单”；加上 <code>--dry-run</code> 可在不改写任何文件的前提下完整预览执行计划。本地密钥环（<code>~/.pwnterm/plugin-keys/</code>）签发的包自动识别信任；外部协作者密钥签发的可执行包则强制要求显式传入 <code>--pubkey</code> 锚定信任。</li>
-<li>**<code>pwnterm plugin doctor &lt;id&gt; --task PWN-1</code>**：当插件未生效或报错时，逐项输出 <code>✓ / ✗ / ○</code> 体检清单（锁文件哈希、签名状态、启用状态、<code>TaskRestricted</code> 任务授权、OS 沙箱后端可用性、环境变量与代理锁冲突），<strong>绝不回显任何环境变量密文</strong>，并直接给出下一步修复命令。</li>
+<li><strong><code>pwnterm plugin use &lt;id|目录|zip|.pwnterm-plugin&gt; --task PWN-1 [--dry-run]</code></strong>：自动识别目标形态，幂等串联“验签 → 安装（若是路径或单文件包）→ 全局启用 → 写入任务白名单”；加上 <code>--dry-run</code> 可在不改写任何文件的前提下完整预览执行计划。本地密钥环（<code>~/.pwnterm/plugin-keys/</code>）签发的包自动识别信任；外部协作者密钥签发的可执行包则强制要求显式传入 <code>--pubkey</code> 锚定信任。</li>
+<li><strong><code>pwnterm plugin doctor &lt;id&gt; --task PWN-1</code></strong>：当插件未生效或报错时，逐项输出 <code>✓ / ✗ / ○</code> 体检清单（锁文件哈希、签名状态、启用状态、<code>TaskRestricted</code> 任务授权、OS 沙箱后端可用性、环境变量与代理锁冲突），<strong>绝不回显任何环境变量密文</strong>，并直接给出下一步修复命令。</li>
 </ul>
       </div>
 

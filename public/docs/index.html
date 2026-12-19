@@ -229,7 +229,7 @@
 <th>Storage / Entrypoint</th>
 </tr></thead><tbody>
 <tr>
-<td>**Task (<code>PWN-N</code>)**</td>
+<td><strong>Task (<code>PWN-N</code>)</strong></td>
 <td>Top-level engagement unit binding target scope, Rules of Engagement, proxy policy, identities, assets, findings, and cost budgets.</td>
 <td><code>platform.db</code> (<code>tasks</code>), <code>/task</code>, <code>pwnterm task</code></td>
 </tr>
@@ -259,7 +259,7 @@
 <td><code>run_oracle</code>, <code>internal/verify</code></td>
 </tr>
 <tr>
-<td>**Proof Capsule (<code>v1</code>)**</td>
+<td><strong>Proof Capsule (<code>v1</code>)</strong></td>
 <td>Token-free, SHA-256-sealed JSON artifact (<code>pcap_&lt;24hex&gt;</code>) capturing positive + negative-control probes for deterministic post-patch regression replay.</td>
 <td><code>pwnterm proof export</code>, <code>pwnterm proof replay</code></td>
 </tr>
@@ -284,7 +284,7 @@
 <th>Dimension</th>
 <th>Coding Agents (<code>Claude Code</code>, <code>Codex</code>, <code>Pi</code>)</th>
 <th>Legacy Automated Scanners (<code>Nuclei</code>, <code>ZAP</code>)</th>
-<th>**PwnTerm (<code>v3.5.0</code>)**</th>
+<th><strong>PwnTerm (<code>v3.5.0</code>)</strong></th>
 </tr></thead><tbody>
 <tr>
 <td><strong>Primary State Model</strong></td>
@@ -296,7 +296,7 @@
 <td><strong>Context Compaction</strong></td>
 <td>Summarizes prose; forgets tested routes, role tokens, and dead ends</td>
 <td>N/A (no multi-turn reasoning)</td>
-<td>**Flushes structured facts first and re-injects engagement snapshot after <code>/compact</code>**</td>
+<td><strong>Flushes structured facts first and re-injects engagement snapshot after <code>/compact</code></strong></td>
 </tr>
 <tr>
 <td><strong>Scope &amp; IP Protection</strong></td>
@@ -308,13 +308,13 @@
 <td><strong>Authorization Testing</strong></td>
 <td>Ad-hoc <code>curl</code> loops written from scratch each turn</td>
 <td>Signature templates blind to business roles</td>
-<td>**Named <code>identities</code> store + one-call <code>traffic_replay_matrix</code> + <code>bola-diff</code> oracle**</td>
+<td><strong>Named <code>identities</code> store + one-call <code>traffic_replay_matrix</code> + <code>bola-diff</code> oracle</strong></td>
 </tr>
 <tr>
 <td><strong>Finding Authority</strong></td>
 <td>Model prose claims (&quot;I found a critical IDOR&quot;)</td>
 <td>Uncontextualized template match (high soft-200 FP rate)</td>
-<td>**Server Truth split: <code>candidate</code> vs <code>control</code> vs <code>verified</code> (live oracle + negative control)**</td>
+<td><strong>Server Truth split: <code>candidate</code> vs <code>control</code> vs <code>verified</code> (live oracle + negative control)</strong></td>
 </tr>
 <tr>
 <td><strong>Modern Web / SSO</strong></td>
@@ -326,13 +326,13 @@
 <td><strong>Multi-Machine Pivoting</strong></td>
 <td>Requires copying <code>.env</code> / API keys onto remote SSH boxes</td>
 <td>Manual <code>proxychains</code> setup per tool</td>
-<td>**Coordinator holds keys; stateless <code>pwnterm drone</code> runs via SSH <code>--stdio</code> or TLS-pinned WSS**</td>
+<td><strong>Coordinator holds keys; stateless <code>pwnterm drone</code> runs via SSH <code>--stdio</code> or TLS-pinned WSS</strong></td>
 </tr>
 <tr>
 <td><strong>Extensibility Safety</strong></td>
 <td>Arbitrary host shell scripts &amp; unrestricted MCP servers</td>
 <td>Template YAML DSL</td>
-<td>**Ed25519-signed <code>.pwnterm-plugin</code> bundles + per-task grants + Seatbelt / <code>bubblewrap</code> kernel sandbox**</td>
+<td><strong>Ed25519-signed <code>.pwnterm-plugin</code> bundles + per-task grants + Seatbelt / <code>bubblewrap</code> kernel sandbox</strong></td>
 </tr>
 </tbody></table></div>
 <h2 id="subsystem-landmarks" class="doc-heading doc-h2">Subsystem Landmarks<a class="doc-anchor" href="#subsystem-landmarks" aria-label="Anchor">#</a></h2>

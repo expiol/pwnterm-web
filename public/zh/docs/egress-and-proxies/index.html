@@ -222,7 +222,12 @@
 <ul class="doc-list">
 <li><strong>默认安全、操作员显式授权</strong>：破坏性变更、压力/拒绝服务类测试默认一律拒绝；如客户书面授权确需测试特定高危项，可由操作员在 RoE 中显式声明并在审批卡片二次确认（不设僵化的永久写死禁令，也不允许模型私自越权）。</li>
 <li><strong>模型仅可提议，操作员批准才生效</strong>：Agent 可根据对话调用 <code>propose_roe</code> 起草规则草案，但必须经操作员确认签发新版本与新 SHA-256 哈希后才真正生效。</li>
-<li><strong>一键诊断与紧急拉闸</strong>： ``<code>text title=&quot;TUI /roe 常用指令&quot; /roe show                              # 查看当前生效的 RoE 版本及 SHA-256 哈希 /roe history                           # 查阅不可篡改的 RoE 历史版本链 /roe explain https://api.acme.test:8443/v1/admin/purge /roe stop                              # 立即拉下紧急停机开关，冻结一切目标发包 /roe resume                            # 解除紧急停机开关 </code>``</li>
+<li><p><strong>一键诊断与紧急拉闸</strong>：</p>
+<div class="doc-code"><div class="doc-code-bar"><span>TUI /roe 常用指令</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>/roe show                              # 查看当前生效的 RoE 版本及 SHA-256 哈希
+/roe history                           # 查阅不可篡改的 RoE 历史版本链
+/roe explain https://api.acme.test:8443/v1/admin/purge
+/roe stop                              # 立即拉下紧急停机开关，冻结一切目标发包
+/roe resume                            # 解除紧急停机开关</code></pre></div></li>
 <li><strong>跨边缘节点全量同步</strong>：当任务调度到远端 <code>pwnterm drone</code>（含远端受控浏览器）执行时，<code>RoESyncPayload</code> 会把完整版本化 RoE 同步至边缘节点，在边缘侧拨号前本地强制核验时间窗、过期时间与停机开关。</li>
 </ul>
 <h2 id="通配符新目标门禁-target-gate" class="doc-heading doc-h2">通配符新目标门禁 (<code>Target Gate</code>)<a class="doc-anchor" href="#通配符新目标门禁-target-gate" aria-label="Anchor">#</a></h2>
@@ -230,14 +235,18 @@
 <p>开启任务 <code>target_gate_enabled</code> 后：</p>
 <ol class="doc-list">
 <li><strong>精确白名单自动放行</strong>：<code>include</code> 中明确写死的主机（如 <code>api.acme.test</code>）直接处于 <code>approved</code> 状态。</li>
-<li>**通配符新发现主机自动挂起（<code>pending</code>）**：枚举落入 <code>*.acme.test</code> 的未知新主机自动进入 <code>target_approvals</code> 待审队列，出口网关与后台假设调度器均暂停向其发包。</li>
-<li><strong>仅限操作员裁决且拒绝永久置顶</strong>： ``<code>bash title=&quot;操作员管理 Target Gate&quot; pwnterm target list --task PWN-1 pwnterm target approve sso-staging.acme.test --task PWN-1 pwnterm target deny pci-legacy.acme.test --task PWN-1   # 永久拒绝：后续重复扫出也绝不自动放行 </code>`<code> TUI 内可直接使用 </code>/targets<code> 查看或审批。注意：</code>target approve` 仅放行已落在任务通配符范围内的子域名，绝不会突破原有 RoE 边界。</li>
+<li><strong>通配符新发现主机自动挂起（<code>pending</code>）</strong>：枚举落入 <code>*.acme.test</code> 的未知新主机自动进入 <code>target_approvals</code> 待审队列，出口网关与后台假设调度器均暂停向其发包。</li>
+<li><p><strong>仅限操作员裁决且拒绝永久置顶</strong>：</p>
+<div class="doc-code"><div class="doc-code-bar"><span>操作员管理 Target Gate</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>pwnterm target list --task PWN-1
+pwnterm target approve sso-staging.acme.test --task PWN-1
+pwnterm target deny pci-legacy.acme.test --task PWN-1   # 永久拒绝：后续重复扫出也绝不自动放行</code></pre></div>
+<p>TUI 内可直接使用 <code>/targets</code> 查看或审批。注意：<code>target approve</code> 仅放行已落在任务通配符范围内的子域名，绝不会突破原有 RoE 边界。</p></li>
 </ol>
 <h2 id="全局代理锁定与断连熔断-kill-switch" class="doc-heading doc-h2">全局代理锁定与断连熔断 (<code>Kill-Switch</code>)<a class="doc-anchor" href="#全局代理锁定与断连熔断-kill-switch" aria-label="Anchor">#</a></h2>
 <p>针对单隧道评估场景（<code>--proxy socks5://127.0.0.1:1080</code> 或 <code>/proxy custom</code>）：</p>
 <ul class="doc-list">
 <li>所有测试工具流量强制经由本地出口网关打入锁定的上游代理；加上 <code>--proxy-llm</code>（或 <code>/proxy llm toggle</code>）可连同大模型 API 请求一并强制走代理。</li>
-<li>**掉线熔断清理（<code>handleProxyDisconnect</code>）**：一旦全局锁定代理断开或探活失败，PwnTerm 立即切断所有活动套接字、锁死直连出口、暂停后台自主任务并清空临时 <code>scratchpad/</code> 目录，直到你恢复隧道并执行 <code>/proxy reconnect</code>（或显式 <code>/proxy clear</code>）。</li>
+<li><strong>掉线熔断清理（<code>handleProxyDisconnect</code>）</strong>：一旦全局锁定代理断开或探活失败，PwnTerm 立即切断所有活动套接字、锁死直连出口、暂停后台自主任务并清空临时 <code>scratchpad/</code> 目录，直到你恢复隧道并执行 <code>/proxy reconnect</code>（或显式 <code>/proxy clear</code>）。</li>
 </ul>
 <h2 id="命名代理配置-proxy-profiles-v3-2" class="doc-heading doc-h2">命名代理配置 (<code>Proxy Profiles</code>，<code>v3.2+</code>)<a class="doc-anchor" href="#命名代理配置-proxy-profiles-v3-2" aria-label="Anchor">#</a></h2>
 <p>复杂项目往往需要<strong>在同一会话中按任务或按工具分流多条代理隧道</strong>——例如常规探测走客户加白的 WireGuard SOCKS5 专线，而复核单点请求时切到本地 Burp Suite 抓包，或者两个并行子任务分别走不同出口节点。</p>
@@ -268,7 +277,7 @@
 <td><code>单次工具调用 proxy_profile 显式指定</code> <strong>&gt;</strong> <code>Agent / browser_agent 子任务运行态继承</code> <strong>&gt;</strong> <code>任务默认 defaultProxyProfile</code> <strong>&gt;</strong> <code>全局 /proxy</code>。</td>
 </tr>
 <tr>
-<td>**<code>${ENV}</code> 凭据纯内存解析与环境剥离**</td>
+<td><strong><code>${ENV}</code> 凭据纯内存解析与环境剥离</strong></td>
 <td><code>${CORP_PROXY_USER}</code> 等变量仅在加载配置时于内存中解析，并从所有 <code>Bash</code>、<code>session_open</code> 与 MCP 子进程环境变量中<strong>彻底抹除</strong>，杜绝通过 <code>env</code> 命令套取代理密码。</td>
 </tr>
 <tr>

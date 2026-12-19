@@ -215,28 +215,28 @@
 <th>在报告与看板中的呈现位置</th>
 </tr></thead><tbody>
 <tr>
-<td>**<code>candidate</code>（候选线索）**</td>
+<td><strong><code>candidate</code>（候选线索）</strong></td>
 <td>模型调用 <code>report_finding</code> 时的<strong>唯一默认状态</strong>（含 <code>verifier_agent</code> 辅助建议或自定义请求）。</td>
-<td>**否 (<code>0</code>)**</td>
+<td><strong>否 (<code>0</code>)</strong></td>
 <td>单独列入报告末尾 <strong>§11 未验证候选线索附录</strong> 并注明局限性，绝不混入正式漏洞。</td>
 </tr>
 <tr>
-<td>**<code>control</code>（已验证安全门禁）**</td>
+<td><strong><code>control</code>（已验证安全门禁）</strong></td>
 <td>内置 <code>auth-boundary</code> 验证器实测确认受限角色被正常拦截（<code>401</code>/<code>403</code>/<code>404</code>）且管理员基线正常。</td>
-<td>**否 (<code>0</code>)**</td>
+<td><strong>否 (<code>0</code>)</strong></td>
 <td>作为目标已生效的防御控制（<code>control_verified</code>）记录在案，<strong>绝不</strong>关联或晋升任何漏洞。</td>
 </tr>
 <tr>
-<td>**<code>verified</code>（已确认漏洞）**</td>
-<td>关联的 <code>TrustTarget</code> 真实证据持有 **<code>operator</code>**（操作员 CLI 签发）或白名单内置验证器（<code>oracle:bola-diff:v1</code>、<code>oracle:unauth-exposure:v1</code>）的有效收据。</td>
+<td><strong><code>verified</code>（已确认漏洞）</strong></td>
+<td>关联的 <code>TrustTarget</code> 真实证据持有 <strong><code>operator</code></strong>（操作员 CLI 签发）或白名单内置验证器（<code>oracle:bola-diff:v1</code>、<code>oracle:unauth-exposure:v1</code>）的有效收据。</td>
 <td><strong>是</strong></td>
 <td>列入报告核心 <strong>§4 已确认漏洞正文</strong>、CVSS 统计、看板计数，并允许导出证据胶囊。</td>
 </tr>
 </tbody></table></div>
 <h3 id="证据来源信任分级-trustagent-vs-trusttarget" class="doc-heading doc-h3">证据来源信任分级 (<code>TrustAgent</code> vs <code>TrustTarget</code>)<a class="doc-anchor" href="#证据来源信任分级-trustagent-vs-trusttarget" aria-label="Anchor">#</a></h3>
 <ul class="doc-list">
-<li>**<code>TrustAgent</code>**：模型自由撰写的文本、不带网关流量句柄的 <code>record_evidence</code> 备注以及 C2 命令回显产物。此类记录仅供人工研判参考，<strong>无权</strong>将候选晋升为正式漏洞。</li>
-<li>**<code>TrustTarget</code>**：由出口范围网关直接捕获的原始 HTTP 请求/响应对（<code>traffic</code>）、受控浏览器实时截图/下载文件及在线验证器探针记录。</li>
+<li><strong><code>TrustAgent</code></strong>：模型自由撰写的文本、不带网关流量句柄的 <code>record_evidence</code> 备注以及 C2 命令回显产物。此类记录仅供人工研判参考，<strong>无权</strong>将候选晋升为正式漏洞。</li>
+<li><strong><code>TrustTarget</code></strong>：由出口范围网关直接捕获的原始 HTTP 请求/响应对（<code>traffic</code>）、受控浏览器实时截图/下载文件及在线验证器探针记录。</li>
 <li><strong>读取时实时重算权威</strong>：无论是单条漏洞还是多跳攻击链 <code>AttackPath.FullyVerified</code>，均在读取时根据同任务有效可信证据链（<code>supports</code> / <code>reproduces</code> 扣除 <code>contradicts</code>）动态重算；一旦支撑证据被推翻或删除，状态自动降级。</li>
 </ul>
 <h2 id="三大内置确定性在线验证器-run-oracle" class="doc-heading doc-h2">三大内置确定性在线验证器 (<code>run_oracle</code>)<a class="doc-anchor" href="#三大内置确定性在线验证器-run-oracle" aria-label="Anchor">#</a></h2>
@@ -245,19 +245,35 @@
 <p>用于实证水平平权或低权限 <code>attacker</code> 角色能够越权读取属于 <code>owner</code> 角色的数据对象：</p>
 <ol class="doc-list">
 <li><strong>前置防呆校验</strong>：核验目标 URL 与候选漏洞绑定一致性，强制比对 <code>owner</code> 与 <code>attacker</code> 凭据指纹（禁止同一账号自我对比），并拦截高权限账号扮作低权限攻击者的反向配置。</li>
-<li><strong>四步实时探针序列</strong>： - <code>baseline</code>（<code>owner</code> 所有者角色）→ 必须返回 <code>2xx</code> 且包含目标对象（可选断言 <code>owner_field == owner_value</code> 且不等于 <code>attacker_subject</code>）。 - <code>positive</code>（<code>attacker</code> 越权角色）→ 必须返回 <code>2xx</code>，且剔除元数据类动态字段（<code>volatile_fields</code>，如 <code>request_id</code>、<code>timestamp</code>）后的规范化 JSON 与所有者对象一致。 - <code>control</code>（<code>unauth</code> 未登录角色，自动剥离全部认证头与 Cookie）→ <strong>必须被拒绝</strong>（非 <code>2xx</code>），证明该接口并非公开接口。 - <code>negative_control</code>（<code>attacker</code> 角色请求将末尾路径段替换为随机 <code>nc-&lt;16hex&gt;</code> 的不存在资源，如 <code>/api/v1/invoices/nc-7e3a91c04f2b8810</code>）→ <strong>绝不能</strong>返回相同对象或同款 <code>200</code> 兜底页。</li>
+<li><p><strong>四步实时探针序列</strong>：</p>
+<ul class="doc-list">
+<li><code>baseline</code>（<code>owner</code> 所有者角色）→ 必须返回 <code>2xx</code> 且包含目标对象（可选断言 <code>owner_field == owner_value</code> 且不等于 <code>attacker_subject</code>）。</li>
+<li><code>positive</code>（<code>attacker</code> 越权角色）→ 必须返回 <code>2xx</code>，且剔除元数据类动态字段（<code>volatile_fields</code>，如 <code>request_id</code>、<code>timestamp</code>）后的规范化 JSON 与所有者对象一致。</li>
+<li><code>control</code>（<code>unauth</code> 未登录角色，自动剥离全部认证头与 Cookie）→ <strong>必须被拒绝</strong>（非 <code>2xx</code>），证明该接口并非公开接口。</li>
+<li><code>negative_control</code>（<code>attacker</code> 角色请求将末尾路径段替换为随机 <code>nc-&lt;16hex&gt;</code> 的不存在资源，如 <code>/api/v1/invoices/nc-7e3a91c04f2b8810</code>）→ <strong>绝不能</strong>返回相同对象或同款 <code>200</code> 兜底页。</li>
+</ul></li>
 <li><strong>裁决结果</strong>：全部断言通过签发 <code>vulnerable</code>（写入 <code>oracle:bola-diff:v1</code> 可信验证收据并晋升漏洞）；任一环节不满足返回 <code>insufficient</code>（保留候选状态，不污染账本）。</li>
 </ol>
 <h3 id="2-unauth-exposure-未授权敏感信息暴露验证器" class="doc-heading doc-h3">2. <code>unauth-exposure</code> — 未授权敏感信息暴露验证器<a class="doc-anchor" href="#2-unauth-exposure-未授权敏感信息暴露验证器" aria-label="Anchor">#</a></h3>
 <p>用于实证未登录态接口确实泄露了真实业务敏感字段，而非前端 SPA 软 200 路由兜底或公开 API Schema 文档：</p>
 <ol class="doc-list">
-<li><strong>实时探针序列</strong>： - <code>positive</code>（<code>unauth</code> 角色）→ 必须返回 <code>2xx</code>，命中全部声明的 <code>sensitive_markers</code> 且对应字段为非空标量值，同时<strong>自动识别并剔除</strong> OpenAPI / Swagger / JSON Schema 定义文档（含 <code>openapi</code>、<code>$schema</code>、<code>paths</code> 等特征）。 - <code>baseline</code>（可选登录态 <code>baseline_role</code>）→ 核对响应一致性。 - <code>negative_control</code>（<code>unauth</code> 角色访问同级随机不存在路径 <code>.../nc-&lt;16hex&gt;</code>）→ 必须返回非 <code>2xx</code> 或哈希/敏感键不匹配，一举击穿所有对任意路径都返回 <code>200 OK</code> 的单页应用假阳性。</li>
+<li><p><strong>实时探针序列</strong>：</p>
+<ul class="doc-list">
+<li><code>positive</code>（<code>unauth</code> 角色）→ 必须返回 <code>2xx</code>，命中全部声明的 <code>sensitive_markers</code> 且对应字段为非空标量值，同时<strong>自动识别并剔除</strong> OpenAPI / Swagger / JSON Schema 定义文档（含 <code>openapi</code>、<code>$schema</code>、<code>paths</code> 等特征）。</li>
+<li><code>baseline</code>（可选登录态 <code>baseline_role</code>）→ 核对响应一致性。</li>
+<li><code>negative_control</code>（<code>unauth</code> 角色访问同级随机不存在路径 <code>.../nc-&lt;16hex&gt;</code>）→ 必须返回非 <code>2xx</code> 或哈希/敏感键不匹配，一举击穿所有对任意路径都返回 <code>200 OK</code> 的单页应用假阳性。</li>
+</ul></li>
 <li><strong>裁决结果</strong>：<code>vulnerable</code>（签发 <code>oracle:unauth-exposure:v1</code>）或 <code>insufficient</code>。</li>
 </ol>
 <h3 id="3-auth-boundary-管理边界有效拦截验证器" class="doc-heading doc-h3">3. <code>auth-boundary</code> — 管理边界有效拦截验证器<a class="doc-anchor" href="#3-auth-boundary-管理边界有效拦截验证器" aria-label="Anchor">#</a></h3>
 <p>用于实证高权限管理接口确实对低权限角色实施了有效隔离（且非服务故障或 Token 过期所致）：</p>
 <ol class="doc-list">
-<li><strong>实时探针序列</strong>： - <code>baseline</code>（<code>admin</code> 角色）→ 访问目标管理接口返回 <code>2xx</code>，且 <code>admin</code> 的 <code>nc-&lt;16hex&gt;</code> 负对照返回非 <code>2xx</code>。 - <code>positive</code>（<code>restricted</code> 受限角色列表，如 <code>[&quot;analyst&quot;, &quot;unauth&quot;]</code>）→ 全部被正常拒绝（<code>401</code>、<code>403</code> 或 <code>404</code>）。 - <code>control</code>（<code>control_url</code>，如普通个人资料接口 <code>/api/v1/me</code>）→ 验证非 <code>unauth</code> 受限角色在普通接口仍能正常获得 <code>2xx</code>，证明其凭证鲜活有效、拦截确实针对该管理边界！</li>
+<li><p><strong>实时探针序列</strong>：</p>
+<ul class="doc-list">
+<li><code>baseline</code>（<code>admin</code> 角色）→ 访问目标管理接口返回 <code>2xx</code>，且 <code>admin</code> 的 <code>nc-&lt;16hex&gt;</code> 负对照返回非 <code>2xx</code>。</li>
+<li><code>positive</code>（<code>restricted</code> 受限角色列表，如 <code>[&quot;analyst&quot;, &quot;unauth&quot;]</code>）→ 全部被正常拒绝（<code>401</code>、<code>403</code> 或 <code>404</code>）。</li>
+<li><code>control</code>（<code>control_url</code>，如普通个人资料接口 <code>/api/v1/me</code>）→ 验证非 <code>unauth</code> 受限角色在普通接口仍能正常获得 <code>2xx</code>，证明其凭证鲜活有效、拦截确实针对该管理边界！</li>
+</ul></li>
 <li><strong>裁决结果</strong>：<code>boundary_enforced</code>（写入 <code>control_verified</code> 安全门禁证据，<strong>绝不</strong>晋升任何漏洞）或 <code>bypass_observed</code>（提示存在疑似权限绕过可供进一步取证）。</li>
 </ol>
 <h3 id="操作员手动权威确认-pwnterm-evidence-verify" class="doc-heading doc-h3">操作员手动权威确认 (<code>pwnterm evidence verify</code>)<a class="doc-anchor" href="#操作员手动权威确认-pwnterm-evidence-verify" aria-label="Anchor">#</a></h3>
@@ -268,10 +284,10 @@
   --result confirmed \
   --note &quot;已在测试环境回调监听器核实带外 DNS/HTTP 触发报文&quot;</code></pre></div>
 <h2 id="免凭证证据胶囊-proof-capsule-v1" class="doc-heading doc-h2">免凭证证据胶囊 (<code>Proof Capsule v1</code>)<a class="doc-anchor" href="#免凭证证据胶囊-proof-capsule-v1" aria-label="Anchor">#</a></h2>
-<p>任何经由 <code>bola-diff</code> 或 <code>unauth-exposure</code> 验证通过的正式漏洞，均可导出为一份可移植、确定性的 **<code>pwnterm.proof-capsule/1</code>** JSON 胶囊文件。</p>
+<p>任何经由 <code>bola-diff</code> 或 <code>unauth-exposure</code> 验证通过的正式漏洞，均可导出为一份可移植、确定性的 <strong><code>pwnterm.proof-capsule/1</code></strong> JSON 胶囊文件。</p>
 <h3 id="零秘密落盘与确定性哈希契约" class="doc-heading doc-h3">零秘密落盘与确定性哈希契约<a class="doc-anchor" href="#零秘密落盘与确定性哈希契约" aria-label="Anchor">#</a></h3>
 <ul class="doc-list">
-<li><strong>仅存角色名，零密钥零报文体</strong>：胶囊仅记录抽象角色符号名（如 <code>org_admin</code>、<code>tenant_b</code>、<code>unauth</code>）、脱敏校验后的 URL（敏感 Query 参数值自动替换为字面量 <code>&quot;REDACTED&quot;</code> 并登记键名至 <code>redactedQueryKeys</code>）、当时使用的固定 <code>nc-&lt;16hex&gt;</code> 负对照 URL、断言规则、基准状态码与响应体 SHA-256 哈希，以及导出时的任务范围与 RoE 版本哈希快照——**磁盘文件中绝不包含任何 <code>Authorization</code>、Cookie、Token 或原始响应正文**。</li>
+<li><strong>仅存角色名，零密钥零报文体</strong>：胶囊仅记录抽象角色符号名（如 <code>org_admin</code>、<code>tenant_b</code>、<code>unauth</code>）、脱敏校验后的 URL（敏感 Query 参数值自动替换为字面量 <code>&quot;REDACTED&quot;</code> 并登记键名至 <code>redactedQueryKeys</code>）、当时使用的固定 <code>nc-&lt;16hex&gt;</code> 负对照 URL、断言规则、基准状态码与响应体 SHA-256 哈希，以及导出时的任务范围与 RoE 版本哈希快照——<strong>磁盘文件中绝不包含任何 <code>Authorization</code>、Cookie、Token 或原始响应正文</strong>。</li>
 <li><strong>防篡改双摘要</strong>：<code>capsuleId</code>（<code>pcap_&lt;前24位十六进制&gt;</code>）与 <code>capsuleDigest</code> 由规范化紧凑 JSON 经 SHA-256 确定性生成，改动任意字符均会在重放预检阶段被直接拒收。</li>
 </ul>
 <h3 id="导出与修复回归重放-export-replay" class="doc-heading doc-h3">导出与修复回归重放 (<code>export</code> &amp; <code>replay</code>)<a class="doc-anchor" href="#导出与修复回归重放-export-replay" aria-label="Anchor">#</a></h3>
@@ -298,42 +314,42 @@ pwnterm proof replay bola-invoices.capsule.json \
 <th>含义说明</th>
 </tr></thead><tbody>
 <tr>
-<td>**<code>0</code>**</td>
+<td><strong><code>0</code></strong></td>
 <td><code>PASS</code></td>
 <td>漏洞<strong>依然存在</strong>（多轮重放一致复现越权/泄露）。</td>
 </tr>
 <tr>
-<td>**<code>10</code>**</td>
+<td><strong><code>10</code></strong></td>
 <td><code>FIXED</code></td>
 <td><strong>确认已修复</strong>（越权断言已不再成立，且基线与负对照探针正常通过）。</td>
 </tr>
 <tr>
-<td>**<code>20</code>**</td>
+<td><strong><code>20</code></strong></td>
 <td><code>INCONCLUSIVE</code></td>
 <td>无法定论（两轮结果不一致、负对照异常或目标返回 5xx/网络超时）。</td>
 </tr>
 <tr>
-<td>**<code>30</code>**</td>
+<td><strong><code>30</code></strong></td>
 <td><code>SCOPE</code></td>
 <td>范围或策略拒绝（当前任务范围/RoE 哈希与胶囊快照不一致，或触发代理熔断，<strong>未发出违规请求</strong>）。</td>
 </tr>
 <tr>
-<td>**<code>40</code>**</td>
+<td><strong><code>40</code></strong></td>
 <td><code>INVALID</code></td>
 <td>胶囊哈希校验失败（文件被篡改）、缺少重放角色凭据或环境变量未解析。</td>
 </tr>
 <tr>
-<td>**<code>1</code>**</td>
+<td><strong><code>1</code></strong></td>
 <td><code>ERROR</code></td>
 <td>内部运行错误。</td>
 </tr>
 </tbody></table></div>
 <h2 id="三套报告预设与离线证据包验签" class="doc-heading doc-h2">三套报告预设与离线证据包验签<a class="doc-anchor" href="#三套报告预设与离线证据包验签" aria-label="Anchor">#</a></h2>
 <ul class="doc-list">
-<li>**<code>standard</code>（默认标准版）**：含测试范围、执行摘要、§4 已确认漏洞（脱敏请求响应 + 复现命令 + 修复建议）及 §11 未验证候选附录。</li>
-<li>**<code>executive</code>（高管摘要版）<strong>：面向管理层与合规汇报，仅呈现范围、已确认漏洞标题/等级/CVSS、核心影响、修复路线图与候选统计——</strong>彻底剔除所有原始 HTTP 报文、复现载荷与身份字段**。</li>
-<li>**<code>technical</code>（深度技术版）**：在标准版基础上完整附带证据资产清单、验证器收据账本、主机与 <code>接口×角色</code> 覆盖率矩阵以及攻击链真值评级附录。</li>
-<li>**离线验签（<code>pwnterm verify-bundle</code>）**：导出的证据 ZIP 包会自动遮蔽 <code>identities.json</code> 中的全部敏感值，交付客户后可在完全断网的机器上运行 <code>pwnterm verify-bundle evidence.zip</code> 重新校验每个文件的 SHA-256 与 <code>finding_verification.json</code> 真值权威性。</li>
+<li><strong><code>standard</code>（默认标准版）</strong>：含测试范围、执行摘要、§4 已确认漏洞（脱敏请求响应 + 复现命令 + 修复建议）及 §11 未验证候选附录。</li>
+<li><strong><code>executive</code>（高管摘要版）</strong>：面向管理层与合规汇报，仅呈现范围、已确认漏洞标题/等级/CVSS、核心影响、修复路线图与候选统计——<strong>彻底剔除所有原始 HTTP 报文、复现载荷与身份字段</strong>。</li>
+<li><strong><code>technical</code>（深度技术版）</strong>：在标准版基础上完整附带证据资产清单、验证器收据账本、主机与 <code>接口×角色</code> 覆盖率矩阵以及攻击链真值评级附录。</li>
+<li><strong>离线验签（<code>pwnterm verify-bundle</code>）</strong>：导出的证据 ZIP 包会自动遮蔽 <code>identities.json</code> 中的全部敏感值，交付客户后可在完全断网的机器上运行 <code>pwnterm verify-bundle evidence.zip</code> 重新校验每个文件的 SHA-256 与 <code>finding_verification.json</code> 真值权威性。</li>
 </ul>
       </div>
 

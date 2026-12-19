@@ -530,7 +530,7 @@
 <td>按需加载 <code>bughunt-*</code> / <code>plugin:*</code> 战术手册、只读检索工具目录、向操作员发起结构化提问（另有引擎自动按需挂载的 <code>ToolSearch</code>）。</td>
 </tr>
 <tr>
-<td>**<code>pwnterm-c2/1</code> 窄桥接 (6)**</td>
+<td><strong><code>pwnterm-c2/1</code> 窄桥接 (6)</strong></td>
 <td><code>c2_list_sessions</code>、<code>c2_list_listeners</code>、<code>c2_list_operations</code>、<code>c2_task_output</code>（只读）；<code>c2_task_execute</code>、<code>c2_task_stop</code>（<strong>逐次真人审批</strong>）</td>
 <td>仅当已签名的 <code>c2-adapter</code> 插件被启用并显式授权给当前任务时才可用。</td>
 </tr>
@@ -542,12 +542,12 @@
 </tbody></table></div>
 <h2 id="版本演进里程碑-v2-0-v3-5-0" class="doc-heading doc-h2">版本演进里程碑 (<code>v2.0</code> → <code>v3.5.0</code>)<a class="doc-anchor" href="#版本演进里程碑-v2-0-v3-5-0" aria-label="Anchor">#</a></h2>
 <ul class="doc-list">
-<li>**<code>v3.5.0</code>**：插件极简交互体验 — 二进制内置 6 个离线示例（<code>plugin examples</code> / <code>plugin demo</code>）、一步式 <code>plugin use [--dry-run]</code>、内置免 OpenSSL 的 Ed25519 <code>keygen</code>/<code>sign</code>/<code>pack</code>（<code>.pwnterm-plugin</code> 单文件包）、<code>plugin inspect</code> &amp; <code>doctor</code> 体检及 TUI <code>/plugin</code> 补全。</li>
-<li>**<code>v3.4.0</code>**：第三方二进制插件强制 OS 内核级沙箱隔离（macOS Seatbelt <code>sandbox-exec</code> + Linux <code>bubblewrap</code> <code>bwrap</code>）。</li>
-<li>**<code>v3.3.0</code>**：不可变插件注册表（<code>pwnterm-plugin.json</code> v1、<code>plugin-lock.json</code>）、只读 MCP 插件启动器（<code>mcp__&lt;id&gt;__&lt;tool&gt;</code>）、<code>pwnterm-c2/1</code> NDJSON 桥接器（Caldera、Sliver、Mock）与遵循代理策略的 <code>/update</code>。</li>
-<li>**<code>v3.2.0</code>**：服务端真值体系（<code>candidate</code> vs <code>verified</code> vs <code>control</code>）、三大实时 HTTP 验证器、免凭证 Proof Capsule v1、11 套 MIT <code>bughunt-*</code> 战术手册、OpenAPI <code>接口×角色</code> 覆盖率矩阵与 <code>native_score.py</code>、无环假设 <code>depends_on</code> DAG、通配符 Target Gate、脱敏 <code>worker_traces</code>、三档报告预设以及任务级命名代理 <code>ProxyProfiles</code>。</li>
-<li>**<code>v3.0.0</code> – <code>v3.1.0</code>**：原生 Go CDP 受控浏览器（<code>browser</code> &amp; <code>browser_agent</code>）、命名持久化配置、<code>HttpOnly</code> Cookie 与多标签控制、Web 端 5 分钟人工接管租约、坐标批注、500 事件时间线、本地 300 帧录屏回放器、远端 Drone 浏览器动作对齐与 <code>TrafficBuffer</code> 流量回传，以及原生人民币（CNY）任务预算上限。</li>
-<li>**<code>v2.0.0</code> – <code>v2.2.0</code>**：SQLite 攻防世界图与断点 <code>resume</code>、套接字级范围网关与代理掉线熔断、<code>/remote</code> Web 工作台、免密钥 <code>pwnterm drone</code> / <code>hub</code> 多跳板集群（<code>node</code> + <code>via</code> + <code>relay_audit</code>）以及 Kestrel 对照基准靶场。</li>
+<li><strong><code>v3.5.0</code></strong>：插件极简交互体验 — 二进制内置 6 个离线示例（<code>plugin examples</code> / <code>plugin demo</code>）、一步式 <code>plugin use [--dry-run]</code>、内置免 OpenSSL 的 Ed25519 <code>keygen</code>/<code>sign</code>/<code>pack</code>（<code>.pwnterm-plugin</code> 单文件包）、<code>plugin inspect</code> &amp; <code>doctor</code> 体检及 TUI <code>/plugin</code> 补全。</li>
+<li><strong><code>v3.4.0</code></strong>：第三方二进制插件强制 OS 内核级沙箱隔离（macOS Seatbelt <code>sandbox-exec</code> + Linux <code>bubblewrap</code> <code>bwrap</code>）。</li>
+<li><strong><code>v3.3.0</code></strong>：不可变插件注册表（<code>pwnterm-plugin.json</code> v1、<code>plugin-lock.json</code>）、只读 MCP 插件启动器（<code>mcp__&lt;id&gt;__&lt;tool&gt;</code>）、<code>pwnterm-c2/1</code> NDJSON 桥接器（Caldera、Sliver、Mock）与遵循代理策略的 <code>/update</code>。</li>
+<li><strong><code>v3.2.0</code></strong>：服务端真值体系（<code>candidate</code> vs <code>verified</code> vs <code>control</code>）、三大实时 HTTP 验证器、免凭证 Proof Capsule v1、11 套 MIT <code>bughunt-*</code> 战术手册、OpenAPI <code>接口×角色</code> 覆盖率矩阵与 <code>native_score.py</code>、无环假设 <code>depends_on</code> DAG、通配符 Target Gate、脱敏 <code>worker_traces</code>、三档报告预设以及任务级命名代理 <code>ProxyProfiles</code>。</li>
+<li><strong><code>v3.0.0</code> – <code>v3.1.0</code></strong>：原生 Go CDP 受控浏览器（<code>browser</code> &amp; <code>browser_agent</code>）、命名持久化配置、<code>HttpOnly</code> Cookie 与多标签控制、Web 端 5 分钟人工接管租约、坐标批注、500 事件时间线、本地 300 帧录屏回放器、远端 Drone 浏览器动作对齐与 <code>TrafficBuffer</code> 流量回传，以及原生人民币（CNY）任务预算上限。</li>
+<li><strong><code>v2.0.0</code> – <code>v2.2.0</code></strong>：SQLite 攻防世界图与断点 <code>resume</code>、套接字级范围网关与代理掉线熔断、<code>/remote</code> Web 工作台、免密钥 <code>pwnterm drone</code> / <code>hub</code> 多跳板集群（<code>node</code> + <code>via</code> + <code>relay_audit</code>）以及 Kestrel 对照基准靶场。</li>
 </ul>
       </div>
 

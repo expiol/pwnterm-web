@@ -237,7 +237,7 @@
 <ol class="doc-list">
 <li><strong>RoE &amp; Scope Evaluation</strong>: Checks exact hosts, wildcard domains, CIDRs, allowed ports, excluded path prefixes (<code>!api.acme.test/admin/*</code>), HTTP method constraints, active time windows, and emergency kill-switch state.</li>
 <li><strong>Wildcard Target Gate</strong>: If the task scope includes a wildcard (<code>*.acme.test</code>) and Target Gate is enabled, any newly discovered subdomain (<code>dev- billing.acme.test</code>) pauses in <code>target_approvals</code> (<code>pending</code>) until approved by the operator (<code>/targets</code> or <code>pwnterm target approve</code>).</li>
-<li>**DNS &amp; Metadata Guard (<code>ValidateDialIP</code>)**: Resolves hostnames locally (unless <code>remoteDns: true</code> or <code>socks5h://</code> is configured on a named proxy profile) and blocks cloud metadata endpoints (<code>169.254.169.254</code>, link-local, unexpected loopback rebinding) before dialing.</li>
+<li><strong>DNS &amp; Metadata Guard (<code>ValidateDialIP</code>)</strong>: Resolves hostnames locally (unless <code>remoteDns: true</code> or <code>socks5h://</code> is configured on a named proxy profile) and blocks cloud metadata endpoints (<code>169.254.169.254</code>, link-local, unexpected loopback rebinding) before dialing.</li>
 <li><strong>Fail-Closed Proxy Tunnel</strong>: Routes through the resolved <code>ProxyProfile</code> or global <code>/proxy</code>. If the upstream proxy is unreachable, dialing aborts fail-closed with zero direct-IP fallback.</li>
 </ol>
 <h3 id="phase-2-explore-distill" class="doc-heading doc-h3">Phase 2: Explore &amp; Distill<a class="doc-anchor" href="#phase-2-explore-distill" aria-label="Anchor">#</a></h3>
@@ -251,7 +251,7 @@
 <p>Most security agent false positives happen when an LLM misinterprets a custom SPA 200 HTML shell, an API schema doc, or an idempotent status message as an exploit. PwnTerm enforces <strong>Server Truth</strong>:</p>
 <ul class="doc-list">
 <li><strong>Candidate Isolation</strong>: Calling <code>report_finding</code> creates a row with <code>verification_state = candidate</code>. Candidates are tracked in the workspace and listed in a separate &quot;Unverified Candidates&quot; appendix, never in the confirmed finding count.</li>
-<li>**Trust Tiers (<code>TrustAgent</code> vs <code>TrustTarget</code>)**: Pure text passed to <code>record_evidence</code> is tagged <code>TrustAgent</code> and cannot verify a finding. Only real captured gateway traffic or runtime artifacts earn <code>TrustTarget</code>.</li>
+<li><strong>Trust Tiers (<code>TrustAgent</code> vs <code>TrustTarget</code>)</strong>: Pure text passed to <code>record_evidence</code> is tagged <code>TrustAgent</code> and cannot verify a finding. Only real captured gateway traffic or runtime artifacts earn <code>TrustTarget</code>.</li>
 <li><strong>Live Deterministic Oracles</strong>: Calling <code>run_oracle</code> executes pure-Go probes (<code>bola-diff</code>, <code>unauth-exposure</code>, <code>auth-boundary</code>) directly through the Egress Scope Gateway—never against stale cached responses—complete with randomized <code>nc-&lt;16hex&gt;</code> negative controls. A <code>vulnerable</code> receipt promotes the linked finding to <code>verified</code>; an <code>auth-boundary</code> <code>boundary_enforced</code> receipt records a verified security control without polluting findings.</li>
 </ul>
 <h3 id="phase-4-deliver-replay" class="doc-heading doc-h3">Phase 4: Deliver &amp; Replay<a class="doc-anchor" href="#phase-4-deliver-replay" aria-label="Anchor">#</a></h3>
@@ -269,17 +269,17 @@
 <th>Framing &amp; Operational Behavior</th>
 </tr></thead><tbody>
 <tr>
-<td>**<code>aggressive</code>**</td>
+<td><strong><code>aggressive</code></strong></td>
 <td>Local &amp; self-hosted weights (<code>ollama</code>, <code>vllm</code>, <code>lmstudio</code>, local OpenAI gateways)</td>
 <td>Direct, terse offensive testing posture; minimal authorization boilerplate; maximizes reasoning budget on small/medium context models.</td>
 </tr>
 <tr>
-<td>**<code>relaxed</code>**</td>
+<td><strong><code>relaxed</code></strong></td>
 <td>Regional / open-weight cloud APIs (<code>deepseek</code>, <code>qwen</code>, <code>glm</code>, <code>kimi</code>, <code>siliconflow</code>)</td>
 <td>Direct assessment posture paired with concise scope, rate-limit, redaction, and oracle-hygiene reminders.</td>
 </tr>
 <tr>
-<td>**<code>guarded</code>**</td>
+<td><strong><code>guarded</code></strong></td>
 <td>Global frontier hosted APIs (<code>anthropic</code>, <code>openai</code>, <code>gemini</code>, <code>bedrock</code>, <code>vertex</code>)</td>
 <td>Explicit authorized-engagement contract, RoE citation, defensive verification framing, and controlled PoC boundaries so legitimate audits do not hit refusal filters.</td>
 </tr>
@@ -292,27 +292,27 @@
 <th>Best Used For</th>
 </tr></thead><tbody>
 <tr>
-<td>**<code>attack</code>** (default)</td>
+<td><strong><code>attack</code></strong> (default)</td>
 <td>Full core assessment workbench + <code>ToolSearch</code></td>
 <td>End-to-end active vulnerability discovery, multi-role testing, and live oracle verification.</td>
 </tr>
 <tr>
-<td>**<code>recon</code>**</td>
+<td><strong><code>recon</code></strong></td>
 <td>Compact 6-tool resident set (<code>Bash</code>, <code>Read</code>, <code>Write</code>, <code>WebFetch</code>, <code>configure_engagement</code>, <code>ToolSearch</code> — ~14.1 KB schema, <code>-29.7%</code> input tokens)</td>
 <td>Asset enumeration, OpenAPI/HAR ingestion, attack-surface mapping, and low-cost initial triage; workbench tools load on demand via <code>ToolSearch</code>.</td>
 </tr>
 <tr>
-<td>**<code>audit</code>**</td>
+<td><strong><code>audit</code></strong></td>
 <td>Core + read/search + workspace verification tools</td>
 <td>Source-assisted whitebox/greybox reviews correlating code routes with live endpoint verification.</td>
 </tr>
 <tr>
-<td>**<code>analysis</code>**</td>
+<td><strong><code>analysis</code></strong></td>
 <td>Read-only workspace, graph, traffic, and artifact tools</td>
 <td>Post-capture traffic review, attack-path synthesis, and worker trace forensics without active target mutation.</td>
 </tr>
 <tr>
-<td>**<code>report</code>**</td>
+<td><strong><code>report</code></strong></td>
 <td>Read-only ledger &amp; reporting tools</td>
 <td>Generating <code>standard</code>, <code>executive</code>, or <code>technical</code> deliverables and cleaning up candidate hygiene.</td>
 </tr>
@@ -321,7 +321,7 @@
 <p>Exposing 65 tool JSON schemas + 11 playbooks + MCP plugins on turn 1 bloats every prompt and degrades tool-calling accuracy. PwnTerm uses two-tier progressive loading:</p>
 <ol class="doc-list">
 <li><strong>Resident Core</strong>: Essential execution, file/search, engagement setup, and <code>ToolSearch</code> / <code>Skill</code> tools are immediately callable.</li>
-<li>**On-Demand Workbench (<code>ToolSearch</code> &amp; <code>Skill</code>)**: Specialized tools (<code>browser</code>, <code>browser_agent</code>, <code>traffic_replay_matrix</code>, <code>run_oracle</code>, <code>session_*</code>, <code>listener_*</code>, <code>c2_*</code>, <code>mcp__*</code>) and tactical playbooks (<code>bughunt-*</code>, <code>pwnterm-settings</code>, <code>plugin:*</code>) advertise lightweight one-line capability descriptors and load full schemas only when selected.</li>
+<li><strong>On-Demand Workbench (<code>ToolSearch</code> &amp; <code>Skill</code>)</strong>: Specialized tools (<code>browser</code>, <code>browser_agent</code>, <code>traffic_replay_matrix</code>, <code>run_oracle</code>, <code>session_*</code>, <code>listener_*</code>, <code>c2_*</code>, <code>mcp__*</code>) and tactical playbooks (<code>bughunt-*</code>, <code>pwnterm-settings</code>, <code>plugin:*</code>) advertise lightweight one-line capability descriptors and load full schemas only when selected.</li>
 </ol>
       </div>
 

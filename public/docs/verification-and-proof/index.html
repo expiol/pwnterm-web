@@ -216,28 +216,28 @@
 <th>Where It Appears in Reports</th>
 </tr></thead><tbody>
 <tr>
-<td>**<code>candidate</code>**</td>
+<td><strong><code>candidate</code></strong></td>
 <td>Default state whenever the model calls <code>report_finding</code> (or when <code>verifier_agent</code> / custom probes run).</td>
-<td>**No (<code>0</code>)**</td>
+<td><strong>No (<code>0</code>)</strong></td>
 <td>Listed transparently in <strong>§11 Unverified Candidates Appendix</strong> with limitations noted.</td>
 </tr>
 <tr>
-<td>**<code>control</code>** (<code>control_verified</code>)</td>
+<td><strong><code>control</code></strong> (<code>control_verified</code>)</td>
 <td>Live <code>auth-boundary</code> oracle confirms restricted roles are properly denied (<code>401</code>/<code>403</code>/<code>404</code>) while admin succeeds.</td>
-<td>**No (<code>0</code>)**</td>
+<td><strong>No (<code>0</code>)</strong></td>
 <td>Recorded as verified defensive architecture; <strong>never</strong> attaches to or promotes a finding.</td>
 </tr>
 <tr>
-<td>**<code>verified</code>**</td>
-<td>Linked <code>TrustTarget</code> evidence holds a valid verification receipt from **<code>operator</code>** (<code>pwnterm evidence verify</code>) or a whitelisted **<code>deterministic_rule</code>** built-in oracle (<code>oracle:bola-diff:v1</code>, <code>oracle:unauth-exposure:v1</code>).</td>
+<td><strong><code>verified</code></strong></td>
+<td>Linked <code>TrustTarget</code> evidence holds a valid verification receipt from <strong><code>operator</code></strong> (<code>pwnterm evidence verify</code>) or a whitelisted <strong><code>deterministic_rule</code></strong> built-in oracle (<code>oracle:bola-diff:v1</code>, <code>oracle:unauth-exposure:v1</code>).</td>
 <td><strong>Yes</strong></td>
 <td>Primary <strong>§4 Confirmed Findings</strong> section, CVSS breakdown, Board count, and Proof Capsule export.</td>
 </tr>
 </tbody></table></div>
 <h3 id="evidence-provenance-tiers-trustagent-vs-trusttarget" class="doc-heading doc-h3">Evidence Provenance Tiers (<code>TrustAgent</code> vs. <code>TrustTarget</code>)<a class="doc-anchor" href="#evidence-provenance-tiers-trustagent-vs-trusttarget" aria-label="Anchor">#</a></h3>
 <ul class="doc-list">
-<li>**<code>TrustAgent</code>**: Free-text summaries, model reasoning, <code>record_evidence</code> calls without a gateway traffic/artifact reference, and C2 command output artifacts. <code>TrustAgent</code> items are preserved for operator context but <strong>cannot</strong> promote a finding.</li>
-<li>**<code>TrustTarget</code>**: Immutable HTTP request/response records captured directly by the Egress Scope Gateway (<code>traffic</code>), browser screenshots/downloads, and oracle probe transcripts.</li>
+<li><strong><code>TrustAgent</code></strong>: Free-text summaries, model reasoning, <code>record_evidence</code> calls without a gateway traffic/artifact reference, and C2 command output artifacts. <code>TrustAgent</code> items are preserved for operator context but <strong>cannot</strong> promote a finding.</li>
+<li><strong><code>TrustTarget</code></strong>: Immutable HTTP request/response records captured directly by the Egress Scope Gateway (<code>traffic</code>), browser screenshots/downloads, and oracle probe transcripts.</li>
 <li><strong>Read-Time Authority Recomputation</strong>: <code>AttackPath.FullyVerified</code> and finding verification states are recomputed from live trusted evidence links (<code>supports</code> / <code>reproduces</code> minus <code>contradicts</code>). Deleting or contradicting evidence automatically downgrades stale claims.</li>
 </ul>
 <h2 id="built-in-deterministic-http-oracles-run-oracle" class="doc-heading doc-h2">Built-In Deterministic HTTP Oracles (<code>run_oracle</code>)<a class="doc-anchor" href="#built-in-deterministic-http-oracles-run-oracle" aria-label="Anchor">#</a></h2>
@@ -246,19 +246,35 @@
 <p>Proves that a horizontal or lower-privileged <code>attacker</code> role can read an object belonging to <code>owner</code> on an authenticated endpoint:</p>
 <ol class="doc-list">
 <li><strong>Pre-Flight Guards</strong>: Validates URL↔finding binding, ensures <code>owner</code> and <code>attacker</code> credentials have distinct fingerprints (rejects self-comparison), and blocks inverted privileged-attacker configurations.</li>
-<li><strong>Live Probe Sequence</strong>: - <code>baseline</code> (<code>owner</code> role) → expects <code>2xx</code> containing the target resource (optionally asserting <code>owner_field == owner_value</code> and non-matching <code>attacker_subject</code>). - <code>positive</code> (<code>attacker</code> role) → expects <code>2xx</code> whose canonical JSON body (ignoring metadata-only <code>volatile_fields</code> such as <code>request_id</code> or <code>timestamp</code>) matches the owner&#x27;s object. - <code>control</code> (<code>unauth</code> role, all auth/cookie headers stripped) → must be <strong>denied</strong> (non-2xx), proving the endpoint is not simply public. - <code>negative_control</code> (<code>attacker</code> role, last path segment replaced with random <code>nc-&lt;16hex&gt;</code>, e.g., <code>/api/v1/invoices/nc-7e3a91c04f2b8810</code>) → must <strong>not</strong> reproduce the object or return an identical 2xx shell.</li>
+<li><p><strong>Live Probe Sequence</strong>:</p>
+<ul class="doc-list">
+<li><code>baseline</code> (<code>owner</code> role) → expects <code>2xx</code> containing the target resource (optionally asserting <code>owner_field == owner_value</code> and non-matching <code>attacker_subject</code>).</li>
+<li><code>positive</code> (<code>attacker</code> role) → expects <code>2xx</code> whose canonical JSON body (ignoring metadata-only <code>volatile_fields</code> such as <code>request_id</code> or <code>timestamp</code>) matches the owner&#x27;s object.</li>
+<li><code>control</code> (<code>unauth</code> role, all auth/cookie headers stripped) → must be <strong>denied</strong> (non-2xx), proving the endpoint is not simply public.</li>
+<li><code>negative_control</code> (<code>attacker</code> role, last path segment replaced with random <code>nc-&lt;16hex&gt;</code>, e.g., <code>/api/v1/invoices/nc-7e3a91c04f2b8810</code>) → must <strong>not</strong> reproduce the object or return an identical 2xx shell.</li>
+</ul></li>
 <li><strong>Verdict</strong>: <code>vulnerable</code> (mints <code>oracle:bola-diff:v1</code> trusted verification) or <code>insufficient</code> (leaves candidate unverified without poisoning the ledger).</li>
 </ol>
 <h3 id="2-unauth-exposure-sensitive-unauthenticated-data-exposure" class="doc-heading doc-h3">2. <code>unauth-exposure</code> — Sensitive Unauthenticated Data Exposure<a class="doc-anchor" href="#2-unauth-exposure-sensitive-unauthenticated-data-exposure" aria-label="Anchor">#</a></h3>
 <p>Proves that an unauthenticated endpoint leaks genuine sensitive structured data rather than a soft-200 SPA shell or API documentation schema:</p>
 <ol class="doc-list">
-<li><strong>Live Probe Sequence</strong>: - <code>positive</code> (<code>unauth</code> role) → expects <code>2xx</code> containing <strong>all</strong> declared <code>sensitive_markers</code> with non-empty scalar values, and explicitly rejects OpenAPI/Swagger/JSON-Schema documents (<code>openapi</code>, <code>$schema</code>, <code>paths</code>, <code>definitions</code>). - <code>baseline</code> (optional authenticated <code>baseline_role</code>) → confirms consistency when provided. - <code>negative_control</code> (<code>unauth</code> role against sibling nonexistent path <code>.../nc-&lt;16hex&gt;</code>) → must return non-2xx or fail marker/hash comparison, eliminating SPA catch-all routers (<code>200 OK</code> HTML/JSON shells).</li>
+<li><p><strong>Live Probe Sequence</strong>:</p>
+<ul class="doc-list">
+<li><code>positive</code> (<code>unauth</code> role) → expects <code>2xx</code> containing <strong>all</strong> declared <code>sensitive_markers</code> with non-empty scalar values, and explicitly rejects OpenAPI/Swagger/JSON-Schema documents (<code>openapi</code>, <code>$schema</code>, <code>paths</code>, <code>definitions</code>).</li>
+<li><code>baseline</code> (optional authenticated <code>baseline_role</code>) → confirms consistency when provided.</li>
+<li><code>negative_control</code> (<code>unauth</code> role against sibling nonexistent path <code>.../nc-&lt;16hex&gt;</code>) → must return non-2xx or fail marker/hash comparison, eliminating SPA catch-all routers (<code>200 OK</code> HTML/JSON shells).</li>
+</ul></li>
 <li><strong>Verdict</strong>: <code>vulnerable</code> (<code>oracle:unauth-exposure:v1</code>) or <code>insufficient</code>.</li>
 </ol>
 <h3 id="3-auth-boundary-enforced-administrative-boundary-control" class="doc-heading doc-h3">3. <code>auth-boundary</code> — Enforced Administrative Boundary Control<a class="doc-anchor" href="#3-auth-boundary-enforced-administrative-boundary-control" aria-label="Anchor">#</a></h3>
 <p>Proves that a privileged endpoint properly blocks unauthorized roles without endpoint-wide outage:</p>
 <ol class="doc-list">
-<li><strong>Live Probe Sequence</strong>: - <code>baseline</code> (<code>admin</code> role) → expects <code>2xx</code> on the privileged URL, while <code>admin</code> negative control (<code>nc-&lt;16hex&gt;</code>) returns non-2xx. - <code>positive</code> (<code>restricted</code> roles, e.g., <code>[&quot;analyst&quot;, &quot;unauth&quot;]</code>) → expects every restricted role to be denied (<code>401</code>, <code>403</code>, or <code>404</code>). - <code>control</code> (<code>control_url</code>, e.g., <code>/api/v1/me</code>) → confirms at least one non-<code>unauth</code> restricted role receives <code>2xx</code> on a normal endpoint, proving its token is alive and the denial is genuinely endpoint-specific!</li>
+<li><p><strong>Live Probe Sequence</strong>:</p>
+<ul class="doc-list">
+<li><code>baseline</code> (<code>admin</code> role) → expects <code>2xx</code> on the privileged URL, while <code>admin</code> negative control (<code>nc-&lt;16hex&gt;</code>) returns non-2xx.</li>
+<li><code>positive</code> (<code>restricted</code> roles, e.g., <code>[&quot;analyst&quot;, &quot;unauth&quot;]</code>) → expects every restricted role to be denied (<code>401</code>, <code>403</code>, or <code>404</code>).</li>
+<li><code>control</code> (<code>control_url</code>, e.g., <code>/api/v1/me</code>) → confirms at least one non-<code>unauth</code> restricted role receives <code>2xx</code> on a normal endpoint, proving its token is alive and the denial is genuinely endpoint-specific!</li>
+</ul></li>
 <li><strong>Verdict</strong>: <code>boundary_enforced</code> (writes <code>control_verified</code> control evidence; <strong>never</strong> verifies a finding) or <code>bypass_observed</code> (alerts the agent to investigate a potential privilege escalation candidate).</li>
 </ol>
 <h3 id="manual-operator-verification" class="doc-heading doc-h3">Manual Operator Verification<a class="doc-anchor" href="#manual-operator-verification" aria-label="Anchor">#</a></h3>
@@ -272,8 +288,13 @@
 <p>A <strong>Proof Capsule</strong> (<code>schema: &quot;pwnterm.proof-capsule/1&quot;</code>) is a portable, deterministic regression artifact exported from any finding verified by <code>bola-diff</code> or <code>unauth-exposure</code>.</p>
 <h3 id="zero-secret-design-canonical-digest" class="doc-heading doc-h3">Zero-Secret Design &amp; Canonical Digest<a class="doc-anchor" href="#zero-secret-design-canonical-digest" aria-label="Anchor">#</a></h3>
 <ul class="doc-list">
-<li><strong>Role Names Only</strong>: A capsule stores symbolic role names (<code>admin</code>, <code>analyst</code>, <code>unauth</code>), HTTP methods, redaction-verified URLs (<code>platform.RedactURL(url) == url</code>), <code>redactedQueryKeys</code> (where sensitive query values become literal <code>&quot;REDACTED&quot;</code>), the exact <code>nc-&lt;16hex&gt;</code> negative-control URL, oracle assertions, and per-probe baseline status/SHA-256 hashes. **It never stores <code>Authorization</code> headers, cookies, tokens, or response bodies.**</li>
-<li><strong>Deterministic Integrity</strong>: - <code>contentHash = sha256(canonical_json_without_id_and_digest)</code> - <code>capsuleId = &quot;pcap_&quot; + contentHash[:24]</code> - <code>capsuleDigest = sha256(canonical_json_without_digest)</code></li>
+<li><strong>Role Names Only</strong>: A capsule stores symbolic role names (<code>admin</code>, <code>analyst</code>, <code>unauth</code>), HTTP methods, redaction-verified URLs (<code>platform.RedactURL(url) == url</code>), <code>redactedQueryKeys</code> (where sensitive query values become literal <code>&quot;REDACTED&quot;</code>), the exact <code>nc-&lt;16hex&gt;</code> negative-control URL, oracle assertions, and per-probe baseline status/SHA-256 hashes. <strong>It never stores <code>Authorization</code> headers, cookies, tokens, or response bodies.</strong></li>
+<li><p><strong>Deterministic Integrity</strong>:</p>
+<ul class="doc-list">
+<li><code>contentHash = sha256(canonical_json_without_id_and_digest)</code></li>
+<li><code>capsuleId = &quot;pcap_&quot; + contentHash[:24]</code></li>
+<li><code>capsuleDigest = sha256(canonical_json_without_digest)</code></li>
+</ul></li>
 <li><strong>Pinned Scope &amp; RoE Snapshot</strong>: Records exact <code>include</code>, <code>exclude</code>, <code>allowedPorts</code>, <code>allowPrivateIps</code>, and <code>roe.{version, hash}</code> at export time.</li>
 </ul>
 <h3 id="exporting-replaying-after-a-patch" class="doc-heading doc-h3">Exporting &amp; Replaying After a Patch<a class="doc-anchor" href="#exporting-replaying-after-a-patch" aria-label="Anchor">#</a></h3>
@@ -300,32 +321,32 @@ pwnterm proof replay bola-invoices.capsule.json \
 <th>Meaning</th>
 </tr></thead><tbody>
 <tr>
-<td>**<code>0</code>**</td>
+<td><strong><code>0</code></strong></td>
 <td><code>PASS</code></td>
 <td>Vulnerability <strong>still reproduces</strong> identically across all runs (<code>--runs 2</code> by default).</td>
 </tr>
 <tr>
-<td>**<code>10</code>**</td>
+<td><strong><code>10</code></strong></td>
 <td><code>FIXED</code></td>
 <td>Vulnerable assertions no longer hold (e.g., attacker now receives <code>403</code>) <strong>and</strong> baseline/negative-control sanity checks pass.</td>
 </tr>
 <tr>
-<td>**<code>20</code>**</td>
+<td><strong><code>20</code></strong></td>
 <td><code>INCONCLUSIVE</code></td>
 <td>Runs disagreed, negative control failed, or upstream server returned transient 5xx/transport error.</td>
 </tr>
 <tr>
-<td>**<code>30</code>**</td>
+<td><strong><code>30</code></strong></td>
 <td><code>SCOPE</code></td>
 <td>Capsule scope/RoE snapshot disagrees with active task RoE, or kill-switch/egress policy denied a probe <strong>before</strong> sending.</td>
 </tr>
 <tr>
-<td>**<code>40</code>**</td>
+<td><strong><code>40</code></strong></td>
 <td><code>INVALID</code></td>
 <td>Tampered <code>capsuleDigest</code>, unsupported oracle, or unresolved <code>${ENV}</code> / <code>redactedQueryKeys</code> credential.</td>
 </tr>
 <tr>
-<td>**<code>1</code>**</td>
+<td><strong><code>1</code></strong></td>
 <td><code>ERROR</code></td>
 <td>Unexpected internal/CLI runtime error.</td>
 </tr>
@@ -338,17 +359,17 @@ pwnterm proof replay bola-invoices.capsule.json \
 <th>Contents Included</th>
 </tr></thead><tbody>
 <tr>
-<td>**<code>standard</code>** <em>(default)</em></td>
+<td><strong><code>standard</code></strong> <em>(default)</em></td>
 <td>Engineering &amp; AppSec leads</td>
 <td>Scope, executive summary, verified findings (§4) with redacted HTTP proof &amp; repro steps, remediation, and unverified candidates appendix (§11).</td>
 </tr>
 <tr>
-<td>**<code>executive</code>**</td>
+<td><strong><code>executive</code></strong></td>
 <td>CISO, management, compliance</td>
 <td>Scope, verified finding titles/severities/CVSS, business impact, remediation roadmap, and candidate count/limitations—<strong>zero raw HTTP bodies, curl commands, or identity headers</strong>.</td>
 </tr>
 <tr>
-<td>**<code>technical</code>**</td>
+<td><strong><code>technical</code></strong></td>
 <td>Senior security reviewers</td>
 <td>Everything in <code>standard</code> plus full Evidence Inventory, Verification Ledger (<code>oracle:*:v1</code> digests), Host &amp; <code>Endpoint × Role</code> Coverage matrices, and <code>AttackPath</code> truth grades.</td>
 </tr>

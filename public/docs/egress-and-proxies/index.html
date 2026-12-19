@@ -223,7 +223,12 @@
 <ul class="doc-list">
 <li><strong>No Permanent Hardcoding, Operator-Ratified Authority</strong>: Destructive actions, stress/DoS checks, or production write methods are denied by default unless explicitly permitted in the operator-ratified RoE and confirmed at approval time.</li>
 <li><strong>Model Can Propose, Only Operator Ratifies</strong>: The agent can call <code>propose_roe</code> to draft scope or policy adjustments based on user instructions, but changes take effect only after explicit operator ratification, which mints a new immutable RoE version and SHA-256 hash.</li>
-<li><strong>Instant Explainability &amp; Emergency Stop</strong>: ``<code>text title=&quot;TUI /roe Commands&quot; /roe show                              # Display active RoE version and SHA-256 hash /roe history                           # List immutable RoE version history /roe explain https://api.acme.test:8443/v1/admin/purge /roe stop                              # Engage emergency kill-switch immediately /roe resume                            # Clear emergency kill-switch </code>``</li>
+<li><p><strong>Instant Explainability &amp; Emergency Stop</strong>:</p>
+<div class="doc-code"><div class="doc-code-bar"><span>TUI /roe Commands</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>/roe show                              # Display active RoE version and SHA-256 hash
+/roe history                           # List immutable RoE version history
+/roe explain https://api.acme.test:8443/v1/admin/purge
+/roe stop                              # Engage emergency kill-switch immediately
+/roe resume                            # Clear emergency kill-switch</code></pre></div></li>
 <li><strong>Synced Across Drones</strong>: When work runs on a remote <code>pwnterm drone</code> (including remote browser sessions), <code>RoESyncPayload</code> pushes the full versioned RoE so time-window, expiry, forbidden-system, and kill-switch checks execute locally on the drone before dialing.</li>
 </ul>
 <h2 id="wildcard-target-gate-target-approvals" class="doc-heading doc-h2">Wildcard Target Gate (<code>target_approvals</code>)<a class="doc-anchor" href="#wildcard-target-gate-target-approvals" aria-label="Anchor">#</a></h2>
@@ -231,15 +236,19 @@
 <p>When <code>target_gate_enabled</code> is active on a task:</p>
 <ol class="doc-list">
 <li><strong>Exact Includes Auto-Approve</strong>: Hosts explicitly listed in <code>include</code> (e.g., <code>api.acme.test</code>) are immediately approved.</li>
-<li>**Wildcard Discoveries Queue as <code>pending</code>**: Newly discovered hosts matching <code>*.acme.test</code> enter <code>target_approvals</code> with status <code>pending</code>. Both the Egress Gateway and the autonomous Hypothesis Scheduler hold traffic to pending hosts.</li>
-<li><strong>Sticky Operator Decisions</strong>: ``<code>bash title=&quot;Operator-Only Target Gate Controls&quot; pwnterm target list --task PWN-1 pwnterm target approve sso-staging.acme.test --task PWN-1 pwnterm target deny pci-prod.acme.test --task PWN-1   # Sticky: rediscovery never re-approves </code>`<code> Inside the TUI, use </code>/targets<code> (or </code>/target approve &lt;host&gt;`). Approving a discovered host unlocks it within the existing wildcard scope—it never widens scope beyond the task&#x27;s RoE.</li>
+<li><strong>Wildcard Discoveries Queue as <code>pending</code></strong>: Newly discovered hosts matching <code>*.acme.test</code> enter <code>target_approvals</code> with status <code>pending</code>. Both the Egress Gateway and the autonomous Hypothesis Scheduler hold traffic to pending hosts.</li>
+<li><p><strong>Sticky Operator Decisions</strong>:</p>
+<div class="doc-code"><div class="doc-code-bar"><span>Operator-Only Target Gate Controls</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>pwnterm target list --task PWN-1
+pwnterm target approve sso-staging.acme.test --task PWN-1
+pwnterm target deny pci-prod.acme.test --task PWN-1   # Sticky: rediscovery never re-approves</code></pre></div>
+<p>Inside the TUI, use <code>/targets</code> (or <code>/target approve &lt;host&gt;</code>). Approving a discovered host unlocks it within the existing wildcard scope—it never widens scope beyond the task&#x27;s RoE.</p></li>
 </ol>
 <h2 id="global-pinned-proxy-fail-closed-kill-switch" class="doc-heading doc-h2">Global Pinned Proxy &amp; Fail-Closed Kill-Switch<a class="doc-anchor" href="#global-pinned-proxy-fail-closed-kill-switch" aria-label="Anchor">#</a></h2>
 <p>For single-tunnel sessions (<code>--proxy socks5://127.0.0.1:1080</code> or <code>/proxy custom</code>):</p>
 <ul class="doc-list">
 <li>All tool traffic routes through the local loopback egress gateway into the pinned upstream proxy.</li>
 <li>Pass <code>--proxy-llm</code> (or <code>/proxy llm toggle</code>) to also force Model API requests (DeepSeek, OpenAI, Anthropic, etc.) through the pinned proxy.</li>
-<li>**Disconnect Kill-Switch (<code>handleProxyDisconnect</code>)**: If the global pinned proxy drops or fails health probes, PwnTerm immediately severs active connections, locks direct egress fail-closed, pauses active autonomous tasks, and wipes transient scratchpad state until you restore the tunnel and run <code>/proxy reconnect</code> (or explicitly <code>/proxy clear</code>).</li>
+<li><strong>Disconnect Kill-Switch (<code>handleProxyDisconnect</code>)</strong>: If the global pinned proxy drops or fails health probes, PwnTerm immediately severs active connections, locks direct egress fail-closed, pauses active autonomous tasks, and wipes transient scratchpad state until you restore the tunnel and run <code>/proxy reconnect</code> (or explicitly <code>/proxy clear</code>).</li>
 </ul>
 <h2 id="named-proxy-profiles-v3-2" class="doc-heading doc-h2">Named Proxy Profiles (<code>v3.2+</code>)<a class="doc-anchor" href="#named-proxy-profiles-v3-2" aria-label="Anchor">#</a></h2>
 <p>Real assessments often need <strong>multiple concurrent egress routes</strong>—for example, a customer-whitelisted WireGuard SOCKS5 exit for general scanning and a local Burp Suite HTTP listener for selective PoC inspection, or distinct proxy exits for different concurrent sub-agent tasks.</p>
@@ -270,7 +279,7 @@
 <td><code>Tool call proxy_profile override</code> <strong>&gt;</strong> <code>Agent / browser_agent run inheritance</code> <strong>&gt;</strong> <code>Task defaultProxyProfile</code> <strong>&gt;</strong> <code>Global /proxy</code>.</td>
 </tr>
 <tr>
-<td>**Memory-Only <code>${ENV}</code> Secrets**</td>
+<td><strong>Memory-Only <code>${ENV}</code> Secrets</strong></td>
 <td><code>${CORP_PROXY_USER}</code> and <code>${CORP_PROXY_PASS}</code> resolve in memory at config load time; those env variable names are <strong>stripped</strong> from every <code>Bash</code>, <code>session_open</code>, and MCP child environment so <code>env</code> or <code>/proc</code> dumps inside shell tools cannot leak proxy passwords.</td>
 </tr>
 <tr>

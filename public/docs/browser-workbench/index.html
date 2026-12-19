@@ -237,7 +237,7 @@
 <tr>
 <td><strong>Session State &amp; Cookies</strong></td>
 <td><code>storage</code>, <code>cookies</code>, <code>cookie_set</code>, <code>cookie_delete</code></td>
-<td><code>storage</code> dumps page-visible <code>localStorage</code>/<code>sessionStorage</code>; <code>cookies</code> uses CDP to export/set/delete up to 512 cookies **including <code>HttpOnly</code> session cookies** (without echoing raw secret values into public timelines) for seamless sync into <code>upsert_identity</code>.</td>
+<td><code>storage</code> dumps page-visible <code>localStorage</code>/<code>sessionStorage</code>; <code>cookies</code> uses CDP to export/set/delete up to 512 cookies <strong>including <code>HttpOnly</code> session cookies</strong> (without echoing raw secret values into public timelines) for seamless sync into <code>upsert_identity</code>.</td>
 </tr>
 <tr>
 <td><strong>Telemetry &amp; Files</strong></td>
@@ -251,7 +251,7 @@
 </tr>
 </tbody></table></div>
 <h2 id="high-level-delegation-browser-agent" class="doc-heading doc-h2">High-Level Delegation: <code>browser_agent</code><a class="doc-anchor" href="#high-level-delegation-browser-agent" aria-label="Anchor">#</a></h2>
-<p>For multi-step browser investigations (such as *&quot;Map every settings tab in <code>https://app.acme.test</code>, test role-restricted UI buttons, and capture screenshot evidence&quot;*), the main agent can invoke <code>browser_agent</code>:</p>
+<p>For multi-step browser investigations (such as <em>&quot;Map every settings tab in <code>https://app.acme.test</code>, test role-restricted UI buttons, and capture screenshot evidence&quot;</em>), the main agent can invoke <code>browser_agent</code>:</p>
 <ul class="doc-list">
 <li>Synthesizes a browser-first sub-agent sharing the parent task&#x27;s <code>RoE</code>, <code>ProxyProfile</code> inheritance, model configuration, and SQLite evidence store.</li>
 <li>Supports <code>start_url</code>, foreground or <code>background: true</code> execution, and remote <code>node</code> / <code>via</code> drone execution.</li>
@@ -259,10 +259,23 @@
 <h2 id="web-workspace-live-view-human-takeover-screencast-replay" class="doc-heading doc-h2">Web Workspace Live View, Human Takeover &amp; Screencast Replay<a class="doc-anchor" href="#web-workspace-live-view-human-takeover-screencast-replay" aria-label="Anchor">#</a></h2>
 <p>Open <code>/remote</code> (or <code>pwnterm hub</code>) and select the <strong>Browser</strong> workspace to collaborate live with the agent:</p>
 <ol class="doc-list">
-<li>**Authenticated Live Viewport (<code>~1 fps</code>, <code>no-store</code>)**: Streams live session thumbnails and active URL/title metadata for both local and remote Fleet browser sessions (<code>GET /api/v1/browser/sessions</code> &amp; <code>/{id}/frame</code>).</li>
-<li>**5-Minute Operator Takeover Lease (<code>Take Control</code> / <code>Release Control</code>)<strong>: - Clicking </strong>Take Control** acquires an expiring 5-minute operator lease (<code>POST .../control</code>). - While your lease is active, you can click directly on the live viewport, type text, send special keys (<code>Enter</code>, <code>Tab</code>, <code>Esc</code>, arrows), and scroll (<code>POST .../input</code>). - Any concurrent agent <code>browser</code> page action or <code>close</code> is deterministically <strong>blocked</strong> while you hold control, preventing the agent from navigating away mid-MFA! Lease expiry automatically releases control; agent attempts never extend your lease.</li>
-<li><strong>Visual Coordinate Annotations &amp; 500-Event Safe Timeline</strong>: - Pin notes directly onto <code>(x, y)</code> coordinates of the page (<code>POST .../annotations</code>); the agent reads them via <code>browser(action=&quot;annotations&quot;)</code>. - Every browser action, lease change, operator click, and screenshot thumbnail records into a 500-event privacy-scrubbed timeline (typed passwords, cookie values, and <code>evaluate</code> outputs are never written into timeline summaries).</li>
-<li><strong>Local Screencast Ring &amp; Scrub Player</strong>: - Local active tabs automatically record via CDP <code>Page.startScreencast</code> (<code>JPEG q60</code>, <code>≤1280×900</code>) into a bounded in-memory ring buffer (<code>300 frames</code> / <code>5 minutes</code> / <code>20 MiB</code>, disable via <code>PWNTERM_BROWSER_RECORDING=0</code>). - Play, pause, frame-step, or click any timeline event in the Web UI to jump directly to the nearest recorded frame.</li>
+<li><strong>Authenticated Live Viewport (<code>~1 fps</code>, <code>no-store</code>)</strong>: Streams live session thumbnails and active URL/title metadata for both local and remote Fleet browser sessions (<code>GET /api/v1/browser/sessions</code> &amp; <code>/{id}/frame</code>).</li>
+<li><p><strong>5-Minute Operator Takeover Lease (<code>Take Control</code> / <code>Release Control</code>)</strong>:</p>
+<ul class="doc-list">
+<li>Clicking <strong>Take Control</strong> acquires an expiring 5-minute operator lease (<code>POST .../control</code>).</li>
+<li>While your lease is active, you can click directly on the live viewport, type text, send special keys (<code>Enter</code>, <code>Tab</code>, <code>Esc</code>, arrows), and scroll (<code>POST .../input</code>).</li>
+<li>Any concurrent agent <code>browser</code> page action or <code>close</code> is deterministically <strong>blocked</strong> while you hold control, preventing the agent from navigating away mid-MFA! Lease expiry automatically releases control; agent attempts never extend your lease.</li>
+</ul></li>
+<li><p><strong>Visual Coordinate Annotations &amp; 500-Event Safe Timeline</strong>:</p>
+<ul class="doc-list">
+<li>Pin notes directly onto <code>(x, y)</code> coordinates of the page (<code>POST .../annotations</code>); the agent reads them via <code>browser(action=&quot;annotations&quot;)</code>.</li>
+<li>Every browser action, lease change, operator click, and screenshot thumbnail records into a 500-event privacy-scrubbed timeline (typed passwords, cookie values, and <code>evaluate</code> outputs are never written into timeline summaries).</li>
+</ul></li>
+<li><p><strong>Local Screencast Ring &amp; Scrub Player</strong>:</p>
+<ul class="doc-list">
+<li>Local active tabs automatically record via CDP <code>Page.startScreencast</code> (<code>JPEG q60</code>, <code>≤1280×900</code>) into a bounded in-memory ring buffer (<code>300 frames</code> / <code>5 minutes</code> / <code>20 MiB</code>, disable via <code>PWNTERM_BROWSER_RECORDING=0</code>).</li>
+<li>Play, pause, frame-step, or click any timeline event in the Web UI to jump directly to the nearest recorded frame.</li>
+</ul></li>
 </ol>
 <h2 id="remote-browser-sessions-on-zero-key-drones" class="doc-heading doc-h2">Remote Browser Sessions on Zero-Key Drones<a class="doc-anchor" href="#remote-browser-sessions-on-zero-key-drones" aria-label="Anchor">#</a></h2>
 <p>Passing <code>node: &quot;dmz-pivot&quot;</code> (or <code>node</code> + <code>via</code>) to <code>browser(action=&quot;open&quot;)</code> launches Chrome <strong>on the remote drone</strong> with full v3.1+ action parity (<code>press</code>, <code>dialog</code>, <code>console</code>, <code>har</code>, <code>upload</code>/<code>download</code> up to 8 files / 8 MiB over RPC, named per-task profiles <code>&lt;root&gt;/tasks/&lt;sha256(taskID)[:32]&gt;/&lt;name&gt;</code>, Web UI live takeover, annotations, and timeline).</p>

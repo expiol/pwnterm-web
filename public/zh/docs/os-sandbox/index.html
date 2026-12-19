@@ -266,11 +266,11 @@
 <p>在 Linux 上（已在 Ubuntu 24.04 CI 实机验证）：</p>
 <ul class="doc-list">
 <li>使用 <code>--tmpfs /</code> 构建全新空白根文件系统，仅将 <code>/usr</code>、<code>/lib</code>、<code>/lib64</code>、CA 证书等系统运行库以 <code>--ro-bind</code> <strong>只读挂载</strong>，并开启 <code>--unshare-pid --die-with-parent --new-session</code>（主进程退出时内核保证同组进程立即消亡）。</li>
-<li>插件包目录以 <code>--ro-bind</code> 只读挂载，插件私有工作目录以 <code>--bind</code> 读写挂载——**操作员真实的 <code>$HOME</code>、<code>~/.pwnterm</code>、<code>~/.ssh</code> 与代码仓库在沙箱挂载命名空间里根本不存在**。</li>
+<li>插件包目录以 <code>--ro-bind</code> 只读挂载，插件私有工作目录以 <code>--bind</code> 读写挂载——<strong>操作员真实的 <code>$HOME</code>、<code>~/.pwnterm</code>、<code>~/.ssh</code> 与代码仓库在沙箱挂载命名空间里根本不存在</strong>。</li>
 <li>当 <code>permissions.network</code> 为空时附加 <code>--unshare-net</code>，赋予进程完全断网的独立网络命名空间。</li>
 </ul>
 <h2 id="与宿主机代理熔断器的联动保护" class="doc-heading doc-h2">与宿主机代理熔断器的联动保护<a class="doc-anchor" href="#与宿主机代理熔断器的联动保护" aria-label="Anchor">#</a></h2>
-<p>内核沙箱与 PwnTerm 出口代理熔断器严格协同：当操作员开启了全局 <code>/proxy</code> 锁定、固定了会话代理，或当前任务绑定了命名 <code>ProxyProfile</code> 时，**所有声明了 <code>permissions.network</code> 的沙箱二进制插件会在预检阶段直接拒绝启动**，防止沙箱内原生二进制绕过回环代理直连外网；而纯离线沙箱二进制插件（无网络权限）由于已被内核剥夺网卡能力，在代理熔断锁定期间依然可安全调用。</p>
+<p>内核沙箱与 PwnTerm 出口代理熔断器严格协同：当操作员开启了全局 <code>/proxy</code> 锁定、固定了会话代理，或当前任务绑定了命名 <code>ProxyProfile</code> 时，<strong>所有声明了 <code>permissions.network</code> 的沙箱二进制插件会在预检阶段直接拒绝启动</strong>，防止沙箱内原生二进制绕过回环代理直连外网；而纯离线沙箱二进制插件（无网络权限）由于已被内核剥夺网卡能力，在代理熔断锁定期间依然可安全调用。</p>
 <div class="doc-callout doc-callout--tip"><strong>提示:</strong> 在 Ubuntu 23.10+ 等启用了 <code>apparmor_restrict_unprivileged_userns</code> 的 Linux 发行版上，运行 <code>pwnterm plugin doctor &lt;id&gt;</code> 可一键检测沙箱就绪状态；安装系统官方 <code>apt install bubblewrap</code> 包（自带 <code>/etc/apparmor.d/bwrap</code> 配置）即可正常启用非特权沙箱。</div>
       </div>
 

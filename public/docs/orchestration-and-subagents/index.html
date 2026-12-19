@@ -200,7 +200,7 @@
 
       <div class="docs-prose">
 <p>Complex security engagements rarely proceed down a single linear thread. While probing authentication on <code>sso.acme.test</code>, you may simultaneously want a recon worker distilling OpenAPI routes on <code>api.acme.test</code> and a browser worker inspecting post-login GraphQL mutations—without burning tokens testing downstream exploitation steps whose prerequisites turned out to be false.</p>
-<p>PwnTerm coordinates parallel reasoning through an <strong>Acyclic Hypothesis Prerequisite DAG</strong>, <strong>Non-Blocking L3 Branch Approvals</strong>, **Context-Bound Sub-Agents (<code>Agent</code> / <code>browser_agent</code>)<strong>, and </strong>Redacted Worker Trace Sharing**.</p>
+<p>PwnTerm coordinates parallel reasoning through an <strong>Acyclic Hypothesis Prerequisite DAG</strong>, <strong>Non-Blocking L3 Branch Approvals</strong>, <strong>Context-Bound Sub-Agents (<code>Agent</code> / <code>browser_agent</code>)</strong>, and <strong>Redacted Worker Trace Sharing</strong>.</p>
 <h2 id="acyclic-hypothesis-prerequisite-dag-depends-on-json" class="doc-heading doc-h2">Acyclic Hypothesis Prerequisite DAG (<code>depends_on_json</code>)<a class="doc-anchor" href="#acyclic-hypothesis-prerequisite-dag-depends-on-json" aria-label="Anchor">#</a></h2>
 <p>Every hypothesis stored in <code>platform.db</code> (<code>hypotheses</code> table, proposed via <code>propose_hypothesis</code> and updated via <code>update_hypothesis</code>) can declare immutable same-task prerequisite IDs (<code>depends_on</code>):</p>
 <div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>[H1: Unauth backup leaks staff emails] ──(verified!)──► [H2: OIDC token exchange accepts staff email]
@@ -230,15 +230,27 @@ pwnterm approval decide &lt;approval-id&gt; --approve --note &quot;Cleared with 
 <p>When the primary session delegates focused work via <code>Agent</code> or <code>browser_agent</code>:</p>
 <ul class="doc-list">
 <li><strong>Fresh Context Window, Shared SQLite World Graph</strong>: Sub-agents run in isolated message histories (preventing noisy sub-tasks from filling the coordinator&#x27;s context window) while writing structured assets, traffic, and candidate findings directly into the shared task in <code>platform.db</code>.</li>
-<li><strong>Strict Run-Context Task &amp; Proxy Binding</strong>: - If <code>Agent(task_id=&quot;PWN-2&quot;)</code> runs in the background while <code>PWN-1</code> is displayed in the TUI, <code>PWN-2</code>&#x27;s narrow <code>RoE</code>, <code>ScopePolicy</code>, <code>~/.pwnterm</code> host guards, and <code>ProxyProfile</code> listener tokens (<code>&lt;taskID&gt;:&lt;token&gt;@</code>) bind strictly to <code>PWN-2</code>&#x27;s Go <code>context.Context</code>. - Playbook selection for sub-agents uses <strong>tiered intent matching</strong>: matching the sub-agent&#x27;s own narrow sub-task/hypothesis first, falling back to the parent task goal only when unspecified. - Read-only MCP plugin tools authorized for the bound task are automatically exposed to task-bound sub-agents.</li>
+<li><p><strong>Strict Run-Context Task &amp; Proxy Binding</strong>:</p>
+<ul class="doc-list">
+<li>If <code>Agent(task_id=&quot;PWN-2&quot;)</code> runs in the background while <code>PWN-1</code> is displayed in the TUI, <code>PWN-2</code>&#x27;s narrow <code>RoE</code>, <code>ScopePolicy</code>, <code>~/.pwnterm</code> host guards, and <code>ProxyProfile</code> listener tokens (<code>&lt;taskID&gt;:&lt;token&gt;@</code>) bind strictly to <code>PWN-2</code>&#x27;s Go <code>context.Context</code>.</li>
+<li>Playbook selection for sub-agents uses <strong>tiered intent matching</strong>: matching the sub-agent&#x27;s own narrow sub-task/hypothesis first, falling back to the parent task goal only when unspecified.</li>
+<li>Read-only MCP plugin tools authorized for the bound task are automatically exposed to task-bound sub-agents.</li>
+</ul></li>
 </ul>
 <h2 id="cross-worker-trace-sharing-search-worker-traces" class="doc-heading doc-h2">Cross-Worker Trace Sharing (<code>search_worker_traces</code>)<a class="doc-anchor" href="#cross-worker-trace-sharing-search-worker-traces" aria-label="Anchor">#</a></h2>
-<p>When multiple scheduler branch workers and sub-agents explore different parts of a target in parallel, Worker B often needs to know *&quot;Did Worker A already probe <code>/api/v1/oauth/token</code> or observe a custom header?&quot;*—without exposing raw unredacted secrets or bloating context.</p>
+<p>When multiple scheduler branch workers and sub-agents explore different parts of a target in parallel, Worker B often needs to know <em>&quot;Did Worker A already probe <code>/api/v1/oauth/token</code> or observe a custom header?&quot;</em>—without exposing raw unredacted secrets or bloating context.</p>
 <h3 id="how-worker-traces-works-schema-v17" class="doc-heading doc-h3">How <code>worker_traces</code> Works (Schema v17)<a class="doc-anchor" href="#how-worker-traces-works-schema-v17" aria-label="Anchor">#</a></h3>
 <ol class="doc-list">
-<li><strong>Automatic Bounded Capture</strong>: Every tool call executed by scheduler planners, branch workers, and sub-agents records a compact summary row into <code>worker_traces</code> via <code>OnToolCall</code> hooks: - Input capped at <code>800</code> runes, output at <code>1,500</code> runes, error at <code>600</code> runes; ring-capped to the newest <code>2,000</code> rows per task (no raw unbounded I/O column exists).</li>
+<li><p><strong>Automatic Bounded Capture</strong>: Every tool call executed by scheduler planners, branch workers, and sub-agents records a compact summary row into <code>worker_traces</code> via <code>OnToolCall</code> hooks:</p>
+<ul class="doc-list">
+<li>Input capped at <code>800</code> runes, output at <code>1,500</code> runes, error at <code>600</code> runes; ring-capped to the newest <code>2,000</code> rows per task (no raw unbounded I/O column exists).</li>
+</ul></li>
 <li><strong>Pre-Persistence Secret Scrubbing</strong>: Before writing to SQLite, PwnTerm scrubs <code>Authorization</code> / <code>Cookie</code> values, Bearer/JWT/API tokens, passwords, URL userinfo (<code>user:pass@</code>), PEM private keys, and base64 image blobs.</li>
-<li>**Task-Scoped Read-Only Search (<code>search_worker_traces</code>)**: - Filterable by <code>worker_kind</code> (<code>planner</code>, <code>branch_worker</code>, <code>subagent</code>), <code>tool</code>, <code>worker_ref</code>, <code>hypothesis_id</code>, <code>agent_run_id</code>, and keyword query. - Enforces strict foreign-task rejection (a worker bound to <code>PWN-2</code> can never query <code>PWN-1</code> traces) and wraps returned snippets in an explicit **<code>UNTRUSTED</code> target-data notice** so target payloads inside tool outputs cannot hijack downstream workers.</li>
+<li><p><strong>Task-Scoped Read-Only Search (<code>search_worker_traces</code>)</strong>:</p>
+<ul class="doc-list">
+<li>Filterable by <code>worker_kind</code> (<code>planner</code>, <code>branch_worker</code>, <code>subagent</code>), <code>tool</code>, <code>worker_ref</code>, <code>hypothesis_id</code>, <code>agent_run_id</code>, and keyword query.</li>
+<li>Enforces strict foreign-task rejection (a worker bound to <code>PWN-2</code> can never query <code>PWN-1</code> traces) and wraps returned snippets in an explicit <strong><code>UNTRUSTED</code> target-data notice</strong> so target payloads inside tool outputs cannot hijack downstream workers.</li>
+</ul></li>
 </ol>
       </div>
 

@@ -229,7 +229,7 @@
 <th>存储位置 / 操作入口</th>
 </tr></thead><tbody>
 <tr>
-<td>**评估任务 (<code>PWN-N</code>)**</td>
+<td><strong>评估任务 (<code>PWN-N</code>)</strong></td>
 <td>顶层隔离单元，绑定授权范围、RoE 版本、代理策略、多角色凭证、资产、假设、漏洞与成本预算。</td>
 <td><code>platform.db</code> (<code>tasks</code>)、<code>/task</code>、<code>pwnterm task</code></td>
 </tr>
@@ -259,7 +259,7 @@
 <td><code>run_oracle</code>、<code>internal/verify</code></td>
 </tr>
 <tr>
-<td>**证据胶囊 (<code>Proof Capsule v1</code>)**</td>
+<td><strong>证据胶囊 (<code>Proof Capsule v1</code>)</strong></td>
 <td>零凭证落盘、SHA-256 签封的可移植回归验证文件（<code>pcap_&lt;24hex&gt;</code>），支持修复后一键执行 <code>pwnterm proof replay</code> 复核。</td>
 <td><code>pwnterm proof export</code>、<code>pwnterm proof replay</code></td>
 </tr>
@@ -269,7 +269,7 @@
 <td><code>browser</code>、<code>browser_agent</code>、<code>/remote</code></td>
 </tr>
 <tr>
-<td>**免密钥边缘节点 (<code>drone</code>)**</td>
+<td><strong>免密钥边缘节点 (<code>drone</code>)</strong></td>
 <td>不存放任何 LLM API Key 与数据库的无状态远端执行器，支持 SSH 零端口 <code>--stdio</code> 托管或 TLS 1.3 指纹锁定反向连接。</td>
 <td><code>pwnterm drone</code>、<code>pwnterm node</code>、<code>pwnterm hub</code></td>
 </tr>
@@ -284,7 +284,7 @@
 <th>维度</th>
 <th>通用编程 Agent (<code>Claude Code</code> / <code>Codex</code> / <code>Pi</code>)</th>
 <th>传统自动化扫描器 (<code>Nuclei</code> / <code>ZAP</code>)</th>
-<th>**PwnTerm (<code>v3.5.0</code>)**</th>
+<th><strong>PwnTerm (<code>v3.5.0</code>)</strong></th>
 </tr></thead><tbody>
 <tr>
 <td><strong>状态与记忆模型</strong></td>
@@ -293,7 +293,7 @@
 <td><strong>事务级 SQLite 攻防世界图 + SHA-256 内容寻址冷归档库</strong></td>
 </tr>
 <tr>
-<td>**长对话压缩 (<code>/compact</code>)**</td>
+<td><strong>长对话压缩 (<code>/compact</code>)</strong></td>
 <td>文本摘要丢失已探测路由、角色凭证与排除死路</td>
 <td>无多轮推理上下文</td>
 <td><strong>压缩前刷盘结构化事实，压缩后从数据库确定性回注任务快照</strong></td>
@@ -308,13 +308,13 @@
 <td><strong>多身份越权验证</strong></td>
 <td>每轮手写临时 <code>curl</code> 脚本，易漏对比组</td>
 <td>静态规则模板不懂业务多角色权限</td>
-<td>**持久化 <code>identities</code> 角色库 + 一键 <code>traffic_replay_matrix</code> + <code>bola-diff</code> 验证器**</td>
+<td><strong>持久化 <code>identities</code> 角色库 + 一键 <code>traffic_replay_matrix</code> + <code>bola-diff</code> 验证器</strong></td>
 </tr>
 <tr>
 <td><strong>漏洞权威定级</strong></td>
 <td>模型口头宣称“发现严重越权”即算结论</td>
 <td>静态匹配易被 SPA 软 200 页面刷出大量误报</td>
-<td>**服务端真值隔离：<code>candidate</code>（候选）vs <code>control</code>（门禁反证）vs <code>verified</code>（真值）**</td>
+<td><strong>服务端真值隔离：<code>candidate</code>（候选）vs <code>control</code>（门禁反证）vs <code>verified</code>（真值）</strong></td>
 </tr>
 <tr>
 <td><strong>现代前端与复杂登录</strong></td>
@@ -326,13 +326,13 @@
 <td><strong>跨跳板机多机协同</strong></td>
 <td>需将昂贵 API Key 拷入远端跳板机</td>
 <td>手工拼装多级 <code>proxychains</code></td>
-<td>**主控独占模型密钥；无状态 <code>pwnterm drone</code> 走 SSH 零端口或 TLS 指纹锁定接入**</td>
+<td><strong>主控独占模型密钥；无状态 <code>pwnterm drone</code> 走 SSH 零端口或 TLS 指纹锁定接入</strong></td>
 </tr>
 <tr>
 <td><strong>插件与工具扩展安全</strong></td>
 <td>宿主机裸跑任意脚本与高危读写 MCP</td>
 <td>固定 YAML 模板 DSL</td>
-<td>**Ed25519 签名 <code>.pwnterm-plugin</code> 单文件包 + 任务级授权 + Seatbelt / <code>bwrap</code> 内核沙箱**</td>
+<td><strong>Ed25519 签名 <code>.pwnterm-plugin</code> 单文件包 + 任务级授权 + Seatbelt / <code>bwrap</code> 内核沙箱</strong></td>
 </tr>
 </tbody></table></div>
 <h2 id="九大技术支柱快速锚点" class="doc-heading doc-h2">九大技术支柱快速锚点<a class="doc-anchor" href="#九大技术支柱快速锚点" aria-label="Anchor">#</a></h2>

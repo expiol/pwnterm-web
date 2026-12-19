@@ -254,7 +254,7 @@ go install github.com/expiol/pwnterm/cmd/pwnterm@latest</code></pre></div>
 <div class="doc-code"><div class="doc-code-bar"><span>bash</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>pwnterm</code></pre></div>
 <p>当检测到 <code>~/.pwnterm/config.json</code> 尚未配置模型时，会自动进入首次引导页：</p>
 <ol class="doc-list">
-<li>**可选预置出口代理（<code>⇄ Configure proxy</code>）**：若当前环境需走代理访问外网，或希望从拉取模型列表（<code>/v1/models</code>）的第一包起就锁定 SOCKS5/HTTP 隧道（如 <code>socks5://127.0.0.1:7890</code> 或 <code>http://127.0.0.1:8080</code>），可先选此项一键测试连通性并挂载断连熔断代理。</li>
+<li><strong>可选预置出口代理（<code>⇄ Configure proxy</code>）</strong>：若当前环境需走代理访问外网，或希望从拉取模型列表（<code>/v1/models</code>）的第一包起就锁定 SOCKS5/HTTP 隧道（如 <code>socks5://127.0.0.1:7890</code> 或 <code>http://127.0.0.1:8080</code>），可先选此项一键测试连通性并挂载断连熔断代理。</li>
 <li><strong>选择任意大模型服务商</strong>：内置 DeepSeek、Anthropic Claude、OpenAI、Google Gemini、OpenRouter、Groq、Mistral、通义千问（Qwen）、智谱 GLM、Kimi、硅基流动、Bedrock、Vertex、本地 Ollama / vLLM / LM Studio 等 20+ 服务商模板，也支持填入任意 <strong>自定义 OpenAI 兼容网关</strong> 自动拉取远端模型列表。</li>
 <li><strong>自动识别真实上下文窗口</strong>：PwnTerm 根据所选模型的元数据自动适配原生上下文容量（例如 1M 上下文模型自动启用 <code>1,048,576</code> tokens，无需被固定的 <code>128k</code> 旧上限束缚）。</li>
 </ol>
@@ -280,9 +280,9 @@ go install github.com/expiol/pwnterm/cmd/pwnterm@latest</code></pre></div>
 <ol class="doc-list">
 <li>Agent 按需挂载内置 <code>bughunt-bola</code> 战术 Playbook。</li>
 <li>调用 <code>traffic_replay_matrix</code> 在单次工具调用内完成 <code>tenant_a_owner</code>、<code>tenant_b_member</code> 与 <code>unauth</code> 三种身份对 <code>/api/v1/tenants/42/keys</code> 的重放对比。</li>
-<li>观察到跨租户 <code>200 OK</code> 响应后，先调用 <code>report_finding</code> 记录为 **候选线索（<code>candidate</code>）**。</li>
+<li>观察到跨租户 <code>200 OK</code> 响应后，先调用 <code>report_finding</code> 记录为 <strong>候选线索（<code>candidate</code>）</strong>。</li>
 <li>紧接着调用 <code>run_oracle(oracle=&quot;bola-diff&quot;, ...)</code> 进行确定性在线复核：Go 验证器实时向目标发送所有者基线请求、攻击者越权请求、未登录对照请求，以及随机路径负对照请求（如 <code>/api/v1/tenants/nc-9f41c08a2b1e7d04/keys</code>），彻底排除前端 SPA 软 200 兜底页干扰。</li>
-<li>全部断言通过后，服务端写入 <code>oracle:bola-diff:v1</code> 可信收据，将该候选正式晋升为 **<code>verified</code>（已确认漏洞）**。</li>
+<li>全部断言通过后，服务端写入 <code>oracle:bola-diff:v1</code> 可信收据，将该候选正式晋升为 <strong><code>verified</code>（已确认漏洞）</strong>。</li>
 </ol>
 <h3 id="第三步-审阅成果-导出证据包与回归胶囊" class="doc-heading doc-h3">第三步：审阅成果、导出证据包与回归胶囊<a class="doc-anchor" href="#第三步-审阅成果-导出证据包与回归胶囊" aria-label="Anchor">#</a></h3>
 <p>在 TUI 内或命令行一键导出交付物：</p>

@@ -316,17 +316,13 @@ def render_inline(text: str) -> str:
 
 
 def render_inline_escaped(text: str, tokens: dict[str, str]) -> str:
+    # Escape the plain text around stashed tokens first, then apply emphasis to
+    # the joined string, so **bold `code`** still pairs its markers across a token.
     parts = re.split(r"(\x00TOK\d+\x00)", text)
-    out: list[str] = []
-    for p in parts:
-        if p in tokens:
-            out.append(p)
-            continue
-        esc = html.escape(p)
-        esc = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", esc)
-        esc = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", esc)
-        out.append(esc)
-    return "".join(out)
+    esc = "".join(p if p in tokens else html.escape(p) for p in parts)
+    esc = re.sub(r"\*\*(?=\S)([^*]+?)(?<=\S)\*\*", r"<strong>\1</strong>", esc)
+    esc = re.sub(r"(?<![*\w])\*(?=\S)([^*]+?)(?<=\S)\*(?![*\w])", r"<em>\1</em>", esc)
+    return esc
 
 
 def parse_markdown(md: str, lang: str) -> tuple[str, list[tuple[int, str, str]], str]:
@@ -518,28 +514,59 @@ def parse_markdown(md: str, lang: str) -> tuple[str, list[tuple[int, str, str]],
             is_ordered = bool(m_ol)
             tag = "ol" if is_ordered else "ul"
             pat = re.compile(r"^\d+\.\s+(.+)$") if is_ordered else re.compile(r"^[-*]\s+(.+)$")
-            items: list[str] = []
+            def indent_of(s: str) -> int:
+                return len(s.expandtabs(4)) - len(s.expandtabs(4).lstrip())
+
+            base = indent_of(line)
+            items: list[list[str]] = []
             while i < n:
-                cur = lines[i].strip()
+                raw = lines[i]
+                cur = raw.strip()
                 m_item = pat.match(cur)
-                if m_item:
-                    clean_md.append(lines[i])
-                    item_parts = [m_item.group(1)]
+                if m_item and indent_of(raw) <= base + 1:
+                    clean_md.append(raw)
+                    content_indent = indent_of(raw) + len(cur) - len(m_item.group(1))
+                    body = [m_item.group(1)]
                     i += 1
-                    # Continuation indented lines
-                    while i < n and lines[i].startswith(("  ", "\t")) and lines[i].strip():
-                        clean_md.append(lines[i])
-                        item_parts.append(lines[i].strip())
-                        i += 1
-                    items.append(" ".join(item_parts))
+                    # Everything indented past the marker belongs to this item:
+                    # wrapped text, nested lists and fenced code blocks.
+                    in_fence = False
+                    while i < n:
+                        nxt = lines[i].expandtabs(4)
+                        if in_fence or (nxt.strip() and indent_of(nxt) > base):
+                            if nxt.strip().startswith("```"):
+                                in_fence = not in_fence
+                            clean_md.append(lines[i])
+                            body.append(nxt[min(indent_of(nxt), content_indent):] if nxt.strip() else "")
+                            i += 1
+                            continue
+                        if not nxt.strip():
+                            j = i + 1
+                            while j < n and not lines[j].strip():
+                                j += 1
+                            if j < n and indent_of(lines[j]) > base:
+                                clean_md.append("")
+                                body.append("")
+                                i += 1
+                                continue
+                        break
+                    items.append(body)
                 elif not cur and i + 1 < n and pat.match(lines[i + 1].strip()):
                     clean_md.append("")
                     i += 1
                 else:
                     break
             out.append(f'<{tag} class="doc-list">')
-            for it in items:
-                out.append(f"<li>{render_inline(it)}</li>")
+            for body in items:
+                simple = all(
+                    b.strip() and not b.strip().startswith("```") and not re.match(r"^([-*]|\d+\.)\s+", b.strip())
+                    for b in body[1:]
+                )
+                if simple:
+                    out.append(f"<li>{render_inline(' '.join(b.strip() for b in body))}</li>")
+                else:
+                    inner_html, _, _ = parse_markdown("\n".join(body), lang)
+                    out.append(f"<li>{inner_html}</li>")
             out.append(f"</{tag}>")
             continue
 

@@ -223,6 +223,15 @@
     setTocActive();
   }
 
+  // The sidebar scrolls on its own; bring the current chapter into view there
+  // (late chapters such as the appendices sit below the fold on short screens).
+  var side = document.querySelector('.docs-sidebar');
+  var cur = side && side.querySelector('a.active, a[aria-current="page"]');
+  if (cur && side.scrollHeight > side.clientHeight) {
+    var sr = side.getBoundingClientRect(), cr = cur.getBoundingClientRect();
+    if (cr.bottom > sr.bottom) side.scrollTop += cr.top - sr.top - side.clientHeight / 2;
+  }
+
   document.querySelectorAll('.docs-filter').forEach(function (inp) {
     inp.addEventListener('input', function () {
       var q = inp.value.trim().toLowerCase();

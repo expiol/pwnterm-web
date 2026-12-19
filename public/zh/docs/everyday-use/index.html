@@ -203,10 +203,10 @@
 <h2 id="自然语言自适应配置-pwnterm-settings" class="doc-heading doc-h2">自然语言自适应配置 (<code>pwnterm-settings</code>)<a class="doc-anchor" href="#自然语言自适应配置-pwnterm-settings" aria-label="Anchor">#</a></h2>
 <p>当你在对话中提出配置需求时，Agent 会自动按需挂载内置的 <code>pwnterm-settings</code> 技能，先做连通性或格式预检，再调用 <code>configure_engagement</code> 或 <code>configure_runtime</code>（涉及安全边界放宽的操作始终会弹出操作员确认框）：</p>
 <ul class="doc-list">
-<li>*“先帮我测试一下 <code>socks5://127.0.0.1:7890</code> 通不通，通的话把测试工具流量锁死到这个代理上，模型 API 保持直连。”*</li>
-<li>*“把 <code>sso.acme.test</code> 加进当前任务范围，排除掉 <code>/logout</code> 和 <code>/admin/reset</code>，顺便给这场任务设个 50 元人民币的费用上限。”*</li>
-<li>*“开启通配符新目标门禁（Target Gate），并把默认报告模板切成 <code>technical</code>。”*</li>
-<li>*“通过 SSH 把 <code>ubuntu@10.0.4.12</code> 注册成 <code>dmz-jump</code> 跳板节点，后续 <code>10.24.0.0/16</code> 网段都走它探测。”*</li>
+<li><em>“先帮我测试一下 <code>socks5://127.0.0.1:7890</code> 通不通，通的话把测试工具流量锁死到这个代理上，模型 API 保持直连。”</em></li>
+<li><em>“把 <code>sso.acme.test</code> 加进当前任务范围，排除掉 <code>/logout</code> 和 <code>/admin/reset</code>，顺便给这场任务设个 50 元人民币的费用上限。”</em></li>
+<li><em>“开启通配符新目标门禁（Target Gate），并把默认报告模板切成 <code>technical</code>。”</em></li>
+<li><em>“通过 SSH 把 <code>ubuntu@10.0.4.12</code> 注册成 <code>dmz-jump</code> 跳板节点，后续 <code>10.24.0.0/16</code> 网段都走它探测。”</em></li>
 </ul>
 <div class="doc-callout doc-callout--note"><strong>说明:</strong> 即使开启了 <code>--yes</code> 或 <code>bypassPermissions</code> 免确认模式，以下高危边界依然<strong>只能由人类操作员在交互终端亲自确认</strong>，模型永远无法自行突破：放宽任务允许的代理白名单（<code>allowedProxyProfiles</code>）、安装/启用/授权插件（<code>allowedPlugins</code>），以及执行/终止 C2 会话指令（<code>c2_task_execute</code> / <code>c2_task_stop</code>）。</div>
 <h2 id="交互式-tui-斜杠命令面板" class="doc-heading doc-h2">交互式 TUI 斜杠命令面板 (<code>/</code>)<a class="doc-anchor" href="#交互式-tui-斜杠命令面板" aria-label="Anchor">#</a></h2>
@@ -319,9 +319,9 @@
 </tbody></table></div>
 <h3 id="终端交互体验细节" class="doc-heading doc-h3">终端交互体验细节<a class="doc-anchor" href="#终端交互体验细节" aria-label="Anchor">#</a></h3>
 <ul class="doc-list">
-<li>**框选即复制与 <code>/copy</code>**：终端流式输出专门优化了换行与边框渲染，鼠标划选区域即可干净复制（无多余表格竖线污染），也可输入 <code>/copy</code> 一键复制最新回复。</li>
-<li>**OSC-8 可点击链接与 <code>/open</code>**：报告路径与目标 URL 支持终端快捷点击打开或通过 <code>/open</code> 调起。</li>
-<li>**会话级智能记忆审批 <code>[y/N/a]</code>**：面对需要确认的工具调用，按 <code>a</code>（<code>always for this session</code>）会按归一化后的工具/命令类别在当前会话内自动放行同类操作，避免侦察阶段反复按回车。</li>
+<li><strong>框选即复制与 <code>/copy</code></strong>：终端流式输出专门优化了换行与边框渲染，鼠标划选区域即可干净复制（无多余表格竖线污染），也可输入 <code>/copy</code> 一键复制最新回复。</li>
+<li><strong>OSC-8 可点击链接与 <code>/open</code></strong>：报告路径与目标 URL 支持终端快捷点击打开或通过 <code>/open</code> 调起。</li>
+<li><strong>会话级智能记忆审批 <code>[y/N/a]</code></strong>：面对需要确认的工具调用，按 <code>a</code>（<code>always for this session</code>）会按归一化后的工具/命令类别在当前会话内自动放行同类操作，避免侦察阶段反复按回车。</li>
 </ul>
 <h2 id="任务生命周期-pwn-1-n-与原生人民币-美元成本上限" class="doc-heading doc-h2">任务生命周期 (<code>PWN-1..N</code>) 与原生人民币/美元成本上限<a class="doc-anchor" href="#任务生命周期-pwn-1-n-与原生人民币-美元成本上限" aria-label="Anchor">#</a></h2>
 <p>PwnTerm 以任务（<code>PWN-1</code>、<code>PWN-2</code>…）为单位严格隔离不同客户或不同目标系统的资产、角色凭证、流量包、代理白名单和插件授权：</p>
@@ -334,7 +334,7 @@ pwnterm task list
 pwnterm --task PWN-1</code></pre></div>
 <h3 id="原生人民币-cny-与美元-usd-预算硬门禁" class="doc-heading doc-h3">原生人民币 (<code>CNY</code>) 与美元 (<code>USD</code>) 预算硬门禁<a class="doc-anchor" href="#原生人民币-cny-与美元-usd-预算硬门禁" aria-label="Anchor">#</a></h3>
 <ul class="doc-list">
-<li>**分时段精准人民币计费（<code>maxCostCny</code>）**：针对 DeepSeek 等按人民币计价（含北京时间忙闲时费率差异）的模型，PwnTerm 按每次响应的真实模型与时间戳原生计算人民币花费并在底栏展示 <code>¥</code> 累计金额，在发起下一次模型请求前严格检查 <code>max_cost_cny</code> 上限。</li>
+<li><strong>分时段精准人民币计费（<code>maxCostCny</code>）</strong>：针对 DeepSeek 等按人民币计价（含北京时间忙闲时费率差异）的模型，PwnTerm 按每次响应的真实模型与时间戳原生计算人民币花费并在底栏展示 <code>¥</code> 累计金额，在发起下一次模型请求前严格检查 <code>max_cost_cny</code> 上限。</li>
 <li><strong>跨断点持久累计</strong>：成本累计器随每次安全检查点一同落盘，<code>pwnterm resume</code> 续跑后预算统计依然分毫不差。</li>
 </ul>
 <h2 id="无头自动化模式-p-json-与数据库维护" class="doc-heading doc-h2">无头自动化模式 (<code>-p --json</code>) 与数据库维护<a class="doc-anchor" href="#无头自动化模式-p-json-与数据库维护" aria-label="Anchor">#</a></h2>

@@ -205,10 +205,10 @@
 <h2 id="conversational-configuration-pwnterm-settings" class="doc-heading doc-h2">Conversational Configuration (<code>pwnterm-settings</code>)<a class="doc-anchor" href="#conversational-configuration-pwnterm-settings" aria-label="Anchor">#</a></h2>
 <p>Except for initial LLM API key onboarding, almost every runtime setting can be inspected and adjusted by simply asking the agent in natural language. When you ask to change proxy, scope, budget, or fleet settings, PwnTerm loads its built-in <code>pwnterm-settings</code> skill and calls <code>configure_engagement</code> or <code>configure_runtime</code> (with interactive operator approval for security-sensitive mutations):</p>
 <ul class="doc-list">
-<li>*&quot;Pin tool traffic to <code>socks5://127.0.0.1:7890</code>, verify connectivity first, and leave model API traffic direct.&quot;*</li>
-<li>*&quot;Add <code>sso.acme.test</code> to scope, exclude <code>/logout</code> and <code>/admin/reset</code>, and cap this task at ¥35 CNY.&quot;*</li>
-<li>*&quot;Switch report template to <code>technical</code> and enable Target Gate for wildcard subdomains.&quot;*</li>
-<li>*&quot;Enroll <code>ubuntu@10.0.4.12</code> over SSH as node <code>dmz-jump</code> and route <code>10.24.0.0/16</code> checks through it.&quot;*</li>
+<li><em>&quot;Pin tool traffic to <code>socks5://127.0.0.1:7890</code>, verify connectivity first, and leave model API traffic direct.&quot;</em></li>
+<li><em>&quot;Add <code>sso.acme.test</code> to scope, exclude <code>/logout</code> and <code>/admin/reset</code>, and cap this task at ¥35 CNY.&quot;</em></li>
+<li><em>&quot;Switch report template to <code>technical</code> and enable Target Gate for wildcard subdomains.&quot;</em></li>
+<li><em>&quot;Enroll <code>ubuntu@10.0.4.12</code> over SSH as node <code>dmz-jump</code> and route <code>10.24.0.0/16</code> checks through it.&quot;</em></li>
 </ul>
 <div class="doc-callout doc-callout--note"><strong>Note:</strong> Security boundaries remain operator-governed even under <code>--yes</code> or <code>bypassPermissions</code>: the model <strong>cannot</strong> silently widen <code>allowedProxyProfiles</code>, <strong>cannot</strong> install or grant plugins (<code>allowedPlugins</code>), and <strong>cannot</strong> bypass per-call C2 execution tickets.</div>
 <h2 id="interactive-tui-controls-slash-palette" class="doc-heading doc-h2">Interactive TUI Controls &amp; Slash Palette<a class="doc-anchor" href="#interactive-tui-controls-slash-palette" aria-label="Anchor">#</a></h2>
@@ -321,8 +321,8 @@
 </tbody></table></div>
 <h3 id="terminal-ergonomics" class="doc-heading doc-h3">Terminal Ergonomics<a class="doc-anchor" href="#terminal-ergonomics" aria-label="Anchor">#</a></h3>
 <ul class="doc-list">
-<li>**Drag-to-Select Copy &amp; <code>/copy</code>**: Highlighting text in the terminal copies cleanly without TUI border garbage, or use <code>/copy</code> to copy the latest response / command block to the system clipboard.</li>
-<li>**Clickable Links &amp; <code>/open</code>**: URLs and local report paths render with OSC-8 terminal hyperlinks where supported and can be opened via <code>/open</code>.</li>
+<li><strong>Drag-to-Select Copy &amp; <code>/copy</code></strong>: Highlighting text in the terminal copies cleanly without TUI border garbage, or use <code>/copy</code> to copy the latest response / command block to the system clipboard.</li>
+<li><strong>Clickable Links &amp; <code>/open</code></strong>: URLs and local report paths render with OSC-8 terminal hyperlinks where supported and can be opened via <code>/open</code>.</li>
 <li><strong>Live Streaming &amp; Approval Cards</strong>: Streaming reasoning, tool execution durations, diff tables, and <code>[y]es / [N]o / [a]lways for this session</code> permission prompts render inline in real time. Pressing <code>a</code> remembers the normalized tool/command class for the remainder of the session so repetitive recon tools do not re-prompt every turn.</li>
 </ul>
 <h2 id="managing-engagement-tasks-pwn-1-n" class="doc-heading doc-h2">Managing Engagement Tasks (<code>PWN-1..N</code>)<a class="doc-anchor" href="#managing-engagement-tasks-pwn-1-n" aria-label="Anchor">#</a></h2>
@@ -340,8 +340,8 @@ pwnterm --task PWN-1</code></pre></div>
 <h3 id="native-cny-usd-task-cost-budgets" class="doc-heading doc-h3">Native CNY &amp; USD Task Cost Budgets<a class="doc-anchor" href="#native-cny-usd-task-cost-budgets" aria-label="Anchor">#</a></h3>
 <p>Long autonomous assessments or multi-branch sub-agent runs can be capped with hard currency budgets enforced <strong>before</strong> each model request:</p>
 <ul class="doc-list">
-<li>**Native CNY Pricing (<code>maxCostCny</code>)**: For providers priced in RMB (such as DeepSeek peak/off-peak schedules), PwnTerm computes exact time-aware CNY cost per response without lossy FX estimation and displays native <code>¥</code> totals in the TUI footer.</li>
-<li>**USD Compatibility (<code>maxCostUsd</code>)**: Available for USD-billed providers (Anthropic, OpenAI, OpenRouter, Gemini) and mixed fallback chains.</li>
+<li><strong>Native CNY Pricing (<code>maxCostCny</code>)</strong>: For providers priced in RMB (such as DeepSeek peak/off-peak schedules), PwnTerm computes exact time-aware CNY cost per response without lossy FX estimation and displays native <code>¥</code> totals in the TUI footer.</li>
+<li><strong>USD Compatibility (<code>maxCostUsd</code>)</strong>: Available for USD-billed providers (Anthropic, OpenAI, OpenRouter, Gemini) and mixed fallback chains.</li>
 <li>Set via natural language (<code>configure_engagement(max_cost_cny=50)</code> / <code>max_cost_usd=10</code>), and PwnTerm persists accumulated cost inside safe-point checkpoints across <code>pwnterm resume</code>.</li>
 </ul>
 <h2 id="context-budgeting-lossless-compaction" class="doc-heading doc-h2">Context Budgeting &amp; Lossless Compaction<a class="doc-anchor" href="#context-budgeting-lossless-compaction" aria-label="Anchor">#</a></h2>

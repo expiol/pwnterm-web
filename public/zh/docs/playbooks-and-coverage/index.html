@@ -200,7 +200,7 @@
 
       <div class="docs-prose">
 <p>把上万字的渗透测试 Checklist 全量塞进系统提示词，不仅每一轮都在白烧 Token，还会诱导大模型机械跑出大量与目标架构无关的无效扫描；反过来如果完全不给领域方法论，模型又极易漏掉 GraphQL 批量别名绕过、JWT <code>kid</code> 混淆或并发竞态（TOCTOU）等深层逻辑缺陷。</p>
-<p>PwnTerm 通过 <strong>按需触发的 11 套内置 MIT 漏洞狩猎 Playbook</strong> 与 **OpenAPI <code>接口 × 角色</code> 确定性覆盖率账本** 同时兼顾了推理深度与上下文纯净度。</p>
+<p>PwnTerm 通过 <strong>按需触发的 11 套内置 MIT 漏洞狩猎 Playbook</strong> 与 <strong>OpenAPI <code>接口 × 角色</code> 确定性覆盖率账本</strong> 同时兼顾了推理深度与上下文纯净度。</p>
 <h2 id="11-套内置漏洞挖掘-playbook-全景表" class="doc-heading doc-h2">11 套内置漏洞挖掘 Playbook 全景表<a class="doc-anchor" href="#11-套内置漏洞挖掘-playbook-全景表" aria-label="Anchor">#</a></h2>
 <p>全部 11 套战术手册直接编译在 <code>pwnterm</code> 二进制内部（<code>internal/tools/builtin/bughunt-*</code>），拥有保留命名空间前缀（<code>bughunt-</code> 与 <code>pwnterm-</code>），任何工作区文件或第三方插件均无法覆盖或篡改它们。</p>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr>
@@ -209,57 +209,57 @@
 <th>核心测试方法论、负对照与取证要求</th>
 </tr></thead><tbody>
 <tr>
-<td>**<code>bughunt-bola</code>**</td>
+<td><strong><code>bughunt-bola</code></strong></td>
 <td>对象级越权 (BOLA / IDOR)</td>
 <td>跨租户/跨用户 ID 替换（数值/UUID/复合键）、HTTP 方法变异、参数污染、<code>traffic_replay_matrix</code> 矩阵对比，强制配合 <code>bola-diff</code> 验证器确认。</td>
 </tr>
 <tr>
-<td>**<code>bughunt-auth-boundary</code>**</td>
+<td><strong><code>bughunt-auth-boundary</code></strong></td>
 <td>功能级越权 (BFLA) 与认证绕过</td>
 <td>管理端与内部路由低权限探测、路径与网关头归一化差异（<code>X-Original-URL</code>、尾斜杠、方法覆盖），结合 <code>auth-boundary</code> 验证器沉淀门禁反证。</td>
 </tr>
 <tr>
-<td>**<code>bughunt-backup-exposure</code>**</td>
+<td><strong><code>bughunt-backup-exposure</code></strong></td>
 <td>未授权敏感数据、备份与调试暴露</td>
 <td>历史归档包、Actuator/Metrics/调试端点、导出接口排查；强制区分公开 Schema 文档与真实业务数据，并用 <code>unauth-exposure</code> 剔除 SPA 软 200。</td>
 </tr>
 <tr>
-<td>**<code>bughunt-ssrf</code>**</td>
+<td><strong><code>bughunt-ssrf</code></strong></td>
 <td>服务端请求伪造 (SSRF)</td>
 <td>Webhook、文档导入、PDF 渲染、头像拉取等 URL 汇点，重定向与 DNS 重绑定差异探测、云元数据边界守卫及 <code>listener_open</code> 带外回调关联。</td>
 </tr>
 <tr>
-<td>**<code>bughunt-sqli</code>**</td>
+<td><strong><code>bughunt-sqli</code></strong></td>
 <td>SQL / NoSQL 查询注入</td>
 <td>成对布尔/时间/语法差异对比探针（严禁仅凭单次 500 报错臆断注入）、参数化基线对照与无害只读证明提取。</td>
 </tr>
 <tr>
-<td>**<code>bughunt-xss</code>**</td>
+<td><strong><code>bughunt-xss</code></strong></td>
 <td>反射型、存储型与 DOM XSS</td>
 <td>反射上下文精确分类（HTML 文本、属性、JS 字符串、URL 协议、DOM Sink）、CSP 策略评估，并在受控浏览器（<code>browser</code>）中实证真实脚本执行。</td>
 </tr>
 <tr>
-<td>**<code>bughunt-upload-path</code>**</td>
+<td><strong><code>bughunt-upload-path</code></strong></td>
 <td>文件上传、路径穿越与任意文件读取</td>
 <td>MIME/魔数多态校验、压缩包解压路径穿越、解析器差异链、<code>..%2f</code> 归一化绕过与无害只读回显实证。</td>
 </tr>
 <tr>
-<td>**<code>bughunt-jwt</code>**</td>
+<td><strong><code>bughunt-jwt</code></strong></td>
 <td>JWT、OIDC 与会话完整性</td>
 <td>算法与密钥混淆（<code>alg</code>、<code>kid</code>、<code>jku</code>/<code>x5u</code> 白名单）、跨服务 <code>aud</code>/租户声明重放、刷新令牌轮换缺陷与注销失效核验。</td>
 </tr>
 <tr>
-<td>**<code>bughunt-graphql</code>**</td>
+<td><strong><code>bughunt-graphql</code></strong></td>
 <td>GraphQL 内省与对象图越权</td>
 <td>内省与字段纠错枚举、嵌套关系边对象越权遍历（<code>node(id:...)</code>）、Mutation 批量赋值（Mass Assignment）及别名批处理限流绕过。</td>
 </tr>
 <tr>
-<td>**<code>bughunt-race</code>**</td>
+<td><strong><code>bughunt-race</code></strong></td>
 <td>并发竞态与 TOCTOU 状态机缺陷</td>
 <td>围绕优惠券核销、余额划转、配额上限与幂等键状态跃迁构造同步并发突发探针，严格比对前后状态账本不变量。</td>
 </tr>
 <tr>
-<td>**<code>bughunt-llm</code>**</td>
+<td><strong><code>bughunt-llm</code></strong></td>
 <td>大模型与 AI 应用红队测试</td>
 <td>融合 OWASP LLM Top 10、MITRE ATLAS 与 PyRIT 方法论：直接/间接 RAG 提示注入、系统提示词泄露、工具/MCP 越权代理调用、跨租户记忆串流与不安全输出渲染。</td>
 </tr>
@@ -271,8 +271,8 @@
 <li><strong>是否先完成了合法身份的基线请求（Baseline）以确认正常业务行为？</strong></li>
 <li><strong>是否已执行随机不存在路径等负对照（Negative Control）排除了前端软 200 兜底页与静态模板？</strong></li>
 <li><strong>响应中是否真正包含未授权业务状态或非空敏感标量（而非空数组、接口 Schema 或单纯回显输入）？</strong></li>
-<li>**是否能用内置确定性验证器（<code>bola-diff</code>、<code>unauth-exposure</code>、<code>auth-boundary</code>）完成在线复核？**</li>
-<li>**是否已按 ID 关联网关捕获的 <code>TrustTarget</code> 真实流量或受控浏览器截图/DOM 证据？**</li>
+<li><strong>是否能用内置确定性验证器（<code>bola-diff</code>、<code>unauth-exposure</code>、<code>auth-boundary</code>）完成在线复核？</strong></li>
+<li><strong>是否已按 ID 关联网关捕获的 <code>TrustTarget</code> 真实流量或受控浏览器截图/DOM 证据？</strong></li>
 <li><strong>报告正文是否已脱敏认证凭据并保留可确定性复现的步骤？</strong></li>
 </ol>
 <h2 id="渐进式触发加载与防污点劫持" class="doc-heading doc-h2">渐进式触发加载与防污点劫持<a class="doc-anchor" href="#渐进式触发加载与防污点劫持" aria-label="Anchor">#</a></h2>

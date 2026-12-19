@@ -182,7 +182,9 @@
 <li><a href="#scenario-3-multi-proxy-stealth-burp-suite-inspection">Scenario 3: Multi-Proxy Stealth &amp; Burp Suite Inspection</a></li>
 <li class="is-sub"><a href="#operator-workflow-3">Operator Workflow</a></li>
 <li><a href="#scenario-4-distributed-multi-hop-internal-assessment-zero-key-fleet">Scenario 4: Distributed Multi-Hop Internal Assessment (Zero-Key Fleet)</a></li>
-<li class="is-sub"><a href="#operator-workflow-4">Operator Workflow</a></li></ul></details>
+<li class="is-sub"><a href="#operator-workflow-4">Operator Workflow</a></li>
+<li><a href="#scenario-5-developer-handoff-post-patch-ci-regression-proof-capsule">Scenario 5: Developer Handoff &amp; Post-Patch CI Regression (Proof Capsule)</a></li>
+<li class="is-sub"><a href="#operator-workflow-5">Operator Workflow</a></li></ul></details>
       </div>
 
       <header class="docs-page-head">
@@ -208,7 +210,13 @@
 <ol class="doc-list">
 <li><strong>Seed Scope, OpenAPI &amp; Identities</strong>: Start <code>pwnterm</code> and provide the OpenAPI URL plus test tokens for the three roles. PwnTerm creates <code>PWN-1</code>, stores the three identities in <code>platform.db</code>, and imports all 60 route templates via <code>sync_recon(openapi_json=...)</code>.</li>
 <li><strong>Track Untested Cells</strong>: Switch to <code>/mode recon</code> for cheap initial surface mapping, then <code>/mode attack</code>. The agent calls <code>list_untested_assets</code> and sees <code>60 routes × 4 roles (including unauth) = 240</code> cells in the <code>EndpointRoleCoverage</code> matrix.</li>
-<li><strong>Differential Replay &amp; Live Oracle Proof</strong>: - On <code>GET /api/v1/orgs/100/invoices/9001</code>, <code>traffic_replay_matrix</code> shows <code>org_admin -&gt; 200</code>, <code>tenant_b_admin -&gt; 200</code>, <code>unauth -&gt; 401</code>. - The agent files a <code>candidate</code> finding and immediately runs <code>run_oracle</code> with <code>oracle=&quot;bola-diff&quot;</code>, <code>owner=&quot;org_admin&quot;</code>, <code>attacker=&quot;tenant_b_admin&quot;</code>, <code>owner_field=&quot;org_id&quot;</code>, <code>owner_value=&quot;100&quot;</code>. - The oracle verifies the live cross-tenant leak AND probes <code>/api/v1/orgs/100/invoices/nc-a81f04c92d11e07b</code> to confirm nonexistent IDs return <code>404</code> rather than a generic <code>200</code>, promoting the finding to **<code>verified</code>**. - On <code>POST /api/v1/admin/users</code>, <code>run_oracle(oracle=&quot;auth-boundary&quot;, admin=&quot;org_admin&quot;, restricted=[&quot;billing_viewer&quot;, &quot;unauth&quot;], control_url=&quot;https://api.acme.test/api/v1/profile&quot;)</code> confirms <code>403 Forbidden</code> is properly enforced and records a **<code>control_verified</code>** entry instead of a false positive.</li>
+<li><p><strong>Differential Replay &amp; Live Oracle Proof</strong>:</p>
+<ul class="doc-list">
+<li>On <code>GET /api/v1/orgs/100/invoices/9001</code>, <code>traffic_replay_matrix</code> shows <code>org_admin -&gt; 200</code>, <code>tenant_b_admin -&gt; 200</code>, <code>unauth -&gt; 401</code>.</li>
+<li>The agent files a <code>candidate</code> finding and immediately runs <code>run_oracle</code> with <code>oracle=&quot;bola-diff&quot;</code>, <code>owner=&quot;org_admin&quot;</code>, <code>attacker=&quot;tenant_b_admin&quot;</code>, <code>owner_field=&quot;org_id&quot;</code>, <code>owner_value=&quot;100&quot;</code>.</li>
+<li>The oracle verifies the live cross-tenant leak AND probes <code>/api/v1/orgs/100/invoices/nc-a81f04c92d11e07b</code> to confirm nonexistent IDs return <code>404</code> rather than a generic <code>200</code>, promoting the finding to <strong><code>verified</code></strong>.</li>
+<li>On <code>POST /api/v1/admin/users</code>, <code>run_oracle(oracle=&quot;auth-boundary&quot;, admin=&quot;org_admin&quot;, restricted=[&quot;billing_viewer&quot;, &quot;unauth&quot;], control_url=&quot;https://api.acme.test/api/v1/profile&quot;)</code> confirms <code>403 Forbidden</code> is properly enforced and records a <strong><code>control_verified</code></strong> entry instead of a false positive.</li>
+</ul></li>
 <li><strong>Deliver</strong>: Run <code>/report markdown technical</code> to output the verified BOLA proof alongside the complete <code>60 × 4</code> route-by-role coverage appendix.</li>
 </ol>
 <hr class="doc-hr">
@@ -216,52 +224,90 @@
 <p><strong>Goal:</strong> Test an authenticated React single-page application (<code>app.acme.test</code>) gated behind Okta WebAuthn/Passkey MFA that headless scripts cannot log into autonomously.</p>
 <h3 id="operator-workflow-2" class="doc-heading doc-h3">Operator Workflow<a class="doc-anchor" href="#operator-workflow-2" aria-label="Anchor">#</a></h3>
 <ol class="doc-list">
-<li>**Open <code>/remote</code> &amp; Launch Named Persistent Browser Profile**: Run <code>/remote local</code> in the TUI to open the local Web Workspace. Ask the agent (or let it call <code>browser</code>) to open <code>https://app.acme.test</code> using a persistent named profile: ``<code>json {&quot;action&quot;: &quot;open&quot;, &quot;url&quot;: &quot;https://app.acme.test&quot;, &quot;profile&quot;: &quot;acme-okta-admin&quot;} </code>`<code> Because </code>browser<code> routes Chrome through the PwnTerm Egress Scope Gateway (</code>--proxy-bypass-list=&lt;-loopback&gt;`), even third-party tracker subresources or out-of-scope redirects are blocked automatically.</li>
+<li><p><strong>Open <code>/remote</code> &amp; Launch Named Persistent Browser Profile</strong>: Run <code>/remote local</code> in the TUI to open the local Web Workspace. Ask the agent (or let it call <code>browser</code>) to open <code>https://app.acme.test</code> using a persistent named profile:</p>
+<div class="doc-code"><div class="doc-code-bar"><span>json</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>{&quot;action&quot;: &quot;open&quot;, &quot;url&quot;: &quot;https://app.acme.test&quot;, &quot;profile&quot;: &quot;acme-okta-admin&quot;}</code></pre></div>
+<p>Because <code>browser</code> routes Chrome through the PwnTerm Egress Scope Gateway (<code>--proxy-bypass-list=&lt;-loopback&gt;</code>), even third-party tracker subresources or out-of-scope redirects are blocked automatically.</p></li>
 <li><strong>Human Takeover for MFA</strong>: In the Web Workspace <strong>Browser</strong> tab, click <strong>Take Control</strong>. This acquires a 5-minute operator lease (blocking agent <code>browser</code> actions with HTTP <code>409</code> / tool refusal while you interact). Complete the Okta SSO + MFA flow directly in the live viewport, drop an annotation pin on the billing settings widget (<code>&quot;Check GraphQL mutation when toggling seat count&quot;</code>), and click <strong>Release Control</strong>.</li>
-<li>**Sync Session Cookies &amp; Delegate to <code>browser_agent</code>**: - The agent reads your annotation via <code>browser(action=&quot;annotations&quot;)</code>, exports <code>HttpOnly</code> session cookies via <code>browser(action=&quot;cookies&quot;)</code> into <code>upsert_identity(role=&quot;sso_admin&quot;)</code>, and delegates DOM/XHR testing to <code>browser_agent</code>. - All plain-HTTP gateway traffic, HAR exports, console errors, and full-page PNG screenshots attach automatically to <code>PWN-2</code> as <code>TrustTarget</code> evidence, and the local 300-frame JPEG screencast player lets you scrub every step visually.</li>
+<li><p><strong>Sync Session Cookies &amp; Delegate to <code>browser_agent</code></strong>:</p>
+<ul class="doc-list">
+<li>The agent reads your annotation via <code>browser(action=&quot;annotations&quot;)</code>, exports <code>HttpOnly</code> session cookies via <code>browser(action=&quot;cookies&quot;)</code> into <code>upsert_identity(role=&quot;sso_admin&quot;)</code>, and delegates DOM/XHR testing to <code>browser_agent</code>.</li>
+<li>All plain-HTTP gateway traffic, HAR exports, console errors, and full-page PNG screenshots attach automatically to <code>PWN-2</code> as <code>TrustTarget</code> evidence, and the local 300-frame JPEG screencast player lets you scrub every step visually.</li>
+</ul></li>
 </ol>
 <hr class="doc-hr">
 <h2 id="scenario-3-multi-proxy-stealth-burp-suite-inspection" class="doc-heading doc-h2">Scenario 3: Multi-Proxy Stealth &amp; Burp Suite Inspection<a class="doc-anchor" href="#scenario-3-multi-proxy-stealth-burp-suite-inspection" aria-label="Anchor">#</a></h2>
 <p><strong>Goal:</strong> Route general API reconnaissance through a dedicated corporate WireGuard SOCKS5 exit node (<code>socks5h://10.8.0.1:1080</code>) while routing targeted manual PoC probes through a local Burp Suite listener (<code>http://127.0.0.1:8080</code>), guaranteeing zero real-IP packets if either tunnel drops.</p>
 <h3 id="operator-workflow-3" class="doc-heading doc-h3">Operator Workflow<a class="doc-anchor" href="#operator-workflow-3" aria-label="Anchor">#</a></h3>
 <ol class="doc-list">
-<li>**Define Named Proxy Profiles in <code>~/.pwnterm/config.json</code>**: ``<code>json title=&quot;~/.pwnterm/config.json (excerpt)&quot; { &quot;proxyProfiles&quot;: { &quot;wg-exit&quot;: { &quot;url&quot;: &quot;socks5h://${WG_SOCKS_USER}:${WG_SOCKS_PASS}@10.8.0.1:1080&quot;, &quot;remoteDns&quot;: true, &quot;allowedTasks&quot;: [&quot;PWN-3&quot;], &quot;description&quot;: &quot;Dedicated customer-whitelisted WireGuard exit&quot; }, &quot;burp-local&quot;: { &quot;url&quot;: &quot;http://127.0.0.1:8080&quot;, &quot;allowedTasks&quot;: [&quot;PWN-3&quot;], &quot;description&quot;: &quot;Local Burp Suite Pro listener&quot; } } } </code>`<code> </code>${WG_SOCKS_USER}<code> and </code>${WG_SOCKS_PASS}<code> are resolved purely in memory and stripped from every </code>Bash` / PTY / MCP child environment.</li>
-<li><strong>Bind Task Default &amp; Allowlist</strong>: In the TUI, bind <code>PWN-3</code> to default through <code>wg-exit</code> while allowing <code>burp-local</code> overrides: ``<code>text /proxy task set --default wg-exit --allow wg-exit,burp-local </code>``</li>
-<li><strong>Per-Call Routing &amp; Isolated Fail-Closed Circuits</strong>: - Normal <code>Bash</code>, <code>http_request</code>, and <code>browser</code> sessions automatically tunnel through <code>wg-exit</code> using a task-scoped loopback listener token (<code>&lt;taskID&gt;:&lt;randomToken&gt;@</code>). - When the agent needs a payload visible in Burp Logger, it passes <code>proxy_profile: &quot;burp-local&quot;</code> on <code>http_request</code> or <code>traffic_replay_matrix</code>. - If <code>wg-exit</code> drops mid-scan, its profile circuit trips fail-closed immediately—no packets fall back to direct egress or to <code>burp-local</code>—until you run <code>/proxy profile reconnect wg-exit</code>.</li>
+<li><p><strong>Define Named Proxy Profiles in <code>~/.pwnterm/config.json</code></strong>:</p>
+<div class="doc-code"><div class="doc-code-bar"><span>~/.pwnterm/config.json (excerpt)</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>{
+  &quot;proxyProfiles&quot;: {
+    &quot;wg-exit&quot;: {
+      &quot;url&quot;: &quot;socks5h://${WG_SOCKS_USER}:${WG_SOCKS_PASS}@10.8.0.1:1080&quot;,
+      &quot;remoteDns&quot;: true,
+      &quot;allowedTasks&quot;: [&quot;PWN-3&quot;],
+      &quot;description&quot;: &quot;Dedicated customer-whitelisted WireGuard exit&quot;
+    },
+    &quot;burp-local&quot;: {
+      &quot;url&quot;: &quot;http://127.0.0.1:8080&quot;,
+      &quot;allowedTasks&quot;: [&quot;PWN-3&quot;],
+      &quot;description&quot;: &quot;Local Burp Suite Pro listener&quot;
+    }
+  }
+}</code></pre></div>
+<p><code>${WG_SOCKS_USER}</code> and <code>${WG_SOCKS_PASS}</code> are resolved purely in memory and stripped from every <code>Bash</code> / PTY / MCP child environment.</p></li>
+<li><p><strong>Bind Task Default &amp; Allowlist</strong>: In the TUI, bind <code>PWN-3</code> to default through <code>wg-exit</code> while allowing <code>burp-local</code> overrides:</p>
+<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>/proxy task set --default wg-exit --allow wg-exit,burp-local</code></pre></div></li>
+<li><p><strong>Per-Call Routing &amp; Isolated Fail-Closed Circuits</strong>:</p>
+<ul class="doc-list">
+<li>Normal <code>Bash</code>, <code>http_request</code>, and <code>browser</code> sessions automatically tunnel through <code>wg-exit</code> using a task-scoped loopback listener token (<code>&lt;taskID&gt;:&lt;randomToken&gt;@</code>).</li>
+<li>When the agent needs a payload visible in Burp Logger, it passes <code>proxy_profile: &quot;burp-local&quot;</code> on <code>http_request</code> or <code>traffic_replay_matrix</code>.</li>
+<li>If <code>wg-exit</code> drops mid-scan, its profile circuit trips fail-closed immediately—no packets fall back to direct egress or to <code>burp-local</code>—until you run <code>/proxy profile reconnect wg-exit</code>.</li>
+</ul></li>
 </ol>
 <hr class="doc-hr">
 <h2 id="scenario-4-distributed-multi-hop-internal-assessment-zero-key-fleet" class="doc-heading doc-h2">Scenario 4: Distributed Multi-Hop Internal Assessment (Zero-Key Fleet)<a class="doc-anchor" href="#scenario-4-distributed-multi-hop-internal-assessment-zero-key-fleet" aria-label="Anchor">#</a></h2>
 <p><strong>Goal:</strong> Coordinate external perimeter recon from a cloud VPS (<code>recon-vps</code>) and internal subnet verification (<code>10.24.0.0/16</code>) through an SSH-only DMZ jumpbox (<code>dmz-pivot</code>)—while keeping your LLM API keys and <code>platform.db</code> exclusively on your local MacBook.</p>
 <h3 id="operator-workflow-4" class="doc-heading doc-h3">Operator Workflow<a class="doc-anchor" href="#operator-workflow-4" aria-label="Anchor">#</a></h3>
 <ol class="doc-list">
-<li><strong>Enroll SSH Zero-Port Jumpbox &amp; TLS-Pinned Cloud Drone</strong>: ``<code>bash title=&quot;On Your Local Coordinator&quot; # Option A: Zero-port SSH enrollment (pushes matching pwnterm binary &amp; supervises </code>pwnterm drone --stdio`) pwnterm node add dmz-pivot --ssh operator@203.0.113.45:22 --tags internal,dmz</li>
+<li><p><strong>Enroll SSH Zero-Port Jumpbox &amp; TLS-Pinned Cloud Drone</strong>:</p>
+<div class="doc-code"><div class="doc-code-bar"><span>On Your Local Coordinator</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code># Option A: Zero-port SSH enrollment (pushes matching pwnterm binary &amp; supervises `pwnterm drone --stdio`)
+pwnterm node add dmz-pivot --ssh operator@203.0.113.45:22 --tags internal,dmz
+
+# Option B: Reverse TLS 1.3 drone connecting back to self-hosted pwnterm hub
+# (On recon-vps — zero API keys, zero DB, SHA-256 cert fingerprint pinned)
+printf &#x27;%s\n&#x27; &quot;$PWN_RT_TOKEN&quot; | pwnterm drone \
+  --connect wss://hub.example.test:8787 \
+  --tls-fingerprint sha256:4b9e...c01a \
+  --token-stdin --name recon-vps --tags external</code></pre></div></li>
+<li><p><strong>Execute Single-Hop &amp; Two-Hop (<code>node</code> + <code>via</code>) Work</strong>:</p>
+<ul class="doc-list">
+<li>External recon runs on <code>node=&quot;recon-vps&quot;</code>.</li>
+<li>Internal checks against <code>10.24.0.8:6379</code> or <code>https://intranet.acme.internal</code> run with <code>node=&quot;dmz-pivot&quot;</code> (or <code>node=&quot;internal-worker&quot;, via=&quot;dmz-pivot&quot;</code>).</li>
+<li>Both the Coordinator and the executing Drone independently verify the signed <code>RoESyncPayload</code> before opening any socket, logging every cross-node hop (including preflight denials) into the <strong>Relay Audit</strong> ledger.</li>
+</ul></li>
+<li><strong>Monitor in Split-Pin Live CLI</strong>: Open <code>/remote</code> to watch <code>macbook-pro</code>, <code>recon-vps</code>, and <code>dmz-pivot</code> streaming side-by-side in Split-Pin CLI panes while approving <code>[y/N/a]</code> prompts from one browser tab.</li>
 </ol>
-<p># Option B: Reverse TLS 1.3 drone connecting back to self-hosted pwnterm hub # (On recon-vps — zero API keys, zero DB, SHA-256 cert fingerprint pinned) printf &#x27;%s\n&#x27; &quot;$PWN_RT_TOKEN&quot; | pwnterm drone \ --connect wss://hub.example.test:8787 \ --tls-fingerprint sha256:4b9e...c01a \ --token-stdin --name recon-vps --tags external</p>
-<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>2. **Execute Single-Hop &amp; Two-Hop (`node` + `via`) Work**:
-   - External recon runs on `node=&quot;recon-vps&quot;`.
-   - Internal checks against `10.24.0.8:6379` or `https://intranet.acme.internal` run with `node=&quot;dmz-pivot&quot;` (or `node=&quot;internal-worker&quot;, via=&quot;dmz-pivot&quot;`).
-   - Both the Coordinator and the executing Drone independently verify the signed `RoESyncPayload` before opening any socket, logging every cross-node hop (including preflight denials) into the **Relay Audit** ledger.
-3. **Monitor in Split-Pin Live CLI**:
-   Open `/remote` to watch `macbook-pro`, `recon-vps`, and `dmz-pivot` streaming side-by-side in Split-Pin CLI panes while approving `[y/N/a]` prompts from one browser tab.
-
----
-
-## Scenario 5: Developer Handoff &amp; Post-Patch CI Regression (`Proof Capsule`)
-
-**Goal:** Hand an application engineering team a reproducible proof of a verified vulnerability without sharing your test credentials, then automatically verify their fix in CI.
-
-### Operator Workflow
-
-1. **Export Token-Free Proof Capsule**:</code></pre></div>
-<p>pwnterm proof export --finding fnd_8aaddd0ceaf7 -o capsules/fnd-bola-invoices.json</p>
-<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>   The exported `pwnterm.proof-capsule/1` file contains role names (`org_admin`, `tenant_b_admin`, `unauth`), redacted URLs, the pinned `nc-&lt;16hex&gt;` negative-control URL, oracle assertions, scope/RoE hash snapshots, and `capsuleDigest`—**zero** `Authorization` headers, cookies, or response bodies.
-2. **Replay Against Patched Staging Build**:
-   The engineering team supplies fresh staging tokens via environment variables referenced in `roles.json` and runs:</code></pre></div>
-<p>ADMIN_TOK=&quot;...&quot; TENANT_B_TOK=&quot;...&quot; \ pwnterm proof replay capsules/fnd-bola-invoices.json \ --identities-file ./roles.json \ --task PWN-1</p>
-<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>3. **Deterministic Exit Codes for CI Gates**:
-   - Exit `0` (`PASS`): Vulnerability **still reproduces** across both agreement runs -&gt; fail the PR!
-   - Exit `10` (`FIXED`): Vulnerable cross-tenant read is now denied (`403`/`404`) while owner baseline and negative control still behave validly -&gt; patch verified!
-   - Exit `20` (`INCONCLUSIVE`), `30` (`SCOPE` mismatch), or `40` (`INVALID`/tampered capsule): surfaces configuration drift instead of silently claiming a fix.</code></pre></div>
+<hr class="doc-hr">
+<h2 id="scenario-5-developer-handoff-post-patch-ci-regression-proof-capsule" class="doc-heading doc-h2">Scenario 5: Developer Handoff &amp; Post-Patch CI Regression (<code>Proof Capsule</code>)<a class="doc-anchor" href="#scenario-5-developer-handoff-post-patch-ci-regression-proof-capsule" aria-label="Anchor">#</a></h2>
+<p><strong>Goal:</strong> Hand an application engineering team a reproducible proof of a verified vulnerability without sharing your test credentials, then automatically verify their fix in CI.</p>
+<h3 id="operator-workflow-5" class="doc-heading doc-h3">Operator Workflow<a class="doc-anchor" href="#operator-workflow-5" aria-label="Anchor">#</a></h3>
+<ol class="doc-list">
+<li><p><strong>Export Token-Free Proof Capsule</strong>:</p>
+<div class="doc-code"><div class="doc-code-bar"><span>bash</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>pwnterm proof export --finding fnd_8aaddd0ceaf7 -o capsules/fnd-bola-invoices.json</code></pre></div>
+<p>The exported <code>pwnterm.proof-capsule/1</code> file contains role names (<code>org_admin</code>, <code>tenant_b_admin</code>, <code>unauth</code>), redacted URLs, the pinned <code>nc-&lt;16hex&gt;</code> negative-control URL, oracle assertions, scope/RoE hash snapshots, and <code>capsuleDigest</code>—<strong>zero</strong> <code>Authorization</code> headers, cookies, or response bodies.</p></li>
+<li><p><strong>Replay Against Patched Staging Build</strong>: The engineering team supplies fresh staging tokens via environment variables referenced in <code>roles.json</code> and runs:</p>
+<div class="doc-code"><div class="doc-code-bar"><span>bash</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>ADMIN_TOK=&quot;...&quot; TENANT_B_TOK=&quot;...&quot; \
+  pwnterm proof replay capsules/fnd-bola-invoices.json \
+    --identities-file ./roles.json \
+    --task PWN-1</code></pre></div></li>
+<li><p><strong>Deterministic Exit Codes for CI Gates</strong>:</p>
+<ul class="doc-list">
+<li>Exit <code>0</code> (<code>PASS</code>): Vulnerability <strong>still reproduces</strong> across both agreement runs -&gt; fail the PR!</li>
+<li>Exit <code>10</code> (<code>FIXED</code>): Vulnerable cross-tenant read is now denied (<code>403</code>/<code>404</code>) while owner baseline and negative control still behave validly -&gt; patch verified!</li>
+<li>Exit <code>20</code> (<code>INCONCLUSIVE</code>), <code>30</code> (<code>SCOPE</code> mismatch), or <code>40</code> (<code>INVALID</code>/tampered capsule): surfaces configuration drift instead of silently claiming a fix.</li>
+</ul></li>
+</ol>
       </div>
 
       <nav class="docs-pager" aria-label="Pagination">
@@ -281,6 +327,8 @@
 <li class="is-sub"><a href="#operator-workflow-3">Operator Workflow</a></li>
 <li><a href="#scenario-4-distributed-multi-hop-internal-assessment-zero-key-fleet">Scenario 4: Distributed Multi-Hop Internal Assessment (Zero-Key Fleet)</a></li>
 <li class="is-sub"><a href="#operator-workflow-4">Operator Workflow</a></li>
+<li><a href="#scenario-5-developer-handoff-post-patch-ci-regression-proof-capsule">Scenario 5: Developer Handoff &amp; Post-Patch CI Regression (Proof Capsule)</a></li>
+<li class="is-sub"><a href="#operator-workflow-5">Operator Workflow</a></li>
       </ul>
     </aside>
   </main>
