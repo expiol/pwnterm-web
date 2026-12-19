@@ -204,6 +204,46 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
+
+  // Docs TOC scrollspy + code block copy buttons.
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.docs-toc-list a'));
+  var docSecs = Array.prototype.slice.call(document.querySelectorAll('.doc-sec[id]'));
+  if (tocLinks.length && docSecs.length) {
+    var setTocActive = function () {
+      var y = window.scrollY + 130;
+      var activeId = docSecs[0].id;
+      for (var i = 0; i < docSecs.length; i++) {
+        if (docSecs[i].offsetTop <= y) activeId = docSecs[i].id;
+      }
+      tocLinks.forEach(function (a) {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + activeId);
+      });
+    };
+    window.addEventListener('scroll', setTocActive, { passive: true });
+    setTocActive();
+  }
+
+  document.querySelectorAll('.doc-code').forEach(function (box) {
+    var btn = box.querySelector('.doc-code-copy');
+    var pre = box.querySelector('pre');
+    if (!btn || !pre) return;
+    var timer;
+    btn.addEventListener('click', function () {
+      var text = pre.textContent;
+      var p = navigator.clipboard && window.isSecureContext
+        ? navigator.clipboard.writeText(text).catch(function () { return fallbackCopy(text); })
+        : fallbackCopy(text);
+      p.then(function () {
+        btn.classList.add('copied');
+        btn.textContent = btn.getAttribute('data-done') || 'Copied';
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = btn.getAttribute('data-label') || 'Copy';
+        }, 1500);
+      });
+    });
+  });
 })();
 
 // Hero art: a character-halftone ">_" drawn on a canvas.

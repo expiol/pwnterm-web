@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pre-deploy static SEO & asset integrity checks for pwnterm.sh."""
+"""Pre-deploy static SEO, docs & asset integrity checks for pwnterm.sh."""
 
 import json
 import re
@@ -12,18 +12,36 @@ PUBLIC = ROOT / "public"
 
 REQUIRED_FILES = [
     "index.html",
+    "index.md",
     "zh/index.html",
+    "zh/index.md",
+    "docs/index.html",
+    "docs/index.md",
+    "zh/docs/index.html",
+    "zh/docs/index.md",
     "styles.css",
+    "site.js",
     "install.sh",
     "install.ps1",
     "favicon.svg",
     "apple-touch-icon.png",
     "og-image-19617851e8d0.png",
-    "assets/pwnterm-demo-dd9c50240276.gif",
+    "assets/pwnterm-demo-3444cd35ad2a.gif",
+    "assets/pwnterm-demo.gif",
+    "assets/pwnterm-wordmark-light.svg",
+    "assets/pwnterm-wordmark-dark.svg",
+    ".well-known/ai-catalog.json",
     "sitemap.xml",
     "robots.txt",
     "llms.txt",
     "_headers",
+]
+
+HTML_PAGES = [
+    "index.html",
+    "zh/index.html",
+    "docs/index.html",
+    "zh/docs/index.html",
 ]
 
 REQUIRED_SEO_PATTERNS = [
@@ -35,6 +53,18 @@ REQUIRED_SEO_PATTERNS = [
     r'hreflang="x-default"',
     r'property="og:image"\s+content="https://pwnterm\.sh/og-image-19617851e8d0\.png"',
     r'name="twitter:card"\s+content="summary_large_image"',
+]
+
+REQUIRED_DOC_IDS = [
+    "quickstart",
+    "architecture",
+    "egress",
+    "verification",
+    "playbooks",
+    "browser-fleet",
+    "fleet",
+    "plugins",
+    "security",
 ]
 
 
@@ -49,7 +79,7 @@ def main() -> None:
         if not p.is_file() or p.stat().st_size == 0:
             fail(f"Missing or empty required file: public/{rel}")
 
-    for html_rel in ["index.html", "zh/index.html"]:
+    for html_rel in HTML_PAGES:
         html = (PUBLIC / html_rel).read_text(encoding="utf-8")
         for pat in REQUIRED_SEO_PATTERNS:
             if not re.search(pat, html, flags=re.DOTALL):
@@ -68,6 +98,17 @@ def main() -> None:
             except json.JSONDecodeError as exc:
                 fail(f"public/{html_rel} JSON-LD block #{idx} invalid JSON: {exc}")
 
+    for doc_rel in ["docs/index.html", "zh/docs/index.html"]:
+        doc_html = (PUBLIC / doc_rel).read_text(encoding="utf-8")
+        for sec_id in REQUIRED_DOC_IDS:
+            if f'id="{sec_id}"' not in doc_html:
+                fail(f"public/{doc_rel} missing required section anchor id=\"{sec_id}\"")
+
+    try:
+        json.loads((PUBLIC / ".well-known/ai-catalog.json").read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        fail(f"public/.well-known/ai-catalog.json invalid JSON: {exc}")
+
     sh_check = subprocess.run(["sh", "-n", str(PUBLIC / "install.sh")], capture_output=True, text=True)
     if sh_check.returncode != 0:
         fail(f"public/install.sh failed POSIX syntax check: {sh_check.stderr}")
@@ -77,7 +118,7 @@ def main() -> None:
         if token not in ps_text:
             fail(f"public/install.ps1 missing required installer guard: {token}")
 
-    print(f"[OK] Validated {len(REQUIRED_FILES)} files, SEO tags, JSON-LD schemas, install.sh, and install.ps1.")
+    print(f"[OK] Validated {len(REQUIRED_FILES)} files, {len(HTML_PAGES)} HTML pages, docs anchors, JSON-LD schemas, and installers.")
 
 
 if __name__ == "__main__":

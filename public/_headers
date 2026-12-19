@@ -36,6 +36,12 @@
 /zh/
   Link: </zh/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
 
+/docs/
+  Link: </docs/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/zh/docs/
+  Link: </zh/docs/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
 /index.md
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
@@ -47,6 +53,18 @@
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
   Link: <https://pwnterm.sh/zh/>; rel="canonical"
+
+/docs/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/docs/>; rel="canonical"
+
+/zh/docs/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/zh/docs/>; rel="canonical"
 
 /.well-known/ai-catalog.json
   Content-Type: application/ai-catalog+json

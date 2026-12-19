@@ -1,8 +1,9 @@
 # pwnterm-web (`pwnterm.sh`)
 
-Official website, bilingual landing page (`/` & `/zh/`), SEO metadata, and one-line installer (`https://pwnterm.sh/install.sh`) for **[PwnTerm](https://github.com/expiol/pwnterm)**.
+Official website, bilingual landing pages (`/` & `/zh/`), 9-chapter technical documentation portal (`/docs/` & `/zh/docs/`), AgentReady Markdown twins, and one-line installers (`https://pwnterm.sh/install.sh` & `install.ps1`) for **[PwnTerm](https://github.com/expiol/pwnterm)** (`v3.5.0`).
 
 - **Production**: <https://pwnterm.sh> (Chinese: <https://pwnterm.sh/zh/>)
+- **Technical Docs**: <https://pwnterm.sh/docs/> (Chinese: <https://pwnterm.sh/zh/docs/>)
 - **Installer**: `curl -fsSL https://pwnterm.sh/install.sh | sh`
 - **Main CLI Repository**: <https://github.com/expiol/pwnterm>
 
@@ -10,42 +11,31 @@ Official website, bilingual landing page (`/` & `/zh/`), SEO metadata, and one-l
 
 ```text
 pwnterm-web/
-├── public/                     # Static root deployed directly to Cloudflare Pages
-│   ├── index.html              # English landing page (JSON-LD, Open Graph, hreflang)
-│   ├── zh/index.html           # Simplified Chinese landing page (/zh/)
-│   ├── styles.css              # Zero-dependency terminal UI stylesheet
-│   ├── install.sh              # POSIX one-line installer script (/install.sh)
-│   ├── assets/pwnterm-demo-dd9c50240276.gif  # Terminal workflow demo
-│   ├── assets/pwnterm-demo.gif               # Legacy alias
+├── public/                                   # Static root deployed directly to Cloudflare Pages
+│   ├── index.html / index.md                 # English landing page + Markdown twin
+│   ├── zh/index.html / zh/index.md           # Simplified Chinese landing page + Markdown twin
+│   ├── docs/index.html / docs/index.md       # English v3.5.0 technical architecture manual
+│   ├── zh/docs/index.html / zh/docs/index.md # Simplified Chinese v3.5.0 technical manual
+│   ├── styles.css / site.js                  # Zero-dependency editorial & documentation UI
+│   ├── install.sh / install.ps1              # macOS/Linux POSIX & Windows PowerShell installers
+│   ├── assets/pwnterm-demo-3444cd35ad2a.gif  # v3.5.0 terminal workflow demo
+│   ├── assets/pwnterm-wordmark-{light,dark}.svg # README light/dark wordmark banners
 │   ├── og-image-19617851e8d0.png             # 1200x630 social preview card
-│   ├── og-image.png                          # Legacy alias
-│   ├── favicon.svg             # Vector terminal icon
-│   ├── apple-touch-icon.png    # 180x180 iOS icon
-│   ├── sitemap.xml             # Bilingual XML sitemap with xhtml:link alternates
-│   ├── robots.txt              # Crawler directives
-│   ├── llms.txt                # Structured product summary for AI search engines
-│   └── _headers                # Cloudflare Pages security & cache headers
+│   ├── .well-known/ai-catalog.json           # AgentReady resource catalog
+│   ├── sitemap.xml / robots.txt / llms.txt   # Search & AI crawler indexes
+│   └── _headers                              # Cloudflare Pages security, Link & cache headers
 ├── scripts/
-│   └── validate.py             # Pre-deploy SEO, JSON-LD & POSIX shell validator
+│   └── validate.py                           # Pre-deploy SEO, JSON-LD, docs & installer validator
 └── .github/workflows/
-    └── deploy.yml              # Auto-validate & deploy on PR and push/merge to main
+    └── deploy.yml                            # Auto-validate & deploy on PR and push/merge to main
 ```
 
 ## Local Preview & Validation
 
 ```bash
-# Validate SEO meta tags, JSON-LD structured data, assets, and install.sh syntax
+# Validate SEO meta tags, JSON-LD structured data, docs anchors, assets, and installer scripts
 python3 scripts/validate.py
 
 # Serve locally at http://localhost:8080
 python3 -m http.server -d public 8080
 ```
-
-## Automatic Deployment (CI/CD)
-
-1. **Pull Requests → Preview URL**: Opening or updating a PR against `main` runs `scripts/validate.py` and deploys an isolated Cloudflare Pages preview environment (`https://<branch>.pwnterm.pages.dev`).
-2. **Push / Merge to `main` → Production (`https://pwnterm.sh`)**: Merging a PR or pushing directly to `main` automatically deploys `public/` to Cloudflare Pages production (`https://pwnterm.sh` & `https://pwnterm.sh/zh/`).
-
-Required GitHub Actions repository secrets:
-- `CLOUDFLARE_API_TOKEN` — Cloudflare API Token with `Account > Cloudflare Pages > Edit`
-- `CLOUDFLARE_ACCOUNT_ID` — Cloudflare Account ID

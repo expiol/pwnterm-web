@@ -1,6 +1,6 @@
 # PwnTerm
 
-> Remembers the engagement, locks your proxy and scope, and backs every finding with proof. Open-source red-team CLI agent (v2.1.1) for macOS, Linux and Windows. Free, MIT license.
+> Remembers the engagement, locks your proxy and scope, and backs every finding with oracle-verified proof. Open-source red-team CLI agent (v3.5.0) for macOS, Linux and Windows. Free, MIT license.
 
 PwnTerm is used from a terminal: install it with one of the commands below, then run `pwnterm`.
 Use it only against systems you are authorized to test.
@@ -22,23 +22,26 @@ go install github.com/expiol/pwnterm/cmd/pwnterm@latest
 
 - [Homepage (Markdown)](https://pwnterm.sh/index.md): install, core capabilities, comparison with coding agents, supported models, FAQ.
 - [Homepage](https://pwnterm.sh/): the same content as HTML.
+- [Technical Documentation (Markdown)](https://pwnterm.sh/docs/index.md): deep architecture reference — SQLite world graph, Target Gate & proxy profiles, deterministic verification oracles & Proof Capsules, 11 bug-hunt playbooks, controlled Chrome workbench, zero-key remote fleet, and OS-sandboxed plugins.
+- [Technical Documentation](https://pwnterm.sh/docs/): full 9-chapter HTML operator manual.
 - [首页（Markdown，简体中文）](https://pwnterm.sh/zh/index.md): Chinese version of the homepage.
+- [技术文档（Markdown，简体中文）](https://pwnterm.sh/zh/docs/index.md): Chinese 9-chapter technical manual.
 
-## Docs
+## Repository & Releases
 
-- [README](https://github.com/expiol/pwnterm#readme): usage, configuration and commands of the CLI.
+- [GitHub Repository & README](https://github.com/expiol/pwnterm#readme): quick start, usage and plugin commands.
 - [README (简体中文)](https://github.com/expiol/pwnterm/blob/main/README.zh-CN.md): Chinese README.
-- [Changelog](https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md): what changed in each release.
-- [Releases](https://github.com/expiol/pwnterm/releases): prebuilt binaries for every platform.
+- [Changelog](https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md): what changed in each release up to v3.5.0.
+- [Releases](https://github.com/expiol/pwnterm/releases): prebuilt binaries for macOS, Linux, and Windows.
 
 ## Capabilities
 
 - **Attack memory**: Assets, credentials, and dead ends stay across compaction; resume anytime.
-- **Auth comparison**: Compare admin, user, and unauthenticated responses in one step.
-- **Live shells**: Keep interactive shells, SSH sessions, and callback listeners running.
-- **Proxy kill-switch**: Block off-limits targets; if your proxy drops, direct traffic locks.
-- **Real proof**: Every finding carries captured traffic and a ready-to-run repro command.
-- **Multi-machine**: Opt in to `/remote` to coordinate local and remote boxes from one page.
+- **Auth & browser**: Compare multi-role API responses in one step and drive controlled Chrome sessions.
+- **Oracle-verified proof**: Live deterministic oracles verify findings and seal replayable Proof Capsules.
+- **Proxy kill-switch**: Named proxy profiles block off-limits targets and lock direct traffic on drop.
+- **Sandboxed plugins**: Extend with Ed25519-signed bundles, MCP tools, and Seatbelt / bubblewrap OS sandboxes.
+- **Zero-key fleet**: Opt in to `/remote` to coordinate local and remote boxes without leaking API keys.
 
 ## Optional
 

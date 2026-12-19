@@ -67,7 +67,7 @@
         "applicationCategory": "DeveloperApplication",
         "applicationSubCategory": "Security & Penetration Testing CLI",
         "operatingSystem": "macOS, Linux, Windows",
-        "softwareVersion": "2.1.1",
+        "softwareVersion": "3.5.0",
         "url": "https://pwnterm.sh/",
         "downloadUrl": "https://github.com/expiol/pwnterm/releases/latest",
         "codeRepository": "https://github.com/expiol/pwnterm",
@@ -80,17 +80,17 @@
         },
         "featureList": [
           "Attack memory: Assets, credentials, and dead ends stay across compaction; resume anytime.",
-          "Auth comparison: Compare admin, user, and unauthenticated responses in one step.",
-          "Live shells: Keep interactive shells, SSH sessions, and callback listeners running.",
-          "Proxy kill-switch: Block off-limits targets; if your proxy drops, direct traffic locks.",
-          "Real proof: Every finding carries captured traffic and a ready-to-run repro command.",
-          "Multi-machine: Opt in to /remote to coordinate local and remote boxes from one page."
+          "Oracle-verified proof: Live deterministic oracles verify findings and seal replayable Proof Capsules.",
+          "Auth & browser: Compare multi-role API responses in one step and drive controlled Chrome sessions.",
+          "Proxy kill-switch: Named proxy profiles block off-limits targets and lock direct traffic on drop.",
+          "Sandboxed plugins: Extend with signed adapters, MCP tools, and OS-sandboxed binaries.",
+          "Zero-key fleet: Opt in to /remote to coordinate local and remote boxes without leaking API keys."
         ],
         "license": "https://github.com/expiol/pwnterm/blob/main/LICENSE",
         "isAccessibleForFree": true,
         "softwareHelp": {
           "@type": "CreativeWork",
-          "url": "https://github.com/expiol/pwnterm#readme"
+          "url": "https://pwnterm.sh/docs/"
         },
         "installUrl": "https://pwnterm.sh/install.sh",
         "releaseNotes": "https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md",
@@ -152,7 +152,7 @@
         <a href="#compare">Compare</a>
         <a href="#models">Models</a>
         <a href="#faq">FAQ</a>
-        <a href="https://github.com/expiol/pwnterm#readme" class="nav-docs" target="_blank" rel="noopener">Docs</a>
+        <a href="/docs/" class="nav-docs">Docs</a>
       </nav>
       <div class="nav-actions">
         <details class="lang">
@@ -190,7 +190,7 @@
               <button class="copy-btn" type="button" data-copy-from="install-text" data-label="Copy" data-done="Copied" aria-label="Copy install command">Copy</button>
             </div>
           </div>
-          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v2.1.1</a> · macOS, Linux, Windows · <a href="https://github.com/expiol/pwnterm/blob/main/LICENSE" target="_blank" rel="noopener">Free · MIT</a></p>
+          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v3.5.0</a> · macOS, Linux, Windows · <a href="/docs/">Technical Docs</a> · <a href="https://github.com/expiol/pwnterm/blob/main/LICENSE" target="_blank" rel="noopener">Free · MIT</a></p>
         </div>
         <div class="hero-art" aria-hidden="true">
           <canvas id="halftone"></canvas>
@@ -210,7 +210,7 @@
 
             <!-- Panel 1: Live CLI Recording -->
             <div class="term-panel active" id="p-gif" role="tabpanel" aria-hidden="false">
-              <img src="/assets/pwnterm-demo-dd9c50240276.gif" alt="PwnTerm CLI session testing cross-tenant authorization, skipping excluded paths, and recording findings" width="1060" height="680" class="demo-gif" decoding="async">
+              <img src="/assets/pwnterm-demo-3444cd35ad2a.gif" alt="PwnTerm v3.5.0 CLI session testing cross-tenant authorization, recording negative controls, and sealing oracle-verified findings" width="1060" height="680" class="demo-gif" decoding="async">
             </div>
 
             <!-- Panel 2: Multi-Role Auth & Proxy Kill-Switch -->
@@ -392,24 +392,24 @@ Content-Type: application/json
             <p>Assets, credentials, and dead ends stay across compaction; resume anytime.</p>
           </article>
           <article class="feature">
-            <h3>Auth comparison</h3>
-            <p>Compare admin, user, and unauthenticated responses in one step.</p>
+            <h3>Auth &amp; browser</h3>
+            <p>Compare multi-role API responses in one step and drive controlled Chrome sessions.</p>
           </article>
           <article class="feature">
-            <h3>Live shells</h3>
-            <p>Keep interactive shells, SSH sessions, and callback listeners running.</p>
+            <h3>Oracle-verified proof</h3>
+            <p>Live deterministic oracles verify findings and seal replayable Proof Capsules.</p>
           </article>
           <article class="feature">
             <h3>Proxy kill-switch</h3>
-            <p>Block off-limits targets; if your proxy drops, direct traffic locks.</p>
+            <p>Named proxy profiles block off-limits targets and lock direct traffic on drop.</p>
           </article>
           <article class="feature">
-            <h3>Real proof</h3>
-            <p>Every finding carries captured traffic and a ready-to-run repro command.</p>
+            <h3>Sandboxed plugins</h3>
+            <p>Extend with signed adapters, MCP tools, and Seatbelt / bubblewrap sandboxes.</p>
           </article>
           <article class="feature">
-            <h3>Multi-machine</h3>
-            <p>Opt in to <code>/remote</code> to coordinate local and remote boxes from one page.</p>
+            <h3>Zero-key fleet</h3>
+            <p>Opt in to <code>/remote</code> to coordinate local and remote boxes without leaking keys.</p>
           </article>
         </div>
       </div>
@@ -429,10 +429,11 @@ Content-Type: application/json
             </thead>
             <tbody>
               <tr><th scope="row">Memory</th><td>Source edits, lost on compaction</td><td>Persistent attack graph + crash resume</td></tr>
-              <tr><th scope="row">Sessions</th><td>One-shot subshells</td><td>Persistent PTY/tmux + callback listeners</td></tr>
-              <tr><th scope="row">Auth bugs</th><td>Ad-hoc curl loops</td><td>One-call multi-role replay matrix</td></tr>
-              <tr><th scope="row">Boundaries</th><td>Env vars, leaks on drop</td><td>Enforced RoE + fail-closed proxy</td></tr>
-              <tr><th scope="row">Proof</th><td>Git diffs &amp; prose</td><td>Linked HTTP/output proof &amp; verifiable zip</td></tr>
+              <tr><th scope="row">Sessions</th><td>One-shot subshells</td><td>Persistent PTY/tmux + controlled Chrome</td></tr>
+              <tr><th scope="row">Auth bugs</th><td>Ad-hoc curl loops</td><td>Multi-role matrix + 11 tactical playbooks</td></tr>
+              <tr><th scope="row">Boundaries</th><td>Env vars, leaks on drop</td><td>Target Gate + named proxy kill-switch</td></tr>
+              <tr><th scope="row">Proof</th><td>Git diffs &amp; prose</td><td>Live verification oracles &amp; Proof Capsules</td></tr>
+              <tr><th scope="row">Plugins</th><td>Unrestricted host scripts</td><td>Ed25519-signed bundles + OS kernel sandbox</td></tr>
             </tbody>
           </table>
         </div>
@@ -490,7 +491,7 @@ npm install -g pwnterm
 <span class="c-dim"># Go</span>
 go install github.com/expiol/pwnterm/cmd/pwnterm@latest</code></pre>
         </details>
-        <p class="closing-meta">Free and open source (MIT) · <a href="https://github.com/expiol/pwnterm#readme" target="_blank" rel="noopener">Docs</a> · <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a></p>
+        <p class="closing-meta">Free and open source (MIT) · <a href="/docs/">Technical Docs</a> · <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a></p>
       </div>
     </section>
   </main>
@@ -499,12 +500,13 @@ go install github.com/expiol/pwnterm/cmd/pwnterm@latest</code></pre>
     <div class="wrap footer-inner">
       <p>For authorized security testing only.</p>
       <nav class="footer-links" aria-label="Footer">
+        <a href="/docs/">Docs</a>
         <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">Releases</a>
         <a href="/install.sh">install.sh</a>
         <a href="/install.ps1">install.ps1</a>
         <a href="/llms.txt">llms.txt</a>
-        <a href="https://github.com/expiol/pwnterm#readme" target="_blank" rel="noopener" data-agent>Docs</a>
+        <a href="/docs/index.md" type="text/markdown" data-agent>Docs.md</a>
         <a href="/index.md" type="text/markdown" data-agent>Markdown</a>
         <a href="/.well-known/ai-catalog.json" type="application/ai-catalog+json" data-agent>AI catalog</a>
         <a href="/sitemap.xml" data-agent>sitemap.xml</a>

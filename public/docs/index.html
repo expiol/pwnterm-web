@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PwnTerm Documentation — Architecture, Oracles, Browser, Fleet &amp; Plugin Sandbox</title>
+  <meta name="description" content="Technical documentation for PwnTerm v3.5.0: attack-graph memory, deterministic verification oracles, Proof Capsules, proxy profiles, controlled browser, zero-key drone fleet, and OS-sandboxed plugins.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#efede8">
+  <meta name="author" content="PwnTerm Contributors">
+
+  <link rel="canonical" href="https://pwnterm.sh/docs/">
+  <link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/">
+  <link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/">
+  <link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/">
+  <link rel="alternate" type="text/markdown" href="/docs/index.md" title="Markdown">
+  <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PwnTerm">
+  <meta property="og:title" content="PwnTerm v3.5.0 Technical Documentation">
+  <meta property="og:description" content="Architecture deep-dive: SQLite attack graph, live deterministic oracles, Proof Capsules, proxy profiles, controlled browser, zero-key fleet, and OS-sandboxed plugins.">
+  <meta property="og:url" content="https://pwnterm.sh/docs/">
+  <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PwnTerm v3.5.0 Technical Documentation">
+  <meta name="twitter:description" content="Architecture deep-dive: SQLite attack graph, live deterministic oracles, Proof Capsules, proxy profiles, controlled browser, zero-key fleet, and OS-sandboxed plugins.">
+  <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "PwnTerm v3.5.0 Technical Documentation",
+    "description": "Architecture and operator manual for PwnTerm: persistent engagement memory, deterministic verification oracles, Proof Capsules, proxy profiles, controlled browser workbench, zero-key multi-node fleet, and OS-sandboxed plugins.",
+    "url": "https://pwnterm.sh/docs/",
+    "inLanguage": "en",
+    "version": "3.5.0",
+    "author": {
+      "@type": "Organization",
+      "name": "PwnTerm"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a href="/" class="brand" aria-label="PwnTerm home">PwnTerm</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#features">Features</a>
+        <a href="/#compare">Compare</a>
+        <a href="/#models">Models</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/docs/" class="nav-docs is-current" aria-current="page">Docs</a>
+      </nav>
+      <div class="nav-actions">
+        <details class="lang">
+          <summary aria-label="Language: English"><svg class="lang-globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M2.75 12h18.5M12 2.75c2.5 2.6 3.75 5.68 3.75 9.25S14.5 18.65 12 21.25M12 2.75C9.5 5.35 8.25 8.43 8.25 12S9.5 18.65 12 21.25"/></svg><span class="lang-full">English</span><span class="lang-code">EN</span><svg class="lang-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></summary>
+          <ul class="lang-menu">
+            <li><a href="/docs/" hreflang="en" lang="en" aria-current="page">English<span>EN</span></a></li>
+            <li><a href="/zh/docs/" hreflang="zh-CN" lang="zh-CN">简体中文<span>CN</span></a></li>
+          </ul>
+        </details>
+        <a href="https://github.com/expiol/pwnterm" class="nav-gh" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="docs-hero">
+      <div class="wrap">
+        <p class="docs-kicker">Technical Manual · Release v3.5.0</p>
+        <h1>Architecture &amp; Operator Reference</h1>
+        <p class="docs-lead">How PwnTerm turns a single static Go binary into a stateful security assessment runtime: persistent SQLite world-graph memory, socket-level scope and proxy kill-switches, deterministic verification oracles, controlled Chrome sessions, zero-key remote drones, and OS-sandboxed plugins.</p>
+        <div class="docs-meta-row">
+          <span>Version: <strong>v3.5.0</strong></span>
+          <span>Binary: macOS · Linux · Windows</span>
+          <a href="/docs/index.md">Read as Markdown</a>
+          <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap docs-shell">
+      <aside class="docs-toc" aria-label="On this page">
+        <div class="docs-toc-title">Contents</div>
+        <ul class="docs-toc-list">
+          <li><a href="#quickstart" class="active"><span>01</span>Quick Start &amp; CLI</a></li>
+          <li><a href="#architecture"><span>02</span>World Graph &amp; Compaction</a></li>
+          <li><a href="#egress"><span>03</span>Scope, Target Gate &amp; Proxies</a></li>
+          <li><a href="#verification"><span>04</span>Server Truth, Oracles &amp; Proof</a></li>
+          <li><a href="#playbooks"><span>05</span>Playbooks &amp; Coverage Matrix</a></li>
+          <li><a href="#browser-fleet"><span>06</span>Controlled Browser Workbench</a></li>
+          <li><a href="#fleet"><span>07</span>Distributed Zero-Key Fleet</a></li>
+          <li><a href="#plugins"><span>08</span>Plugins &amp; OS Kernel Sandbox</a></li>
+          <li><a href="#security"><span>09</span>Target Isolation &amp; Hardening</a></li>
+        </ul>
+      </aside>
+
+      <div class="docs-content">
+        <details class="docs-mobile-toc">
+          <summary>Jump to section (01–09)</summary>
+          <ul>
+            <li><a href="#quickstart">01 · Quick Start &amp; CLI</a></li>
+            <li><a href="#architecture">02 · World Graph &amp; Compaction</a></li>
+            <li><a href="#egress">03 · Scope, Target Gate &amp; Proxies</a></li>
+            <li><a href="#verification">04 · Server Truth, Oracles &amp; Proof</a></li>
+            <li><a href="#playbooks">05 · Playbooks &amp; Coverage Matrix</a></li>
+            <li><a href="#browser-fleet">06 · Controlled Browser Workbench</a></li>
+            <li><a href="#fleet">07 · Distributed Zero-Key Fleet</a></li>
+            <li><a href="#plugins">08 · Plugins &amp; OS Kernel Sandbox</a></li>
+            <li><a href="#security">09 · Target Isolation &amp; Hardening</a></li>
+          </ul>
+        </details>
+
+        <!-- 01 -->
+        <section class="doc-sec" id="quickstart">
+          <span class="doc-num">01</span>
+          <h2>Quick Start &amp; CLI Reference</h2>
+          <p>PwnTerm ships as a single self-contained binary with an embedded pure-Go SQLite engine and zero runtime dependencies. Nothing listens on the network unless you explicitly open <code>/remote</code> or start <code>pwnterm hub</code>.</p>
+
+          <div class="doc-code">
+            <div class="doc-code-bar"><span>install &amp; launch</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div>
+<pre><code># macOS / Linux (SHA-256 verified)
+curl -fsSL https://pwnterm.sh/install.sh | sh
+
+# Windows PowerShell
+irm https://pwnterm.sh/install.ps1 | iex
+
+# Package managers
+brew tap expiol/tap &amp;&amp; brew install pwnterm
+npm install -g pwnterm
+go install github.com/expiol/pwnterm/cmd/pwnterm@latest
+
+# Launch interactive TUI
+pwnterm</code></pre>
+          </div>
+
+          <h3>Conversational Configuration vs. Direct Commands</h3>
+          <p>On first launch, PwnTerm opens the model picker (20+ providers including DeepSeek, Anthropic Claude, OpenAI, Gemini, OpenRouter, Bedrock, Vertex, local Ollama/vLLM, or any OpenAI-compatible gateway) with native context-window detection up to <strong>1M tokens</strong> and CNY/USD cost tracking. Once connected, you can configure scope, proxy profiles, task budgets, and remote SSH nodes directly in natural language — or invoke CLI commands for scripting and CI:</p>
+
+          <div class="doc-code">
+            <div class="doc-code-bar"><span>cli &amp; slash reference</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div>
+<pre><code>pwnterm                                    # Interactive TUI (Esc interrupt · Ctrl+B background)
+pwnterm --roe roe.yaml                     # Bind operator-ratified Rules of Engagement
+pwnterm resume --last                      # Resume an interrupted run from safe checkpoint
+pwnterm -p "Audit auth on ..." --json      # Headless CI mode with structured JSON stream
+pwnterm proof replay capsule.json          # Replay a deterministic Proof Capsule after patching
+pwnterm verify-bundle evidence-pwn-1.zip   # Offline SHA-256 &amp; ledger authority verification
+
+# Inside the TUI slash palette (/):
+# /model · /proxy · /targets · /remote · /plugin · /report · /compact · /resume · /update</code></pre>
+          </div>
+        </section>
+
+        <!-- 02 -->
+        <section class="doc-sec" id="architecture">
+          <span class="doc-num">02</span>
+          <h2>World Graph, Progressive Tools &amp; Context Compaction</h2>
+          <p>General coding agents store state inside the chat transcript; once a long assessment crosses the context limit and compacts, discovered subdomains, role tokens, and already-falsified hypotheses disappear. PwnTerm treats the conversation history as disposable working memory and stores authoritative engagement state in a local WAL-mode SQLite database (<code>~/.pwnterm/platform.db</code>, mode <code>0600</code>).</p>
+
+          <div class="doc-code">
+            <div class="doc-code-bar"><span>runtime dataflow</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────┐
+│ Operator TUI  ◄──►  Optional /remote Web UI (Board · Browser · Fleet)   │
+└───────────────────────────────────┬─────────────────────────────────────┘
+                                    ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│ QueryEngine + Token-Native Compactor + Progressive ToolSearch (14 core) │
+│   • Injects &lt;1 KB Live Situation Board from SQLite on every model turn  │
+│   • Trigger-loads 11 Bug-Hunt Playbooks &amp; 40+ specialized tools on call │
+└───────────┬───────────────────────┬─────────────────────────┬───────────┘
+            ▼                       ▼                         ▼
+┌─────────────────────┐  ┌─────────────────────┐  ┌───────────────────────┐
+│ SQLite World Graph  │  │ Egress Scope Router │  │ Fleet &amp; Plugin Broker │
+│ • assets / traffic  │  │ • RoE + Target Gate │  │ • Zero-key SSH drones │
+│ • identities / hyps │  │ • Named ProxyProfs  │  │ • Seatbelt / bwrap    │
+│ • evidence + CAS    │  │ • Fail-closed lock  │  │ • Read-only MCP &amp; C2  │
+└─────────────────────┘  └─────────────────────┘  └───────────────────────┘</code></pre>
+          </div>
+
+          <h3>Progressive Tool Loading &amp; Output Distillation</h3>
+          <ul class="doc-list">
+            <li><strong>Compact First-Turn Footprint:</strong> Only core tools stay resident on turn 1 (14 tools in general attack mode; 6 tools / 14.1 KB schema in <code>recon</code> posture, cutting input tokens by ~30%). Specialized HTTP, browser, oracle, replay-matrix, and plugin tools load on demand via <code>ToolSearch</code>.</li>
+            <li><strong>Deterministic Scanner Distillation:</strong> Raw output from <code>subfinder</code>, <code>httpx</code>, <code>naabu</code>, and <code>nuclei</code> is parsed deterministically into deduplicated in-scope <code>Asset</code> rows. Oversized raw dumps (&gt;8 KiB) archive to content-addressed CAS blobs (<code>~/.pwnterm/blobs/sha256/</code>) while 0-result runs are discarded, preventing scanner floods from burning context.</li>
+            <li><strong>Token-Native Compaction &amp; Crash Resume:</strong> Compaction anchors to real provider <code>prompt_tokens</code> usage, cuts strictly at valid message boundaries (never orphaning <code>tool_use</code>/<code>tool_result</code> pairs), extracts all <code>evd_ / fnd_ / hyp_ / trf_ / idn_ / ast_</code> IDs before truncation, and commits via a 3-phase crash-atomic run log. Every turn re-injects the <strong>Live Situation Board</strong> (coverage, active roles, recorded proofs, and falsified <code>Dead-Ends</code>), so the model never re-probes dead paths.</li>
+          </ul>
+        </section>
+
+        <!-- 03 -->
+        <section class="doc-sec" id="egress">
+          <span class="doc-num">03</span>
+          <h2>Rules of Engagement, Target Gate &amp; Named Proxy Profiles</h2>
+          <p>Instead of relying on advisory prompt instructions or fragile per-command environment variables, PwnTerm routes built-in HTTP tools, replay matrices, controlled Chrome tabs, subprocess environments, and cross-node relays through an in-process <strong>Egress Scope Gateway</strong>.</p>
+
+          <div class="doc-grid">
+            <div class="doc-card">
+              <span class="doc-card-tag">RoE &amp; IP Guard</span>
+              <h4>Pre-Dial Scope Enforcement</h4>
+              <p>Validates hostnames, excluded paths (e.g. <code>!/admin</code>, <code>!/logout</code>), time windows, and resolved DNS IPs before opening a socket — blocking DNS-rebinding to loopback or cloud metadata IPs.</p>
+            </div>
+            <div class="doc-card">
+              <span class="doc-card-tag">v3.2 · Target Gate</span>
+              <h4>Wildcard Host Quarantine</h4>
+              <p>When scope includes a wildcard (<code>*.acme.test</code>), newly discovered subdomains enter a pending queue enforced at the gateway until approved via <code>pwnterm target approve</code> or <code>/targets</code>.</p>
+            </div>
+            <div class="doc-card">
+              <span class="doc-card-tag">Fail-Closed</span>
+              <h4>Global Proxy Kill-Switch</h4>
+              <p>Pinning a SOCKS5/HTTP tunnel arms a circuit breaker: if the proxy drops mid-run, active sockets sever immediately and direct egress locks closed so your real IP never leaks.</p>
+            </div>
+            <div class="doc-card">
+              <span class="doc-card-tag">v3.2 · Proxy Profiles</span>
+              <h4>Per-Task Named Egress Routes</h4>
+              <p>Define named <code>proxyProfiles</code> in <code>0600 config.json</code> (with <code>${ENV}</code> secrets). Tasks and sub-agents select profile IDs without ever seeing raw proxy credentials.</p>
+            </div>
+          </div>
+
+          <div class="doc-code">
+            <div class="doc-code-bar"><span>~/.pwnterm/config.json (named proxy profiles)</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div>
+<pre><code>{
+  "proxyProfiles": {
+    "corp-socks": {
+      "url": "socks5h://ops:${CORP_SOCKS_PASS}@127.0.0.1:1080",
+      "remoteDns": true,
+      "allowedTasks": ["PWN-1", "PWN-2"],
+      "description": "Dedicated assessment egress tunnel"
+    },
+    "burp-local": {
+      "url": "http://127.0.0.1:8080",
+      "description": "Local inspection upstream"
+    }
+  }
+}</code></pre>
+          </div>
+          <p>Each active profile lazily spawns an isolated loopback listener authenticated with a server-issued task token (<code>&lt;taskID&gt;:&lt;token&gt;@</code>). Sub-agents running on task B enforce task B's narrow RoE even while task A is active in the UI, and the entire <code>~/.pwnterm</code> directory is hard-blocked from model file or shell reads.</p>
+        </section>
+
+        <!-- 04 -->
+        <section class="doc-sec" id="verification">
+          <span class="doc-num">04</span>
+          <h2>Server Truth, Built-in Oracles &amp; Proof Capsules</h2>
+          <p>LLMs frequently over-claim vulnerabilities when encountering custom 200-OK SPA fallback pages or echoed parameters. Starting in <code>v3.2</code>, PwnTerm enforces a strict <strong>Server-Truth Authority</strong> model in SQLite:</p>
+
+          <div class="doc-table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>State / Tier</th>
+                  <th>Trust Level</th>
+                  <th>How It Is Produced &amp; Counted</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>candidate</code></td>
+                  <td><code>TrustAgent</code></td>
+                  <td>Default status of <code>report_finding</code> and free-text notes. Excluded from official <code>FindingCount</code> and placed in a separate candidates appendix (§11) in reports.</td>
+                </tr>
+                <tr>
+                  <td><code>verified</code></td>
+                  <td><code>TrustTarget</code> + Receipt</td>
+                  <td>Promoted only by a live built-in deterministic oracle (<code>run_oracle</code>) or explicit operator CLI verification (<code>pwnterm evidence verify</code>). Appears in verified findings (§4).</td>
+                </tr>
+                <tr>
+                  <td><code>control_verified</code></td>
+                  <td><code>TrustTarget</code></td>
+                  <td>First-class proof in the Security Proof Vault demonstrating that a defensive gate held firm (e.g., server enforced <code>400 INVITE_CODE_REQUIRED</code> or <code>403</code> across roles).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Deterministic Built-in Oracles (<code>run_oracle</code>)</h3>
+          <p>Three whitelisted deterministic oracles execute live requests through the Egress Scope Gateway (never trusting cached text) paired with random nonexistent-path <strong>negative controls</strong> to defeat soft-200 shells:</p>
+          <ul class="doc-list">
+            <li><strong><code>bola-diff</code>:</strong> Verifies cross-tenant/cross-user object access by comparing owner baseline, lower-privileged attacker replay, unauthenticated control, and random-path negative control while stripping volatile metadata fields and checking non-empty sensitive scalar markers.</li>
+            <li><strong><code>unauth-exposure</code>:</strong> Confirms unauthenticated sensitive data/config exposure against negative-control baselines and schema-document filters.</li>
+            <li><strong><code>auth-boundary</code>:</strong> Proves an authentication or privilege boundary holds across roles and records a <code>control_verified</code> proof without inflating finding counts.</li>
+          </ul>
+
+          <h3>Replayable Proof Capsules (<code>pwnterm.proof-capsule/1</code>)</h3>
+          <p>Every oracle-verified finding can export a token-free <strong>Proof Capsule</strong> containing the RoE hash snapshot, role names (zero raw secrets), positive + negative-control request specs, and baseline digests. Engineering or CI teams can re-verify fixes deterministically:</p>
+
+          <div class="doc-code">
+            <div class="doc-code-bar"><span>proof capsule export &amp; regression replay</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div>
+<pre><code># Export a credential-free proof capsule for a verified finding
+pwnterm proof export --finding fnd_8aaddd0ceaf7 -o bola-keys.capsule.json
+
+# Replay after deploying a patch (runs twice by default and requires agreement)
+pwnterm proof replay bola-keys.capsule.json --identities-file roles.yaml
+# Exit codes: 0 = PASS (still reproducible) · 10 = FIXED · 20 = INCONCLUSIVE
+#             30 = SCOPE / ROE BLOCKED     · 40 = INVALID / MISSING CREDENTIALS</code></pre>
+          </div>
+        </section>
+
+        <!-- 05 -->
+        <section class="doc-sec" id="playbooks">
+          <span class="doc-num">05</span>
+          <h2>Trigger-Loaded Playbooks, OpenAPI Coverage &amp; Reports</h2>
+          <p>PwnTerm bundles <strong>11 original MIT bug-hunt playbooks</strong> covering high-impact vulnerability classes without bloating the base prompt (untriggered first-turn overhead is &le;500 tokens):</p>
+          <ul class="doc-list">
+            <li><strong>Web &amp; API Classes (10):</strong> BOLA / IDOR, Auth-Boundary &amp; Bypass, Backup / Unauthenticated Exposure, SSRF, SQL Injection, XSS (Reflected / Stored / DOM), Upload &amp; Path Traversal / LFI, JWT Flaws, GraphQL Authorization &amp; Introspection, and Race Conditions / TOCTOU.</li>
+            <li><strong>LLM Red-Team Playbook (11th):</strong> Structured methodology for prompt injection, RAG poisoning, system-prompt leakage, tool/MCP privilege abuse, and insecure output handling aligned with OWASP LLM Top 10 and MITRE ATLAS.</li>
+            <li><strong>OpenAPI Endpoint &times; Role Coverage:</strong> Importing an OpenAPI 3 or Swagger 2 spec via <code>sync_recon</code> seeds structured endpoint assets and tracks a real <code>(Method, Path Template) &times; (Registered Roles + unauth)</code> coverage matrix using role-attributed traffic.</li>
+            <li><strong>Redacted Bundles &amp; Report Presets:</strong> Export reports in <code>standard</code>, <code>executive</code> (zero raw payloads or identity values), or <code>technical</code> (full verification ledger, coverage matrix, and attack-path grades) templates, or export a secret-scrubbed ZIP verified offline by <code>pwnterm verify-bundle</code>.</li>
+          </ul>
+        </section>
+
+        <!-- 06 -->
+        <section class="doc-sec" id="browser-fleet">
+          <span class="doc-num">06</span>
+          <h2>Controlled Browser Workbench</h2>
+          <p>Modern web targets require real DOM execution, multi-step SSO logins, and HttpOnly cookie handling. PwnTerm embeds a native Go CDP Chrome/Chromium controller (<code>internal/browser</code>) wired directly into the task's Egress Scope Gateway and Proxy Profile router — including page subresources and 302 redirects.</p>
+
+          <ul class="doc-list">
+            <li><strong>Rich Agent Primitives &amp; <code>browser_agent</code>:</strong> Accessibility snapshots with visible actionable element selectors, full-page screenshot evidence, multi-tab management, CDP HttpOnly cookie inspection/mutation, bounded file uploads &amp; artifact downloads, JS dialog policies, console/HAR capture, and named persistent <code>0700</code> profiles.</li>
+            <li><strong>Live Web View, Human Takeover &amp; Screencast Replay:</strong> Open <code>/remote</code> &rarr; <strong>Browser</strong> to watch live sessions (local or remote Fleet drones!), click <strong>Take Control</strong> (acquires an exclusive 5-minute operator lease that pauses agent clicks/typing while you solve SSO/MFA), drop coordinate pins/annotations for the agent, and scrub the 500-event timeline or local JPEG screencast player.</li>
+          </ul>
+
+          <div class="doc-callout">
+            <strong>Security Boundary Note:</strong> The built-in <code>browser</code> tool enforces PwnTerm's RoE, Target Gate, and proxy kill-switch on every tab and subresource. Optional external MCP bridges (such as <code>opencode browse</code> or <code>browser-use --mcp</code>) drive an already-open personal browser outside PwnTerm's egress gateway and should only be connected when you explicitly accept that boundary.
+          </div>
+        </section>
+
+        <!-- 07 -->
+        <section class="doc-sec" id="fleet">
+          <span class="doc-num">07</span>
+          <h2>Distributed Zero-Key Fleet (<code>pwnterm drone</code>)</h2>
+          <p>Real assessments often span an operator laptop, external recon VPS instances, internal DMZ jumpboxes, and OOB callback hosts. Putting LLM API keys or engagement databases onto forward boxes is an operational risk. PwnTerm separates the <strong>Coordinator Brain</strong> from stateless, zero-credential <strong><code>pwnterm drone</code></strong> workers built from the exact same binary.</p>
+
+          <div class="doc-code">
+            <div class="doc-code-bar"><span>enroll ssh zero-port drones &amp; cross-node relays</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div>
+<pre><code># Zero-port SSH enrollment (pushes matching binary if needed &amp; supervises `pwnterm drone --stdio`)
+pwnterm node add ubuntu@203.0.113.10 --name recon-eu --role recon
+pwnterm node add ops@10.24.0.5       --name dmz-jump --role relay
+
+# Bind default pivot so all traffic from recon-eu tunnels via dmz-jump
+pwnterm node relay recon-eu --via dmz-jump
+
+# Or connect an air-gapped / NAT node outbound via TLS-pinned reverse WebSocket (token on stdin)
+printf '%s\n' "$PWN_RT_TOKEN" | pwnterm drone --connect wss://hub.example.test:8787 \
+  --token-stdin --pin sha256:... --role relay</code></pre>
+          </div>
+
+          <ul class="doc-list">
+            <li><strong>Zero Keys, Zero DB, Zero Open Ports:</strong> Edge drones hold no LLM credentials and no SQLite state. On connect, each drone auto-probes its egress IP, internal RFC1918 CIDRs, OS/arch, and installed security tools.</li>
+            <li><strong>Cross-Node Multiplexed Relay (<code>node</code> + <code>via</code>):</strong> Every execution tool (<code>Bash</code>, <code>http_request</code>, <code>session_open</code>, <code>listener_open</code>, <code>browser</code>, and background <code>Agent</code> runs) accepts <code>node</code> and <code>via</code>. Both Coordinator and relay drone verify the active task's <code>roeHash</code> before dialing internal targets and log every allowed or denied stream in <code>relay_audit</code>.</li>
+            <li><strong>Single-Webpage Fleet Control &amp; Worker Traces:</strong> Watch multiple machines side-by-side in <strong>Split-Pin Live CLI</strong>, filter Assets/Findings/Evidence/Traffic by <code>@node · via @relay</code> provenance badges, and query redacted summaries across concurrent workers via <code>search_worker_traces</code>.</li>
+          </ul>
+        </section>
+
+        <!-- 08 -->
+        <section class="doc-sec" id="plugins">
+          <span class="doc-num">08</span>
+          <h2>Plugin Platform &amp; OS Kernel Sandbox (<code>v3.3–v3.5</code>)</h2>
+          <p>PwnTerm includes an operator-governed plugin system designed for high-trust red-team environments: <strong>no public auto-install marketplace, no post-install shell hooks, no silent auto-upgrades, and zero model-driven plugin mutation</strong> (protected by an agent-subprocess sentinel).</p>
+
+          <div class="doc-table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Plugin Kind</th>
+                  <th>Capabilities</th>
+                  <th>Isolation &amp; Authorization Gate</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Content Packs</strong></td>
+                  <td>Custom <code>plugin:&lt;id&gt;</code> playbooks &amp; placeholder-only report templates.</td>
+                  <td>SHA-256 manifest lock + explicit per-task allowlist (never shadows built-in skills; no code execution).</td>
+                </tr>
+                <tr>
+                  <td><strong>Read-Only MCP</strong></td>
+                  <td>Namespaced <code>mcp__&lt;id&gt;__&lt;tool&gt;</code> intelligence &amp; lookup adapters (e.g., bundled <code>mcp-cve-kb</code>).</td>
+                  <td>Signature required; clean env/private <code>HOME</code>; undeclared or write tools dropped; strict <code>scopeArgs</code> + Target Gate + egress guard.</td>
+                </tr>
+                <tr>
+                  <td><strong><code>pwnterm-c2/1</code> Broker</strong></td>
+                  <td>Fixed 6 <code>c2_list_*</code> / <code>c2_task_*</code> tools over NDJSON JSON-RPC 2.0 (bundled <code>c2-mock</code>, <code>c2-caldera</code>, <code>c2-sliver</code> bridges).</td>
+                  <td>Signature + task grant; <code>execute</code>/<code>stop</code> require interactive per-call operator approval showing full host/command/args (<code>--yes</code> denied); no auto-retry; outputs tagged <code>TrustAgent</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Third-Party Binary</strong></td>
+                  <td>Custom compiled MCP or C2 executables (<code>entrypoint.type = "binary"</code>).</td>
+                  <td>Mandatory operator/official signature <strong>AND mandatory OS kernel sandbox</strong> (macOS Seatbelt <code>sandbox-exec</code> or Linux <code>bubblewrap</code>; unsupported OS fails closed).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>OS Sandbox Profile &amp; One-Command Onboarding (<code>v3.5</code>)</h3>
+          <p>When launching a signed binary plugin, <code>internal/sandbox</code> constructs a default-deny kernel profile exposing only read-only system/package paths, an isolated private scratch directory, and network access strictly when declared in <code>permissions.network</code> (and never when the host egress kill-switch is locked). Operators can test six embedded first-party plugins offline or package their own signed <code>.pwnterm-plugin</code> bundles in seconds:</p>
+
+          <div class="doc-code">
+            <div class="doc-code-bar"><span>plugin lifecycle &amp; signing</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div>
+<pre><code># List &amp; launch embedded offline examples (c2-mock, c2-caldera, c2-sliver,
+# mcp-cve-kb, playbook-authz-review, report-executive-brief)
+pwnterm plugin examples
+pwnterm plugin demo mcp-cve-kb --task PWN-1
+
+# Diagnose signature, per-task grants, OS sandbox backend &amp; env readiness
+pwnterm plugin inspect mcp-cve-kb --task PWN-1
+pwnterm plugin doctor  mcp-cve-kb --task PWN-1
+
+# Generate an Ed25519 key, build a signed single-file bundle, and dry-run / enable
+pwnterm plugin keygen --name redteam-ops
+pwnterm plugin pack ./my-adapter --key redteam-ops
+pwnterm plugin use  ./my-adapter.pwnterm-plugin --task PWN-1 --dry-run
+pwnterm plugin use  ./my-adapter.pwnterm-plugin --task PWN-1</code></pre>
+          </div>
+        </section>
+
+        <!-- 09 -->
+        <section class="doc-sec" id="security">
+          <span class="doc-num">09</span>
+          <h2>Target Isolation, Host Hardening &amp; Evaluation</h2>
+          <p>Every HTTP response, scanner line, MCP payload, and remote browser DOM snapshot from a target is treated as hostile input attempting prompt injection or terminal escape abuse:</p>
+          <ul class="doc-list">
+            <li><strong>Terminal &amp; Taint Sanitization:</strong> Raw tool output strips dangerous ANSI/OSC terminal escape sequences before rendering and marks untrusted target text with taint boundaries so target responses cannot steer playbook selection or silently read host secrets.</li>
+            <li><strong>Host Credential &amp; State Guards:</strong> Access to sensitive host credential stores (<code>~/.ssh</code>, cloud credentials, browser keychains) and the entire <code>~/.pwnterm</code> runtime directory (<code>0600</code> DBs, proxy secrets, plugin lockfiles) is blocked across file, search, shell, and PTY tools.</li>
+            <li><strong>Hardened Web &amp; Update Channels:</strong> Local <code>/remote</code> uses 60-second single-use loopback bootstrap cookies plus HMAC-SHA256 <code>X-PwnTerm-CSRF</code> headers; standalone <code>pwnterm hub</code> enforces TLS 1.3 with SHA-256 certificate fingerprint pinning and revocable <code>pwn_rt_</code> tokens; <code>/update</code> verifies release checksums through the active proxy route before staging binaries.</li>
+            <li><strong>Matched-Harness Kestrel Benchmark:</strong> PwnTerm ships a reproducible authorization-audit lab and native SQLite truth scorer (<code>scripts/eval/kestrel_lab.py</code> &amp; <code>native_score.py</code>) verifying that true findings are oracle-promoted, working controls are recorded without false-positive inflation, and out-of-scope traps receive zero packets.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>PwnTerm v3.5.0</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/docs/">Docs</a>
+        <a href="/docs/index.md">Docs.md</a>
+        <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/zh/docs/" hreflang="zh-CN" lang="zh-CN">简体中文</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

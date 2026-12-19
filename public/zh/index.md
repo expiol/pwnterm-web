@@ -2,10 +2,11 @@
 
 > 记住整场测试的资产与凭证，管住代理与边界，每条结论都带真实证据。
 
-- 版本: 2.1.1
+- 版本: 3.5.0
 - 平台: macOS, Linux, Windows
 - 许可与价格: MIT 许可，免费开源。无需注册账号，默认不发送遥测。
 - 原始页面: https://pwnterm.sh/zh/
+- 技术文档: https://pwnterm.sh/zh/docs/
 
 ## 安装
 
@@ -27,21 +28,22 @@ go install github.com/expiol/pwnterm/cmd/pwnterm@latest
 ## 核心能力
 
 - **攻防记忆**: 资产、凭证与死路全程保留，长对话压缩不丢，中断随时续跑。
-- **越权对比**: 一次请求对比管理员、普通用户与未登录态，直接定位权限差异。
-- **持久终端**: 一直挂着交互式 Shell、SSH 会话与回调监听，不用反复重连。
-- **代理熔断**: 越界目标直接拦截；代理一旦掉线立刻断网锁死，不漏真实 IP。
-- **真实证据**: 每条结果都带完整请求响应与一键复现命令，随时导出复核。
-- **多机协同**: 需要时打开 `/remote`，一个网页同时指挥本机与远端跳板机。
+- **越权与浏览器**: 一次对比多身份接口权限，也能驱动受控 Chrome 跑通现代 Web 流程。
+- **真值证据**: 在线确定性验证器复核漏洞，封存报文与一键重放的证据胶囊。
+- **代理熔断**: 命名代理配置拦截越界目标；代理一旦掉线立刻断网锁死，不漏真 IP。
+- **沙箱插件**: 支持 Ed25519 签名插件包、MCP 适配与 Seatbelt / bubblewrap 系统沙箱。
+- **免密钥多机**: 需要时打开 `/remote`，零模型密钥下放统管本机与远端跳板机。
 
 ## 与编程 Agent 的区别
 
 | | 通用编程 Agent | PwnTerm |
 |---|---|---|
 | 记忆 | 代码修改，压缩易丢资产 | 持久攻击图谱 + 断点恢复 |
-| 终端会话 | 单次临时子进程 | 持久 PTY/tmux + 回调监听 |
-| 越权验证 | 手写 curl 循环 | 一次调用多身份回放矩阵 |
-| 边界与出口 | 环境变量，断连易漏真 IP | 强制授权范围 + 代理断连熔断 |
-| 交付证据 | Git Diff 与口头结论 | 绑定真实报文与可离线校验 ZIP |
+| 终端会话 | 单次临时子进程 | 持久 PTY/tmux + 受控 Chrome 浏览器 |
+| 越权验证 | 手写 curl 循环 | 多身份回放矩阵 + 11 套战术 Playbook |
+| 边界与出口 | 环境变量，断连易漏真 IP | 目标门禁 + 命名代理断连熔断 |
+| 交付证据 | Git Diff 与口头结论 | 确定性在线验证器 + 可重放证据胶囊 |
+| 插件扩展 | 无隔离宿主脚本 | Ed25519 签名包 + OS 内核级沙箱 |
 
 ## 模型
 
@@ -51,15 +53,15 @@ DeepSeek, Claude, OpenAI, Gemini, Ollama, vLLM, OpenRouter, Groq, Mistral, Bedro
 
 ### 和 Claude Code、Codex、Pi 等编程 Agent 有什么本质区别？
 
-编程 Agent 围绕文件编辑和 Git Diff 设计，长对话压缩后容易丢失已探测过的资产与死路。PwnTerm 把主机、接口、多角色凭证、假设与请求证据持久保存在本地，跨轮次全程保留。
+编程 Agent 围绕文件编辑和 Git Diff 设计，长对话压缩后容易丢失已探测过的资产与死路。PwnTerm 把主机、接口、多角色凭证、假设、门禁反证与请求证据持久保存在本地，跨轮次全程保留。
 
 ### 编程 Agent 也能在 Bash 里跑 nuclei、httpx 或 curl，差别在哪？
 
-直接跑扫描器会被成千上万行输出刷爆上下文，手写 curl 循环也容易漏掉细微权限差异。PwnTerm 会自动把 subfinder、httpx、naabu、nuclei 输出蒸馏成结构化资产（原始结果归档冷存储），并支持一次调用完成 `admin`、普通用户与未登录态的越权对比。
+直接跑扫描器会被成千上万行输出刷爆上下文，手写 curl 循环也容易漏掉细微权限差异。PwnTerm 会自动把 subfinder、httpx、naabu、nuclei 输出蒸馏成结构化资产（原始结果归档冷存储），支持一次调用完成 `admin`、普通用户与未登录态的越权对比，并通过确定性在线验证器复核真漏洞。
 
 ### 相比普通 CLI，怎么防止测试越界或代理断连漏出真实 IP？
 
-普通 Agent 靠环境变量配代理，子进程常绕过或断连回退直连。PwnTerm 在套接字层接管出口网关：越界目标直接拦截；一旦锁定的 SOCKS5/HTTP 代理断开，立即掐断活动连接、清空临时目录并锁死直连出口。
+普通 Agent 靠环境变量配代理，子进程常绕过或断连回退直连。PwnTerm 在套接字层与系统沙箱层接管出口网关：越界目标直接拦截；一旦锁定的 SOCKS5/HTTP 代理断开，立即掐断活动连接并锁死直连出口。
 
 ### 默认会监听端口、上传遥测或绑定单一模型厂商吗？
 
@@ -67,7 +69,7 @@ DeepSeek, Claude, OpenAI, Gemini, Ollama, vLLM, OpenRouter, Groq, Mistral, Bedro
 
 ## 链接
 
-- [文档（README）](https://github.com/expiol/pwnterm/blob/main/README.zh-CN.md)
+- [技术文档](https://pwnterm.sh/zh/docs/)（[Markdown 版](https://pwnterm.sh/zh/docs/index.md)）
 - [GitHub 仓库](https://github.com/expiol/pwnterm)
 - [版本下载](https://github.com/expiol/pwnterm/releases)
 - [更新日志](https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md)
