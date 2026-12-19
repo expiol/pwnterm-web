@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>附录 A：目录路径、config.json、RoE 与环境变量参考 — PwnTerm v3.5.0 Docs</title>
+  <meta name="description" content="PwnTerm 完整路径与配置字典：~/.pwnterm 全目录权限说明、config.json v2 字段详解、命名代理配置规范、RoE YAML/JSON 完整字段表与全部环境变量。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#efede8">
+  <meta name="author" content="PwnTerm Contributors">
+
+  <link rel="canonical" href="https://pwnterm.sh/zh/docs/reference-paths-and-config/">
+  <link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/reference-paths-and-config/">
+  <link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/reference-paths-and-config/">
+  <link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/reference-paths-and-config/">
+  <link rel="alternate" type="text/markdown" href="/zh/docs/reference-paths-and-config/index.md" title="Markdown">
+  <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PwnTerm Docs">
+  <meta property="og:title" content="附录 A：目录路径、config.json、RoE 与环境变量参考 — PwnTerm v3.5.0 Docs">
+  <meta property="og:description" content="PwnTerm 完整路径与配置字典：~/.pwnterm 全目录权限说明、config.json v2 字段详解、命名代理配置规范、RoE YAML/JSON 完整字段表与全部环境变量。">
+  <meta property="og:url" content="https://pwnterm.sh/zh/docs/reference-paths-and-config/">
+  <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="附录 A：目录路径、config.json、RoE 与环境变量参考 — PwnTerm v3.5.0 Docs">
+  <meta name="twitter:description" content="PwnTerm 完整路径与配置字典：~/.pwnterm 全目录权限说明、config.json v2 字段详解、命名代理配置规范、RoE YAML/JSON 完整字段表与全部环境变量。">
+  <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "附录 A：目录路径、config.json、RoE 与环境变量参考 — PwnTerm v3.5.0 Docs",
+  "description": "PwnTerm 完整路径与配置字典：~/.pwnterm 全目录权限说明、config.json v2 字段详解、命名代理配置规范、RoE YAML/JSON 完整字段表与全部环境变量。",
+  "url": "https://pwnterm.sh/zh/docs/reference-paths-and-config/",
+  "inLanguage": "zh-CN",
+  "version": "3.5.0",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "PwnTerm Documentation",
+    "url": "https://pwnterm.sh/zh/docs/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PwnTerm"
+  }
+}
+  </script>
+</head>
+<body class="is-docs-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="docs-wrap nav">
+      <a href="/zh/" class="brand" aria-label="PwnTerm">PwnTerm</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/zh/#features">能力</a><a href="/zh/#compare">对比</a><a href="/zh/#models">模型</a><a href="/zh/#faq">常见问题</a><a href="/zh/docs/" class="nav-docs is-current">文档</a>
+      </nav>
+      <div class="nav-actions">
+        <details class="lang">
+          <summary aria-label="语言：简体中文"><svg class="lang-globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M2.75 12h18.5M12 2.75c2.5 2.6 3.75 5.68 3.75 9.25S14.5 18.65 12 21.25M12 2.75C9.5 5.35 8.25 8.43 8.25 12S9.5 18.65 12 21.25"/></svg><span class="lang-full">简体中文</span><span class="lang-code">CN</span><svg class="lang-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></summary>
+          <ul class="lang-menu">
+            <li><a href="/docs/reference-paths-and-config/" hreflang="en" lang="en">English<span>EN</span></a></li>
+            <li><a href="/zh/docs/reference-paths-and-config/" hreflang="zh-CN" lang="zh-CN" aria-current="page">简体中文<span>CN</span></a></li>
+          </ul>
+        </details>
+        <a href="https://github.com/expiol/pwnterm" class="nav-gh" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="docs-wrap docs-three-col">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="筛选 18 篇技术文档..." aria-label="筛选 18 篇技术文档...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">快速开始</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/">总览与核心概念</a></li>
+<li><a href="/zh/docs/install-and-first-task/">安装与首次实战</a></li>
+<li><a href="/zh/docs/how-it-works/">四阶段工作原理</a></li>
+<li><a href="/zh/docs/everyday-use/">日常使用与任务管理</a></li>
+<li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">核心架构</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
+<li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与覆盖率</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">工作台与多机集群</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/browser-workbench/">受控浏览器工作台</a></li>
+<li><a href="/zh/docs/remote-and-fleet/">/remote、Hub 与多机跳板</a></li>
+<li><a href="/zh/docs/orchestration-and-subagents/">假设调度与子 Agent</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">插件平台与系统沙箱</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/plugins-overview/">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-authoring/">开发插件、MCP 与 C2 协议</a></li>
+<li><a href="/zh/docs/os-sandbox/">Seatbelt 与 bwrap 沙箱</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">安全加固与参考附录</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/reference-paths-and-config/" class="active" aria-current="page">附录 A：路径与配置规范</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+</ul></div>
+    </aside>
+
+    <article class="docs-article">
+      <div class="docs-mobile-bars">
+        <details class="docs-mobile-toc">
+          <summary>浏览全部 18 篇文档目录</summary>
+          <div class="docs-mobile-nav-inner">
+            <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="筛选 18 篇技术文档..." aria-label="筛选 18 篇技术文档...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">快速开始</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/">总览与核心概念</a></li>
+<li><a href="/zh/docs/install-and-first-task/">安装与首次实战</a></li>
+<li><a href="/zh/docs/how-it-works/">四阶段工作原理</a></li>
+<li><a href="/zh/docs/everyday-use/">日常使用与任务管理</a></li>
+<li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">核心架构</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
+<li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与覆盖率</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">工作台与多机集群</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/browser-workbench/">受控浏览器工作台</a></li>
+<li><a href="/zh/docs/remote-and-fleet/">/remote、Hub 与多机跳板</a></li>
+<li><a href="/zh/docs/orchestration-and-subagents/">假设调度与子 Agent</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">插件平台与系统沙箱</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/plugins-overview/">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-authoring/">开发插件、MCP 与 C2 协议</a></li>
+<li><a href="/zh/docs/os-sandbox/">Seatbelt 与 bwrap 沙箱</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">安全加固与参考附录</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/reference-paths-and-config/" class="active" aria-current="page">附录 A：路径与配置规范</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+</ul></div>
+          </div>
+        </details>
+        <details class="docs-mobile-toc"><summary>本页章节跳转</summary><ul><li><a href="#pwnterm-目录与文件权限字典-internal-storage">~/.pwnterm 目录与文件权限字典 (internal/storage)</a></li>
+<li><a href="#config-json-完整配置规范-version-2">config.json 完整配置规范（Version 2）</a></li>
+<li class="is-sub"><a href="#关键配置项说明">关键配置项说明</a></li>
+<li><a href="#交战规则-roe-yaml-json-示例">交战规则 (--roe) YAML / JSON 示例</a></li>
+<li><a href="#全部环境变量速查-pwnterm">全部环境变量速查 (PWNTERM_*)</a></li></ul></details>
+      </div>
+
+      <header class="docs-page-head">
+        <div class="docs-breadcrumb">
+          <a href="/zh/docs/">技术文档</a>
+          <span>/</span>
+          <span>安全加固与参考附录</span>
+          <span class="docs-ver-pill">v3.5.0</span>
+        </div>
+        <h1>附录 A：目录路径、config.json、RoE 与环境变量参考</h1>
+        <p class="docs-page-desc">PwnTerm 完整路径与配置字典：~/.pwnterm 全目录权限说明、config.json v2 字段详解、命名代理配置规范、RoE YAML/JSON 完整字段表与全部环境变量。</p>
+        <div class="docs-page-actions">
+          <a href="/zh/docs/reference-paths-and-config/index.md" type="text/markdown">Markdown 纯文本</a>
+          <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志 ↗</a>
+        </div>
+      </header>
+
+      <div class="docs-prose">
+<p>本附录汇总 PwnTerm <code>v3.5.0</code> 在 <code>~/.pwnterm</code> 下的全部文件与权限、完整的 <code>config.json</code>（版本 2）字段定义、交战规则（<code>RoE</code>）YAML/JSON 结构以及所有 <code>PWNTERM_*</code> 环境变量。</p>
+<h2 id="pwnterm-目录与文件权限字典-internal-storage" class="doc-heading doc-h2"><code>~/.pwnterm</code> 目录与文件权限字典 (<code>internal/storage</code>)<a class="doc-anchor" href="#pwnterm-目录与文件权限字典-internal-storage" aria-label="Anchor">#</a></h2>
+<p>默认所有运行态数据均位于 <code>~/.pwnterm</code>（可通过环境变量 <code>PWNTERM_HOME</code> 指定其他路径）。所有敏感文件强制 <code>0600</code> 权限，目录强制 <code>0700</code> 权限。</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
+<th>相对 <code>$PWNTERM_HOME</code> 路径</th>
+<th>权限</th>
+<th>用途说明</th>
+</tr></thead><tbody>
+<tr>
+<td><code>config.json</code></td>
+<td><code>0600</code></td>
+<td>核心配置文件：模型 <code>profiles</code>、<code>activeProfile</code>、<code>workflow</code>、<code>promptStyle</code>、Token 压缩预算、重试策略、全局 <code>proxy</code> 以及 v3.2 命名 <code>proxyProfiles</code>。</td>
+</tr>
+<tr>
+<td><code>platform.db</code>（及 <code>-wal</code>、<code>-shm</code>）</td>
+<td><code>0600</code></td>
+<td>SQLite 攻防世界图（Schema v19）：任务、RoE 历史版本、Target Gate 审批、资产、角色凭证、流量、假设 DAG、漏洞、证据、验证收据、Worker 轨迹、节点、中继审计、C2 动作账本。</td>
+</tr>
+<tr>
+<td><code>usage.db</code></td>
+<td><code>0600</code></td>
+<td>Token 消耗明细与分时段原生人民币（CNY）/ 美元（USD）费用统计库。</td>
+</tr>
+<tr>
+<td><code>audit.log</code></td>
+<td><code>0600</code></td>
+<td>仅追加写入的操作与安全事件审计日志。</td>
+</tr>
+<tr>
+<td><code>plugin-lock.json</code></td>
+<td><code>0600</code></td>
+<td>插件原子锁文件：固化已安装插件的清单/文件/归档包 SHA-256、Ed25519 公钥指纹、启用开关与信任来源标记。</td>
+</tr>
+<tr>
+<td><code>plugins/packages/&lt;id&gt;/&lt;ver&gt;/</code></td>
+<td><code>0700</code></td>
+<td>不可变插件解压目录（在 Seatbelt / <code>bubblewrap</code> 沙箱内仅以只读方式挂载）。</td>
+</tr>
+<tr>
+<td><code>plugins/archives/</code></td>
+<td><code>0700</code></td>
+<td>留存的原始 <code>.zip</code> / <code>.pwnterm-plugin</code> 包与脱离签名 <code>.sig</code>，供 <code>pwnterm plugin verify</code> 随时复核。</td>
+</tr>
+<tr>
+<td><code>plugin-keys/</code></td>
+<td><code>0700</code></td>
+<td>由 <code>pwnterm plugin keygen</code> 生成的操作员本地 Ed25519 密钥对（<code>&lt;name&gt;.key</code> PKCS#8 <code>0600</code> 私钥与 <code>&lt;name&gt;.pub</code> 公钥）。</td>
+</tr>
+<tr>
+<td><code>browser-profiles/&lt;name&gt;/</code></td>
+<td><code>0700</code></td>
+<td>受控浏览器命名持久化配置目录（可通过 <code>PWNTERM_BROWSER_PROFILES_DIR</code> 改路径；远端 Drone 按 <code>tasks/&lt;sha256(taskID)[:32]&gt;/&lt;name&gt;/</code> 隔离）。</td>
+</tr>
+<tr>
+<td><code>scratchpad/</code></td>
+<td><code>0700</code></td>
+<td>工具受管临时文件目录（全局代理熔断断连时自动清空）。</td>
+</tr>
+<tr>
+<td><code>backups/</code></td>
+<td><code>0700</code></td>
+<td><code>pwnterm backup</code> 创建的 <code>0600</code> 校验备份快照默认存放目录。</td>
+</tr>
+<tr>
+<td><code>skills/</code> 与 <code>tools/</code></td>
+<td><code>0700</code></td>
+<td>操作员安装的外部工具适配器 <code>SKILL.md</code> 与 <code>tools/installed.json</code>（内置 11 套 <code>bughunt-*</code> 编译在二进制内，不可在此被覆盖）。</td>
+</tr>
+<tr>
+<td><code>mcp.json</code></td>
+<td><code>0600</code></td>
+<td>通用操作员级 MCP Server 配置文件（<code>pwnterm mcp list</code>）。</td>
+</tr>
+<tr>
+<td><code>update-check.json</code></td>
+<td><code>0600</code></td>
+<td>24 小时 TTL 静默版本检查缓存及 <code>dismissed_version</code> 忽略版本记录。</td>
+</tr>
+<tr>
+<td><code>prompt-history.jsonl</code></td>
+<td><code>0600</code></td>
+<td>本地交互终端历史输入记录。</td>
+</tr>
+</tbody></table></div>
+<h2 id="config-json-完整配置规范-version-2" class="doc-heading doc-h2"><code>config.json</code> 完整配置规范（Version 2）<a class="doc-anchor" href="#config-json-完整配置规范-version-2" aria-label="Anchor">#</a></h2>
+<div class="doc-code"><div class="doc-code-bar"><span>~/.pwnterm/config.json（全字段注释示例）</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>{
+  &quot;version&quot;: 2,
+  &quot;activeProfile&quot;: &quot;deepseek-main&quot;,
+  &quot;profiles&quot;: {
+    &quot;deepseek-main&quot;: {
+      &quot;provider&quot;: &quot;openai-compatible&quot;,
+      &quot;providerId&quot;: &quot;deepseek&quot;,
+      &quot;baseUrl&quot;: &quot;https://api.deepseek.com/v1&quot;,
+      &quot;apiKey&quot;: &quot;sk-...&quot;,
+      &quot;model&quot;: &quot;deepseek-chat&quot;,
+      &quot;promptStyle&quot;: &quot;auto&quot;,
+      &quot;fallbacks&quot;: [&quot;claude-backup&quot;]
+    },
+    &quot;claude-backup&quot;: {
+      &quot;provider&quot;: &quot;anthropic&quot;,
+      &quot;providerId&quot;: &quot;anthropic&quot;,
+      &quot;apiKey&quot;: &quot;sk-ant-...&quot;,
+      &quot;model&quot;: &quot;claude-sonnet-4-20250514&quot;,
+      &quot;promptStyle&quot;: &quot;guarded&quot;
+    }
+  },
+  &quot;promptStyle&quot;: &quot;auto&quot;,
+  &quot;workflow&quot;: &quot;attack&quot;,
+  &quot;permissionMode&quot;: &quot;default&quot;,
+  &quot;maxTurns&quot;: 0,
+  &quot;language&quot;: &quot;zh-CN&quot;,
+  &quot;autoInstallDeps&quot;: false,
+  &quot;autoUpdateCheck&quot;: true,
+  &quot;contextWindow&quot;: 0,
+  &quot;contextReserveTokens&quot;: 16384,
+  &quot;keepRecentTokens&quot;: 24576,
+  &quot;retry&quot;: {
+    &quot;disabled&quot;: false,
+    &quot;maxRetries&quot;: 3,
+    &quot;baseDelayMs&quot;: 2000,
+    &quot;maxAgentDelayMs&quot;: 60000,
+    &quot;providerMaxRetries&quot;: 0
+  },
+  &quot;proxy&quot;: {
+    &quot;url&quot;: &quot;&quot;,
+    &quot;includeLlm&quot;: false
+  },
+  &quot;proxyProfiles&quot;: {
+    &quot;corp-socks&quot;: {
+      &quot;url&quot;: &quot;socks5h://${SOCKS_USER}:${SOCKS_PASS}@10.20.0.1:1080&quot;,
+      &quot;remoteDns&quot;: true,
+      &quot;allowedTasks&quot;: [&quot;PWN-1&quot;],
+      &quot;description&quot;: &quot;客户侧加白出口专线&quot;
+    },
+    &quot;burp&quot;: {
+      &quot;url&quot;: &quot;http://127.0.0.1:8080&quot;,
+      &quot;description&quot;: &quot;本地 Burp Suite Pro 监听&quot;
+    }
+  }
+}</code></pre></div>
+<h3 id="关键配置项说明" class="doc-heading doc-h3">关键配置项说明<a class="doc-anchor" href="#关键配置项说明" aria-label="Anchor">#</a></h3>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
+<th>字段名</th>
+<th>取值与默认值</th>
+<th>行为说明</th>
+</tr></thead><tbody>
+<tr>
+<td><code>promptStyle</code></td>
+<td><code>&quot;auto&quot;</code> | <code>&quot;aggressive&quot;</code> | <code>&quot;relaxed&quot;</code> | <code>&quot;guarded&quot;</code></td>
+<td><code>&quot;auto&quot;</code> 按模型服务商自动择优（本地权重 → <code>aggressive</code>；国内/区域云 → <code>relaxed</code>；海外托管模型 → <code>guarded</code>）。</td>
+</tr>
+<tr>
+<td><code>workflow</code></td>
+<td><code>&quot;attack&quot;</code> | <code>&quot;recon&quot;</code> | <code>&quot;audit&quot;</code> | <code>&quot;analysis&quot;</code> | <code>&quot;report&quot;</code></td>
+<td>决定启动时的常驻工具集与工作流策略。</td>
+</tr>
+<tr>
+<td><code>permissionMode</code></td>
+<td><code>&quot;default&quot;</code> | <code>&quot;plan&quot;</code> | <code>&quot;bypass&quot;</code></td>
+<td><code>&quot;plan&quot;</code> 为纯只读检视；<code>&quot;bypass&quot;</code> 开启时需操作员二次确认，且依然严格保留插件/代理白名单/C2 动作真人审批门禁。</td>
+</tr>
+<tr>
+<td><code>maxTurns</code></td>
+<td><code>int</code>（默认 <code>0</code> = 不限轮数）</td>
+<td>默认不设人为防御性轮数上限；仅在自动化脚本需要硬上限时设置正整数。</td>
+</tr>
+<tr>
+<td><code>contextWindow</code></td>
+<td><code>int</code>（默认 <code>0</code> = 自动读取模型真实窗口）</td>
+<td>当上下文达到 <code>有效窗口 - contextReserveTokens</code> 时自动触发抗损压缩。</td>
+</tr>
+<tr>
+<td><code>proxyProfiles.&lt;id&gt;</code></td>
+<td><code>http://</code>、<code>https://</code>、<code>socks5://</code>、<code>socks5h://</code></td>
+<td>支持 <code>${ENV}</code> 内存变量注入与子进程环境剥离；注意命名代理不支持 <code>includeLlm: true</code>（模型 API 走代理请用全局 <code>proxy.includeLlm</code> 或 <code>--proxy-llm</code>）。</td>
+</tr>
+</tbody></table></div>
+<h2 id="交战规则-roe-yaml-json-示例" class="doc-heading doc-h2">交战规则 (<code>--roe</code>) YAML / JSON 示例<a class="doc-anchor" href="#交战规则-roe-yaml-json-示例" aria-label="Anchor">#</a></h2>
+<div class="doc-code"><div class="doc-code-bar"><span>roe.yaml</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>version: 1
+engagement: &quot;Acme 集团四季度外网与核心 API 授权评估&quot;
+scope:
+  include:
+    - &quot;api.acme.test&quot;
+    - &quot;*.staging.acme.test&quot;
+    - &quot;10.24.0.0/24&quot;
+  exclude:
+    - &quot;api.acme.test/api/v1/internal/purge&quot;
+    - &quot;pci-prod.staging.acme.test&quot;
+  allowed_ports: [80, 443, 8080, 8443, 6379]
+  allow_private_ips: true
+window:
+  not_before: &quot;2026-12-01T00:00:00Z&quot;
+  expires_at: &quot;2026-12-31T23:59:59Z&quot;
+limits:
+  max_requests_per_second: 25
+policies:
+  allow_destructive: false
+  allow_dos: false
+  target_gate: true</code></pre></div>
+<h2 id="全部环境变量速查-pwnterm" class="doc-heading doc-h2">全部环境变量速查 (<code>PWNTERM_*</code>)<a class="doc-anchor" href="#全部环境变量速查-pwnterm" aria-label="Anchor">#</a></h2>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
+<th>环境变量名</th>
+<th>作用说明</th>
+</tr></thead><tbody>
+<tr>
+<td><code>PWNTERM_HOME</code></td>
+<td>覆盖默认的 <code>~/.pwnterm</code> 运行数据根目录。</td>
+</tr>
+<tr>
+<td><code>PWNTERM_EGRESS_PROXY</code></td>
+<td>通过环境变量直接锁定当前会话的工具出口代理（自动启用断连即锁死熔断）。</td>
+</tr>
+<tr>
+<td><code>PWNTERM_NO_UPDATE_CHECK</code> / <code>PWNTERM_UPDATE_CHECK</code></td>
+<td>设 <code>PWNTERM_NO_UPDATE_CHECK=1</code> 或 <code>PWNTERM_UPDATE_CHECK=0</code> 关闭后台 24h 静默版本检查。</td>
+</tr>
+<tr>
+<td><code>PWNTERM_WEB_UPDATE</code></td>
+<td>设 <code>0</code> 禁用 <code>/remote</code> 与 <code>pwnterm hub</code> 网页端的一键在线自更新按钮。</td>
+</tr>
+<tr>
+<td><code>PWNTERM_DAEMON_TOKEN</code></td>
+<td>预设 <code>pwnterm daemon</code> 的访问认证令牌。</td>
+</tr>
+<tr>
+<td><code>PWNTERM_HUB_ADMIN_USER</code> / <code>PWNTERM_HUB_ADMIN_PASS</code></td>
+<td>预设 <code>pwnterm hub</code> 管理员账号与密码（密码至少 8 位）。</td>
+</tr>
+<tr>
+<td><code>PWNTERM_TELEGRAM_TOKEN</code> / <code>PWNTERM_TELEGRAM_CHAT_ID</code></td>
+<td><code>pwnterm daemon</code> 可选绑定的 Telegram 机器人 Token 与唯一授权操作员 Chat ID。</td>
+</tr>
+<tr>
+<td><code>PWNTERM_BROWSER_HEADED</code></td>
+<td>设 <code>1</code> / <code>true</code> 让受控浏览器默认以可见桌面窗口启动。</td>
+</tr>
+<tr>
+<td><code>PWNTERM_BROWSER_PROFILES_DIR</code></td>
+<td>覆盖受控浏览器命名持久化 Profile 的存储目录。</td>
+</tr>
+<tr>
+<td><code>PWNTERM_BROWSER_RECORDING</code></td>
+<td>设 <code>0</code> 关闭本地受控浏览器活跃标签页的 300 帧 JPEG 录屏环形缓存。</td>
+</tr>
+<tr>
+<td><code>PWNTERM_PROOF_IDENTITIES_FILE</code></td>
+<td>指定 <code>pwnterm proof replay</code> 默认读取的重放角色凭证文件路径。</td>
+</tr>
+</tbody></table></div>
+      </div>
+
+      <nav class="docs-pager" aria-label="Pagination">
+<a class="docs-pager-card is-prev" href="/zh/docs/security-and-eval/"><span>← 上一篇</span><strong>宿主机加固、防提示注入与 Kestrel 基准评测</strong></a>
+<a class="docs-pager-card is-next" href="/zh/docs/reference-commands-and-tools/"><span>下一篇 →</span><strong>附录 B：CLI 子命令、斜杠面板与 65 个内置工具速查表</strong></a>
+</nav>
+    </article>
+
+    <aside class="docs-onpage" aria-label="本页目录">
+      <div class="docs-toc-title">本页目录</div>
+      <ul class="docs-toc-list">
+        <li><a href="#pwnterm-目录与文件权限字典-internal-storage">~/.pwnterm 目录与文件权限字典 (internal/storage)</a></li>
+<li><a href="#config-json-完整配置规范-version-2">config.json 完整配置规范（Version 2）</a></li>
+<li class="is-sub"><a href="#关键配置项说明">关键配置项说明</a></li>
+<li><a href="#交战规则-roe-yaml-json-示例">交战规则 (--roe) YAML / JSON 示例</a></li>
+<li><a href="#全部环境变量速查-pwnterm">全部环境变量速查 (PWNTERM_*)</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="docs-wrap footer-inner">
+      <p><strong>PwnTerm v3.5.0</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/zh/">首页</a>
+        <a href="/zh/docs/">文档总览</a>
+        <a href="/zh/docs/reference-paths-and-config/index.md">Docs.md</a>
+        <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">版本下载</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/docs/reference-paths-and-config/" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

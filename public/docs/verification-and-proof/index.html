@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Server Truth, Deterministic Oracles &amp; Proof Capsules — PwnTerm v3.5.0 Docs</title>
+  <meta name="description" content="Why model prose never counts as a verified bug: TrustAgent vs TrustTarget authority, bola-diff / unauth-exposure / auth-boundary live oracles, soft-200 SPA negative controls, and Proof Capsule v1.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#efede8">
+  <meta name="author" content="PwnTerm Contributors">
+
+  <link rel="canonical" href="https://pwnterm.sh/docs/verification-and-proof/">
+  <link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/verification-and-proof/">
+  <link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/verification-and-proof/">
+  <link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/verification-and-proof/">
+  <link rel="alternate" type="text/markdown" href="/docs/verification-and-proof/index.md" title="Markdown">
+  <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PwnTerm Docs">
+  <meta property="og:title" content="Server Truth, Deterministic Oracles &amp; Proof Capsules — PwnTerm v3.5.0 Docs">
+  <meta property="og:description" content="Why model prose never counts as a verified bug: TrustAgent vs TrustTarget authority, bola-diff / unauth-exposure / auth-boundary live oracles, soft-200 SPA negative controls, and Proof Capsule v1.">
+  <meta property="og:url" content="https://pwnterm.sh/docs/verification-and-proof/">
+  <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Server Truth, Deterministic Oracles &amp; Proof Capsules — PwnTerm v3.5.0 Docs">
+  <meta name="twitter:description" content="Why model prose never counts as a verified bug: TrustAgent vs TrustTarget authority, bola-diff / unauth-exposure / auth-boundary live oracles, soft-200 SPA negative controls, and Proof Capsule v1.">
+  <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Server Truth, Deterministic Oracles & Proof Capsules — PwnTerm v3.5.0 Docs",
+  "description": "Why model prose never counts as a verified bug: TrustAgent vs TrustTarget authority, bola-diff / unauth-exposure / auth-boundary live oracles, soft-200 SPA negative controls, and Proof Capsule v1.",
+  "url": "https://pwnterm.sh/docs/verification-and-proof/",
+  "inLanguage": "en",
+  "version": "3.5.0",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "PwnTerm Documentation",
+    "url": "https://pwnterm.sh/docs/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PwnTerm"
+  }
+}
+  </script>
+</head>
+<body class="is-docs-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="docs-wrap nav">
+      <a href="/" class="brand" aria-label="PwnTerm">PwnTerm</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#features">Features</a><a href="/#compare">Compare</a><a href="/#models">Models</a><a href="/#faq">FAQ</a><a href="/docs/" class="nav-docs is-current">Docs</a>
+      </nav>
+      <div class="nav-actions">
+        <details class="lang">
+          <summary aria-label="Language: English"><svg class="lang-globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M2.75 12h18.5M12 2.75c2.5 2.6 3.75 5.68 3.75 9.25S14.5 18.65 12 21.25M12 2.75C9.5 5.35 8.25 8.43 8.25 12S9.5 18.65 12 21.25"/></svg><span class="lang-full">English</span><span class="lang-code">EN</span><svg class="lang-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></summary>
+          <ul class="lang-menu">
+            <li><a href="/docs/verification-and-proof/" hreflang="en" lang="en" aria-current="page">English<span>EN</span></a></li>
+            <li><a href="/zh/docs/verification-and-proof/" hreflang="zh-CN" lang="zh-CN">简体中文<span>CN</span></a></li>
+          </ul>
+        </details>
+        <a href="https://github.com/expiol/pwnterm" class="nav-gh" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="docs-wrap docs-three-col">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="Filter 18 chapters..." aria-label="Filter 18 chapters...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Start Here</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/install-and-first-task/">Install &amp; First Engagement</a></li>
+<li><a href="/docs/how-it-works/">How It Works</a></li>
+<li><a href="/docs/everyday-use/">Everyday Use &amp; Tasks</a></li>
+<li><a href="/docs/scenarios/">Real-World Scenarios</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Core Architecture</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/architecture/">World Graph &amp; Compaction</a></li>
+<li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
+<li><a href="/docs/verification-and-proof/" class="active" aria-current="page">Oracles &amp; Proof Capsules</a></li>
+<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Coverage</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Workbenches &amp; Fleet</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/browser-workbench/">Controlled Browser</a></li>
+<li><a href="/docs/remote-and-fleet/">/remote, Hub &amp; Drones</a></li>
+<li><a href="/docs/orchestration-and-subagents/">Hypothesis DAG &amp; Sub-Agents</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
+<li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Security &amp; Reference</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
+<li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+</ul></div>
+    </aside>
+
+    <article class="docs-article">
+      <div class="docs-mobile-bars">
+        <details class="docs-mobile-toc">
+          <summary>Browse all 18 docs pages</summary>
+          <div class="docs-mobile-nav-inner">
+            <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="Filter 18 chapters..." aria-label="Filter 18 chapters...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Start Here</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/install-and-first-task/">Install &amp; First Engagement</a></li>
+<li><a href="/docs/how-it-works/">How It Works</a></li>
+<li><a href="/docs/everyday-use/">Everyday Use &amp; Tasks</a></li>
+<li><a href="/docs/scenarios/">Real-World Scenarios</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Core Architecture</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/architecture/">World Graph &amp; Compaction</a></li>
+<li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
+<li><a href="/docs/verification-and-proof/" class="active" aria-current="page">Oracles &amp; Proof Capsules</a></li>
+<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Coverage</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Workbenches &amp; Fleet</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/browser-workbench/">Controlled Browser</a></li>
+<li><a href="/docs/remote-and-fleet/">/remote, Hub &amp; Drones</a></li>
+<li><a href="/docs/orchestration-and-subagents/">Hypothesis DAG &amp; Sub-Agents</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
+<li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Security &amp; Reference</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
+<li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+</ul></div>
+          </div>
+        </details>
+        <details class="docs-mobile-toc"><summary>On this page</summary><ul><li><a href="#candidate-vs-control-vs-verified-authority">Candidate vs. Control vs. Verified Authority</a></li>
+<li class="is-sub"><a href="#evidence-provenance-tiers-trustagent-vs-trusttarget">Evidence Provenance Tiers (TrustAgent vs. TrustTarget)</a></li>
+<li><a href="#built-in-deterministic-http-oracles-run-oracle">Built-In Deterministic HTTP Oracles (run_oracle)</a></li>
+<li class="is-sub"><a href="#1-bola-diff-object-level-authorization-differential">1. bola-diff — Object-Level Authorization Differential</a></li>
+<li class="is-sub"><a href="#2-unauth-exposure-sensitive-unauthenticated-data-exposure">2. unauth-exposure — Sensitive Unauthenticated Data Exposure</a></li>
+<li class="is-sub"><a href="#3-auth-boundary-enforced-administrative-boundary-control">3. auth-boundary — Enforced Administrative Boundary Control</a></li>
+<li class="is-sub"><a href="#manual-operator-verification">Manual Operator Verification</a></li>
+<li><a href="#proof-capsule-v1-pwnterm-proof-export-replay">Proof Capsule v1 (pwnterm proof export | replay)</a></li>
+<li class="is-sub"><a href="#zero-secret-design-canonical-digest">Zero-Secret Design &amp; Canonical Digest</a></li>
+<li class="is-sub"><a href="#exporting-replaying-after-a-patch">Exporting &amp; Replaying After a Patch</a></li>
+<li class="is-sub"><a href="#pwnterm-proof-replay-exit-codes">pwnterm proof replay Exit Codes</a></li>
+<li><a href="#report-presets-offline-bundle-verification">Report Presets &amp; Offline Bundle Verification</a></li></ul></details>
+      </div>
+
+      <header class="docs-page-head">
+        <div class="docs-breadcrumb">
+          <a href="/docs/">Docs</a>
+          <span>/</span>
+          <span>Core Architecture</span>
+          <span class="docs-ver-pill">v3.5.0</span>
+        </div>
+        <h1>Server Truth, Deterministic Oracles &amp; Proof Capsules</h1>
+        <p class="docs-page-desc">Why model prose never counts as a verified bug: TrustAgent vs TrustTarget authority, bola-diff / unauth-exposure / auth-boundary live oracles, soft-200 SPA negative controls, and Proof Capsule v1.</p>
+        <div class="docs-page-actions">
+          <a href="/docs/verification-and-proof/index.md" type="text/markdown">Markdown</a>
+          <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog ↗</a>
+        </div>
+      </header>
+
+      <div class="docs-prose">
+<p>The single biggest failure mode of LLM security agents is <strong>hallucinated or unverified vulnerability inflation</strong>: an agent sees an HTTP <code>200 OK</code> returning a single-page-app <code>index.html</code> fallback, an OpenAPI schema document, or a harmless public metadata blob, and writes a dramatic &quot;Critical Unauthenticated Data Exposure&quot; finding.</p>
+<p>PwnTerm eliminates prose-driven finding inflation by enforcing <strong>Server Truth</strong> in <code>internal/platform</code> and <code>internal/verify</code>.</p>
+<h2 id="candidate-vs-control-vs-verified-authority" class="doc-heading doc-h2">Candidate vs. Control vs. Verified Authority<a class="doc-anchor" href="#candidate-vs-control-vs-verified-authority" aria-label="Anchor">#</a></h2>
+<p>Every observation in PwnTerm belongs to one of three mutually exclusive authority states:</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
+<th>State</th>
+<th>How It Is Created</th>
+<th>Counts in <code>FindingCount</code>?</th>
+<th>Where It Appears in Reports</th>
+</tr></thead><tbody>
+<tr>
+<td>**<code>candidate</code>**</td>
+<td>Default state whenever the model calls <code>report_finding</code> (or when <code>verifier_agent</code> / custom probes run).</td>
+<td>**No (<code>0</code>)**</td>
+<td>Listed transparently in <strong>§11 Unverified Candidates Appendix</strong> with limitations noted.</td>
+</tr>
+<tr>
+<td>**<code>control</code>** (<code>control_verified</code>)</td>
+<td>Live <code>auth-boundary</code> oracle confirms restricted roles are properly denied (<code>401</code>/<code>403</code>/<code>404</code>) while admin succeeds.</td>
+<td>**No (<code>0</code>)**</td>
+<td>Recorded as verified defensive architecture; <strong>never</strong> attaches to or promotes a finding.</td>
+</tr>
+<tr>
+<td>**<code>verified</code>**</td>
+<td>Linked <code>TrustTarget</code> evidence holds a valid verification receipt from **<code>operator</code>** (<code>pwnterm evidence verify</code>) or a whitelisted **<code>deterministic_rule</code>** built-in oracle (<code>oracle:bola-diff:v1</code>, <code>oracle:unauth-exposure:v1</code>).</td>
+<td><strong>Yes</strong></td>
+<td>Primary <strong>§4 Confirmed Findings</strong> section, CVSS breakdown, Board count, and Proof Capsule export.</td>
+</tr>
+</tbody></table></div>
+<h3 id="evidence-provenance-tiers-trustagent-vs-trusttarget" class="doc-heading doc-h3">Evidence Provenance Tiers (<code>TrustAgent</code> vs. <code>TrustTarget</code>)<a class="doc-anchor" href="#evidence-provenance-tiers-trustagent-vs-trusttarget" aria-label="Anchor">#</a></h3>
+<ul class="doc-list">
+<li>**<code>TrustAgent</code>**: Free-text summaries, model reasoning, <code>record_evidence</code> calls without a gateway traffic/artifact reference, and C2 command output artifacts. <code>TrustAgent</code> items are preserved for operator context but <strong>cannot</strong> promote a finding.</li>
+<li>**<code>TrustTarget</code>**: Immutable HTTP request/response records captured directly by the Egress Scope Gateway (<code>traffic</code>), browser screenshots/downloads, and oracle probe transcripts.</li>
+<li><strong>Read-Time Authority Recomputation</strong>: <code>AttackPath.FullyVerified</code> and finding verification states are recomputed from live trusted evidence links (<code>supports</code> / <code>reproduces</code> minus <code>contradicts</code>). Deleting or contradicting evidence automatically downgrades stale claims.</li>
+</ul>
+<h2 id="built-in-deterministic-http-oracles-run-oracle" class="doc-heading doc-h2">Built-In Deterministic HTTP Oracles (<code>run_oracle</code>)<a class="doc-anchor" href="#built-in-deterministic-http-oracles-run-oracle" aria-label="Anchor">#</a></h2>
+<p>PwnTerm ships three non-LLM, pure-Go verification oracles (<code>version = 1</code>). Every oracle dials <strong>live</strong> requests through the task&#x27;s Egress Scope Gateway (never reading cached traffic; fail-closed if no scoped egress hook is bound) and writes a cryptographic receipt digest.</p>
+<h3 id="1-bola-diff-object-level-authorization-differential" class="doc-heading doc-h3">1. <code>bola-diff</code> — Object-Level Authorization Differential<a class="doc-anchor" href="#1-bola-diff-object-level-authorization-differential" aria-label="Anchor">#</a></h3>
+<p>Proves that a horizontal or lower-privileged <code>attacker</code> role can read an object belonging to <code>owner</code> on an authenticated endpoint:</p>
+<ol class="doc-list">
+<li><strong>Pre-Flight Guards</strong>: Validates URL↔finding binding, ensures <code>owner</code> and <code>attacker</code> credentials have distinct fingerprints (rejects self-comparison), and blocks inverted privileged-attacker configurations.</li>
+<li><strong>Live Probe Sequence</strong>: - <code>baseline</code> (<code>owner</code> role) → expects <code>2xx</code> containing the target resource (optionally asserting <code>owner_field == owner_value</code> and non-matching <code>attacker_subject</code>). - <code>positive</code> (<code>attacker</code> role) → expects <code>2xx</code> whose canonical JSON body (ignoring metadata-only <code>volatile_fields</code> such as <code>request_id</code> or <code>timestamp</code>) matches the owner&#x27;s object. - <code>control</code> (<code>unauth</code> role, all auth/cookie headers stripped) → must be <strong>denied</strong> (non-2xx), proving the endpoint is not simply public. - <code>negative_control</code> (<code>attacker</code> role, last path segment replaced with random <code>nc-&lt;16hex&gt;</code>, e.g., <code>/api/v1/invoices/nc-7e3a91c04f2b8810</code>) → must <strong>not</strong> reproduce the object or return an identical 2xx shell.</li>
+<li><strong>Verdict</strong>: <code>vulnerable</code> (mints <code>oracle:bola-diff:v1</code> trusted verification) or <code>insufficient</code> (leaves candidate unverified without poisoning the ledger).</li>
+</ol>
+<h3 id="2-unauth-exposure-sensitive-unauthenticated-data-exposure" class="doc-heading doc-h3">2. <code>unauth-exposure</code> — Sensitive Unauthenticated Data Exposure<a class="doc-anchor" href="#2-unauth-exposure-sensitive-unauthenticated-data-exposure" aria-label="Anchor">#</a></h3>
+<p>Proves that an unauthenticated endpoint leaks genuine sensitive structured data rather than a soft-200 SPA shell or API documentation schema:</p>
+<ol class="doc-list">
+<li><strong>Live Probe Sequence</strong>: - <code>positive</code> (<code>unauth</code> role) → expects <code>2xx</code> containing <strong>all</strong> declared <code>sensitive_markers</code> with non-empty scalar values, and explicitly rejects OpenAPI/Swagger/JSON-Schema documents (<code>openapi</code>, <code>$schema</code>, <code>paths</code>, <code>definitions</code>). - <code>baseline</code> (optional authenticated <code>baseline_role</code>) → confirms consistency when provided. - <code>negative_control</code> (<code>unauth</code> role against sibling nonexistent path <code>.../nc-&lt;16hex&gt;</code>) → must return non-2xx or fail marker/hash comparison, eliminating SPA catch-all routers (<code>200 OK</code> HTML/JSON shells).</li>
+<li><strong>Verdict</strong>: <code>vulnerable</code> (<code>oracle:unauth-exposure:v1</code>) or <code>insufficient</code>.</li>
+</ol>
+<h3 id="3-auth-boundary-enforced-administrative-boundary-control" class="doc-heading doc-h3">3. <code>auth-boundary</code> — Enforced Administrative Boundary Control<a class="doc-anchor" href="#3-auth-boundary-enforced-administrative-boundary-control" aria-label="Anchor">#</a></h3>
+<p>Proves that a privileged endpoint properly blocks unauthorized roles without endpoint-wide outage:</p>
+<ol class="doc-list">
+<li><strong>Live Probe Sequence</strong>: - <code>baseline</code> (<code>admin</code> role) → expects <code>2xx</code> on the privileged URL, while <code>admin</code> negative control (<code>nc-&lt;16hex&gt;</code>) returns non-2xx. - <code>positive</code> (<code>restricted</code> roles, e.g., <code>[&quot;analyst&quot;, &quot;unauth&quot;]</code>) → expects every restricted role to be denied (<code>401</code>, <code>403</code>, or <code>404</code>). - <code>control</code> (<code>control_url</code>, e.g., <code>/api/v1/me</code>) → confirms at least one non-<code>unauth</code> restricted role receives <code>2xx</code> on a normal endpoint, proving its token is alive and the denial is genuinely endpoint-specific!</li>
+<li><strong>Verdict</strong>: <code>boundary_enforced</code> (writes <code>control_verified</code> control evidence; <strong>never</strong> verifies a finding) or <code>bypass_observed</code> (alerts the agent to investigate a potential privilege escalation candidate).</li>
+</ol>
+<h3 id="manual-operator-verification" class="doc-heading doc-h3">Manual Operator Verification<a class="doc-anchor" href="#manual-operator-verification" aria-label="Anchor">#</a></h3>
+<p>For vulnerability classes outside HTTP read differentials (for example blind OOB SSRF, complex race conditions, or manual browser PoCs), operators hold an explicit CLI promotion command:</p>
+<div class="doc-code"><div class="doc-code-bar"><span>Operator-Only Promotion</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>pwnterm evidence verify \
+  --task PWN-1 \
+  --evidence ev_01j9abc... \
+  --result confirmed \
+  --note &quot;Verified out-of-band DNS/HTTP callback payload on staging listener&quot;</code></pre></div>
+<h2 id="proof-capsule-v1-pwnterm-proof-export-replay" class="doc-heading doc-h2">Proof Capsule v1 (<code>pwnterm proof export | replay</code>)<a class="doc-anchor" href="#proof-capsule-v1-pwnterm-proof-export-replay" aria-label="Anchor">#</a></h2>
+<p>A <strong>Proof Capsule</strong> (<code>schema: &quot;pwnterm.proof-capsule/1&quot;</code>) is a portable, deterministic regression artifact exported from any finding verified by <code>bola-diff</code> or <code>unauth-exposure</code>.</p>
+<h3 id="zero-secret-design-canonical-digest" class="doc-heading doc-h3">Zero-Secret Design &amp; Canonical Digest<a class="doc-anchor" href="#zero-secret-design-canonical-digest" aria-label="Anchor">#</a></h3>
+<ul class="doc-list">
+<li><strong>Role Names Only</strong>: A capsule stores symbolic role names (<code>admin</code>, <code>analyst</code>, <code>unauth</code>), HTTP methods, redaction-verified URLs (<code>platform.RedactURL(url) == url</code>), <code>redactedQueryKeys</code> (where sensitive query values become literal <code>&quot;REDACTED&quot;</code>), the exact <code>nc-&lt;16hex&gt;</code> negative-control URL, oracle assertions, and per-probe baseline status/SHA-256 hashes. **It never stores <code>Authorization</code> headers, cookies, tokens, or response bodies.**</li>
+<li><strong>Deterministic Integrity</strong>: - <code>contentHash = sha256(canonical_json_without_id_and_digest)</code> - <code>capsuleId = &quot;pcap_&quot; + contentHash[:24]</code> - <code>capsuleDigest = sha256(canonical_json_without_digest)</code></li>
+<li><strong>Pinned Scope &amp; RoE Snapshot</strong>: Records exact <code>include</code>, <code>exclude</code>, <code>allowedPorts</code>, <code>allowPrivateIps</code>, and <code>roe.{version, hash}</code> at export time.</li>
+</ul>
+<h3 id="exporting-replaying-after-a-patch" class="doc-heading doc-h3">Exporting &amp; Replaying After a Patch<a class="doc-anchor" href="#exporting-replaying-after-a-patch" aria-label="Anchor">#</a></h3>
+<div class="doc-code"><div class="doc-code-bar"><span>Exporting &amp; Replaying a Proof Capsule</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code># 1. Export capsule for a verified finding
+pwnterm proof export --finding fnd_8aaddd0ceaf7 -o bola-invoices.capsule.json
+
+# 2. Supply fresh replay credentials via an identities file (${ENV} supported)
+cat &gt; replay-identities.json &lt;&lt;&#x27;EOF&#x27;
+{
+  &quot;org_admin&quot;:      {&quot;headers&quot;: {&quot;Authorization&quot;: &quot;Bearer ${STAGE_ADMIN_JWT}&quot;}},
+  &quot;tenant_b_admin&quot;: {&quot;headers&quot;: {&quot;Authorization&quot;: &quot;Bearer ${STAGE_TENANTB_JWT}&quot;}},
+  &quot;query&quot;:          {&quot;api_key&quot;: &quot;${STAGE_QUERY_KEY}&quot;}
+}
+EOF
+
+# 3. Replay through the scope/RoE-enforcing egress gateway (defaults to 2 agreement runs)
+pwnterm proof replay bola-invoices.capsule.json \
+  --identities-file replay-identities.json \
+  --task PWN-1</code></pre></div>
+<h3 id="pwnterm-proof-replay-exit-codes" class="doc-heading doc-h3"><code>pwnterm proof replay</code> Exit Codes<a class="doc-anchor" href="#pwnterm-proof-replay-exit-codes" aria-label="Anchor">#</a></h3>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
+<th>Exit Code</th>
+<th>Status</th>
+<th>Meaning</th>
+</tr></thead><tbody>
+<tr>
+<td>**<code>0</code>**</td>
+<td><code>PASS</code></td>
+<td>Vulnerability <strong>still reproduces</strong> identically across all runs (<code>--runs 2</code> by default).</td>
+</tr>
+<tr>
+<td>**<code>10</code>**</td>
+<td><code>FIXED</code></td>
+<td>Vulnerable assertions no longer hold (e.g., attacker now receives <code>403</code>) <strong>and</strong> baseline/negative-control sanity checks pass.</td>
+</tr>
+<tr>
+<td>**<code>20</code>**</td>
+<td><code>INCONCLUSIVE</code></td>
+<td>Runs disagreed, negative control failed, or upstream server returned transient 5xx/transport error.</td>
+</tr>
+<tr>
+<td>**<code>30</code>**</td>
+<td><code>SCOPE</code></td>
+<td>Capsule scope/RoE snapshot disagrees with active task RoE, or kill-switch/egress policy denied a probe <strong>before</strong> sending.</td>
+</tr>
+<tr>
+<td>**<code>40</code>**</td>
+<td><code>INVALID</code></td>
+<td>Tampered <code>capsuleDigest</code>, unsupported oracle, or unresolved <code>${ENV}</code> / <code>redactedQueryKeys</code> credential.</td>
+</tr>
+<tr>
+<td>**<code>1</code>**</td>
+<td><code>ERROR</code></td>
+<td>Unexpected internal/CLI runtime error.</td>
+</tr>
+</tbody></table></div>
+<div class="doc-callout doc-callout--note"><strong>Note:</strong> <code>GET</code>, <code>HEAD</code>, and <code>OPTIONS</code> capsules replay automatically. Any manually crafted write-method probe requires <code>--confirm-writes</code> and forces <code>--runs 1</code>. Replay writes nothing to <code>platform.db</code> unless <code>--record</code> is passed (which appends a <code>retests</code> record without altering verification history).</div>
+<h2 id="report-presets-offline-bundle-verification" class="doc-heading doc-h2">Report Presets &amp; Offline Bundle Verification<a class="doc-anchor" href="#report-presets-offline-bundle-verification" aria-label="Anchor">#</a></h2>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
+<th>Report Preset (<code>--template</code>)</th>
+<th>Target Audience</th>
+<th>Contents Included</th>
+</tr></thead><tbody>
+<tr>
+<td>**<code>standard</code>** <em>(default)</em></td>
+<td>Engineering &amp; AppSec leads</td>
+<td>Scope, executive summary, verified findings (§4) with redacted HTTP proof &amp; repro steps, remediation, and unverified candidates appendix (§11).</td>
+</tr>
+<tr>
+<td>**<code>executive</code>**</td>
+<td>CISO, management, compliance</td>
+<td>Scope, verified finding titles/severities/CVSS, business impact, remediation roadmap, and candidate count/limitations—<strong>zero raw HTTP bodies, curl commands, or identity headers</strong>.</td>
+</tr>
+<tr>
+<td>**<code>technical</code>**</td>
+<td>Senior security reviewers</td>
+<td>Everything in <code>standard</code> plus full Evidence Inventory, Verification Ledger (<code>oracle:*:v1</code> digests), Host &amp; <code>Endpoint × Role</code> Coverage matrices, and <code>AttackPath</code> truth grades.</td>
+</tr>
+</tbody></table></div>
+<p>Exported ZIP bundles (<code>pwnterm report bundle</code> / <code>/report zip</code>) mask all secret values inside <code>identities.json</code> while keeping raw captured target evidence intact, and can be audited offline on any air-gapped machine with <code>pwnterm verify-bundle &lt;bundle.zip&gt; [--json]</code>.</p>
+      </div>
+
+      <nav class="docs-pager" aria-label="Pagination">
+<a class="docs-pager-card is-prev" href="/docs/egress-and-proxies/"><span>← Previous</span><strong>Rules of Engagement, Target Gate &amp; Proxy Profiles</strong></a>
+<a class="docs-pager-card is-next" href="/docs/playbooks-and-coverage/"><span>Next →</span><strong>11 Bug-Hunt Playbooks &amp; Endpoint×Role Coverage</strong></a>
+</nav>
+    </article>
+
+    <aside class="docs-onpage" aria-label="On this page">
+      <div class="docs-toc-title">On this page</div>
+      <ul class="docs-toc-list">
+        <li><a href="#candidate-vs-control-vs-verified-authority">Candidate vs. Control vs. Verified Authority</a></li>
+<li class="is-sub"><a href="#evidence-provenance-tiers-trustagent-vs-trusttarget">Evidence Provenance Tiers (TrustAgent vs. TrustTarget)</a></li>
+<li><a href="#built-in-deterministic-http-oracles-run-oracle">Built-In Deterministic HTTP Oracles (run_oracle)</a></li>
+<li class="is-sub"><a href="#1-bola-diff-object-level-authorization-differential">1. bola-diff — Object-Level Authorization Differential</a></li>
+<li class="is-sub"><a href="#2-unauth-exposure-sensitive-unauthenticated-data-exposure">2. unauth-exposure — Sensitive Unauthenticated Data Exposure</a></li>
+<li class="is-sub"><a href="#3-auth-boundary-enforced-administrative-boundary-control">3. auth-boundary — Enforced Administrative Boundary Control</a></li>
+<li class="is-sub"><a href="#manual-operator-verification">Manual Operator Verification</a></li>
+<li><a href="#proof-capsule-v1-pwnterm-proof-export-replay">Proof Capsule v1 (pwnterm proof export | replay)</a></li>
+<li class="is-sub"><a href="#zero-secret-design-canonical-digest">Zero-Secret Design &amp; Canonical Digest</a></li>
+<li class="is-sub"><a href="#exporting-replaying-after-a-patch">Exporting &amp; Replaying After a Patch</a></li>
+<li class="is-sub"><a href="#pwnterm-proof-replay-exit-codes">pwnterm proof replay Exit Codes</a></li>
+<li><a href="#report-presets-offline-bundle-verification">Report Presets &amp; Offline Bundle Verification</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="docs-wrap footer-inner">
+      <p><strong>PwnTerm v3.5.0</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/docs/">Docs</a>
+        <a href="/docs/verification-and-proof/index.md">Docs.md</a>
+        <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/zh/docs/verification-and-proof/" hreflang="zh-CN" lang="zh-CN">简体中文</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

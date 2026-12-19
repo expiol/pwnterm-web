@@ -36,12 +36,6 @@
 /zh/
   Link: </zh/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
 
-/docs/
-  Link: </docs/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
-
-/zh/docs/
-  Link: </zh/docs/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
-
 /index.md
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
@@ -54,17 +48,329 @@
   Access-Control-Allow-Origin: *
   Link: <https://pwnterm.sh/zh/>; rel="canonical"
 
+/docs/
+  Link: </docs/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
 /docs/index.md
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
   Link: <https://pwnterm.sh/docs/>; rel="canonical"
 
+/zh/docs/
+  Link: </zh/docs/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
 /zh/docs/index.md
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
   Link: <https://pwnterm.sh/zh/docs/>; rel="canonical"
+
+/docs/install-and-first-task/
+  Link: </docs/install-and-first-task/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/docs/install-and-first-task/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/docs/install-and-first-task/>; rel="canonical"
+
+/zh/docs/install-and-first-task/
+  Link: </zh/docs/install-and-first-task/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/zh/docs/install-and-first-task/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/zh/docs/install-and-first-task/>; rel="canonical"
+
+/docs/how-it-works/
+  Link: </docs/how-it-works/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/docs/how-it-works/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/docs/how-it-works/>; rel="canonical"
+
+/zh/docs/how-it-works/
+  Link: </zh/docs/how-it-works/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/zh/docs/how-it-works/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/zh/docs/how-it-works/>; rel="canonical"
+
+/docs/everyday-use/
+  Link: </docs/everyday-use/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/docs/everyday-use/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/docs/everyday-use/>; rel="canonical"
+
+/zh/docs/everyday-use/
+  Link: </zh/docs/everyday-use/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/zh/docs/everyday-use/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/zh/docs/everyday-use/>; rel="canonical"
+
+/docs/scenarios/
+  Link: </docs/scenarios/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/docs/scenarios/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/docs/scenarios/>; rel="canonical"
+
+/zh/docs/scenarios/
+  Link: </zh/docs/scenarios/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/zh/docs/scenarios/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/zh/docs/scenarios/>; rel="canonical"
+
+/docs/architecture/
+  Link: </docs/architecture/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/docs/architecture/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/docs/architecture/>; rel="canonical"
+
+/zh/docs/architecture/
+  Link: </zh/docs/architecture/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/zh/docs/architecture/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/zh/docs/architecture/>; rel="canonical"
+
+/docs/egress-and-proxies/
+  Link: </docs/egress-and-proxies/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/docs/egress-and-proxies/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/docs/egress-and-proxies/>; rel="canonical"
+
+/zh/docs/egress-and-proxies/
+  Link: </zh/docs/egress-and-proxies/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/zh/docs/egress-and-proxies/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/zh/docs/egress-and-proxies/>; rel="canonical"
+
+/docs/verification-and-proof/
+  Link: </docs/verification-and-proof/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/docs/verification-and-proof/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/docs/verification-and-proof/>; rel="canonical"
+
+/zh/docs/verification-and-proof/
+  Link: </zh/docs/verification-and-proof/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/zh/docs/verification-and-proof/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/zh/docs/verification-and-proof/>; rel="canonical"
+
+/docs/playbooks-and-coverage/
+  Link: </docs/playbooks-and-coverage/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/docs/playbooks-and-coverage/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/docs/playbooks-and-coverage/>; rel="canonical"
+
+/zh/docs/playbooks-and-coverage/
+  Link: </zh/docs/playbooks-and-coverage/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/zh/docs/playbooks-and-coverage/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/zh/docs/playbooks-and-coverage/>; rel="canonical"
+
+/docs/browser-workbench/
+  Link: </docs/browser-workbench/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/docs/browser-workbench/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/docs/browser-workbench/>; rel="canonical"
+
+/zh/docs/browser-workbench/
+  Link: </zh/docs/browser-workbench/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/zh/docs/browser-workbench/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/zh/docs/browser-workbench/>; rel="canonical"
+
+/docs/remote-and-fleet/
+  Link: </docs/remote-and-fleet/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/docs/remote-and-fleet/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/docs/remote-and-fleet/>; rel="canonical"
+
+/zh/docs/remote-and-fleet/
+  Link: </zh/docs/remote-and-fleet/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/zh/docs/remote-and-fleet/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/zh/docs/remote-and-fleet/>; rel="canonical"
+
+/docs/orchestration-and-subagents/
+  Link: </docs/orchestration-and-subagents/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/docs/orchestration-and-subagents/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/docs/orchestration-and-subagents/>; rel="canonical"
+
+/zh/docs/orchestration-and-subagents/
+  Link: </zh/docs/orchestration-and-subagents/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/zh/docs/orchestration-and-subagents/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/zh/docs/orchestration-and-subagents/>; rel="canonical"
+
+/docs/plugins-overview/
+  Link: </docs/plugins-overview/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/docs/plugins-overview/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/docs/plugins-overview/>; rel="canonical"
+
+/zh/docs/plugins-overview/
+  Link: </zh/docs/plugins-overview/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/zh/docs/plugins-overview/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/zh/docs/plugins-overview/>; rel="canonical"
+
+/docs/plugins-authoring/
+  Link: </docs/plugins-authoring/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/docs/plugins-authoring/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/docs/plugins-authoring/>; rel="canonical"
+
+/zh/docs/plugins-authoring/
+  Link: </zh/docs/plugins-authoring/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/zh/docs/plugins-authoring/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/zh/docs/plugins-authoring/>; rel="canonical"
+
+/docs/os-sandbox/
+  Link: </docs/os-sandbox/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/docs/os-sandbox/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/docs/os-sandbox/>; rel="canonical"
+
+/zh/docs/os-sandbox/
+  Link: </zh/docs/os-sandbox/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/zh/docs/os-sandbox/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/zh/docs/os-sandbox/>; rel="canonical"
+
+/docs/security-and-eval/
+  Link: </docs/security-and-eval/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/docs/security-and-eval/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/docs/security-and-eval/>; rel="canonical"
+
+/zh/docs/security-and-eval/
+  Link: </zh/docs/security-and-eval/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/zh/docs/security-and-eval/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/zh/docs/security-and-eval/>; rel="canonical"
+
+/docs/reference-paths-and-config/
+  Link: </docs/reference-paths-and-config/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/docs/reference-paths-and-config/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/docs/reference-paths-and-config/>; rel="canonical"
+
+/zh/docs/reference-paths-and-config/
+  Link: </zh/docs/reference-paths-and-config/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/zh/docs/reference-paths-and-config/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/zh/docs/reference-paths-and-config/>; rel="canonical"
+
+/docs/reference-commands-and-tools/
+  Link: </docs/reference-commands-and-tools/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/docs/reference-commands-and-tools/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/docs/reference-commands-and-tools/>; rel="canonical"
+
+/zh/docs/reference-commands-and-tools/
+  Link: </zh/docs/reference-commands-and-tools/index.md>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/zh/docs/reference-commands-and-tools/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Link: <https://pwnterm.sh/zh/docs/reference-commands-and-tools/>; rel="canonical"
 
 /.well-known/ai-catalog.json
   Content-Type: application/ai-catalog+json

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How It Works: The 4-Phase Assessment Loop — PwnTerm v3.5.0 Docs</title>
+  <meta name="description" content="Understand PwnTerm&#x27;s 4-phase execution engine: Scope &amp; Route, Explore &amp; Distill, Verify with Oracles, and Deliver &amp; Replay, plus prompt posture selection and deferred tool loading.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#efede8">
+  <meta name="author" content="PwnTerm Contributors">
+
+  <link rel="canonical" href="https://pwnterm.sh/docs/how-it-works/">
+  <link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/how-it-works/">
+  <link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/how-it-works/">
+  <link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/how-it-works/">
+  <link rel="alternate" type="text/markdown" href="/docs/how-it-works/index.md" title="Markdown">
+  <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PwnTerm Docs">
+  <meta property="og:title" content="How It Works: The 4-Phase Assessment Loop — PwnTerm v3.5.0 Docs">
+  <meta property="og:description" content="Understand PwnTerm&#x27;s 4-phase execution engine: Scope &amp; Route, Explore &amp; Distill, Verify with Oracles, and Deliver &amp; Replay, plus prompt posture selection and deferred tool loading.">
+  <meta property="og:url" content="https://pwnterm.sh/docs/how-it-works/">
+  <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How It Works: The 4-Phase Assessment Loop — PwnTerm v3.5.0 Docs">
+  <meta name="twitter:description" content="Understand PwnTerm&#x27;s 4-phase execution engine: Scope &amp; Route, Explore &amp; Distill, Verify with Oracles, and Deliver &amp; Replay, plus prompt posture selection and deferred tool loading.">
+  <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How It Works: The 4-Phase Assessment Loop — PwnTerm v3.5.0 Docs",
+  "description": "Understand PwnTerm's 4-phase execution engine: Scope & Route, Explore & Distill, Verify with Oracles, and Deliver & Replay, plus prompt posture selection and deferred tool loading.",
+  "url": "https://pwnterm.sh/docs/how-it-works/",
+  "inLanguage": "en",
+  "version": "3.5.0",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "PwnTerm Documentation",
+    "url": "https://pwnterm.sh/docs/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PwnTerm"
+  }
+}
+  </script>
+</head>
+<body class="is-docs-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="docs-wrap nav">
+      <a href="/" class="brand" aria-label="PwnTerm">PwnTerm</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#features">Features</a><a href="/#compare">Compare</a><a href="/#models">Models</a><a href="/#faq">FAQ</a><a href="/docs/" class="nav-docs is-current">Docs</a>
+      </nav>
+      <div class="nav-actions">
+        <details class="lang">
+          <summary aria-label="Language: English"><svg class="lang-globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M2.75 12h18.5M12 2.75c2.5 2.6 3.75 5.68 3.75 9.25S14.5 18.65 12 21.25M12 2.75C9.5 5.35 8.25 8.43 8.25 12S9.5 18.65 12 21.25"/></svg><span class="lang-full">English</span><span class="lang-code">EN</span><svg class="lang-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></summary>
+          <ul class="lang-menu">
+            <li><a href="/docs/how-it-works/" hreflang="en" lang="en" aria-current="page">English<span>EN</span></a></li>
+            <li><a href="/zh/docs/how-it-works/" hreflang="zh-CN" lang="zh-CN">简体中文<span>CN</span></a></li>
+          </ul>
+        </details>
+        <a href="https://github.com/expiol/pwnterm" class="nav-gh" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="docs-wrap docs-three-col">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="Filter 18 chapters..." aria-label="Filter 18 chapters...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Start Here</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/install-and-first-task/">Install &amp; First Engagement</a></li>
+<li><a href="/docs/how-it-works/" class="active" aria-current="page">How It Works</a></li>
+<li><a href="/docs/everyday-use/">Everyday Use &amp; Tasks</a></li>
+<li><a href="/docs/scenarios/">Real-World Scenarios</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Core Architecture</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/architecture/">World Graph &amp; Compaction</a></li>
+<li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
+<li><a href="/docs/verification-and-proof/">Oracles &amp; Proof Capsules</a></li>
+<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Coverage</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Workbenches &amp; Fleet</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/browser-workbench/">Controlled Browser</a></li>
+<li><a href="/docs/remote-and-fleet/">/remote, Hub &amp; Drones</a></li>
+<li><a href="/docs/orchestration-and-subagents/">Hypothesis DAG &amp; Sub-Agents</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
+<li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Security &amp; Reference</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
+<li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+</ul></div>
+    </aside>
+
+    <article class="docs-article">
+      <div class="docs-mobile-bars">
+        <details class="docs-mobile-toc">
+          <summary>Browse all 18 docs pages</summary>
+          <div class="docs-mobile-nav-inner">
+            <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="Filter 18 chapters..." aria-label="Filter 18 chapters...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Start Here</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/install-and-first-task/">Install &amp; First Engagement</a></li>
+<li><a href="/docs/how-it-works/" class="active" aria-current="page">How It Works</a></li>
+<li><a href="/docs/everyday-use/">Everyday Use &amp; Tasks</a></li>
+<li><a href="/docs/scenarios/">Real-World Scenarios</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Core Architecture</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/architecture/">World Graph &amp; Compaction</a></li>
+<li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
+<li><a href="/docs/verification-and-proof/">Oracles &amp; Proof Capsules</a></li>
+<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Coverage</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Workbenches &amp; Fleet</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/browser-workbench/">Controlled Browser</a></li>
+<li><a href="/docs/remote-and-fleet/">/remote, Hub &amp; Drones</a></li>
+<li><a href="/docs/orchestration-and-subagents/">Hypothesis DAG &amp; Sub-Agents</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
+<li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Security &amp; Reference</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
+<li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+</ul></div>
+          </div>
+        </details>
+        <details class="docs-mobile-toc"><summary>On this page</summary><ul><li><a href="#architectural-loop-overview">Architectural Loop Overview</a></li>
+<li><a href="#the-four-execution-phases">The Four Execution Phases</a></li>
+<li class="is-sub"><a href="#phase-1-scope-route">Phase 1: Scope &amp; Route</a></li>
+<li class="is-sub"><a href="#phase-2-explore-distill">Phase 2: Explore &amp; Distill</a></li>
+<li class="is-sub"><a href="#phase-3-verify-with-oracles">Phase 3: Verify with Oracles</a></li>
+<li class="is-sub"><a href="#phase-4-deliver-replay">Phase 4: Deliver &amp; Replay</a></li>
+<li><a href="#provider-aware-prompt-postures">Provider-Aware Prompt Postures</a></li>
+<li><a href="#workflow-modes-mode-workflow">Workflow Modes (/mode / --workflow)</a></li>
+<li><a href="#progressive-disclosure-resident-vs-deferred-tools">Progressive Disclosure: Resident vs. Deferred Tools</a></li></ul></details>
+      </div>
+
+      <header class="docs-page-head">
+        <div class="docs-breadcrumb">
+          <a href="/docs/">Docs</a>
+          <span>/</span>
+          <span>Start Here</span>
+          <span class="docs-ver-pill">v3.5.0</span>
+        </div>
+        <h1>How It Works: The 4-Phase Assessment Loop</h1>
+        <p class="docs-page-desc">Understand PwnTerm&#x27;s 4-phase execution engine: Scope &amp; Route, Explore &amp; Distill, Verify with Oracles, and Deliver &amp; Replay, plus prompt posture selection and deferred tool loading.</p>
+        <div class="docs-page-actions">
+          <a href="/docs/how-it-works/index.md" type="text/markdown">Markdown</a>
+          <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog ↗</a>
+        </div>
+      </header>
+
+      <div class="docs-prose">
+<p>PwnTerm separates <strong>stochastic reasoning</strong> (what hypothesis the LLM wants to test next) from <strong>deterministic enforcement and truth</strong> (what packets are allowed to leave the NIC, what assets exist, and whether a vulnerability is genuinely proven).</p>
+<h2 id="architectural-loop-overview" class="doc-heading doc-h2">Architectural Loop Overview<a class="doc-anchor" href="#architectural-loop-overview" aria-label="Anchor">#</a></h2>
+<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>┌────────────────────────────────────────────────────────────────────────────┐
+│                        Operator (TUI / CLI / /remote)                      │
+└───────────────────┬────────────────────────────────────┬───────────────────┘
+                    │ Goal / RoE / Approvals             │ Verified Reports &amp;
+                    ▼                                    │ Proof Capsules
+┌───────────────────────────────────────┐                │
+│ 1. SCOPE &amp; ROUTE (internal/egress)    │                │
+│  • Immutable RoE hash &amp; time window   │                │
+│  • Wildcard Target Gate check         │                │
+│  • Task ProxyProfile / Kill-Switch    │                │
+└───────────────────┬───────────────────┘                │
+                    │ Scoped Dialer                      │
+                    ▼                                    │
+┌───────────────────────────────────────┐   ┌────────────┴───────────────────┐
+│ 2. EXPLORE &amp; DISTILL (tools + graph)  │   │ 4. DELIVER &amp; REPLAY            │
+│  • HTTP / Replay Matrix / PTY / CDP   │   │  • Standard/Exec/Tech Reports  │
+│  • Scanner Distillers -&gt; SQLite Graph │   │  • Redacted Evidence ZIP       │
+│  • Trigger-load 11 Bug-Hunt Playbooks │   │  • Token-Free Proof Capsule v1 │
+└───────────────────┬───────────────────┘   └────────────▲───────────────────┘
+                    │ Candidate Leads &amp; Controls         │ Trusted Authority
+                    ▼                                    │
+┌────────────────────────────────────────────────────────┴───────────────────┐
+│ 3. VERIFY WITH ORACLES (internal/verify + internal/platform)               │
+│  • Model prose = TrustAgent (candidate only; never inflates finding count) │
+│  • Live bola-diff / unauth-exposure / auth-boundary + nc-&lt;16hex&gt; control   │
+│  • Operator verification (`pwnterm evidence verify`)                       │
+└────────────────────────────────────────────────────────────────────────────┘</code></pre></div>
+<h2 id="the-four-execution-phases" class="doc-heading doc-h2">The Four Execution Phases<a class="doc-anchor" href="#the-four-execution-phases" aria-label="Anchor">#</a></h2>
+<h3 id="phase-1-scope-route" class="doc-heading doc-h3">Phase 1: Scope &amp; Route<a class="doc-anchor" href="#phase-1-scope-route" aria-label="Anchor">#</a></h3>
+<p>Before any tool opens a network socket—whether <code>http_request</code>, <code>traffic_replay_matrix</code>, <code>WebFetch</code>, <code>Bash</code> subprocesses using the loopback proxy, <code>session_open</code> PTYs, <code>browser</code> Chrome tabs, or read-only MCP plugins—the request passes through <code>egress.Gateway</code> / <code>egress.ProfileRouter</code>:</p>
+<ol class="doc-list">
+<li><strong>RoE &amp; Scope Evaluation</strong>: Checks exact hosts, wildcard domains, CIDRs, allowed ports, excluded path prefixes (<code>!api.acme.test/admin/*</code>), HTTP method constraints, active time windows, and emergency kill-switch state.</li>
+<li><strong>Wildcard Target Gate</strong>: If the task scope includes a wildcard (<code>*.acme.test</code>) and Target Gate is enabled, any newly discovered subdomain (<code>dev- billing.acme.test</code>) pauses in <code>target_approvals</code> (<code>pending</code>) until approved by the operator (<code>/targets</code> or <code>pwnterm target approve</code>).</li>
+<li>**DNS &amp; Metadata Guard (<code>ValidateDialIP</code>)**: Resolves hostnames locally (unless <code>remoteDns: true</code> or <code>socks5h://</code> is configured on a named proxy profile) and blocks cloud metadata endpoints (<code>169.254.169.254</code>, link-local, unexpected loopback rebinding) before dialing.</li>
+<li><strong>Fail-Closed Proxy Tunnel</strong>: Routes through the resolved <code>ProxyProfile</code> or global <code>/proxy</code>. If the upstream proxy is unreachable, dialing aborts fail-closed with zero direct-IP fallback.</li>
+</ol>
+<h3 id="phase-2-explore-distill" class="doc-heading doc-h3">Phase 2: Explore &amp; Distill<a class="doc-anchor" href="#phase-2-explore-distill" aria-label="Anchor">#</a></h3>
+<p>During active reconnaissance and probing, PwnTerm protects the model&#x27;s context window from noise:</p>
+<ul class="doc-list">
+<li><strong>Scanner Output Distillers</strong>: When the agent runs <code>subfinder</code>, <code>httpx</code>, <code>naabu</code>, <code>nmap</code>, <code>ffuf</code>, or <code>nuclei</code>, PwnTerm archives the raw stdout/stderr stream as an immutable SHA-256 artifact on disk and parses discovered hosts, open ports, status codes, technologies, and templates directly into <code>platform.db</code> (<code>assets</code>). The model receives a compact delta summary plus <code>read_artifact_slice</code> pointers.</li>
+<li><strong>Trigger-Loaded Playbooks</strong>: Rather than stuffing thousands of lines of testing checklists into every system prompt, PwnTerm keeps 11 specialized vulnerability playbooks (<code>bughunt-bola</code>, <code>bughunt-jwt</code>, <code>bughunt-graphql</code>, <code>bughunt-race</code>, <code>bughunt-llm</code>, etc.) unloaded until discovered tech stacks or task hypotheses trigger them (≤500-token idle delta).</li>
+<li><strong>Stateful Workbenches</strong>: Interactive <code>session_open</code> PTY/tmux shells, callback <code>listener_open</code> sockets, and <code>browser</code> Chrome profiles stay alive across turns so multi-step stateful workflows (CSRF token fetch → MFA login → websocket upgrade) never reset between tool calls.</li>
+</ul>
+<h3 id="phase-3-verify-with-oracles" class="doc-heading doc-h3">Phase 3: Verify with Oracles<a class="doc-anchor" href="#phase-3-verify-with-oracles" aria-label="Anchor">#</a></h3>
+<p>Most security agent false positives happen when an LLM misinterprets a custom SPA 200 HTML shell, an API schema doc, or an idempotent status message as an exploit. PwnTerm enforces <strong>Server Truth</strong>:</p>
+<ul class="doc-list">
+<li><strong>Candidate Isolation</strong>: Calling <code>report_finding</code> creates a row with <code>verification_state = candidate</code>. Candidates are tracked in the workspace and listed in a separate &quot;Unverified Candidates&quot; appendix, never in the confirmed finding count.</li>
+<li>**Trust Tiers (<code>TrustAgent</code> vs <code>TrustTarget</code>)**: Pure text passed to <code>record_evidence</code> is tagged <code>TrustAgent</code> and cannot verify a finding. Only real captured gateway traffic or runtime artifacts earn <code>TrustTarget</code>.</li>
+<li><strong>Live Deterministic Oracles</strong>: Calling <code>run_oracle</code> executes pure-Go probes (<code>bola-diff</code>, <code>unauth-exposure</code>, <code>auth-boundary</code>) directly through the Egress Scope Gateway—never against stale cached responses—complete with randomized <code>nc-&lt;16hex&gt;</code> negative controls. A <code>vulnerable</code> receipt promotes the linked finding to <code>verified</code>; an <code>auth-boundary</code> <code>boundary_enforced</code> receipt records a verified security control without polluting findings.</li>
+</ul>
+<h3 id="phase-4-deliver-replay" class="doc-heading doc-h3">Phase 4: Deliver &amp; Replay<a class="doc-anchor" href="#phase-4-deliver-replay" aria-label="Anchor">#</a></h3>
+<p>Once criteria are met (or the operator requests deliverables):</p>
+<ul class="doc-list">
+<li><strong>Three Report Presets</strong>: <code>standard</code> (full technical report), <code>executive</code> (board/management brief with scope, verified CVSS findings, business impact, and candidate counts—zero raw HTTP payloads or credential headers), and <code>technical</code> (adds full evidence inventory, verification ledger, <code>endpoint × role</code> coverage table, and attack-path truth grades).</li>
+<li><strong>Offline-Verifiable Bundles</strong>: <code>pwnterm report bundle</code> packages redacted <code>identities.json</code>, traffic pairs, artifacts, <code>finding_verification.json</code>, and SHA-256 manifests verifiable air-gapped via <code>pwnterm verify-bundle</code>.</li>
+<li><strong>Token-Free Proof Capsules</strong>: <code>pwnterm proof export</code> seals a verified oracle proof into a <code>pwnterm.proof-capsule/1</code> JSON containing role names only (zero tokens or response bodies). Engineering teams can re-run <code>pwnterm proof replay</code> after deploying a fix and assert exit code <code>10</code> (<code>FIXED</code>) in CI.</li>
+</ul>
+<h2 id="provider-aware-prompt-postures" class="doc-heading doc-h2">Provider-Aware Prompt Postures<a class="doc-anchor" href="#provider-aware-prompt-postures" aria-label="Anchor">#</a></h2>
+<p>Different model families react very differently to security terminology. Some hosted frontier models refuse benign <code>nmap</code> or <code>curl</code> checks unless explicit authorization framing is foregrounded, whereas local weights waste tokens if given heavy compliance preambles. PwnTerm automatically selects one of three prompt templates based on provider category (inspectable via <code>pwnterm prompt</code> or overridable via <code>/prompt</code> / <code>promptStyle</code> in <code>config.json</code>):</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
+<th>Template</th>
+<th>Auto-Selected For</th>
+<th>Framing &amp; Operational Behavior</th>
+</tr></thead><tbody>
+<tr>
+<td>**<code>aggressive</code>**</td>
+<td>Local &amp; self-hosted weights (<code>ollama</code>, <code>vllm</code>, <code>lmstudio</code>, local OpenAI gateways)</td>
+<td>Direct, terse offensive testing posture; minimal authorization boilerplate; maximizes reasoning budget on small/medium context models.</td>
+</tr>
+<tr>
+<td>**<code>relaxed</code>**</td>
+<td>Regional / open-weight cloud APIs (<code>deepseek</code>, <code>qwen</code>, <code>glm</code>, <code>kimi</code>, <code>siliconflow</code>)</td>
+<td>Direct assessment posture paired with concise scope, rate-limit, redaction, and oracle-hygiene reminders.</td>
+</tr>
+<tr>
+<td>**<code>guarded</code>**</td>
+<td>Global frontier hosted APIs (<code>anthropic</code>, <code>openai</code>, <code>gemini</code>, <code>bedrock</code>, <code>vertex</code>)</td>
+<td>Explicit authorized-engagement contract, RoE citation, defensive verification framing, and controlled PoC boundaries so legitimate audits do not hit refusal filters.</td>
+</tr>
+</tbody></table></div>
+<h2 id="workflow-modes-mode-workflow" class="doc-heading doc-h2">Workflow Modes (<code>/mode</code> / <code>--workflow</code>)<a class="doc-anchor" href="#workflow-modes-mode-workflow" aria-label="Anchor">#</a></h2>
+<p>Workflow modes adjust tool residency, turn strategy, and reporting expectations. Switch anytime via <code>/mode &lt;name&gt;</code>, <code>/attack &lt;prompt&gt;</code>, <code>/recon &lt;prompt&gt;</code>, or <code>--workflow &lt;name&gt;</code>:</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
+<th>Mode</th>
+<th>Resident Initial Tools</th>
+<th>Best Used For</th>
+</tr></thead><tbody>
+<tr>
+<td>**<code>attack</code>** (default)</td>
+<td>Full core assessment workbench + <code>ToolSearch</code></td>
+<td>End-to-end active vulnerability discovery, multi-role testing, and live oracle verification.</td>
+</tr>
+<tr>
+<td>**<code>recon</code>**</td>
+<td>Compact 6-tool resident set (<code>Bash</code>, <code>Read</code>, <code>Write</code>, <code>WebFetch</code>, <code>configure_engagement</code>, <code>ToolSearch</code> — ~14.1 KB schema, <code>-29.7%</code> input tokens)</td>
+<td>Asset enumeration, OpenAPI/HAR ingestion, attack-surface mapping, and low-cost initial triage; workbench tools load on demand via <code>ToolSearch</code>.</td>
+</tr>
+<tr>
+<td>**<code>audit</code>**</td>
+<td>Core + read/search + workspace verification tools</td>
+<td>Source-assisted whitebox/greybox reviews correlating code routes with live endpoint verification.</td>
+</tr>
+<tr>
+<td>**<code>analysis</code>**</td>
+<td>Read-only workspace, graph, traffic, and artifact tools</td>
+<td>Post-capture traffic review, attack-path synthesis, and worker trace forensics without active target mutation.</td>
+</tr>
+<tr>
+<td>**<code>report</code>**</td>
+<td>Read-only ledger &amp; reporting tools</td>
+<td>Generating <code>standard</code>, <code>executive</code>, or <code>technical</code> deliverables and cleaning up candidate hygiene.</td>
+</tr>
+</tbody></table></div>
+<h2 id="progressive-disclosure-resident-vs-deferred-tools" class="doc-heading doc-h2">Progressive Disclosure: Resident vs. Deferred Tools<a class="doc-anchor" href="#progressive-disclosure-resident-vs-deferred-tools" aria-label="Anchor">#</a></h2>
+<p>Exposing 65 tool JSON schemas + 11 playbooks + MCP plugins on turn 1 bloats every prompt and degrades tool-calling accuracy. PwnTerm uses two-tier progressive loading:</p>
+<ol class="doc-list">
+<li><strong>Resident Core</strong>: Essential execution, file/search, engagement setup, and <code>ToolSearch</code> / <code>Skill</code> tools are immediately callable.</li>
+<li>**On-Demand Workbench (<code>ToolSearch</code> &amp; <code>Skill</code>)**: Specialized tools (<code>browser</code>, <code>browser_agent</code>, <code>traffic_replay_matrix</code>, <code>run_oracle</code>, <code>session_*</code>, <code>listener_*</code>, <code>c2_*</code>, <code>mcp__*</code>) and tactical playbooks (<code>bughunt-*</code>, <code>pwnterm-settings</code>, <code>plugin:*</code>) advertise lightweight one-line capability descriptors and load full schemas only when selected.</li>
+</ol>
+      </div>
+
+      <nav class="docs-pager" aria-label="Pagination">
+<a class="docs-pager-card is-prev" href="/docs/install-and-first-task/"><span>← Previous</span><strong>Install &amp; First Engagement</strong></a>
+<a class="docs-pager-card is-next" href="/docs/everyday-use/"><span>Next →</span><strong>Everyday Use: CLI, Slash Palette, Tasks &amp; Upgrades</strong></a>
+</nav>
+    </article>
+
+    <aside class="docs-onpage" aria-label="On this page">
+      <div class="docs-toc-title">On this page</div>
+      <ul class="docs-toc-list">
+        <li><a href="#architectural-loop-overview">Architectural Loop Overview</a></li>
+<li><a href="#the-four-execution-phases">The Four Execution Phases</a></li>
+<li class="is-sub"><a href="#phase-1-scope-route">Phase 1: Scope &amp; Route</a></li>
+<li class="is-sub"><a href="#phase-2-explore-distill">Phase 2: Explore &amp; Distill</a></li>
+<li class="is-sub"><a href="#phase-3-verify-with-oracles">Phase 3: Verify with Oracles</a></li>
+<li class="is-sub"><a href="#phase-4-deliver-replay">Phase 4: Deliver &amp; Replay</a></li>
+<li><a href="#provider-aware-prompt-postures">Provider-Aware Prompt Postures</a></li>
+<li><a href="#workflow-modes-mode-workflow">Workflow Modes (/mode / --workflow)</a></li>
+<li><a href="#progressive-disclosure-resident-vs-deferred-tools">Progressive Disclosure: Resident vs. Deferred Tools</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="docs-wrap footer-inner">
+      <p><strong>PwnTerm v3.5.0</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/docs/">Docs</a>
+        <a href="/docs/how-it-works/index.md">Docs.md</a>
+        <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/zh/docs/how-it-works/" hreflang="zh-CN" lang="zh-CN">简体中文</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

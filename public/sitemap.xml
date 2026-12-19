@@ -32,9 +32,315 @@
     <loc>https://pwnterm.sh/zh/docs/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/docs/install-and-first-task/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/install-and-first-task/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/install-and-first-task/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/install-and-first-task/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/zh/docs/install-and-first-task/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/install-and-first-task/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/install-and-first-task/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/install-and-first-task/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/docs/how-it-works/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/how-it-works/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/how-it-works/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/how-it-works/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/zh/docs/how-it-works/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/how-it-works/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/how-it-works/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/how-it-works/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/docs/everyday-use/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/everyday-use/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/everyday-use/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/everyday-use/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/zh/docs/everyday-use/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/everyday-use/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/everyday-use/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/everyday-use/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/docs/scenarios/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/scenarios/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/scenarios/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/scenarios/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/zh/docs/scenarios/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/scenarios/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/scenarios/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/scenarios/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/docs/architecture/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/architecture/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/zh/docs/architecture/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/architecture/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/docs/egress-and-proxies/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/egress-and-proxies/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/egress-and-proxies/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/egress-and-proxies/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/zh/docs/egress-and-proxies/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/egress-and-proxies/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/egress-and-proxies/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/egress-and-proxies/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/docs/verification-and-proof/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/verification-and-proof/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/verification-and-proof/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/verification-and-proof/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/zh/docs/verification-and-proof/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/verification-and-proof/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/verification-and-proof/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/verification-and-proof/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/docs/playbooks-and-coverage/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/playbooks-and-coverage/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/playbooks-and-coverage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/playbooks-and-coverage/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/zh/docs/playbooks-and-coverage/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/playbooks-and-coverage/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/playbooks-and-coverage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/playbooks-and-coverage/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/docs/browser-workbench/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/browser-workbench/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/browser-workbench/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/browser-workbench/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/zh/docs/browser-workbench/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/browser-workbench/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/browser-workbench/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/browser-workbench/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/docs/remote-and-fleet/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/remote-and-fleet/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/remote-and-fleet/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/remote-and-fleet/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/zh/docs/remote-and-fleet/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/remote-and-fleet/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/remote-and-fleet/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/remote-and-fleet/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/docs/orchestration-and-subagents/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/orchestration-and-subagents/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/orchestration-and-subagents/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/orchestration-and-subagents/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/zh/docs/orchestration-and-subagents/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/orchestration-and-subagents/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/orchestration-and-subagents/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/orchestration-and-subagents/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/docs/plugins-overview/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/plugins-overview/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/plugins-overview/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/plugins-overview/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/zh/docs/plugins-overview/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/plugins-overview/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/plugins-overview/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/plugins-overview/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/docs/plugins-authoring/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/plugins-authoring/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/plugins-authoring/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/plugins-authoring/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/zh/docs/plugins-authoring/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/plugins-authoring/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/plugins-authoring/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/plugins-authoring/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/docs/os-sandbox/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/os-sandbox/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/os-sandbox/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/os-sandbox/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/zh/docs/os-sandbox/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/os-sandbox/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/os-sandbox/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/os-sandbox/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/docs/security-and-eval/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/security-and-eval/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/security-and-eval/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/security-and-eval/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/zh/docs/security-and-eval/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/security-and-eval/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/security-and-eval/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/security-and-eval/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/docs/reference-paths-and-config/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/reference-paths-and-config/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/reference-paths-and-config/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/reference-paths-and-config/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/zh/docs/reference-paths-and-config/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/reference-paths-and-config/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/reference-paths-and-config/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/reference-paths-and-config/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/docs/reference-commands-and-tools/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/reference-commands-and-tools/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/reference-commands-and-tools/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/reference-commands-and-tools/"/>
+  </url>
+  <url>
+    <loc>https://pwnterm.sh/zh/docs/reference-commands-and-tools/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/reference-commands-and-tools/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/reference-commands-and-tools/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/reference-commands-and-tools/"/>
   </url>
 </urlset>

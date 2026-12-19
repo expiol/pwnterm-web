@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>插件平台安全架构与 v3.5 快速上手 — PwnTerm v3.5.0 Docs</title>
+  <meta name="description" content="解析仅限操作员管控的四层插件门禁模型、二进制内置的 6 个离线示例插件、v3.5 一键体验命令（demo/use）以及 inspect/doctor 逐项排障工具。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#efede8">
+  <meta name="author" content="PwnTerm Contributors">
+
+  <link rel="canonical" href="https://pwnterm.sh/zh/docs/plugins-overview/">
+  <link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/plugins-overview/">
+  <link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/plugins-overview/">
+  <link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/plugins-overview/">
+  <link rel="alternate" type="text/markdown" href="/zh/docs/plugins-overview/index.md" title="Markdown">
+  <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PwnTerm Docs">
+  <meta property="og:title" content="插件平台安全架构与 v3.5 快速上手 — PwnTerm v3.5.0 Docs">
+  <meta property="og:description" content="解析仅限操作员管控的四层插件门禁模型、二进制内置的 6 个离线示例插件、v3.5 一键体验命令（demo/use）以及 inspect/doctor 逐项排障工具。">
+  <meta property="og:url" content="https://pwnterm.sh/zh/docs/plugins-overview/">
+  <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="插件平台安全架构与 v3.5 快速上手 — PwnTerm v3.5.0 Docs">
+  <meta name="twitter:description" content="解析仅限操作员管控的四层插件门禁模型、二进制内置的 6 个离线示例插件、v3.5 一键体验命令（demo/use）以及 inspect/doctor 逐项排障工具。">
+  <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "插件平台安全架构与 v3.5 快速上手 — PwnTerm v3.5.0 Docs",
+  "description": "解析仅限操作员管控的四层插件门禁模型、二进制内置的 6 个离线示例插件、v3.5 一键体验命令（demo/use）以及 inspect/doctor 逐项排障工具。",
+  "url": "https://pwnterm.sh/zh/docs/plugins-overview/",
+  "inLanguage": "zh-CN",
+  "version": "3.5.0",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "PwnTerm Documentation",
+    "url": "https://pwnterm.sh/zh/docs/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PwnTerm"
+  }
+}
+  </script>
+</head>
+<body class="is-docs-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="docs-wrap nav">
+      <a href="/zh/" class="brand" aria-label="PwnTerm">PwnTerm</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/zh/#features">能力</a><a href="/zh/#compare">对比</a><a href="/zh/#models">模型</a><a href="/zh/#faq">常见问题</a><a href="/zh/docs/" class="nav-docs is-current">文档</a>
+      </nav>
+      <div class="nav-actions">
+        <details class="lang">
+          <summary aria-label="语言：简体中文"><svg class="lang-globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M2.75 12h18.5M12 2.75c2.5 2.6 3.75 5.68 3.75 9.25S14.5 18.65 12 21.25M12 2.75C9.5 5.35 8.25 8.43 8.25 12S9.5 18.65 12 21.25"/></svg><span class="lang-full">简体中文</span><span class="lang-code">CN</span><svg class="lang-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></summary>
+          <ul class="lang-menu">
+            <li><a href="/docs/plugins-overview/" hreflang="en" lang="en">English<span>EN</span></a></li>
+            <li><a href="/zh/docs/plugins-overview/" hreflang="zh-CN" lang="zh-CN" aria-current="page">简体中文<span>CN</span></a></li>
+          </ul>
+        </details>
+        <a href="https://github.com/expiol/pwnterm" class="nav-gh" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="docs-wrap docs-three-col">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="筛选 18 篇技术文档..." aria-label="筛选 18 篇技术文档...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">快速开始</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/">总览与核心概念</a></li>
+<li><a href="/zh/docs/install-and-first-task/">安装与首次实战</a></li>
+<li><a href="/zh/docs/how-it-works/">四阶段工作原理</a></li>
+<li><a href="/zh/docs/everyday-use/">日常使用与任务管理</a></li>
+<li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">核心架构</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
+<li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与覆盖率</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">工作台与多机集群</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/browser-workbench/">受控浏览器工作台</a></li>
+<li><a href="/zh/docs/remote-and-fleet/">/remote、Hub 与多机跳板</a></li>
+<li><a href="/zh/docs/orchestration-and-subagents/">假设调度与子 Agent</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">插件平台与系统沙箱</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/plugins-overview/" class="active" aria-current="page">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-authoring/">开发插件、MCP 与 C2 协议</a></li>
+<li><a href="/zh/docs/os-sandbox/">Seatbelt 与 bwrap 沙箱</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">安全加固与参考附录</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+</ul></div>
+    </aside>
+
+    <article class="docs-article">
+      <div class="docs-mobile-bars">
+        <details class="docs-mobile-toc">
+          <summary>浏览全部 18 篇文档目录</summary>
+          <div class="docs-mobile-nav-inner">
+            <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="筛选 18 篇技术文档..." aria-label="筛选 18 篇技术文档...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">快速开始</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/">总览与核心概念</a></li>
+<li><a href="/zh/docs/install-and-first-task/">安装与首次实战</a></li>
+<li><a href="/zh/docs/how-it-works/">四阶段工作原理</a></li>
+<li><a href="/zh/docs/everyday-use/">日常使用与任务管理</a></li>
+<li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">核心架构</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
+<li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与覆盖率</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">工作台与多机集群</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/browser-workbench/">受控浏览器工作台</a></li>
+<li><a href="/zh/docs/remote-and-fleet/">/remote、Hub 与多机跳板</a></li>
+<li><a href="/zh/docs/orchestration-and-subagents/">假设调度与子 Agent</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">插件平台与系统沙箱</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/plugins-overview/" class="active" aria-current="page">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-authoring/">开发插件、MCP 与 C2 协议</a></li>
+<li><a href="/zh/docs/os-sandbox/">Seatbelt 与 bwrap 沙箱</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">安全加固与参考附录</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+</ul></div>
+          </div>
+        </details>
+        <details class="docs-mobile-toc"><summary>本页章节跳转</summary><ul><li><a href="#四条不可妥协的安全铁律">四条不可妥协的安全铁律</a></li>
+<li><a href="#四层串联授权门禁">四层串联授权门禁</a></li>
+<li><a href="#60-秒零配置体验-二进制内置的-6-个离线示例插件">60 秒零配置体验：二进制内置的 6 个离线示例插件</a></li>
+<li class="is-sub"><a href="#一条命令跑通体验-v3-5-plugin-demo">一条命令跑通体验 (v3.5 plugin demo)</a></li>
+<li><a href="#自定义包一键启用-plugin-use-与排障神器-plugin-doctor">自定义包一键启用 (plugin use) 与排障神器 (plugin doctor)</a></li></ul></details>
+      </div>
+
+      <header class="docs-page-head">
+        <div class="docs-breadcrumb">
+          <a href="/zh/docs/">技术文档</a>
+          <span>/</span>
+          <span>插件平台与系统沙箱</span>
+          <span class="docs-ver-pill">v3.5.0</span>
+        </div>
+        <h1>插件平台安全架构与 v3.5 快速上手</h1>
+        <p class="docs-page-desc">解析仅限操作员管控的四层插件门禁模型、二进制内置的 6 个离线示例插件、v3.5 一键体验命令（demo/use）以及 inspect/doctor 逐项排障工具。</p>
+        <div class="docs-page-actions">
+          <a href="/zh/docs/plugins-overview/index.md" type="text/markdown">Markdown 纯文本</a>
+          <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志 ↗</a>
+        </div>
+      </header>
+
+      <div class="docs-prose">
+<p>PwnTerm 的插件平台（<code>v3.3</code>–<code>v3.5</code>，<code>internal/plugin</code>）允许红队与安全工程团队为 PwnTerm 定制专属战术 Playbook、合规报告模板、只读 MCP 情报/资产查询器，以及带逐次审批门禁的 C2 桥接器（MITRE Caldera、Sliver 或自研系统）——同时从根源上堵死了开放式插件市场常见的供应链投毒与提示注入提权漏洞。</p>
+<h2 id="四条不可妥协的安全铁律" class="doc-heading doc-h2">四条不可妥协的安全铁律<a class="doc-anchor" href="#四条不可妥协的安全铁律" aria-label="Anchor">#</a></h2>
+<ol class="doc-list">
+<li><strong>仅限操作员管控（零模型自安装）</strong>：只有人类操作员能安装、启用、禁用或把插件授权给某个任务。运行时哨兵（<code>internal/plugin/agentguard.go</code>）会直接拦截大模型在 <code>Bash</code> 或持久终端内偷调 <code>pwnterm plugin ...</code> 或 <code>pwnterm tools ...</code> 的任何企图；哪怕开启 <code>--yes</code> 或 <code>bypassPermissions</code> 也绝不能自动扩大任务的 <code>allowedPlugins</code> 白名单。</li>
+<li><strong>无自动升级、无远程暗装市场、零安装钩子脚本</strong>：插件包以不可变快照形式解压至 <code>~/.pwnterm/plugins/packages/&lt;id&gt;/&lt;version&gt;/</code>，所有文件摘要与公钥指纹原子固化在 <code>0600</code> 权限的 <code>~/.pwnterm/plugin-lock.json</code> 中；安装过程绝不执行任何 <code>postinstall</code> 脚本。</li>
+<li><strong>可执行类插件强制验签</strong>：纯内容包（<code>playbook</code>、<code>report</code>）强制绑定 SHA-256 哈希；凡涉及进程或网络调用的可执行类型（<code>stdio-mcp</code>、<code>http-mcp</code>、<code>c2-adapter</code>）在安装和每次启用时都<strong>必须通过密码学数字签名校验</strong>（Ed25519 / minisign）。</li>
+<li><strong>第三方二进制强制关进 OS 内核沙箱</strong>：任何 <code>entrypoint.type = &quot;binary&quot;</code> 的二进制插件**只能在 macOS Seatbelt（<code>/usr/bin/sandbox-exec</code>）或 Linux <code>bubblewrap</code>（<code>bwrap</code>）默认拒绝内核沙箱中启动**；若当前环境无可用沙箱后端则直接失败关闭，绝不裸跑。</li>
+</ol>
+<h2 id="四层串联授权门禁" class="doc-heading doc-h2">四层串联授权门禁<a class="doc-anchor" href="#四层串联授权门禁" aria-label="Anchor">#</a></h2>
+<p>在任何一轮对话中，一个插件想要加载内容或响应工具调用，必须同时穿过四道独立关卡：</p>
+<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>[第 1 层：已安装且锁文件哈希一致]
+   清单、包内全部文件、归档包 SHA-256 与 Ed25519 签名与 plugin-lock.json 完全吻合
+        │
+        ▼
+[第 2 层：全局已启用]
+   操作员显式处于启用态 (`plugin enable` / `plugin use` / `plugin demo`)
+        │
+        ▼
+[第 3 层：双向任务级显式授权]
+   当前任务的 `allowedPlugins` 包含该插件 ID（严格遵守 `TaskRestricted` 锁语义）
+   且插件侧 `allowedTasks`（若有限定）同样放行该任务 ID
+        │
+        ▼
+[第 4 层：单次调用运行时策略]
+   • MCP 工具：仅允许 readOnly=true，`scopeArgs` 参数必须通过 Target Gate 与代理熔断检查
+   • C2 桥接：只读查询按任务放行；`c2_task_execute` / `c2_task_stop` 每次调用都必须在
+             交互终端弹出完整参数审批单由真人批准（任何自动模式一律拒绝！）</code></pre></div>
+<h2 id="60-秒零配置体验-二进制内置的-6-个离线示例插件" class="doc-heading doc-h2">60 秒零配置体验：二进制内置的 6 个离线示例插件<a class="doc-anchor" href="#60-秒零配置体验-二进制内置的-6-个离线示例插件" aria-label="Anchor">#</a></h2>
+<p>每个 <code>pwnterm</code> 二进制内部都预置了 6 个完整的离线参考插件——无需克隆源码仓库、无需联网即可一键体验全部五种插件形态：</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
+<th>示例插件 ID</th>
+<th>类型 (<code>kind</code>)</th>
+<th>功能演示说明</th>
+<th>外部依赖要求</th>
+</tr></thead><tbody>
+<tr>
+<td>**<code>c2-mock</code>**</td>
+<td><code>c2-adapter</code></td>
+<td>确定性纯内存 <code>pwnterm-c2/1</code> 演练适配器，支持演练会话查询、逐次审批卡片及 <code>mock:crash</code> / <code>mock:slow</code> / <code>mock:reject</code> 故障状态机。</td>
+<td>无（零网络、纯离线）。</td>
+</tr>
+<tr>
+<td>**<code>c2-caldera</code>**</td>
+<td><code>c2-adapter</code></td>
+<td>MITRE Caldera REST API v2 官方参考适配器（对接 <code>/api/v2/agents</code>、abilities、operations；支持 <code>shell</code> 与 <code>ability</code> 两种下发模式）。</td>
+<td><code>CALDERA_API_KEY</code>（默认白名单 <code>127.0.0.1:8888</code>，可按需改清单）。</td>
+</tr>
+<tr>
+<td>**<code>c2-sliver</code>**</td>
+<td><code>c2-adapter</code></td>
+<td>在内存中校验真实 Sliver 操作员 <code>.cfg</code> 配置文件（绝不落盘或打印私钥/Token）并对接操作员自建的 HTTP/JSON Sliver 桥接服务。</td>
+<td><code>SLIVER_CONFIG</code>（可选 <code>SLIVER_BRIDGE_URL</code>、<code>SLIVER_BRIDGE_TOKEN</code>）。</td>
+</tr>
+<tr>
+<td>**<code>mcp-cve-kb</code>**</td>
+<td><code>stdio-mcp</code></td>
+<td>离线 CVE 知识库只读 MCP 适配器，暴露 <code>mcp__mcp-cve-kb__lookup-cve</code> 与 <code>search-cves</code>（同时演示未在清单声明的写工具如何被自动丢弃）。</td>
+<td>无（零网络、内置子命令）。</td>
+</tr>
+<tr>
+<td>**<code>playbook-authz-review</code>**</td>
+<td><code>playbook</code></td>
+<td>经审计的 IDOR/BOLA 权限边界排查战术包，授权后由 Agent 按 <code>plugin:playbook-authz-review</code> 按需加载。</td>
+<td>无（纯只读战术内容包）。</td>
+</tr>
+<tr>
+<td>**<code>report-executive-brief</code>**</td>
+<td><code>report</code></td>
+<td>纯占位符替换的安全高管简报模板，由操作员通过 <code>pwnterm plugin render</code> 渲染输出（零脚本执行）。</td>
+<td>无（操作员 CLI 渲染）。</td>
+</tr>
+</tbody></table></div>
+<h3 id="一条命令跑通体验-v3-5-plugin-demo" class="doc-heading doc-h3">一条命令跑通体验 (<code>v3.5 plugin demo</code>)<a class="doc-anchor" href="#一条命令跑通体验-v3-5-plugin-demo" aria-label="Anchor">#</a></h3>
+<div class="doc-code"><div class="doc-code-bar"><span>离线一键安装 + 本地临时签发 + 启用 + 授权任务</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code># 1. 查看全部 6 个内置示例及其当前安装状态
+pwnterm plugin examples
+
+# 2. 一步完成安装、验签、启用并授权给任务 PWN-1
+pwnterm plugin demo mcp-cve-kb --task PWN-1
+pwnterm plugin demo c2-mock --task PWN-1
+
+# 3. 查看插件权限摘要、签名指纹、暴露工具与任务授权状态
+pwnterm plugin inspect c2-mock --task PWN-1</code></pre></div>
+<p>在绑定了 <code>PWN-1</code> 的交互式 TUI 会话内，同样支持斜杠命令与 <code>Tab</code> 补全：</p>
+<div class="doc-code"><div class="doc-code-bar"><span>TUI 内置 /plugin 快捷操作</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>/plugin examples
+/plugin demo mcp-cve-kb
+/plugin list
+/plugin inspect mcp-cve-kb
+/plugin doctor c2-caldera</code></pre></div>
+<p>启用后直接用自然语言对 Agent 说：<em>“用 CVE 知识库插件查一下 CVE-2021-44228”</em> 或 <em>“列出 c2-mock 当前的会话”</em> 即可触发调用。</p>
+<h2 id="自定义包一键启用-plugin-use-与排障神器-plugin-doctor" class="doc-heading doc-h2">自定义包一键启用 (<code>plugin use</code>) 与排障神器 (<code>plugin doctor</code>)<a class="doc-anchor" href="#自定义包一键启用-plugin-use-与排障神器-plugin-doctor" aria-label="Anchor">#</a></h2>
+<ul class="doc-list">
+<li>**<code>pwnterm plugin use &lt;id|目录|zip|.pwnterm-plugin&gt; --task PWN-1 [--dry-run]</code>**：自动识别目标形态，幂等串联“验签 → 安装（若是路径或单文件包）→ 全局启用 → 写入任务白名单”；加上 <code>--dry-run</code> 可在不改写任何文件的前提下完整预览执行计划。本地密钥环（<code>~/.pwnterm/plugin-keys/</code>）签发的包自动识别信任；外部协作者密钥签发的可执行包则强制要求显式传入 <code>--pubkey</code> 锚定信任。</li>
+<li>**<code>pwnterm plugin doctor &lt;id&gt; --task PWN-1</code>**：当插件未生效或报错时，逐项输出 <code>✓ / ✗ / ○</code> 体检清单（锁文件哈希、签名状态、启用状态、<code>TaskRestricted</code> 任务授权、OS 沙箱后端可用性、环境变量与代理锁冲突），<strong>绝不回显任何环境变量密文</strong>，并直接给出下一步修复命令。</li>
+</ul>
+      </div>
+
+      <nav class="docs-pager" aria-label="Pagination">
+<a class="docs-pager-card is-prev" href="/zh/docs/orchestration-and-subagents/"><span>← 上一篇</span><strong>假设依赖图调度、子 Agent 与工作轨迹共享</strong></a>
+<a class="docs-pager-card is-next" href="/zh/docs/plugins-authoring/"><span>下一篇 →</span><strong>开发、签名与打包自定义插件</strong></a>
+</nav>
+    </article>
+
+    <aside class="docs-onpage" aria-label="本页目录">
+      <div class="docs-toc-title">本页目录</div>
+      <ul class="docs-toc-list">
+        <li><a href="#四条不可妥协的安全铁律">四条不可妥协的安全铁律</a></li>
+<li><a href="#四层串联授权门禁">四层串联授权门禁</a></li>
+<li><a href="#60-秒零配置体验-二进制内置的-6-个离线示例插件">60 秒零配置体验：二进制内置的 6 个离线示例插件</a></li>
+<li class="is-sub"><a href="#一条命令跑通体验-v3-5-plugin-demo">一条命令跑通体验 (v3.5 plugin demo)</a></li>
+<li><a href="#自定义包一键启用-plugin-use-与排障神器-plugin-doctor">自定义包一键启用 (plugin use) 与排障神器 (plugin doctor)</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="docs-wrap footer-inner">
+      <p><strong>PwnTerm v3.5.0</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/zh/">首页</a>
+        <a href="/zh/docs/">文档总览</a>
+        <a href="/zh/docs/plugins-overview/index.md">Docs.md</a>
+        <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">版本下载</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/docs/plugins-overview/" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

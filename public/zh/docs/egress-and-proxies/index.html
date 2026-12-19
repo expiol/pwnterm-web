@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>授权规则 RoE、目标门禁与命名代理路由 — PwnTerm v3.5.0 Docs</title>
+  <meta name="description" content="详解套接字层网络边界控制：带版本哈希的 RoE 授权合约、通配符新主机 Target Gate 审批、全局代理断连熔断与 v3.2 任务级命名代理路由器。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#efede8">
+  <meta name="author" content="PwnTerm Contributors">
+
+  <link rel="canonical" href="https://pwnterm.sh/zh/docs/egress-and-proxies/">
+  <link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/egress-and-proxies/">
+  <link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/egress-and-proxies/">
+  <link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/egress-and-proxies/">
+  <link rel="alternate" type="text/markdown" href="/zh/docs/egress-and-proxies/index.md" title="Markdown">
+  <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PwnTerm Docs">
+  <meta property="og:title" content="授权规则 RoE、目标门禁与命名代理路由 — PwnTerm v3.5.0 Docs">
+  <meta property="og:description" content="详解套接字层网络边界控制：带版本哈希的 RoE 授权合约、通配符新主机 Target Gate 审批、全局代理断连熔断与 v3.2 任务级命名代理路由器。">
+  <meta property="og:url" content="https://pwnterm.sh/zh/docs/egress-and-proxies/">
+  <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="授权规则 RoE、目标门禁与命名代理路由 — PwnTerm v3.5.0 Docs">
+  <meta name="twitter:description" content="详解套接字层网络边界控制：带版本哈希的 RoE 授权合约、通配符新主机 Target Gate 审批、全局代理断连熔断与 v3.2 任务级命名代理路由器。">
+  <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "授权规则 RoE、目标门禁与命名代理路由 — PwnTerm v3.5.0 Docs",
+  "description": "详解套接字层网络边界控制：带版本哈希的 RoE 授权合约、通配符新主机 Target Gate 审批、全局代理断连熔断与 v3.2 任务级命名代理路由器。",
+  "url": "https://pwnterm.sh/zh/docs/egress-and-proxies/",
+  "inLanguage": "zh-CN",
+  "version": "3.5.0",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "PwnTerm Documentation",
+    "url": "https://pwnterm.sh/zh/docs/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PwnTerm"
+  }
+}
+  </script>
+</head>
+<body class="is-docs-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="docs-wrap nav">
+      <a href="/zh/" class="brand" aria-label="PwnTerm">PwnTerm</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/zh/#features">能力</a><a href="/zh/#compare">对比</a><a href="/zh/#models">模型</a><a href="/zh/#faq">常见问题</a><a href="/zh/docs/" class="nav-docs is-current">文档</a>
+      </nav>
+      <div class="nav-actions">
+        <details class="lang">
+          <summary aria-label="语言：简体中文"><svg class="lang-globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M2.75 12h18.5M12 2.75c2.5 2.6 3.75 5.68 3.75 9.25S14.5 18.65 12 21.25M12 2.75C9.5 5.35 8.25 8.43 8.25 12S9.5 18.65 12 21.25"/></svg><span class="lang-full">简体中文</span><span class="lang-code">CN</span><svg class="lang-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></summary>
+          <ul class="lang-menu">
+            <li><a href="/docs/egress-and-proxies/" hreflang="en" lang="en">English<span>EN</span></a></li>
+            <li><a href="/zh/docs/egress-and-proxies/" hreflang="zh-CN" lang="zh-CN" aria-current="page">简体中文<span>CN</span></a></li>
+          </ul>
+        </details>
+        <a href="https://github.com/expiol/pwnterm" class="nav-gh" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="docs-wrap docs-three-col">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="筛选 18 篇技术文档..." aria-label="筛选 18 篇技术文档...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">快速开始</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/">总览与核心概念</a></li>
+<li><a href="/zh/docs/install-and-first-task/">安装与首次实战</a></li>
+<li><a href="/zh/docs/how-it-works/">四阶段工作原理</a></li>
+<li><a href="/zh/docs/everyday-use/">日常使用与任务管理</a></li>
+<li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">核心架构</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
+<li><a href="/zh/docs/egress-and-proxies/" class="active" aria-current="page">RoE、目标门禁与多代理</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与覆盖率</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">工作台与多机集群</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/browser-workbench/">受控浏览器工作台</a></li>
+<li><a href="/zh/docs/remote-and-fleet/">/remote、Hub 与多机跳板</a></li>
+<li><a href="/zh/docs/orchestration-and-subagents/">假设调度与子 Agent</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">插件平台与系统沙箱</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/plugins-overview/">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-authoring/">开发插件、MCP 与 C2 协议</a></li>
+<li><a href="/zh/docs/os-sandbox/">Seatbelt 与 bwrap 沙箱</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">安全加固与参考附录</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+</ul></div>
+    </aside>
+
+    <article class="docs-article">
+      <div class="docs-mobile-bars">
+        <details class="docs-mobile-toc">
+          <summary>浏览全部 18 篇文档目录</summary>
+          <div class="docs-mobile-nav-inner">
+            <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="筛选 18 篇技术文档..." aria-label="筛选 18 篇技术文档...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">快速开始</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/">总览与核心概念</a></li>
+<li><a href="/zh/docs/install-and-first-task/">安装与首次实战</a></li>
+<li><a href="/zh/docs/how-it-works/">四阶段工作原理</a></li>
+<li><a href="/zh/docs/everyday-use/">日常使用与任务管理</a></li>
+<li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">核心架构</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
+<li><a href="/zh/docs/egress-and-proxies/" class="active" aria-current="page">RoE、目标门禁与多代理</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与覆盖率</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">工作台与多机集群</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/browser-workbench/">受控浏览器工作台</a></li>
+<li><a href="/zh/docs/remote-and-fleet/">/remote、Hub 与多机跳板</a></li>
+<li><a href="/zh/docs/orchestration-and-subagents/">假设调度与子 Agent</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">插件平台与系统沙箱</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/plugins-overview/">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-authoring/">开发插件、MCP 与 C2 协议</a></li>
+<li><a href="/zh/docs/os-sandbox/">Seatbelt 与 bwrap 沙箱</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">安全加固与参考附录</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+</ul></div>
+          </div>
+        </details>
+        <details class="docs-mobile-toc"><summary>本页章节跳转</summary><ul><li><a href="#四层串联出口校验管线">四层串联出口校验管线</a></li>
+<li><a href="#交战规则-roe-版本合约">交战规则 (RoE) 版本合约</a></li>
+<li><a href="#通配符新目标门禁-target-gate">通配符新目标门禁 (Target Gate)</a></li>
+<li><a href="#全局代理锁定与断连熔断-kill-switch">全局代理锁定与断连熔断 (Kill-Switch)</a></li>
+<li><a href="#命名代理配置-proxy-profiles-v3-2">命名代理配置 (Proxy Profiles，v3.2+)</a></li>
+<li class="is-sub"><a href="#在-pwnterm-config-json-定义命名代理">在 ~/.pwnterm/config.json 定义命名代理</a></li>
+<li class="is-sub"><a href="#egress-profilerouter-七项安全不变量">egress.ProfileRouter 七项安全不变量</a></li></ul></details>
+      </div>
+
+      <header class="docs-page-head">
+        <div class="docs-breadcrumb">
+          <a href="/zh/docs/">技术文档</a>
+          <span>/</span>
+          <span>核心架构</span>
+          <span class="docs-ver-pill">v3.5.0</span>
+        </div>
+        <h1>授权规则 RoE、目标门禁与命名代理路由</h1>
+        <p class="docs-page-desc">详解套接字层网络边界控制：带版本哈希的 RoE 授权合约、通配符新主机 Target Gate 审批、全局代理断连熔断与 v3.2 任务级命名代理路由器。</p>
+        <div class="docs-page-actions">
+          <a href="/zh/docs/egress-and-proxies/index.md" type="text/markdown">Markdown 纯文本</a>
+          <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志 ↗</a>
+        </div>
+      </header>
+
+      <div class="docs-prose">
+<p>在真实的红队演练与授权渗透测试中，哪怕向越界资产发出一个探测包，或者在 VPN / SOCKS5 隧道抖动掉线时回退宿主机直连漏出操作员真实 IP，都可能引发严重的合规与安全事故。普通 CLI Agent 仅靠往子进程塞 <code>HTTP_PROXY</code> 环境变量，极易被自定义工具忽略或断连回退。PwnTerm 在 Go 套接字网关层（<code>internal/egress</code>）构筑了四道不可绕过的出口防线。</p>
+<h2 id="四层串联出口校验管线" class="doc-heading doc-h2">四层串联出口校验管线<a class="doc-anchor" href="#四层串联出口校验管线" aria-label="Anchor">#</a></h2>
+<p>每一次工具发包——无论来自 <code>http_request</code>、<code>traffic_replay_matrix</code>、<code>run_oracle</code>、<code>WebFetch</code>、<code>Bash</code> 回环代理、<code>session_open</code> 持久终端、<code>browser</code> 受控 Chrome 还是只读 MCP 插件——在建立底层连接前都必须依次通过四道关卡：</p>
+<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>工具发起网络请求 (HTTP / 矩阵重放 / 验证器 / Bash / PTY / Chrome / MCP)
+   │
+   ▼
+[1. RoE 与范围策略校验]     ──► 检查紧急停机开关、生效时间窗、允许域名/CIDR、
+   │                            允许端口及禁测 URL 路径前缀（含 30x 逐跳复检）
+   ▼
+[2. 通配符 Target Gate 门禁]──► 若主机由通配符 (*.acme.test) 匹配且开启门禁：
+   │                            要求 target_approvals 表中状态必须为 &quot;approved&quot;
+   ▼
+[3. DNS 与目标 IP 安全守卫] ──► 本地解析并通过 ValidateDialIP 拦截 169.254.169.254
+   │                            云元数据、链路本地与异常回环重绑定 (remoteDns/socks5h 除外)
+   ▼
+[4. 代理路由器与熔断开关]   ──► 路由至解析出的 v3.2 命名代理或全局 /proxy；
+                                一旦上游代理不可达 -&gt; 立即失败关闭（零直连回退！）</code></pre></div>
+<h2 id="交战规则-roe-版本合约" class="doc-heading doc-h2">交战规则 (<code>RoE</code>) 版本合约<a class="doc-anchor" href="#交战规则-roe-版本合约" aria-label="Anchor">#</a></h2>
+<p>任务的交战规则（通过 <code>--roe &lt;file.yaml|json&gt;</code> 加载或在 TUI 内用 <code>/roe</code> 管理）是一份<strong>不可变、带递增版本号与 SHA-256 哈希摘要</strong>的授权策略，完整记录于 <code>roe_versions</code> 表中：</p>
+<ul class="doc-list">
+<li><strong>默认安全、操作员显式授权</strong>：破坏性变更、压力/拒绝服务类测试默认一律拒绝；如客户书面授权确需测试特定高危项，可由操作员在 RoE 中显式声明并在审批卡片二次确认（不设僵化的永久写死禁令，也不允许模型私自越权）。</li>
+<li><strong>模型仅可提议，操作员批准才生效</strong>：Agent 可根据对话调用 <code>propose_roe</code> 起草规则草案，但必须经操作员确认签发新版本与新 SHA-256 哈希后才真正生效。</li>
+<li><strong>一键诊断与紧急拉闸</strong>： ``<code>text title=&quot;TUI /roe 常用指令&quot; /roe show                              # 查看当前生效的 RoE 版本及 SHA-256 哈希 /roe history                           # 查阅不可篡改的 RoE 历史版本链 /roe explain https://api.acme.test:8443/v1/admin/purge /roe stop                              # 立即拉下紧急停机开关，冻结一切目标发包 /roe resume                            # 解除紧急停机开关 </code>``</li>
+<li><strong>跨边缘节点全量同步</strong>：当任务调度到远端 <code>pwnterm drone</code>（含远端受控浏览器）执行时，<code>RoESyncPayload</code> 会把完整版本化 RoE 同步至边缘节点，在边缘侧拨号前本地强制核验时间窗、过期时间与停机开关。</li>
+</ul>
+<h2 id="通配符新目标门禁-target-gate" class="doc-heading doc-h2">通配符新目标门禁 (<code>Target Gate</code>)<a class="doc-anchor" href="#通配符新目标门禁-target-gate" aria-label="Anchor">#</a></h2>
+<p>客户授权范围经常写成 <code>*.acme.test</code>，但子域名枚举往往会扫出第三方托管 CNAME、蜜罐陷阱或脆弱的旧核心账务主机（如 <code>pci-legacy.acme.test</code>）。</p>
+<p>开启任务 <code>target_gate_enabled</code> 后：</p>
+<ol class="doc-list">
+<li><strong>精确白名单自动放行</strong>：<code>include</code> 中明确写死的主机（如 <code>api.acme.test</code>）直接处于 <code>approved</code> 状态。</li>
+<li>**通配符新发现主机自动挂起（<code>pending</code>）**：枚举落入 <code>*.acme.test</code> 的未知新主机自动进入 <code>target_approvals</code> 待审队列，出口网关与后台假设调度器均暂停向其发包。</li>
+<li><strong>仅限操作员裁决且拒绝永久置顶</strong>： ``<code>bash title=&quot;操作员管理 Target Gate&quot; pwnterm target list --task PWN-1 pwnterm target approve sso-staging.acme.test --task PWN-1 pwnterm target deny pci-legacy.acme.test --task PWN-1   # 永久拒绝：后续重复扫出也绝不自动放行 </code>`<code> TUI 内可直接使用 </code>/targets<code> 查看或审批。注意：</code>target approve` 仅放行已落在任务通配符范围内的子域名，绝不会突破原有 RoE 边界。</li>
+</ol>
+<h2 id="全局代理锁定与断连熔断-kill-switch" class="doc-heading doc-h2">全局代理锁定与断连熔断 (<code>Kill-Switch</code>)<a class="doc-anchor" href="#全局代理锁定与断连熔断-kill-switch" aria-label="Anchor">#</a></h2>
+<p>针对单隧道评估场景（<code>--proxy socks5://127.0.0.1:1080</code> 或 <code>/proxy custom</code>）：</p>
+<ul class="doc-list">
+<li>所有测试工具流量强制经由本地出口网关打入锁定的上游代理；加上 <code>--proxy-llm</code>（或 <code>/proxy llm toggle</code>）可连同大模型 API 请求一并强制走代理。</li>
+<li>**掉线熔断清理（<code>handleProxyDisconnect</code>）**：一旦全局锁定代理断开或探活失败，PwnTerm 立即切断所有活动套接字、锁死直连出口、暂停后台自主任务并清空临时 <code>scratchpad/</code> 目录，直到你恢复隧道并执行 <code>/proxy reconnect</code>（或显式 <code>/proxy clear</code>）。</li>
+</ul>
+<h2 id="命名代理配置-proxy-profiles-v3-2" class="doc-heading doc-h2">命名代理配置 (<code>Proxy Profiles</code>，<code>v3.2+</code>)<a class="doc-anchor" href="#命名代理配置-proxy-profiles-v3-2" aria-label="Anchor">#</a></h2>
+<p>复杂项目往往需要<strong>在同一会话中按任务或按工具分流多条代理隧道</strong>——例如常规探测走客户加白的 WireGuard SOCKS5 专线，而复核单点请求时切到本地 Burp Suite 抓包，或者两个并行子任务分别走不同出口节点。</p>
+<h3 id="在-pwnterm-config-json-定义命名代理" class="doc-heading doc-h3">在 <code>~/.pwnterm/config.json</code> 定义命名代理<a class="doc-anchor" href="#在-pwnterm-config-json-定义命名代理" aria-label="Anchor">#</a></h3>
+<p>代理配置仅能由操作员写入 <code>0600</code> 权限的 <code>~/.pwnterm/config.json</code>；大模型永远看不到代理 URL 与账号密码，只能通过安全的 <code>id</code> 选择路由：</p>
+<div class="doc-code"><div class="doc-code-bar"><span>~/.pwnterm/config.json</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>{
+  &quot;version&quot;: 2,
+  &quot;proxyProfiles&quot;: {
+    &quot;corp-exit&quot;: {
+      &quot;url&quot;: &quot;socks5h://${CORP_PROXY_USER}:${CORP_PROXY_PASS}@10.99.0.2:1080&quot;,
+      &quot;remoteDns&quot;: true,
+      &quot;allowedTasks&quot;: [&quot;PWN-1&quot;, &quot;PWN-4&quot;],
+      &quot;description&quot;: &quot;客户白名单出口（远端 DNS 解析）&quot;
+    },
+    &quot;burp&quot;: {
+      &quot;url&quot;: &quot;http://127.0.0.1:8080&quot;,
+      &quot;description&quot;: &quot;本地 Burp Suite 抓包代理&quot;
+    }
+  }
+}</code></pre></div>
+<h3 id="egress-profilerouter-七项安全不变量" class="doc-heading doc-h3"><code>egress.ProfileRouter</code> 七项安全不变量<a class="doc-anchor" href="#egress-profilerouter-七项安全不变量" aria-label="Anchor">#</a></h3>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
+<th>安全机制</th>
+<th>运行时保障细节</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>四级路由优先级</strong></td>
+<td><code>单次工具调用 proxy_profile 显式指定</code> <strong>&gt;</strong> <code>Agent / browser_agent 子任务运行态继承</code> <strong>&gt;</strong> <code>任务默认 defaultProxyProfile</code> <strong>&gt;</strong> <code>全局 /proxy</code>。</td>
+</tr>
+<tr>
+<td>**<code>${ENV}</code> 凭据纯内存解析与环境剥离**</td>
+<td><code>${CORP_PROXY_USER}</code> 等变量仅在加载配置时于内存中解析，并从所有 <code>Bash</code>、<code>session_open</code> 与 MCP 子进程环境变量中<strong>彻底抹除</strong>，杜绝通过 <code>env</code> 命令套取代理密码。</td>
+</tr>
+<tr>
+<td><strong>绑定任务的回环鉴权令牌</strong></td>
+<td>针对 <code>Bash</code>（如 <code>curl</code>）与 <code>session_open</code>（含 <code>tmux</code> 单窗格 <code>env</code> 包装），网关签发服务端随机令牌 <code>&lt;taskID&gt;:&lt;token&gt;@127.0.0.1:&lt;port&gt;</code>，凭令牌反查并强制执行对应子任务的狭窄 RoE 与流量归属（绝不信任客户端自报用户名）。</td>
+</tr>
+<tr>
+<td><strong>共享范围门禁与 WAF 限速</strong></td>
+<td>切换 <code>proxy_profile</code> 与基础网关共享同一套 <code>ScopePolicy</code>、RoE、Target Gate 与 WAF 退避计数器，<strong>换代理绝不可能绕过禁测路径或频率限制</strong>。</td>
+</tr>
+<tr>
+<td><strong>独立熔断不误伤全局</strong></td>
+<td>某个命名代理（如 <code>burp</code>）未开或断开时，指定该代理的调用立即失败关闭（零直连回退、零串流回退），但不会触发全局 <code>scratchpad</code> 清空或打断走其他代理的并行任务；反之若<strong>全局</strong> <code>/proxy</code> 处于熔断锁死态，所有命名代理同样一并拒绝出网。</td>
+</tr>
+<tr>
+<td><strong>仅限交互终端变更任务代理策略</strong></td>
+<td>修改任务的 <code>defaultProxyProfile</code> 或扩大 <code>allowedProxyProfiles</code> 必须由操作员在交互终端确认，<code>--yes</code>、<code>AutoApprove</code> 与 <code>bypassPermissions</code> 均无权静默扩权。</td>
+</tr>
+<tr>
+<td><strong>持久终端与浏览器复用复检</strong></td>
+<td><code>browser(action=&quot;open&quot;)</code> 复用已有浏览器会话或 <code>session_send</code> 向持久终端发指令时，每次都会重新核验该会话绑定的 <code>ProxyProfile</code> 是否仍在当前任务白名单内（撤权即时生效）。</td>
+</tr>
+</tbody></table></div>
+<div class="doc-code"><div class="doc-code-bar"><span>TUI 内管理命名代理</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>/proxy profiles                                        # 查看所有命名代理及熔断状态（自动隐去密码）
+/proxy task show                                       # 查看当前任务绑定的默认代理与允许列表
+/proxy task set --default corp-exit --allow corp-exit,burp
+/proxy profile reconnect burp                          # 重新探活并解锁该代理及其关联的浏览器网关
+/proxy task clear                                      # 清除当前任务的代理绑定</code></pre></div>
+      </div>
+
+      <nav class="docs-pager" aria-label="Pagination">
+<a class="docs-pager-card is-prev" href="/zh/docs/architecture/"><span>← 上一篇</span><strong>系统总体架构与 SQLite 攻防世界图</strong></a>
+<a class="docs-pager-card is-next" href="/zh/docs/verification-and-proof/"><span>下一篇 →</span><strong>服务端真值、确定性验证器与证据胶囊</strong></a>
+</nav>
+    </article>
+
+    <aside class="docs-onpage" aria-label="本页目录">
+      <div class="docs-toc-title">本页目录</div>
+      <ul class="docs-toc-list">
+        <li><a href="#四层串联出口校验管线">四层串联出口校验管线</a></li>
+<li><a href="#交战规则-roe-版本合约">交战规则 (RoE) 版本合约</a></li>
+<li><a href="#通配符新目标门禁-target-gate">通配符新目标门禁 (Target Gate)</a></li>
+<li><a href="#全局代理锁定与断连熔断-kill-switch">全局代理锁定与断连熔断 (Kill-Switch)</a></li>
+<li><a href="#命名代理配置-proxy-profiles-v3-2">命名代理配置 (Proxy Profiles，v3.2+)</a></li>
+<li class="is-sub"><a href="#在-pwnterm-config-json-定义命名代理">在 ~/.pwnterm/config.json 定义命名代理</a></li>
+<li class="is-sub"><a href="#egress-profilerouter-七项安全不变量">egress.ProfileRouter 七项安全不变量</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="docs-wrap footer-inner">
+      <p><strong>PwnTerm v3.5.0</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/zh/">首页</a>
+        <a href="/zh/docs/">文档总览</a>
+        <a href="/zh/docs/egress-and-proxies/index.md">Docs.md</a>
+        <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">版本下载</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/docs/egress-and-proxies/" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

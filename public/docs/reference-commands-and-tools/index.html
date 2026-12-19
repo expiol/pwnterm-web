@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Appendix B: CLI Subcommands, Slash Commands &amp; 65 Agent Tools — PwnTerm v3.5.0 Docs</title>
+  <meta name="description" content="Exhaustive cheat sheet covering all 24 pwnterm CLI subcommands and flags, every interactive TUI /slash command, all 65 built-in agent tools with risk/concurrency attributes, and v2.0–v3.5 release milestones.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#efede8">
+  <meta name="author" content="PwnTerm Contributors">
+
+  <link rel="canonical" href="https://pwnterm.sh/docs/reference-commands-and-tools/">
+  <link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/reference-commands-and-tools/">
+  <link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/reference-commands-and-tools/">
+  <link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/reference-commands-and-tools/">
+  <link rel="alternate" type="text/markdown" href="/docs/reference-commands-and-tools/index.md" title="Markdown">
+  <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PwnTerm Docs">
+  <meta property="og:title" content="Appendix B: CLI Subcommands, Slash Commands &amp; 65 Agent Tools — PwnTerm v3.5.0 Docs">
+  <meta property="og:description" content="Exhaustive cheat sheet covering all 24 pwnterm CLI subcommands and flags, every interactive TUI /slash command, all 65 built-in agent tools with risk/concurrency attributes, and v2.0–v3.5 release milestones.">
+  <meta property="og:url" content="https://pwnterm.sh/docs/reference-commands-and-tools/">
+  <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Appendix B: CLI Subcommands, Slash Commands &amp; 65 Agent Tools — PwnTerm v3.5.0 Docs">
+  <meta name="twitter:description" content="Exhaustive cheat sheet covering all 24 pwnterm CLI subcommands and flags, every interactive TUI /slash command, all 65 built-in agent tools with risk/concurrency attributes, and v2.0–v3.5 release milestones.">
+  <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Appendix B: CLI Subcommands, Slash Commands & 65 Agent Tools — PwnTerm v3.5.0 Docs",
+  "description": "Exhaustive cheat sheet covering all 24 pwnterm CLI subcommands and flags, every interactive TUI /slash command, all 65 built-in agent tools with risk/concurrency attributes, and v2.0–v3.5 release milestones.",
+  "url": "https://pwnterm.sh/docs/reference-commands-and-tools/",
+  "inLanguage": "en",
+  "version": "3.5.0",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "PwnTerm Documentation",
+    "url": "https://pwnterm.sh/docs/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PwnTerm"
+  }
+}
+  </script>
+</head>
+<body class="is-docs-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="docs-wrap nav">
+      <a href="/" class="brand" aria-label="PwnTerm">PwnTerm</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#features">Features</a><a href="/#compare">Compare</a><a href="/#models">Models</a><a href="/#faq">FAQ</a><a href="/docs/" class="nav-docs is-current">Docs</a>
+      </nav>
+      <div class="nav-actions">
+        <details class="lang">
+          <summary aria-label="Language: English"><svg class="lang-globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M2.75 12h18.5M12 2.75c2.5 2.6 3.75 5.68 3.75 9.25S14.5 18.65 12 21.25M12 2.75C9.5 5.35 8.25 8.43 8.25 12S9.5 18.65 12 21.25"/></svg><span class="lang-full">English</span><span class="lang-code">EN</span><svg class="lang-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></summary>
+          <ul class="lang-menu">
+            <li><a href="/docs/reference-commands-and-tools/" hreflang="en" lang="en" aria-current="page">English<span>EN</span></a></li>
+            <li><a href="/zh/docs/reference-commands-and-tools/" hreflang="zh-CN" lang="zh-CN">简体中文<span>CN</span></a></li>
+          </ul>
+        </details>
+        <a href="https://github.com/expiol/pwnterm" class="nav-gh" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="docs-wrap docs-three-col">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="Filter 18 chapters..." aria-label="Filter 18 chapters...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Start Here</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/install-and-first-task/">Install &amp; First Engagement</a></li>
+<li><a href="/docs/how-it-works/">How It Works</a></li>
+<li><a href="/docs/everyday-use/">Everyday Use &amp; Tasks</a></li>
+<li><a href="/docs/scenarios/">Real-World Scenarios</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Core Architecture</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/architecture/">World Graph &amp; Compaction</a></li>
+<li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
+<li><a href="/docs/verification-and-proof/">Oracles &amp; Proof Capsules</a></li>
+<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Coverage</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Workbenches &amp; Fleet</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/browser-workbench/">Controlled Browser</a></li>
+<li><a href="/docs/remote-and-fleet/">/remote, Hub &amp; Drones</a></li>
+<li><a href="/docs/orchestration-and-subagents/">Hypothesis DAG &amp; Sub-Agents</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
+<li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Security &amp; Reference</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
+<li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
+<li><a href="/docs/reference-commands-and-tools/" class="active" aria-current="page">Appendix B: CLI &amp; 65 Tools</a></li>
+</ul></div>
+    </aside>
+
+    <article class="docs-article">
+      <div class="docs-mobile-bars">
+        <details class="docs-mobile-toc">
+          <summary>Browse all 18 docs pages</summary>
+          <div class="docs-mobile-nav-inner">
+            <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="Filter 18 chapters..." aria-label="Filter 18 chapters...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Start Here</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/install-and-first-task/">Install &amp; First Engagement</a></li>
+<li><a href="/docs/how-it-works/">How It Works</a></li>
+<li><a href="/docs/everyday-use/">Everyday Use &amp; Tasks</a></li>
+<li><a href="/docs/scenarios/">Real-World Scenarios</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Core Architecture</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/architecture/">World Graph &amp; Compaction</a></li>
+<li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
+<li><a href="/docs/verification-and-proof/">Oracles &amp; Proof Capsules</a></li>
+<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Coverage</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Workbenches &amp; Fleet</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/browser-workbench/">Controlled Browser</a></li>
+<li><a href="/docs/remote-and-fleet/">/remote, Hub &amp; Drones</a></li>
+<li><a href="/docs/orchestration-and-subagents/">Hypothesis DAG &amp; Sub-Agents</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
+<li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Security &amp; Reference</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
+<li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
+<li><a href="/docs/reference-commands-and-tools/" class="active" aria-current="page">Appendix B: CLI &amp; 65 Tools</a></li>
+</ul></div>
+          </div>
+        </details>
+        <details class="docs-mobile-toc"><summary>On this page</summary><ul><li><a href="#root-cli-flags-pwnterm-flags-prompt">Root CLI Flags (pwnterm [flags] [prompt])</a></li>
+<li><a href="#all-24-cli-subcommands">All 24 CLI Subcommands</a></li>
+<li><a href="#all-65-built-in-agent-tools-pwnterm-tools-builtin">All 65 Built-In Agent Tools (pwnterm tools builtin)</a></li>
+<li class="is-sub"><a href="#1-http-probing-multi-role-auth-verification-oracles-7">1. HTTP Probing, Multi-Role Auth &amp; Verification Oracles (7)</a></li>
+<li class="is-sub"><a href="#2-world-graph-recon-distillation-findings-proof-18">2. World Graph, Recon Distillation, Findings &amp; Proof (18)</a></li>
+<li class="is-sub"><a href="#3-persistent-shells-listeners-controlled-browser-12">3. Persistent Shells, Listeners &amp; Controlled Browser (12)</a></li>
+<li class="is-sub"><a href="#4-engagement-policy-sub-agents-c2-broker-host-files-28">4. Engagement Policy, Sub-Agents, C2 Broker &amp; Host Files (28)</a></li>
+<li><a href="#release-milestones-summary-v2-0-v3-5-0">Release Milestones Summary (v2.0 → v3.5.0)</a></li></ul></details>
+      </div>
+
+      <header class="docs-page-head">
+        <div class="docs-breadcrumb">
+          <a href="/docs/">Docs</a>
+          <span>/</span>
+          <span>Security &amp; Reference</span>
+          <span class="docs-ver-pill">v3.5.0</span>
+        </div>
+        <h1>Appendix B: CLI Subcommands, Slash Commands &amp; 65 Agent Tools</h1>
+        <p class="docs-page-desc">Exhaustive cheat sheet covering all 24 pwnterm CLI subcommands and flags, every interactive TUI /slash command, all 65 built-in agent tools with risk/concurrency attributes, and v2.0–v3.5 release milestones.</p>
+        <div class="docs-page-actions">
+          <a href="/docs/reference-commands-and-tools/index.md" type="text/markdown">Markdown</a>
+          <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog ↗</a>
+        </div>
+      </header>
+
+      <div class="docs-prose">
+<p>Complete command-line and tool-surface cheat sheet for PwnTerm <code>v3.5.0</code>.</p>
+<h2 id="root-cli-flags-pwnterm-flags-prompt" class="doc-heading doc-h2">Root CLI Flags (<code>pwnterm [flags] [prompt]</code>)<a class="doc-anchor" href="#root-cli-flags-pwnterm-flags-prompt" aria-label="Anchor">#</a></h2>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
+<th>Flag</th>
+<th>Description</th>
+</tr></thead><tbody>
+<tr>
+<td><code>-m, --model &lt;provider/model&gt;</code></td>
+<td>Model ID or <code>provider/model</code> (e.g., <code>deepseek/deepseek-chat</code>, <code>anthropic/claude-sonnet-4-20250514</code>, <code>ollama/qwen2.5-coder</code>).</td>
+</tr>
+<tr>
+<td><code>--provider &lt;id&gt;</code></td>
+<td>Provider catalog ID (<code>deepseek</code>, <code>anthropic</code>, <code>openai</code>, <code>gemini</code>, <code>openrouter</code>, <code>ollama</code>, ...).</td>
+</tr>
+<tr>
+<td><code>--base-url &lt;url&gt;</code> / <code>--api-key &lt;key&gt;</code></td>
+<td>Custom OpenAI-compatible gateway URL and API key override.</td>
+</tr>
+<tr>
+<td><code>--context-window &lt;tokens&gt;</code></td>
+<td>Context window override (<code>300k</code>, <code>1m</code>; default <code>0</code> auto-detects from model metadata).</td>
+</tr>
+<tr>
+<td><code>--task &lt;id&gt;</code></td>
+<td>Bind session directly to an engagement task (<code>PWN-1</code> or <code>tsk_...</code>).</td>
+</tr>
+<tr>
+<td><code>--roe &lt;file&gt;</code></td>
+<td>Ratify and enforce Rules of Engagement YAML/JSON file.</td>
+</tr>
+<tr>
+<td><code>--proxy &lt;url&gt;</code></td>
+<td>Hard-pin fail-closed outbound egress proxy (<code>socks5://127.0.0.1:1080</code>, <code>http://127.0.0.1:8080</code>).</td>
+</tr>
+<tr>
+<td><code>--proxy-llm</code></td>
+<td>Route Model API (LLM) requests through <code>--proxy</code> as well.</td>
+</tr>
+<tr>
+<td><code>--workflow &lt;mode&gt;</code></td>
+<td>Initial workflow posture: <code>attack</code> (default) | <code>recon</code> | <code>audit</code> | <code>analysis</code> | <code>report</code>.</td>
+</tr>
+<tr>
+<td><code>-p, --print</code></td>
+<td>Non-interactive headless one-shot execution mode.</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td>Emit machine-readable JSON event lines (suppresses TUI chrome and update notices).</td>
+</tr>
+<tr>
+<td><code>--resume &lt;run-id|last&gt;</code></td>
+<td>Resume an interrupted durable run from its latest safe-point checkpoint.</td>
+</tr>
+<tr>
+<td><code>--max-turns &lt;n&gt;</code></td>
+<td>Optional turn cap per prompt (<code>0</code> = unlimited).</td>
+</tr>
+<tr>
+<td><code>-y, --yes</code></td>
+<td>Auto-approve standard tool confirmations (never widens <code>allowedPlugins</code>, <code>allowedProxyProfiles</code>, or <code>c2_task_execute</code>).</td>
+</tr>
+<tr>
+<td><code>--cwd &lt;dir&gt;</code> / <code>-v, --verbose</code> / <code>-d, --debug</code></td>
+<td>Working directory override, verbose tool telemetry, and debug diagnostics.</td>
+</tr>
+</tbody></table></div>
+<h2 id="all-24-cli-subcommands" class="doc-heading doc-h2">All 24 CLI Subcommands<a class="doc-anchor" href="#all-24-cli-subcommands" aria-label="Anchor">#</a></h2>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
+<th>Subcommand</th>
+<th>Sub-Actions &amp; Key Flags</th>
+<th>Purpose</th>
+</tr></thead><tbody>
+<tr>
+<td><code>pwnterm config</code></td>
+<td><code>show</code>, <code>set</code>, <code>profiles</code>, <code>use &lt;name&gt;</code>, <code>delete-profile</code>, <code>path</code></td>
+<td>Manage saved provider profiles, proxy settings, and <code>config.json</code>.</td>
+</tr>
+<tr>
+<td><code>pwnterm task</code></td>
+<td><code>create</code>, <code>list</code>, <code>show &lt;id&gt;</code>, <code>scope</code></td>
+<td>Create and inspect engagement tasks (<code>PWN-1..N</code>) and target scopes.</td>
+</tr>
+<tr>
+<td><code>pwnterm target</code></td>
+<td><code>list</code>, <code>approve &lt;host&gt;</code>, <code>deny &lt;host&gt;</code></td>
+<td>Operator-only wildcard Target Gate management (<code>deny</code> is sticky).</td>
+</tr>
+<tr>
+<td><code>pwnterm asset</code></td>
+<td><code>list [--task PWN-1]</code></td>
+<td>List discovered hosts, ports, services, and OpenAPI endpoint templates.</td>
+</tr>
+<tr>
+<td><code>pwnterm finding</code></td>
+<td><code>list [--task PWN-1]</code></td>
+<td>List verified findings and candidate leads.</td>
+</tr>
+<tr>
+<td><code>pwnterm evidence</code></td>
+<td><code>verify --task &lt;id&gt; --evidence &lt;id&gt; --result &lt;confirmed|contradicted&gt;</code></td>
+<td>Operator-only evidence verification authority (<code>verified_by=operator</code>).</td>
+</tr>
+<tr>
+<td><code>pwnterm proof</code></td>
+<td><code>export --finding &lt;id&gt; -o &lt;file&gt;</code>, <code>replay &lt;file&gt; --identities-file &lt;f&gt;</code></td>
+<td>Export and replay token-free <code>pwnterm.proof-capsule/1</code> regression proofs (exits <code>0</code>/<code>10</code>/<code>20</code>/<code>30</code>/<code>40</code>).</td>
+</tr>
+<tr>
+<td><code>pwnterm report</code></td>
+<td><code>generate [--template standard|executive|technical]</code>, <code>bundle</code>, <code>findings-csv</code></td>
+<td>Generate Markdown/HTML reports, redacted ZIP evidence bundles, or CSV exports.</td>
+</tr>
+<tr>
+<td><code>pwnterm verify-bundle</code></td>
+<td><code>&lt;bundle.zip&gt; [--json]</code></td>
+<td>Offline SHA-256 &amp; verification-authority auditor for exported evidence ZIPs.</td>
+</tr>
+<tr>
+<td><code>pwnterm plugin</code></td>
+<td><code>examples</code>, <code>demo</code>, <code>use</code>, <code>inspect</code>, <code>doctor</code>, <code>install</code>, <code>enable</code>, <code>disable</code>, <code>remove</code>, <code>list</code>, <code>show</code>, <code>verify</code>, <code>hash</code>, <code>keygen</code>, <code>sign</code>, <code>pack</code>, <code>task [allow|deny|list|restrict]</code>, <code>render</code>, <code>help</code></td>
+<td>Full v3.5 operator-only plugin registry, Ed25519 <code>.pwnterm-plugin</code> bundler, per-task grants, and report pack renderer.</td>
+</tr>
+<tr>
+<td><code>pwnterm node</code></td>
+<td><code>add --ssh &lt;user@host:port&gt;</code>, <code>list</code>, <code>relay</code>, <code>remove</code></td>
+<td>Enroll SSH zero-port drones, configure default <code>via</code> pivot relays, or revoke nodes.</td>
+</tr>
+<tr>
+<td><code>pwnterm drone</code></td>
+<td><code>--stdio</code>, <code>--connect wss://... --tls-fingerprint sha256:... --token-stdin</code></td>
+<td>Run stateless, zero-API-key, zero-DB remote execution drone.</td>
+</tr>
+<tr>
+<td><code>pwnterm hub</code></td>
+<td><code>--listen</code>, <code>--tls-auto</code>, <code>--admin-user</code>, <code>--admin-pass</code>, <code>--mint-runtime-token</code></td>
+<td>Self-hosted multi-machine Kanban, Asset/Proof Vault, and Reverse CLI Hub.</td>
+</tr>
+<tr>
+<td><code>pwnterm daemon</code></td>
+<td><code>--listen</code>, <code>--tls-auto</code>, <code>--token</code>, <code>--allow-cidr</code>, <code>--telegram-token</code></td>
+<td>Headless autonomous daemon, Web Workspace API, and Telegram controller.</td>
+</tr>
+<tr>
+<td><code>pwnterm approval</code></td>
+<td><code>list</code>, <code>decide &lt;id&gt; --approve|--deny</code></td>
+<td>Inspect and resolve non-blocking L3 hypothesis branch tickets.</td>
+</tr>
+<tr>
+<td><code>pwnterm steer</code></td>
+<td><code>&lt;task-id&gt; &lt;instruction...&gt;</code></td>
+<td>Push a live steering directive into a running task&#x27;s Steering Inbox.</td>
+</tr>
+<tr>
+<td><code>pwnterm runs</code></td>
+<td><code>[--task &lt;id&gt;] [--limit 25] [--json]</code></td>
+<td>List durable checkpointed agent runs and accumulated costs.</td>
+</tr>
+<tr>
+<td><code>pwnterm resume</code></td>
+<td><code>[&lt;run-id&gt; | --last]</code></td>
+<td>Recover and continue an interrupted run without replaying mutating calls.</td>
+</tr>
+<tr>
+<td><code>pwnterm tools</code></td>
+<td><code>builtin</code>, <code>list</code>, <code>search</code>, <code>show</code>, <code>install</code>, <code>uninstall</code>, <code>ai</code></td>
+<td>Inspect the 65 built-in tools and manage embedded tool adapter <code>SKILL.md</code> guides.</td>
+</tr>
+<tr>
+<td><code>pwnterm mcp</code></td>
+<td><code>list</code>, <code>tools</code></td>
+<td>Inspect generic operator-configured MCP servers (<code>~/.pwnterm/mcp.json</code>).</td>
+</tr>
+<tr>
+<td><code>pwnterm prompt</code></td>
+<td><code>[aggressive | relaxed | guarded]</code></td>
+<td>Inspect the three provider-category system prompt templates.</td>
+</tr>
+<tr>
+<td><code>pwnterm notify</code></td>
+<td><code>add</code>, <code>list</code>, <code>remove</code></td>
+<td>Manage signed outbound Webhook and Feishu alert channels.</td>
+</tr>
+<tr>
+<td><code>pwnterm stats</code> / <code>doctor</code></td>
+<td><em>(none)</em></td>
+<td>Print workspace counters or run full environment &amp; sandbox health checks.</td>
+</tr>
+<tr>
+<td><code>pwnterm backup</code> / <code>prune</code> / <code>update</code> / <code>version</code> / <code>completion</code></td>
+<td><code>--output</code>, <code>--older-than 720h --yes</code></td>
+<td>Atomic <code>0600</code> DB backup, dry-run-first terminal task pruning, SHA-256 self-update, version info, and shell completions.</td>
+</tr>
+</tbody></table></div>
+<h2 id="all-65-built-in-agent-tools-pwnterm-tools-builtin" class="doc-heading doc-h2">All 65 Built-In Agent Tools (<code>pwnterm tools builtin</code>)<a class="doc-anchor" href="#all-65-built-in-agent-tools-pwnterm-tools-builtin" aria-label="Anchor">#</a></h2>
+<p>Dynamic plugin MCP tools (<code>mcp__&lt;plugin-id&gt;__&lt;tool&gt;</code>) mount in addition to these 65 compiled-in tools when authorized for the active task.</p>
+<h3 id="1-http-probing-multi-role-auth-verification-oracles-7" class="doc-heading doc-h3">1. HTTP Probing, Multi-Role Auth &amp; Verification Oracles (7)<a class="doc-anchor" href="#1-http-probing-multi-role-auth-verification-oracles-7" aria-label="Anchor">#</a></h3>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
+<th>Tool</th>
+<th>Attributes</th>
+<th>Role</th>
+</tr></thead><tbody>
+<tr>
+<td><code>http_request</code></td>
+<td><code>scoped</code>, <code>proxy_profile</code>, <code>node</code>/<code>via</code></td>
+<td>Scoped HTTP/HTTPS client recording <code>traffic</code> with <code>identity_role</code> attribution and redirect re-checks.</td>
+</tr>
+<tr>
+<td><code>traffic_replay_matrix</code></td>
+<td><code>scoped</code>, <code>proxy_profile</code></td>
+<td>Replays a request across multiple named <code>identities</code> + <code>unauth</code> in one call and renders a differential status/size/body table.</td>
+</tr>
+<tr>
+<td><code>run_oracle</code></td>
+<td><code>scoped</code>, <code>deterministic</code></td>
+<td>Runs live <code>bola-diff</code>, <code>unauth-exposure</code>, or <code>auth-boundary</code> verification with <code>nc-&lt;16hex&gt;</code> negative controls and seals trusted receipts.</td>
+</tr>
+<tr>
+<td><code>traffic_search</code></td>
+<td><code>read-only</code>, <code>parallel-safe</code></td>
+<td>Searches captured gateway HTTP request/response history by host, path, status, role, or header/body substring.</td>
+</tr>
+<tr>
+<td><code>WebFetch</code></td>
+<td><code>read-only</code>, <code>parallel-safe</code>, <code>proxy_profile</code></td>
+<td>Scoped URL fetcher converting documentation/specs/pages into bounded clean text.</td>
+</tr>
+<tr>
+<td><code>upsert_identity</code></td>
+<td><code>workspace</code></td>
+<td>Registers or updates a named test role (<code>admin</code>, <code>tenant_b</code>, cookies/headers) in <code>identities</code>.</td>
+</tr>
+<tr>
+<td><code>list_identities</code></td>
+<td><code>read-only</code>, <code>parallel-safe</code></td>
+<td>Lists enrolled role names and header keys (secret values masked).</td>
+</tr>
+</tbody></table></div>
+<h3 id="2-world-graph-recon-distillation-findings-proof-18" class="doc-heading doc-h3">2. World Graph, Recon Distillation, Findings &amp; Proof (18)<a class="doc-anchor" href="#2-world-graph-recon-distillation-findings-proof-18" aria-label="Anchor">#</a></h3>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
+<th>Tool</th>
+<th>Attributes</th>
+<th>Role</th>
+</tr></thead><tbody>
+<tr>
+<td><code>sync_recon</code></td>
+<td><code>distiller</code></td>
+<td>Ingests scanner outputs (<code>subfinder</code>, <code>httpx</code>, <code>naabu</code>, <code>nmap</code>, <code>ffuf</code>, <code>nuclei</code>) and <code>openapi_json</code> (OpenAPI 3 / Swagger 2) into <code>assets</code>.</td>
+</tr>
+<tr>
+<td><code>insert_assets</code> / <code>list_assets</code> / <code>list_untested_assets</code></td>
+<td><code>list_*</code> are <code>read-only</code>, <code>parallel-safe</code></td>
+<td>Upsert structured hosts/endpoints or query mapped assets and uncovered <code>Endpoint × Role</code> matrix cells.</td>
+</tr>
+<tr>
+<td><code>record_graph_edge</code> / <code>record_fact</code> / <code>memory_note</code></td>
+<td><code>workspace</code></td>
+<td>Persist directional topology relationships, factual observations, and durable engagement notes across <code>/compact</code>.</td>
+</tr>
+<tr>
+<td><code>propose_hypothesis</code> / <code>update_hypothesis</code> / <code>list_hypotheses</code></td>
+<td><code>list_*</code> is <code>read-only</code></td>
+<td>Create acyclic <code>depends_on</code> hypothesis DAG nodes and update branch verdicts.</td>
+</tr>
+<tr>
+<td><code>attack_paths</code></td>
+<td><code>read-only</code>, <code>parallel-safe</code></td>
+<td>Computes multi-hop attack chains with live <code>EvidenceGrade</code> (<code>evidence_backed</code> vs <code>possible</code>).</td>
+</tr>
+<tr>
+<td><code>report_finding</code> / <code>list_findings</code></td>
+<td><code>candidate-default</code></td>
+<td>Records vulnerability candidates (never auto-verified from prose) or queries task findings.</td>
+</tr>
+<tr>
+<td><code>record_evidence</code> / <code>record_retest</code> / <code>read_artifact_slice</code></td>
+<td><code>read_artifact_slice</code> is <code>read-only</code></td>
+<td>Links gateway traffic/artifacts (<code>TrustTarget</code>) or notes (<code>TrustAgent</code>), logs retests, and reads cold archived blobs by offset.</td>
+</tr>
+<tr>
+<td><code>manage_criteria</code> / <code>goal_met</code></td>
+<td><code>workspace</code></td>
+<td>Tracks engagement completion criteria and signals verified goal completion.</td>
+</tr>
+</tbody></table></div>
+<h3 id="3-persistent-shells-listeners-controlled-browser-12" class="doc-heading doc-h3">3. Persistent Shells, Listeners &amp; Controlled Browser (12)<a class="doc-anchor" href="#3-persistent-shells-listeners-controlled-browser-12" aria-label="Anchor">#</a></h3>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
+<th>Tool</th>
+<th>Attributes</th>
+<th>Role</th>
+</tr></thead><tbody>
+<tr>
+<td><code>Bash</code></td>
+<td><code>destructive</code>, <code>proxy_profile</code>, <code>node</code>/<code>via</code></td>
+<td>Executes shell commands with task-scoped loopback proxy env injection and <code>~/.pwnterm</code> host guard.</td>
+</tr>
+<tr>
+<td><code>session_open</code> / <code>session_send</code> / <code>session_read</code> / <code>session_resize</code> / <code>session_close</code> / <code>session_list</code> / <code>session_attach_info</code></td>
+<td><code>list</code>/<code>attach_info</code> <code>read-only</code></td>
+<td>Persistent interactive PTY / <code>tmux</code> sessions surviving across turns (SSH, database CLIs, REPLs).</td>
+</tr>
+<tr>
+<td><code>listener_open</code> / <code>listener_list</code> / <code>listener_close</code></td>
+<td><code>list</code> <code>read-only</code></td>
+<td>Scoped callback and OOB verification listeners.</td>
+</tr>
+<tr>
+<td><code>browser</code> / <code>browser_agent</code></td>
+<td><code>scoped</code>, <code>proxy_profile</code>, <code>node</code>/<code>via</code></td>
+<td>Native Go CDP Chrome workbench (25+ actions, persistent profiles, <code>HttpOnly</code> cookies, HAR, Web takeover) and high-level browser sub-agent.</td>
+</tr>
+</tbody></table></div>
+<h3 id="4-engagement-policy-sub-agents-c2-broker-host-files-28" class="doc-heading doc-h3">4. Engagement Policy, Sub-Agents, C2 Broker &amp; Host Files (28)<a class="doc-anchor" href="#4-engagement-policy-sub-agents-c2-broker-host-files-28" aria-label="Anchor">#</a></h3>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
+<th>Group</th>
+<th>Tools</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Engagement &amp; Runtime Setup (4)</strong></td>
+<td><code>configure_engagement</code>, <code>configure_runtime</code>, <code>add_task_scope</code>, <code>propose_roe</code></td>
+<td>Powers conversational configuration (<code>pwnterm-settings</code>); security policy mutations still require live interactive operator confirmation.</td>
+</tr>
+<tr>
+<td><strong>Sub-Agents &amp; Orchestration (8)</strong></td>
+<td><code>Agent</code>, <code>TaskList</code>, <code>TaskGet</code>, <code>TaskKill</code>, <code>search_worker_traces</code>, <code>TodoWrite</code>, <code>EnterPlanMode</code>, <code>ExitPlanMode</code></td>
+<td>Context-isolated sub-agent delegation, background job control, redacted cross-worker trace search, and read-only planning mode.</td>
+</tr>
+<tr>
+<td><strong>Progressive Discovery &amp; UX (3)</strong></td>
+<td><code>Skill</code>, <code> tool_catalog</code> (<code>read-only</code>), <code>AskUserQuestion</code> (<code>read-only</code>)</td>
+<td>Loads <code>bughunt-*</code> / <code>plugin:*</code> playbooks on demand, queries read-only catalog metadata, and asks structured operator clarifications (<code>ToolSearch</code> is injected automatically by the query engine whenever deferred tools exist).</td>
+</tr>
+<tr>
+<td>**C2 Broker (<code>pwnterm-c2/1</code>) (6)**</td>
+<td><code>c2_list_sessions</code>, <code>c2_list_listeners</code>, <code>c2_list_operations</code>, <code>c2_task_output</code> (<code>read-only</code>); <code>c2_task_execute</code>, <code>c2_task_stop</code> (<strong>per-call live approval</strong>)</td>
+<td>Fixed narrow C2 surface active only when a signed <code>c2-adapter</code> plugin is installed, enabled, and granted to the bound task.</td>
+</tr>
+<tr>
+<td><strong>Workspace Files &amp; Search (7)</strong></td>
+<td><code>Read</code>, <code>Glob</code>, <code>Grep</code> (<code>read-only</code>, <code>parallel-safe</code>); <code>Write</code>, <code>Edit</code>, <code>MultiEdit</code> (<code>destructive</code>)</td>
+<td>Local codebase/report inspection and editing (<code>~/.pwnterm</code> and host credential dirs hard-blocked).</td>
+</tr>
+</tbody></table></div>
+<h2 id="release-milestones-summary-v2-0-v3-5-0" class="doc-heading doc-h2">Release Milestones Summary (<code>v2.0</code> → <code>v3.5.0</code>)<a class="doc-anchor" href="#release-milestones-summary-v2-0-v3-5-0" aria-label="Anchor">#</a></h2>
+<ul class="doc-list">
+<li>**<code>v3.5.0</code>**: Zero-friction operator plugin UX — 6 embedded offline demos (<code>plugin examples</code> / <code>plugin demo</code>), one-step <code>plugin use [--dry-run]</code>, built-in Ed25519 <code>keygen</code>/<code>sign</code>/<code>pack</code> (<code>.pwnterm-plugin</code> single-file bundles), <code>plugin inspect</code> &amp; <code>plugin doctor</code>, and TUI <code>/plugin</code> completion.</li>
+<li>**<code>v3.4.0</code>**: Mandatory OS kernel sandboxing (<code>LaunchModeSandboxedBinary</code>) for third-party binary plugins via macOS Seatbelt (<code>sandbox-exec</code>) and Linux <code>bubblewrap</code> (<code>bwrap</code>).</li>
+<li>**<code>v3.3.0</code>**: First-party immutable plugin registry (<code>pwnterm-plugin.json</code> v1, <code>plugin-lock.json</code>), read-only MCP plugin launcher (<code>mcp__&lt;id&gt;__&lt;tool&gt;</code>), <code>pwnterm-c2/1</code> NDJSON broker (Caldera, Sliver, Mock), and Codex-style proxy-aware <code>/update</code>.</li>
+<li>**<code>v3.2.0</code>**: Server Truth (<code>candidate</code> vs <code>verified</code> vs <code>control</code>), live deterministic HTTP oracles (<code>bola-diff</code>, <code>unauth-exposure</code>, <code>auth-boundary</code>), token-free Proof Capsule v1 (<code>proof export|replay</code>), 11 MIT <code>bughunt-*</code> playbooks, OpenAPI <code>Endpoint × Role</code> coverage + <code>native_score.py</code>, acyclic hypothesis <code>depends_on</code> DAG, wildcard Target Gate, redacted <code>worker_traces</code>, <code>standard</code>/<code>executive</code>/<code>technical</code> report templates, and named per-task <code>ProxyProfiles</code>.</li>
+<li>**<code>v3.0.0</code> – <code>v3.1.0</code>**: Native Go CDP Controlled Browser (<code>browser</code> &amp; <code>browser_agent</code>), named <code>0700</code> profiles, multi-tab &amp; <code>HttpOnly</code> cookies, Web UI 5-minute human takeover lease, annotations, 500-event timeline, local 300-frame JPEG screencast player, remote drone browser parity + <code>TrafficBuffer</code>, and native CNY task cost caps.</li>
+<li>**<code>v2.0.0</code> – <code>v2.2.0</code>**: SQLite World Graph &amp; crash-safe <code>resume</code>, socket-level Egress Scope Gateway &amp; proxy kill-switch, <code>/remote</code> Web Workspace, zero-key <code>pwnterm drone</code> / <code>hub</code> multi-node fleet (<code>node</code> + <code>via</code> + <code>relay_audit</code>), and the Kestrel matched-harness benchmark lab.</li>
+</ul>
+      </div>
+
+      <nav class="docs-pager" aria-label="Pagination">
+<a class="docs-pager-card is-prev" href="/docs/reference-paths-and-config/"><span>← Previous</span><strong>Appendix A: File Paths, config.json, RoE &amp; Environment Reference</strong></a>
+</nav>
+    </article>
+
+    <aside class="docs-onpage" aria-label="On this page">
+      <div class="docs-toc-title">On this page</div>
+      <ul class="docs-toc-list">
+        <li><a href="#root-cli-flags-pwnterm-flags-prompt">Root CLI Flags (pwnterm [flags] [prompt])</a></li>
+<li><a href="#all-24-cli-subcommands">All 24 CLI Subcommands</a></li>
+<li><a href="#all-65-built-in-agent-tools-pwnterm-tools-builtin">All 65 Built-In Agent Tools (pwnterm tools builtin)</a></li>
+<li class="is-sub"><a href="#1-http-probing-multi-role-auth-verification-oracles-7">1. HTTP Probing, Multi-Role Auth &amp; Verification Oracles (7)</a></li>
+<li class="is-sub"><a href="#2-world-graph-recon-distillation-findings-proof-18">2. World Graph, Recon Distillation, Findings &amp; Proof (18)</a></li>
+<li class="is-sub"><a href="#3-persistent-shells-listeners-controlled-browser-12">3. Persistent Shells, Listeners &amp; Controlled Browser (12)</a></li>
+<li class="is-sub"><a href="#4-engagement-policy-sub-agents-c2-broker-host-files-28">4. Engagement Policy, Sub-Agents, C2 Broker &amp; Host Files (28)</a></li>
+<li><a href="#release-milestones-summary-v2-0-v3-5-0">Release Milestones Summary (v2.0 → v3.5.0)</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="docs-wrap footer-inner">
+      <p><strong>PwnTerm v3.5.0</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/docs/">Docs</a>
+        <a href="/docs/reference-commands-and-tools/index.md">Docs.md</a>
+        <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/zh/docs/reference-commands-and-tools/" hreflang="zh-CN" lang="zh-CN">简体中文</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

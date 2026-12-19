@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>开发、签名与打包自定义插件 — PwnTerm v3.5.0 Docs</title>
+  <meta name="description" content="插件开发者完整规范：pwnterm-plugin.json v1 清单校验、战术与报告内容包、只读 MCP 适配器、pwnterm-c2/1 JSON-RPC 协议以及 Ed25519 签名打包全流程。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#efede8">
+  <meta name="author" content="PwnTerm Contributors">
+
+  <link rel="canonical" href="https://pwnterm.sh/zh/docs/plugins-authoring/">
+  <link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/plugins-authoring/">
+  <link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/plugins-authoring/">
+  <link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/plugins-authoring/">
+  <link rel="alternate" type="text/markdown" href="/zh/docs/plugins-authoring/index.md" title="Markdown">
+  <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PwnTerm Docs">
+  <meta property="og:title" content="开发、签名与打包自定义插件 — PwnTerm v3.5.0 Docs">
+  <meta property="og:description" content="插件开发者完整规范：pwnterm-plugin.json v1 清单校验、战术与报告内容包、只读 MCP 适配器、pwnterm-c2/1 JSON-RPC 协议以及 Ed25519 签名打包全流程。">
+  <meta property="og:url" content="https://pwnterm.sh/zh/docs/plugins-authoring/">
+  <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="开发、签名与打包自定义插件 — PwnTerm v3.5.0 Docs">
+  <meta name="twitter:description" content="插件开发者完整规范：pwnterm-plugin.json v1 清单校验、战术与报告内容包、只读 MCP 适配器、pwnterm-c2/1 JSON-RPC 协议以及 Ed25519 签名打包全流程。">
+  <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "开发、签名与打包自定义插件 — PwnTerm v3.5.0 Docs",
+  "description": "插件开发者完整规范：pwnterm-plugin.json v1 清单校验、战术与报告内容包、只读 MCP 适配器、pwnterm-c2/1 JSON-RPC 协议以及 Ed25519 签名打包全流程。",
+  "url": "https://pwnterm.sh/zh/docs/plugins-authoring/",
+  "inLanguage": "zh-CN",
+  "version": "3.5.0",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "PwnTerm Documentation",
+    "url": "https://pwnterm.sh/zh/docs/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PwnTerm"
+  }
+}
+  </script>
+</head>
+<body class="is-docs-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="docs-wrap nav">
+      <a href="/zh/" class="brand" aria-label="PwnTerm">PwnTerm</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/zh/#features">能力</a><a href="/zh/#compare">对比</a><a href="/zh/#models">模型</a><a href="/zh/#faq">常见问题</a><a href="/zh/docs/" class="nav-docs is-current">文档</a>
+      </nav>
+      <div class="nav-actions">
+        <details class="lang">
+          <summary aria-label="语言：简体中文"><svg class="lang-globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M2.75 12h18.5M12 2.75c2.5 2.6 3.75 5.68 3.75 9.25S14.5 18.65 12 21.25M12 2.75C9.5 5.35 8.25 8.43 8.25 12S9.5 18.65 12 21.25"/></svg><span class="lang-full">简体中文</span><span class="lang-code">CN</span><svg class="lang-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></summary>
+          <ul class="lang-menu">
+            <li><a href="/docs/plugins-authoring/" hreflang="en" lang="en">English<span>EN</span></a></li>
+            <li><a href="/zh/docs/plugins-authoring/" hreflang="zh-CN" lang="zh-CN" aria-current="page">简体中文<span>CN</span></a></li>
+          </ul>
+        </details>
+        <a href="https://github.com/expiol/pwnterm" class="nav-gh" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="docs-wrap docs-three-col">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="筛选 18 篇技术文档..." aria-label="筛选 18 篇技术文档...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">快速开始</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/">总览与核心概念</a></li>
+<li><a href="/zh/docs/install-and-first-task/">安装与首次实战</a></li>
+<li><a href="/zh/docs/how-it-works/">四阶段工作原理</a></li>
+<li><a href="/zh/docs/everyday-use/">日常使用与任务管理</a></li>
+<li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">核心架构</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
+<li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与覆盖率</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">工作台与多机集群</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/browser-workbench/">受控浏览器工作台</a></li>
+<li><a href="/zh/docs/remote-and-fleet/">/remote、Hub 与多机跳板</a></li>
+<li><a href="/zh/docs/orchestration-and-subagents/">假设调度与子 Agent</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">插件平台与系统沙箱</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/plugins-overview/">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-authoring/" class="active" aria-current="page">开发插件、MCP 与 C2 协议</a></li>
+<li><a href="/zh/docs/os-sandbox/">Seatbelt 与 bwrap 沙箱</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">安全加固与参考附录</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+</ul></div>
+    </aside>
+
+    <article class="docs-article">
+      <div class="docs-mobile-bars">
+        <details class="docs-mobile-toc">
+          <summary>浏览全部 18 篇文档目录</summary>
+          <div class="docs-mobile-nav-inner">
+            <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="筛选 18 篇技术文档..." aria-label="筛选 18 篇技术文档...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">快速开始</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/">总览与核心概念</a></li>
+<li><a href="/zh/docs/install-and-first-task/">安装与首次实战</a></li>
+<li><a href="/zh/docs/how-it-works/">四阶段工作原理</a></li>
+<li><a href="/zh/docs/everyday-use/">日常使用与任务管理</a></li>
+<li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">核心架构</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
+<li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与覆盖率</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">工作台与多机集群</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/browser-workbench/">受控浏览器工作台</a></li>
+<li><a href="/zh/docs/remote-and-fleet/">/remote、Hub 与多机跳板</a></li>
+<li><a href="/zh/docs/orchestration-and-subagents/">假设调度与子 Agent</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">插件平台与系统沙箱</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/plugins-overview/">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-authoring/" class="active" aria-current="page">开发插件、MCP 与 C2 协议</a></li>
+<li><a href="/zh/docs/os-sandbox/">Seatbelt 与 bwrap 沙箱</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">安全加固与参考附录</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+</ul></div>
+          </div>
+        </details>
+        <details class="docs-mobile-toc"><summary>本页章节跳转</summary><ul><li><a href="#pwnterm-plugin-json-schema-v1-严格规范">pwnterm-plugin.json Schema v1 严格规范</a></li>
+<li class="is-sub"><a href="#完整清单示例-带内核沙箱的-stdio-mcp-二进制插件">完整清单示例（带内核沙箱的 stdio-mcp 二进制插件）</a></li>
+<li><a href="#五类插件开发细则">五类插件开发细则</a></li>
+<li class="is-sub"><a href="#1-playbook-团队战术方法论包">1. playbook — 团队战术方法论包</a></li>
+<li class="is-sub"><a href="#2-report-纯占位符安全报告模板包">2. report — 纯占位符安全报告模板包</a></li>
+<li class="is-sub"><a href="#3-stdio-mcp-与-4-http-mcp-强隔离只读-mcp-适配器">3. stdio-mcp 与 4. http-mcp — 强隔离只读 MCP 适配器</a></li>
+<li class="is-sub"><a href="#5-c2-adapter-pwnterm-c2-1-窄接口桥接协议">5. c2-adapter — pwnterm-c2/1 窄接口桥接协议</a></li>
+<li><a href="#内置-ed25519-密钥生成-签名与单文件打包-v3-5">内置 Ed25519 密钥生成、签名与单文件打包 (v3.5)</a></li></ul></details>
+      </div>
+
+      <header class="docs-page-head">
+        <div class="docs-breadcrumb">
+          <a href="/zh/docs/">技术文档</a>
+          <span>/</span>
+          <span>插件平台与系统沙箱</span>
+          <span class="docs-ver-pill">v3.5.0</span>
+        </div>
+        <h1>开发、签名与打包自定义插件</h1>
+        <p class="docs-page-desc">插件开发者完整规范：pwnterm-plugin.json v1 清单校验、战术与报告内容包、只读 MCP 适配器、pwnterm-c2/1 JSON-RPC 协议以及 Ed25519 签名打包全流程。</p>
+        <div class="docs-page-actions">
+          <a href="/zh/docs/plugins-authoring/index.md" type="text/markdown">Markdown 纯文本</a>
+          <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志 ↗</a>
+        </div>
+      </header>
+
+      <div class="docs-prose">
+<p>每个 PwnTerm 插件都是一个由 **<code>pwnterm-plugin.json</code>**（<code>schemaVersion: 1</code>）唯一描述的不可变目录、<code>.zip</code> 归档或 <code>.pwnterm-plugin</code> 签名包。</p>
+<h2 id="pwnterm-plugin-json-schema-v1-严格规范" class="doc-heading doc-h2"><code>pwnterm-plugin.json</code> Schema v1 严格规范<a class="doc-anchor" href="#pwnterm-plugin-json-schema-v1-严格规范" aria-label="Anchor">#</a></h2>
+<p><code>ParseManifest</code> 解析器开启了最高等级结构校验：**拒绝任何未知字段（<code>DisallowUnknownFields</code>）、拒绝重复 JSON 键、拒绝尾部多余字节、严格限制体积与压缩率**（清单 ≤ 256 KiB、单文件 ≤ 8 MiB、整包 ≤ 32 MiB、文件数 ≤ 256、ZIP 压缩比 ≤ 200 倍，防 Zip Bomb / Zip Slip / 软链接逃逸），并逐文件比对 64 位小写十六进制 SHA-256。</p>
+<ul class="doc-list">
+<li>**<code>id</code> 命名语法**：<code>^[a-z0-9][a-z0-9-]{1,47}$</code>（全小写短横线连接，**严禁包含下划线 <code>_</code>**，从而保证 <code>mcp__&lt;plugin-id&gt;__&lt;tool&gt;</code> 双下划线命名空间永远无歧义；<code>bughunt-</code> 与 <code>pwnterm-</code> 为系统保留前缀）。</li>
+<li>**<code>kind</code> 五种类型**：<code>playbook</code> | <code>report</code> | <code>stdio-mcp</code> | <code>http-mcp</code> | <code>c2-adapter</code>。</li>
+<li>**<code>entrypoint.type</code> 三种入口**：<code>builtin</code> | <code>binary</code> | <code>http</code>（Schema v1 中<strong>不存在</strong>任意 Shell <code>command</code>/<code>args</code> 字段，从结构上杜绝命令拼接注入）。</li>
+</ul>
+<h3 id="完整清单示例-带内核沙箱的-stdio-mcp-二进制插件" class="doc-heading doc-h3">完整清单示例（带内核沙箱的 <code>stdio-mcp</code> 二进制插件）<a class="doc-anchor" href="#完整清单示例-带内核沙箱的-stdio-mcp-二进制插件" aria-label="Anchor">#</a></h3>
+<div class="doc-code"><div class="doc-code-bar"><span>my-adapter/pwnterm-plugin.json</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>{
+  &quot;schemaVersion&quot;: 1,
+  &quot;id&quot;: &quot;corp-asset-kb&quot;,
+  &quot;version&quot;: &quot;1.2.0&quot;,
+  &quot;name&quot;: &quot;企业内网 CMDB 只读资产查询器&quot;,
+  &quot;description&quot;: &quot;按授权域名只读检索企业资产责任人与业务线元数据&quot;,
+  &quot;license&quot;: &quot;MIT&quot;,
+  &quot;kind&quot;: &quot;stdio-mcp&quot;,
+  &quot;compat&quot;: {
+    &quot;pwnterm&quot;: &quot;&gt;=3.4.0 &lt;4.0.0&quot;
+  },
+  &quot;capabilities&quot;: [&quot;tools&quot;],
+  &quot;entrypoint&quot;: {
+    &quot;type&quot;: &quot;binary&quot;,
+    &quot;path&quot;: &quot;bin/corp-asset-kb&quot;
+  },
+  &quot;permissions&quot;: {
+    &quot;spawn&quot;: true,
+    &quot;network&quot;: [&quot;cmdb.corp.internal:443&quot;],
+    &quot;secrets&quot;: [&quot;env:CMDB_READ_TOKEN&quot;],
+    &quot;pluginData&quot;: true
+  },
+  &quot;tools&quot;: [
+    {
+      &quot;name&quot;: &quot;lookup-host&quot;,
+      &quot;description&quot;: &quot;查询范围内主机的 CMDB 归属信息&quot;,
+      &quot;readOnly&quot;: true,
+      &quot;risk&quot;: &quot;read&quot;,
+      &quot;scopeArgs&quot;: [&quot;host&quot;]
+    }
+  ],
+  &quot;files&quot;: {
+    &quot;bin/corp-asset-kb&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;
+  }
+}</code></pre></div>
+<div class="doc-callout doc-callout--tip"><strong>提示:</strong> 编写插件时无需手动计算每个文件的 SHA-256，运行 <code>pwnterm plugin hash ./my-adapter</code> 即可一键打印精确摘要。</div>
+<h2 id="五类插件开发细则" class="doc-heading doc-h2">五类插件开发细则<a class="doc-anchor" href="#五类插件开发细则" aria-label="Anchor">#</a></h2>
+<h3 id="1-playbook-团队战术方法论包" class="doc-heading doc-h3">1. <code>playbook</code> — 团队战术方法论包<a class="doc-anchor" href="#1-playbook-团队战术方法论包" aria-label="Anchor">#</a></h3>
+<ul class="doc-list">
+<li>包含 <code>SKILL.md</code> 及在 <code>files</code> 中显式列出的附属参考文档（仅允许读取 <code>manifest.files</code> 声明过的路径，严防越界读取）。</li>
+<li>允许无签名安装（强制 <code>--sha256</code> 锁死摘要），永远不会自动污染全局提示词；仅在被操作员授权的任务中通过 <code>Skill</code> 工具以 <code>plugin:&lt;id&gt;</code> 按需加载。</li>
+</ul>
+<h3 id="2-report-纯占位符安全报告模板包" class="doc-heading doc-h3">2. <code>report</code> — 纯占位符安全报告模板包<a class="doc-anchor" href="#2-report-纯占位符安全报告模板包" aria-label="Anchor">#</a></h3>
+<ul class="doc-list">
+<li>支持 <code>markdown</code>（默认）、<code>html</code> 或 <code>json</code> 格式模板。</li>
+<li>**仅由操作员命令行 <code>pwnterm plugin render &lt;id&gt; --task PWN-1</code> 触发渲染**（Agent 无法调用），采用纯确定性占位符字符串替换——绝不执行 Go <code>text/template</code> 函数、外部脚本或动态文件包含。</li>
+</ul>
+<h3 id="3-stdio-mcp-与-4-http-mcp-强隔离只读-mcp-适配器" class="doc-heading doc-h3">3. <code>stdio-mcp</code> 与 4. <code>http-mcp</code> — 强隔离只读 MCP 适配器<a class="doc-anchor" href="#3-stdio-mcp-与-4-http-mcp-强隔离只读-mcp-适配器" aria-label="Anchor">#</a></h3>
+<p>插件 MCP 由独立的硬化启动器（<code>internal/plugin/mcplauncher</code>）托管：</p>
+<ul class="doc-list">
+<li><strong>强制只读白名单</strong>：<code>manifest.tools</code> 中的每项工具都必须声明 <code>&quot;readOnly&quot;: true</code> 与 <code>&quot;risk&quot;: &quot;read&quot;</code>。运行期 MCP Server 返回的任何未在清单声明的工具都会被<strong>静默丢弃</strong>，绝不采信服务端自报的 <code>readOnlyHint</code>。</li>
+<li><strong>命名空间与污点围栏</strong>：工具挂载名为 <code>mcp__&lt;plugin-id&gt;__&lt;tool-name&gt;</code>；单帧上限 <code>1 MiB</code>、结果上限 <code>256 KiB</code>、硬超时 <code>30s</code>、零自动重试、超时整组进程树强杀，且所有返回文本均包裹不可信目标数据围栏。</li>
+<li>**<code>scopeArgs</code> 范围与代理联动**：凡在 <code>scopeArgs</code> 中列出的参数（如 <code>[&quot;host&quot;, &quot;url&quot;]</code>），调用前都会强制校验参数类型、当前任务 <code>ScopePolicy</code>/RoE 以及通配符 Target Gate；当宿主全局代理熔断锁死或绑定了任务 <code>ProxyProfile</code> 时，带网络权限的插件将自动失败关闭以防绕过隧道。</li>
+<li>**<code>http-mcp</code> 传输限制**：仅允许 <code>https://</code>（或本机回环 <code>http://127.0.0.1</code>），目标 <code>host:port</code> 必须出现在 <code>permissions.network</code> 中，禁止跨主机重定向并锁定解析 IP 防 DNS 重绑定。</li>
+</ul>
+<h3 id="5-c2-adapter-pwnterm-c2-1-窄接口桥接协议" class="doc-heading doc-h3">5. <code>c2-adapter</code> — <code>pwnterm-c2/1</code> 窄接口桥接协议<a class="doc-anchor" href="#5-c2-adapter-pwnterm-c2-1-窄接口桥接协议" aria-label="Anchor">#</a></h3>
+<p>PwnTerm 本体<strong>绝不打包任何木马载荷、Implant 或 C2 服务端</strong>。<code>c2-adapter</code> 通过标准输入输出上的 <strong>NDJSON JSON-RPC 2.0</strong> 窄协议（<code>pwnterm-c2/1</code>）桥接操作员已合法部署的演练基础设施（如 Caldera、Sliver 桥接服务）：</p>
+<ul class="doc-list">
+<li><strong>固定 6 方法契约（禁止任意 RPC 透传）</strong>：协议仅支持 <code>handshake</code>、<code>list_sessions</code>、<code>list_listeners</code>、<code>list_operations</code>、<code>task_execute</code>、<code>task_output</code>、<code>task_stop</code>，向模型仅暴露 <code>c2_list_*</code> / <code>c2_task_*</code> 6 个固定工具（且按 <code>manifest.c2.operations</code> 子集裁剪）。</li>
+<li><strong>不可绕过的逐次真人交互审批单</strong>：<code>c2_task_execute</code> 与 <code>c2_task_stop</code> 每次调用都必须在交互式终端弹出包含 <code>插件ID / 版本 / 会话 / 目标主机 / 动作 / 完整命令与参数</code> 的审批卡片；<code>--yes</code>、<code>AutoApprove</code>、<code>bypassPermissions</code> 与无头 <code>-p</code> 模式<strong>一律硬拒绝</strong>。</li>
+<li><strong>幂等动作账本与真值隔离</strong>：每次下发写入带唯一索引的 <code>c2_actions</code> 状态机（崩溃标为 <code>unknown_crash</code>，绝不自动重发以防命令重复执行）；命令输出仅记为 <code>TrustAgent</code> 产物，<strong>绝不</strong>自动晋升漏洞或篡改世界图拓扑。</li>
+</ul>
+<h2 id="内置-ed25519-密钥生成-签名与单文件打包-v3-5" class="doc-heading doc-h2">内置 Ed25519 密钥生成、签名与单文件打包 (<code>v3.5</code>)<a class="doc-anchor" href="#内置-ed25519-密钥生成-签名与单文件打包-v3-5" aria-label="Anchor">#</a></h2>
+<p>无需安装 OpenSSL 或 minisign，直接用 <code>pwnterm</code> 即可完成从生成密钥、打包 <code>.pwnterm-plugin</code> 到干跑校验的全流程：</p>
+<div class="doc-code"><div class="doc-code-bar"><span>生成密钥、打包单文件签名插件并启用</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code># 1. 生成操作员本地 Ed25519 签名密钥对（0600 存于 ~/.pwnterm/plugin-keys/）
+pwnterm plugin keygen --name redteam-release
+
+# 2. 签名并打包为自包含单文件 .pwnterm-plugin（内含清单 + 公钥 + 签名 + 包文件）
+pwnterm plugin pack ./my-adapter --key redteam-release -o ./corp-asset-kb.pwnterm-plugin
+
+#    （可选：也可对目录/ZIP 生成外部脱离签名 .sig：pwnterm plugin sign ./my-adapter --key redteam-release）
+
+# 3. 先干跑预览检查计划，再一键完成校验、安装、启用与任务 PWN-1 授权
+pwnterm plugin use ./corp-asset-kb.pwnterm-plugin --task PWN-1 --dry-run
+pwnterm plugin use ./corp-asset-kb.pwnterm-plugin --task PWN-1
+
+# 4. 随时复核已安装插件与锁文件完整性
+pwnterm plugin verify corp-asset-kb</code></pre></div>
+      </div>
+
+      <nav class="docs-pager" aria-label="Pagination">
+<a class="docs-pager-card is-prev" href="/zh/docs/plugins-overview/"><span>← 上一篇</span><strong>插件平台安全架构与 v3.5 快速上手</strong></a>
+<a class="docs-pager-card is-next" href="/zh/docs/os-sandbox/"><span>下一篇 →</span><strong>OS 内核级沙箱：macOS Seatbelt 与 Linux bubblewrap</strong></a>
+</nav>
+    </article>
+
+    <aside class="docs-onpage" aria-label="本页目录">
+      <div class="docs-toc-title">本页目录</div>
+      <ul class="docs-toc-list">
+        <li><a href="#pwnterm-plugin-json-schema-v1-严格规范">pwnterm-plugin.json Schema v1 严格规范</a></li>
+<li class="is-sub"><a href="#完整清单示例-带内核沙箱的-stdio-mcp-二进制插件">完整清单示例（带内核沙箱的 stdio-mcp 二进制插件）</a></li>
+<li><a href="#五类插件开发细则">五类插件开发细则</a></li>
+<li class="is-sub"><a href="#1-playbook-团队战术方法论包">1. playbook — 团队战术方法论包</a></li>
+<li class="is-sub"><a href="#2-report-纯占位符安全报告模板包">2. report — 纯占位符安全报告模板包</a></li>
+<li class="is-sub"><a href="#3-stdio-mcp-与-4-http-mcp-强隔离只读-mcp-适配器">3. stdio-mcp 与 4. http-mcp — 强隔离只读 MCP 适配器</a></li>
+<li class="is-sub"><a href="#5-c2-adapter-pwnterm-c2-1-窄接口桥接协议">5. c2-adapter — pwnterm-c2/1 窄接口桥接协议</a></li>
+<li><a href="#内置-ed25519-密钥生成-签名与单文件打包-v3-5">内置 Ed25519 密钥生成、签名与单文件打包 (v3.5)</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="docs-wrap footer-inner">
+      <p><strong>PwnTerm v3.5.0</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/zh/">首页</a>
+        <a href="/zh/docs/">文档总览</a>
+        <a href="/zh/docs/plugins-authoring/index.md">Docs.md</a>
+        <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">版本下载</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/docs/plugins-authoring/" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

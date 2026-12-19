@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pre-deploy static SEO, docs & asset integrity checks for pwnterm.sh."""
+"""Pre-deploy static SEO, multi-page docs & asset integrity checks for pwnterm.sh."""
 
 import json
 import re
@@ -7,18 +7,16 @@ import subprocess
 import sys
 from pathlib import Path
 
+from build_docs import PAGES
+
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
 
-REQUIRED_FILES = [
+REQUIRED_STATIC_FILES = [
     "index.html",
     "index.md",
     "zh/index.html",
     "zh/index.md",
-    "docs/index.html",
-    "docs/index.md",
-    "zh/docs/index.html",
-    "zh/docs/index.md",
     "styles.css",
     "site.js",
     "install.sh",
@@ -37,13 +35,6 @@ REQUIRED_FILES = [
     "_headers",
 ]
 
-HTML_PAGES = [
-    "index.html",
-    "zh/index.html",
-    "docs/index.html",
-    "zh/docs/index.html",
-]
-
 REQUIRED_SEO_PATTERNS = [
     r"<title>.+?</title>",
     r'<meta\s+name="description"\s+content="[^"]{30,}"',
@@ -55,7 +46,7 @@ REQUIRED_SEO_PATTERNS = [
     r'name="twitter:card"\s+content="summary_large_image"',
 ]
 
-REQUIRED_DOC_IDS = [
+REQUIRED_OVERVIEW_IDS = [
     "quickstart",
     "architecture",
     "egress",
@@ -74,12 +65,22 @@ def fail(msg: str) -> None:
 
 
 def main() -> None:
-    for rel in REQUIRED_FILES:
+    html_pages = ["index.html", "zh/index.html"]
+    required_files = list(REQUIRED_STATIC_FILES)
+    for page in PAGES:
+        for lang in ("en", "zh"):
+            prefix = "docs" if lang == "en" else "zh/docs"
+            rel_dir = prefix if page.slug == "index" else f"{prefix}/{page.slug}"
+            html_pages.append(f"{rel_dir}/index.html")
+            required_files.append(f"{rel_dir}/index.html")
+            required_files.append(f"{rel_dir}/index.md")
+
+    for rel in required_files:
         p = PUBLIC / rel
         if not p.is_file() or p.stat().st_size == 0:
             fail(f"Missing or empty required file: public/{rel}")
 
-    for html_rel in HTML_PAGES:
+    for html_rel in html_pages:
         html = (PUBLIC / html_rel).read_text(encoding="utf-8")
         for pat in REQUIRED_SEO_PATTERNS:
             if not re.search(pat, html, flags=re.DOTALL):
@@ -98,11 +99,20 @@ def main() -> None:
             except json.JSONDecodeError as exc:
                 fail(f"public/{html_rel} JSON-LD block #{idx} invalid JSON: {exc}")
 
+        # Verify internal /docs/... links resolve to real built folders
+        for href in re.findall(r'href="(/(?:zh/)?docs/[^"#?]*)"', html):
+            if href.endswith(".md"):
+                target = PUBLIC / href.lstrip("/")
+            else:
+                target = PUBLIC / href.strip("/") / "index.html"
+            if not target.is_file():
+                fail(f"public/{html_rel} contains broken internal docs link: {href}")
+
     for doc_rel in ["docs/index.html", "zh/docs/index.html"]:
         doc_html = (PUBLIC / doc_rel).read_text(encoding="utf-8")
-        for sec_id in REQUIRED_DOC_IDS:
+        for sec_id in REQUIRED_OVERVIEW_IDS:
             if f'id="{sec_id}"' not in doc_html:
-                fail(f"public/{doc_rel} missing required section anchor id=\"{sec_id}\"")
+                fail(f'public/{doc_rel} missing required overview anchor id="{sec_id}"')
 
     try:
         json.loads((PUBLIC / ".well-known/ai-catalog.json").read_text(encoding="utf-8"))
@@ -118,7 +128,10 @@ def main() -> None:
         if token not in ps_text:
             fail(f"public/install.ps1 missing required installer guard: {token}")
 
-    print(f"[OK] Validated {len(REQUIRED_FILES)} files, {len(HTML_PAGES)} HTML pages, docs anchors, JSON-LD schemas, and installers.")
+    print(
+        f"[OK] Validated {len(required_files)} files, {len(html_pages)} HTML pages, "
+        f"internal doc links, JSON-LD schemas, and installers."
+    )
 
 
 if __name__ == "__main__":

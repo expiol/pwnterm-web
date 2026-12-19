@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OS Kernel Sandbox: macOS Seatbelt &amp; Linux bubblewrap — PwnTerm v3.5.0 Docs</title>
+  <meta name="description" content="Technical deep dive into v3.4+ mandatory kernel sandboxing for third-party binary plugins: generated Seatbelt SBPL profiles, Linux bubblewrap namespaces, symlink &amp; child-exec denial, and fail-closed rules.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#efede8">
+  <meta name="author" content="PwnTerm Contributors">
+
+  <link rel="canonical" href="https://pwnterm.sh/docs/os-sandbox/">
+  <link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/os-sandbox/">
+  <link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/os-sandbox/">
+  <link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/os-sandbox/">
+  <link rel="alternate" type="text/markdown" href="/docs/os-sandbox/index.md" title="Markdown">
+  <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PwnTerm Docs">
+  <meta property="og:title" content="OS Kernel Sandbox: macOS Seatbelt &amp; Linux bubblewrap — PwnTerm v3.5.0 Docs">
+  <meta property="og:description" content="Technical deep dive into v3.4+ mandatory kernel sandboxing for third-party binary plugins: generated Seatbelt SBPL profiles, Linux bubblewrap namespaces, symlink &amp; child-exec denial, and fail-closed rules.">
+  <meta property="og:url" content="https://pwnterm.sh/docs/os-sandbox/">
+  <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OS Kernel Sandbox: macOS Seatbelt &amp; Linux bubblewrap — PwnTerm v3.5.0 Docs">
+  <meta name="twitter:description" content="Technical deep dive into v3.4+ mandatory kernel sandboxing for third-party binary plugins: generated Seatbelt SBPL profiles, Linux bubblewrap namespaces, symlink &amp; child-exec denial, and fail-closed rules.">
+  <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "OS Kernel Sandbox: macOS Seatbelt & Linux bubblewrap — PwnTerm v3.5.0 Docs",
+  "description": "Technical deep dive into v3.4+ mandatory kernel sandboxing for third-party binary plugins: generated Seatbelt SBPL profiles, Linux bubblewrap namespaces, symlink & child-exec denial, and fail-closed rules.",
+  "url": "https://pwnterm.sh/docs/os-sandbox/",
+  "inLanguage": "en",
+  "version": "3.5.0",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "PwnTerm Documentation",
+    "url": "https://pwnterm.sh/docs/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PwnTerm"
+  }
+}
+  </script>
+</head>
+<body class="is-docs-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="docs-wrap nav">
+      <a href="/" class="brand" aria-label="PwnTerm">PwnTerm</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#features">Features</a><a href="/#compare">Compare</a><a href="/#models">Models</a><a href="/#faq">FAQ</a><a href="/docs/" class="nav-docs is-current">Docs</a>
+      </nav>
+      <div class="nav-actions">
+        <details class="lang">
+          <summary aria-label="Language: English"><svg class="lang-globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M2.75 12h18.5M12 2.75c2.5 2.6 3.75 5.68 3.75 9.25S14.5 18.65 12 21.25M12 2.75C9.5 5.35 8.25 8.43 8.25 12S9.5 18.65 12 21.25"/></svg><span class="lang-full">English</span><span class="lang-code">EN</span><svg class="lang-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></summary>
+          <ul class="lang-menu">
+            <li><a href="/docs/os-sandbox/" hreflang="en" lang="en" aria-current="page">English<span>EN</span></a></li>
+            <li><a href="/zh/docs/os-sandbox/" hreflang="zh-CN" lang="zh-CN">简体中文<span>CN</span></a></li>
+          </ul>
+        </details>
+        <a href="https://github.com/expiol/pwnterm" class="nav-gh" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="docs-wrap docs-three-col">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="Filter 18 chapters..." aria-label="Filter 18 chapters...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Start Here</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/install-and-first-task/">Install &amp; First Engagement</a></li>
+<li><a href="/docs/how-it-works/">How It Works</a></li>
+<li><a href="/docs/everyday-use/">Everyday Use &amp; Tasks</a></li>
+<li><a href="/docs/scenarios/">Real-World Scenarios</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Core Architecture</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/architecture/">World Graph &amp; Compaction</a></li>
+<li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
+<li><a href="/docs/verification-and-proof/">Oracles &amp; Proof Capsules</a></li>
+<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Coverage</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Workbenches &amp; Fleet</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/browser-workbench/">Controlled Browser</a></li>
+<li><a href="/docs/remote-and-fleet/">/remote, Hub &amp; Drones</a></li>
+<li><a href="/docs/orchestration-and-subagents/">Hypothesis DAG &amp; Sub-Agents</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
+<li><a href="/docs/os-sandbox/" class="active" aria-current="page">OS Kernel Sandbox</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Security &amp; Reference</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
+<li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+</ul></div>
+    </aside>
+
+    <article class="docs-article">
+      <div class="docs-mobile-bars">
+        <details class="docs-mobile-toc">
+          <summary>Browse all 18 docs pages</summary>
+          <div class="docs-mobile-nav-inner">
+            <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="Filter 18 chapters..." aria-label="Filter 18 chapters...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Start Here</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/install-and-first-task/">Install &amp; First Engagement</a></li>
+<li><a href="/docs/how-it-works/">How It Works</a></li>
+<li><a href="/docs/everyday-use/">Everyday Use &amp; Tasks</a></li>
+<li><a href="/docs/scenarios/">Real-World Scenarios</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Core Architecture</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/architecture/">World Graph &amp; Compaction</a></li>
+<li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
+<li><a href="/docs/verification-and-proof/">Oracles &amp; Proof Capsules</a></li>
+<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Coverage</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Workbenches &amp; Fleet</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/browser-workbench/">Controlled Browser</a></li>
+<li><a href="/docs/remote-and-fleet/">/remote, Hub &amp; Drones</a></li>
+<li><a href="/docs/orchestration-and-subagents/">Hypothesis DAG &amp; Sub-Agents</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
+<li><a href="/docs/os-sandbox/" class="active" aria-current="page">OS Kernel Sandbox</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Security &amp; Reference</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
+<li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+</ul></div>
+          </div>
+        </details>
+        <details class="docs-mobile-toc"><summary>On this page</summary><ul><li><a href="#structural-enforcement-launchmodesandboxedbinary">Structural Enforcement (LaunchModeSandboxedBinary)</a></li>
+<li><a href="#platform-sandbox-backends">Platform Sandbox Backends</a></li>
+<li><a href="#what-the-default-deny-sandbox-policy-enforces">What the Default-Deny Sandbox Policy Enforces</a></li>
+<li class="is-sub"><a href="#macos-seatbelt-internal-sandbox-seatbelt-go">macOS Seatbelt (internal/sandbox/seatbelt.go)</a></li>
+<li class="is-sub"><a href="#linux-bubblewrap-internal-sandbox-bwrap-go">Linux bubblewrap (internal/sandbox/bwrap.go)</a></li>
+<li class="is-sub"><a href="#interaction-with-host-egress-proxy-kill-switch">Interaction with Host Egress &amp; Proxy Kill-Switch</a></li>
+<li><a href="#enabling-bubblewrap-on-hardened-linux-distros">Enabling bubblewrap on Hardened Linux Distros</a></li></ul></details>
+      </div>
+
+      <header class="docs-page-head">
+        <div class="docs-breadcrumb">
+          <a href="/docs/">Docs</a>
+          <span>/</span>
+          <span>Plugins &amp; OS Sandbox</span>
+          <span class="docs-ver-pill">v3.5.0</span>
+        </div>
+        <h1>OS Kernel Sandbox: macOS Seatbelt &amp; Linux bubblewrap</h1>
+        <p class="docs-page-desc">Technical deep dive into v3.4+ mandatory kernel sandboxing for third-party binary plugins: generated Seatbelt SBPL profiles, Linux bubblewrap namespaces, symlink &amp; child-exec denial, and fail-closed rules.</p>
+        <div class="docs-page-actions">
+          <a href="/docs/os-sandbox/index.md" type="text/markdown">Markdown</a>
+          <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog ↗</a>
+        </div>
+      </header>
+
+      <div class="docs-prose">
+<p>When you install a third-party <code>stdio-mcp</code> or <code>c2-adapter</code> plugin whose entrypoint is a compiled executable (<code>entrypoint.type = &quot;binary&quot;</code>), cryptographic signature verification proves <em>who built the binary</em>, not <em>that the binary is free of bugs, RCEs, or curious file reads</em>. Without OS-level confinement, a compromised or buggy plugin binary could read <code>~/.ssh/id_ed25519</code>, exfiltrate <code>~/.pwnterm/config.json</code>, spawn background shells, or dial direct TCP connections around your pinned SOCKS5 proxy.</p>
+<p>Starting in <code>v3.4</code> (<code>internal/sandbox</code> + <code>internal/plugin/sandboxexec.go</code>), PwnTerm enforces <strong>mandatory default-deny OS kernel sandboxing</strong> for every <code>entrypoint.type = &quot;binary&quot;</code> plugin.</p>
+<h2 id="structural-enforcement-launchmodesandboxedbinary" class="doc-heading doc-h2">Structural Enforcement (<code>LaunchModeSandboxedBinary</code>)<a class="doc-anchor" href="#structural-enforcement-launchmodesandboxedbinary" aria-label="Anchor">#</a></h2>
+<p>Binary plugins can <strong>never</strong> be spawned via raw <code>exec.Command(binaryPath)</code>:</p>
+<ul class="doc-list">
+<li>Both the read-only MCP stdio launcher (<code>mcplauncher</code>) and the C2 <code>ProcessRunner</code> construct execution exclusively through <code>SandboxArgv</code> (<code>LaunchModeSandboxedBinary</code>).</li>
+<li>Before spawning, PwnTerm resolves canonical real paths (<code>filepath.EvalSymlinks</code>) for the package directory, entrypoint executable, and private work directory—rejecting any symlink escape outside <code>~/.pwnterm/plugins/packages/&lt;id&gt;/&lt;version&gt;/</code>.</li>
+<li>A sanitized, minimal environment is constructed: only safe locale/runtime defaults plus explicitly declared <code>permissions.secrets</code> (<code>env:VAR</code>) are passed; <code>HOME</code> and <code>TMPDIR</code> point to an isolated private directory; reserved PwnTerm control variables and <code>${ENV}</code> proxy secrets are stripped.</li>
+</ul>
+<h2 id="platform-sandbox-backends" class="doc-heading doc-h2">Platform Sandbox Backends<a class="doc-anchor" href="#platform-sandbox-backends" aria-label="Anchor">#</a></h2>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
+<th>Operating System</th>
+<th>Kernel Mechanism</th>
+<th>Binary Invoked</th>
+<th>Behavior When Backend Missing / Unsupported</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>macOS</strong></td>
+<td>Apple Seatbelt (<code>sandbox(7)</code> SBPL)</td>
+<td><code>/usr/bin/sandbox-exec -p &lt;profile&gt; -- &lt;bin&gt;</code></td>
+<td><strong>Fail-closed</strong> (refuses to launch binary).</td>
+</tr>
+<tr>
+<td><strong>Linux</strong></td>
+<td>User, Mount, PID &amp; Network Namespaces</td>
+<td><code>bwrap</code> (<code>bubblewrap</code>)</td>
+<td>Probes <code>bwrap</code> + unprivileged userns at preflight; <strong>fails closed</strong> if unavailable or restricted by AppArmor/sysctl.</td>
+</tr>
+<tr>
+<td><strong>Windows / Other</strong></td>
+<td>No equivalent unprivileged kernel profile</td>
+<td><em>(none)</em></td>
+<td><strong>Fail-closed</strong> (<code>entrypoint.type=binary</code> plugins are refused; <code>builtin</code>, <code>playbook</code>, <code>report</code>, and <code>http-mcp</code> still work).</td>
+</tr>
+</tbody></table></div>
+<h2 id="what-the-default-deny-sandbox-policy-enforces" class="doc-heading doc-h2">What the Default-Deny Sandbox Policy Enforces<a class="doc-anchor" href="#what-the-default-deny-sandbox-policy-enforces" aria-label="Anchor">#</a></h2>
+<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>┌───────────────────────────────────────────────────────────────────────────┐
+│                Sandboxed Plugin Process (entrypoint.type=binary)          │
+│                                                                           │
+│  ALLOWED:                                                                 │
+│   ✓ Read immutable plugin package dir (plugins/packages/&lt;id&gt;/&lt;version&gt;/)  │
+│   ✓ Read minimal OS system libraries (/usr/lib, /System/Library, /lib*)   │
+│   ✓ Read/Write ONLY private plugin work/data dir (0700 isolated scratch)  │
+│   ✓ Communicate with PwnTerm broker over inherited stdio pipes            │
+│   ✓ Network ONLY if `permissions.network` is non-empty AND host egress    │
+│     is unlocked (macOS filters exact TCP/UDP ports; Linux unshares net    │
+│     completely when `permissions.network` is empty)                       │
+│                                                                           │
+│  DENIED BY KERNEL (EPERM / EACCES / ENETUNREACH):                         │
+│   ✗ Reading ~/.pwnterm (config.json, platform.db, plugin-lock, keys)      │
+│   ✗ Reading ~/.ssh, ~/.aws, ~/.kube, browser profiles, or user Documents  │
+│   ✗ Writing anywhere outside the private per-plugin scratch/data dir      │
+│   ✗ Forking / exec&#x27;ing arbitrary child binaries (Seatbelt process-fork /  │
+│     process-exec* denied outside entrypoint)                              │
+│   ✗ Opening any socket when `permissions.network` is omitted/empty        │
+└───────────────────────────────────────────────────────────────────────────┘</code></pre></div>
+<h3 id="macos-seatbelt-internal-sandbox-seatbelt-go" class="doc-heading doc-h3">macOS Seatbelt (<code>internal/sandbox/seatbelt.go</code>)<a class="doc-anchor" href="#macos-seatbelt-internal-sandbox-seatbelt-go" aria-label="Anchor">#</a></h3>
+<p>On macOS, PwnTerm compiles a minimal Scheme-based Seatbelt Profile Language (SBPL) policy per invocation:</p>
+<ul class="doc-list">
+<li>Starts from <code>(version 1) (deny default)</code>.</li>
+<li>Grants <code>file-read*</code> strictly to required system dynamic-linker paths (<code>/usr/lib</code>, <code>/System/Library</code>, <code>/Library/Preferences</code>, <code>/dev/null</code>, <code>/dev/urandom</code>) and the canonicalized read-only plugin package directory.</li>
+<li>Explicitly denies access to the operator&#x27;s home directory, <code>~/.pwnterm</code>, <code>~/.ssh</code>, Keychain databases, and temporary IPC sockets, carving out <code>file-read*</code> / <code>file-write*</code> <strong>only</strong> for the plugin&#x27;s dedicated private work directory (and <code>pluginData</code> directory when <code>permissions.pluginData: true</code>).</li>
+<li>Denies <code>process-fork</code> and child <code>process-exec*</code> (beyond the initial target binary) so a binary adapter cannot shell out to <code>/bin/sh</code> or <code>curl</code>.</li>
+<li>Denies <code>network*</code> completely unless <code>permissions.network</code> declares specific <code>host:port</code> entries, in which case outbound Seatbelt rules restrict <code>network-outbound</code> to the declared remote TCP/UDP ports only.</li>
+</ul>
+<h3 id="linux-bubblewrap-internal-sandbox-bwrap-go" class="doc-heading doc-h3">Linux <code>bubblewrap</code> (<code>internal/sandbox/bwrap.go</code>)<a class="doc-anchor" href="#linux-bubblewrap-internal-sandbox-bwrap-go" aria-label="Anchor">#</a></h3>
+<p>On Linux (verified in CI on Ubuntu 24.04 with unprivileged user namespaces):</p>
+<ul class="doc-list">
+<li>Mounts a fresh empty tmpfs root (<code>--tmpfs /</code>), bind-mounting system shared-library paths (<code>/usr</code>, <code>/lib</code>, <code>/lib64</code>, <code>/etc/ssl/certs</code>, <code>/etc/resolv.conf</code> when networked) <strong>read-only</strong> (<code>--ro-bind</code>), plus <code>--dev /dev</code> and <code>--proc /proc</code> (<code>--unshare-pid --die-with-parent --new-session</code>).</li>
+<li>Bind-mounts the plugin package directory <strong>read-only</strong> (<code>--ro-bind</code>) and the plugin&#x27;s private work/data directory <strong>read-write</strong> (<code>--bind</code>). The operator&#x27;s real <code>$HOME</code>, <code>~/.pwnterm</code>, <code>~/.ssh</code>, and workspace repositories <strong>do not even exist in the mount namespace</strong>.</li>
+<li>When <code>permissions.network</code> is empty, passes <code>--unshare-net</code>, giving the process an isolated loopback-only network namespace with zero external interfaces.</li>
+</ul>
+<h3 id="interaction-with-host-egress-proxy-kill-switch" class="doc-heading doc-h3">Interaction with Host Egress &amp; Proxy Kill-Switch<a class="doc-anchor" href="#interaction-with-host-egress-proxy-kill-switch" aria-label="Anchor">#</a></h3>
+<p>Kernel sandboxes and PwnTerm&#x27;s Egress Proxy Kill-Switch cooperate fail-closed:</p>
+<ul class="doc-list">
+<li>If the operator has locked the global <code>/proxy</code> kill-switch, pinned a session proxy, or bound the active task to a named <code>ProxyProfile</code>, <strong>network-enabled sandboxed binary adapters are refused at preflight</strong> rather than allowing a raw binary inside shared Linux networking to dial around the pinned proxy.</li>
+<li>Offline sandboxed binary plugins (<code>permissions.network</code> empty) remain usable even while the host egress kill-switch is locked, because the kernel guarantees zero outbound packets.</li>
+</ul>
+<h2 id="enabling-bubblewrap-on-hardened-linux-distros" class="doc-heading doc-h2">Enabling <code>bubblewrap</code> on Hardened Linux Distros<a class="doc-anchor" href="#enabling-bubblewrap-on-hardened-linux-distros" aria-label="Anchor">#</a></h2>
+<p>Ubuntu 23.10+ and certain hardened kernels restrict unprivileged user namespaces for <code>bwrap</code> via AppArmor (<code>kernel.apparmor_restrict_unprivileged_userns=1</code>). Run <code>pwnterm plugin doctor &lt;id&gt;</code> to test sandbox usability immediately; if <code>bwrap</code> reports a userns denial, install the distribution&#x27;s <code>bubblewrap</code> package (which ships <code>/etc/apparmor.d/bwrap</code>) so <code>bwrap</code> works cleanly without relaxing system-wide kernel settings.</p>
+      </div>
+
+      <nav class="docs-pager" aria-label="Pagination">
+<a class="docs-pager-card is-prev" href="/docs/plugins-authoring/"><span>← Previous</span><strong>Authoring, Signing &amp; Packing Custom Plugins</strong></a>
+<a class="docs-pager-card is-next" href="/docs/security-and-eval/"><span>Next →</span><strong>Host Hardening, Prompt-Injection Defense &amp; Kestrel Benchmark</strong></a>
+</nav>
+    </article>
+
+    <aside class="docs-onpage" aria-label="On this page">
+      <div class="docs-toc-title">On this page</div>
+      <ul class="docs-toc-list">
+        <li><a href="#structural-enforcement-launchmodesandboxedbinary">Structural Enforcement (LaunchModeSandboxedBinary)</a></li>
+<li><a href="#platform-sandbox-backends">Platform Sandbox Backends</a></li>
+<li><a href="#what-the-default-deny-sandbox-policy-enforces">What the Default-Deny Sandbox Policy Enforces</a></li>
+<li class="is-sub"><a href="#macos-seatbelt-internal-sandbox-seatbelt-go">macOS Seatbelt (internal/sandbox/seatbelt.go)</a></li>
+<li class="is-sub"><a href="#linux-bubblewrap-internal-sandbox-bwrap-go">Linux bubblewrap (internal/sandbox/bwrap.go)</a></li>
+<li class="is-sub"><a href="#interaction-with-host-egress-proxy-kill-switch">Interaction with Host Egress &amp; Proxy Kill-Switch</a></li>
+<li><a href="#enabling-bubblewrap-on-hardened-linux-distros">Enabling bubblewrap on Hardened Linux Distros</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="docs-wrap footer-inner">
+      <p><strong>PwnTerm v3.5.0</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/docs/">Docs</a>
+        <a href="/docs/os-sandbox/index.md">Docs.md</a>
+        <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/zh/docs/os-sandbox/" hreflang="zh-CN" lang="zh-CN">简体中文</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

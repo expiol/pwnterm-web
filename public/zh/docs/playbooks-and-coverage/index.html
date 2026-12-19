@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>11 套漏洞挖掘 Playbook 与接口覆盖率矩阵 — PwnTerm v3.5.0 Docs</title>
+  <meta name="description" content="详解 11 套按需挂载的内置漏洞狩猎 Playbook（从 BOLA/SSRF/竞态到 LLM 红队测试）、七问分诊门禁、OpenAPI 导入与接口×角色覆盖率账本。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#efede8">
+  <meta name="author" content="PwnTerm Contributors">
+
+  <link rel="canonical" href="https://pwnterm.sh/zh/docs/playbooks-and-coverage/">
+  <link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/playbooks-and-coverage/">
+  <link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/playbooks-and-coverage/">
+  <link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/playbooks-and-coverage/">
+  <link rel="alternate" type="text/markdown" href="/zh/docs/playbooks-and-coverage/index.md" title="Markdown">
+  <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PwnTerm Docs">
+  <meta property="og:title" content="11 套漏洞挖掘 Playbook 与接口覆盖率矩阵 — PwnTerm v3.5.0 Docs">
+  <meta property="og:description" content="详解 11 套按需挂载的内置漏洞狩猎 Playbook（从 BOLA/SSRF/竞态到 LLM 红队测试）、七问分诊门禁、OpenAPI 导入与接口×角色覆盖率账本。">
+  <meta property="og:url" content="https://pwnterm.sh/zh/docs/playbooks-and-coverage/">
+  <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="11 套漏洞挖掘 Playbook 与接口覆盖率矩阵 — PwnTerm v3.5.0 Docs">
+  <meta name="twitter:description" content="详解 11 套按需挂载的内置漏洞狩猎 Playbook（从 BOLA/SSRF/竞态到 LLM 红队测试）、七问分诊门禁、OpenAPI 导入与接口×角色覆盖率账本。">
+  <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "11 套漏洞挖掘 Playbook 与接口覆盖率矩阵 — PwnTerm v3.5.0 Docs",
+  "description": "详解 11 套按需挂载的内置漏洞狩猎 Playbook（从 BOLA/SSRF/竞态到 LLM 红队测试）、七问分诊门禁、OpenAPI 导入与接口×角色覆盖率账本。",
+  "url": "https://pwnterm.sh/zh/docs/playbooks-and-coverage/",
+  "inLanguage": "zh-CN",
+  "version": "3.5.0",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "PwnTerm Documentation",
+    "url": "https://pwnterm.sh/zh/docs/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PwnTerm"
+  }
+}
+  </script>
+</head>
+<body class="is-docs-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="docs-wrap nav">
+      <a href="/zh/" class="brand" aria-label="PwnTerm">PwnTerm</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/zh/#features">能力</a><a href="/zh/#compare">对比</a><a href="/zh/#models">模型</a><a href="/zh/#faq">常见问题</a><a href="/zh/docs/" class="nav-docs is-current">文档</a>
+      </nav>
+      <div class="nav-actions">
+        <details class="lang">
+          <summary aria-label="语言：简体中文"><svg class="lang-globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M2.75 12h18.5M12 2.75c2.5 2.6 3.75 5.68 3.75 9.25S14.5 18.65 12 21.25M12 2.75C9.5 5.35 8.25 8.43 8.25 12S9.5 18.65 12 21.25"/></svg><span class="lang-full">简体中文</span><span class="lang-code">CN</span><svg class="lang-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></summary>
+          <ul class="lang-menu">
+            <li><a href="/docs/playbooks-and-coverage/" hreflang="en" lang="en">English<span>EN</span></a></li>
+            <li><a href="/zh/docs/playbooks-and-coverage/" hreflang="zh-CN" lang="zh-CN" aria-current="page">简体中文<span>CN</span></a></li>
+          </ul>
+        </details>
+        <a href="https://github.com/expiol/pwnterm" class="nav-gh" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="docs-wrap docs-three-col">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="筛选 18 篇技术文档..." aria-label="筛选 18 篇技术文档...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">快速开始</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/">总览与核心概念</a></li>
+<li><a href="/zh/docs/install-and-first-task/">安装与首次实战</a></li>
+<li><a href="/zh/docs/how-it-works/">四阶段工作原理</a></li>
+<li><a href="/zh/docs/everyday-use/">日常使用与任务管理</a></li>
+<li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">核心架构</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
+<li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/playbooks-and-coverage/" class="active" aria-current="page">战术 Playbook 与覆盖率</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">工作台与多机集群</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/browser-workbench/">受控浏览器工作台</a></li>
+<li><a href="/zh/docs/remote-and-fleet/">/remote、Hub 与多机跳板</a></li>
+<li><a href="/zh/docs/orchestration-and-subagents/">假设调度与子 Agent</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">插件平台与系统沙箱</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/plugins-overview/">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-authoring/">开发插件、MCP 与 C2 协议</a></li>
+<li><a href="/zh/docs/os-sandbox/">Seatbelt 与 bwrap 沙箱</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">安全加固与参考附录</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+</ul></div>
+    </aside>
+
+    <article class="docs-article">
+      <div class="docs-mobile-bars">
+        <details class="docs-mobile-toc">
+          <summary>浏览全部 18 篇文档目录</summary>
+          <div class="docs-mobile-nav-inner">
+            <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="筛选 18 篇技术文档..." aria-label="筛选 18 篇技术文档...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">快速开始</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/">总览与核心概念</a></li>
+<li><a href="/zh/docs/install-and-first-task/">安装与首次实战</a></li>
+<li><a href="/zh/docs/how-it-works/">四阶段工作原理</a></li>
+<li><a href="/zh/docs/everyday-use/">日常使用与任务管理</a></li>
+<li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">核心架构</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
+<li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/playbooks-and-coverage/" class="active" aria-current="page">战术 Playbook 与覆盖率</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">工作台与多机集群</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/browser-workbench/">受控浏览器工作台</a></li>
+<li><a href="/zh/docs/remote-and-fleet/">/remote、Hub 与多机跳板</a></li>
+<li><a href="/zh/docs/orchestration-and-subagents/">假设调度与子 Agent</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">插件平台与系统沙箱</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/plugins-overview/">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-authoring/">开发插件、MCP 与 C2 协议</a></li>
+<li><a href="/zh/docs/os-sandbox/">Seatbelt 与 bwrap 沙箱</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">安全加固与参考附录</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+</ul></div>
+          </div>
+        </details>
+        <details class="docs-mobile-toc"><summary>本页章节跳转</summary><ul><li><a href="#11-套内置漏洞挖掘-playbook-全景表">11 套内置漏洞挖掘 Playbook 全景表</a></li>
+<li><a href="#统一-七问分诊与证据卫生门禁">统一“七问分诊与证据卫生门禁”</a></li>
+<li><a href="#渐进式触发加载与防污点劫持">渐进式触发加载与防污点劫持</a></li>
+<li><a href="#openapi-自动导入与-接口-角色-覆盖率矩阵">OpenAPI 自动导入与 接口 × 角色 覆盖率矩阵</a></li>
+<li class="is-sub"><a href="#一键导入-openapi-3-swagger-2-规范">一键导入 OpenAPI 3 / Swagger 2 规范</a></li>
+<li class="is-sub"><a href="#endpointrolecoverage-防刷分计算规则">EndpointRoleCoverage 防刷分计算规则</a></li></ul></details>
+      </div>
+
+      <header class="docs-page-head">
+        <div class="docs-breadcrumb">
+          <a href="/zh/docs/">技术文档</a>
+          <span>/</span>
+          <span>核心架构</span>
+          <span class="docs-ver-pill">v3.5.0</span>
+        </div>
+        <h1>11 套漏洞挖掘 Playbook 与接口覆盖率矩阵</h1>
+        <p class="docs-page-desc">详解 11 套按需挂载的内置漏洞狩猎 Playbook（从 BOLA/SSRF/竞态到 LLM 红队测试）、七问分诊门禁、OpenAPI 导入与接口×角色覆盖率账本。</p>
+        <div class="docs-page-actions">
+          <a href="/zh/docs/playbooks-and-coverage/index.md" type="text/markdown">Markdown 纯文本</a>
+          <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志 ↗</a>
+        </div>
+      </header>
+
+      <div class="docs-prose">
+<p>把上万字的渗透测试 Checklist 全量塞进系统提示词，不仅每一轮都在白烧 Token，还会诱导大模型机械跑出大量与目标架构无关的无效扫描；反过来如果完全不给领域方法论，模型又极易漏掉 GraphQL 批量别名绕过、JWT <code>kid</code> 混淆或并发竞态（TOCTOU）等深层逻辑缺陷。</p>
+<p>PwnTerm 通过 <strong>按需触发的 11 套内置 MIT 漏洞狩猎 Playbook</strong> 与 **OpenAPI <code>接口 × 角色</code> 确定性覆盖率账本** 同时兼顾了推理深度与上下文纯净度。</p>
+<h2 id="11-套内置漏洞挖掘-playbook-全景表" class="doc-heading doc-h2">11 套内置漏洞挖掘 Playbook 全景表<a class="doc-anchor" href="#11-套内置漏洞挖掘-playbook-全景表" aria-label="Anchor">#</a></h2>
+<p>全部 11 套战术手册直接编译在 <code>pwnterm</code> 二进制内部（<code>internal/tools/builtin/bughunt-*</code>），拥有保留命名空间前缀（<code>bughunt-</code> 与 <code>pwnterm-</code>），任何工作区文件或第三方插件均无法覆盖或篡改它们。</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
+<th>Playbook ID</th>
+<th>覆盖漏洞类别</th>
+<th>核心测试方法论、负对照与取证要求</th>
+</tr></thead><tbody>
+<tr>
+<td>**<code>bughunt-bola</code>**</td>
+<td>对象级越权 (BOLA / IDOR)</td>
+<td>跨租户/跨用户 ID 替换（数值/UUID/复合键）、HTTP 方法变异、参数污染、<code>traffic_replay_matrix</code> 矩阵对比，强制配合 <code>bola-diff</code> 验证器确认。</td>
+</tr>
+<tr>
+<td>**<code>bughunt-auth-boundary</code>**</td>
+<td>功能级越权 (BFLA) 与认证绕过</td>
+<td>管理端与内部路由低权限探测、路径与网关头归一化差异（<code>X-Original-URL</code>、尾斜杠、方法覆盖），结合 <code>auth-boundary</code> 验证器沉淀门禁反证。</td>
+</tr>
+<tr>
+<td>**<code>bughunt-backup-exposure</code>**</td>
+<td>未授权敏感数据、备份与调试暴露</td>
+<td>历史归档包、Actuator/Metrics/调试端点、导出接口排查；强制区分公开 Schema 文档与真实业务数据，并用 <code>unauth-exposure</code> 剔除 SPA 软 200。</td>
+</tr>
+<tr>
+<td>**<code>bughunt-ssrf</code>**</td>
+<td>服务端请求伪造 (SSRF)</td>
+<td>Webhook、文档导入、PDF 渲染、头像拉取等 URL 汇点，重定向与 DNS 重绑定差异探测、云元数据边界守卫及 <code>listener_open</code> 带外回调关联。</td>
+</tr>
+<tr>
+<td>**<code>bughunt-sqli</code>**</td>
+<td>SQL / NoSQL 查询注入</td>
+<td>成对布尔/时间/语法差异对比探针（严禁仅凭单次 500 报错臆断注入）、参数化基线对照与无害只读证明提取。</td>
+</tr>
+<tr>
+<td>**<code>bughunt-xss</code>**</td>
+<td>反射型、存储型与 DOM XSS</td>
+<td>反射上下文精确分类（HTML 文本、属性、JS 字符串、URL 协议、DOM Sink）、CSP 策略评估，并在受控浏览器（<code>browser</code>）中实证真实脚本执行。</td>
+</tr>
+<tr>
+<td>**<code>bughunt-upload-path</code>**</td>
+<td>文件上传、路径穿越与任意文件读取</td>
+<td>MIME/魔数多态校验、压缩包解压路径穿越、解析器差异链、<code>..%2f</code> 归一化绕过与无害只读回显实证。</td>
+</tr>
+<tr>
+<td>**<code>bughunt-jwt</code>**</td>
+<td>JWT、OIDC 与会话完整性</td>
+<td>算法与密钥混淆（<code>alg</code>、<code>kid</code>、<code>jku</code>/<code>x5u</code> 白名单）、跨服务 <code>aud</code>/租户声明重放、刷新令牌轮换缺陷与注销失效核验。</td>
+</tr>
+<tr>
+<td>**<code>bughunt-graphql</code>**</td>
+<td>GraphQL 内省与对象图越权</td>
+<td>内省与字段纠错枚举、嵌套关系边对象越权遍历（<code>node(id:...)</code>）、Mutation 批量赋值（Mass Assignment）及别名批处理限流绕过。</td>
+</tr>
+<tr>
+<td>**<code>bughunt-race</code>**</td>
+<td>并发竞态与 TOCTOU 状态机缺陷</td>
+<td>围绕优惠券核销、余额划转、配额上限与幂等键状态跃迁构造同步并发突发探针，严格比对前后状态账本不变量。</td>
+</tr>
+<tr>
+<td>**<code>bughunt-llm</code>**</td>
+<td>大模型与 AI 应用红队测试</td>
+<td>融合 OWASP LLM Top 10、MITRE ATLAS 与 PyRIT 方法论：直接/间接 RAG 提示注入、系统提示词泄露、工具/MCP 越权代理调用、跨租户记忆串流与不安全输出渲染。</td>
+</tr>
+</tbody></table></div>
+<h2 id="统一-七问分诊与证据卫生门禁" class="doc-heading doc-h2">统一“七问分诊与证据卫生门禁”<a class="doc-anchor" href="#统一-七问分诊与证据卫生门禁" aria-label="Anchor">#</a></h2>
+<p>所有 11 套 Playbook 共享一套硬性的上报前七问自检门槛：</p>
+<ol class="doc-list">
+<li><strong>目标端点是否严格处于当前生效的范围与 RoE 之内？</strong></li>
+<li><strong>是否先完成了合法身份的基线请求（Baseline）以确认正常业务行为？</strong></li>
+<li><strong>是否已执行随机不存在路径等负对照（Negative Control）排除了前端软 200 兜底页与静态模板？</strong></li>
+<li><strong>响应中是否真正包含未授权业务状态或非空敏感标量（而非空数组、接口 Schema 或单纯回显输入）？</strong></li>
+<li>**是否能用内置确定性验证器（<code>bola-diff</code>、<code>unauth-exposure</code>、<code>auth-boundary</code>）完成在线复核？**</li>
+<li>**是否已按 ID 关联网关捕获的 <code>TrustTarget</code> 真实流量或受控浏览器截图/DOM 证据？**</li>
+<li><strong>报告正文是否已脱敏认证凭据并保留可确定性复现的步骤？</strong></li>
+</ol>
+<h2 id="渐进式触发加载与防污点劫持" class="doc-heading doc-h2">渐进式触发加载与防污点劫持<a class="doc-anchor" href="#渐进式触发加载与防污点劫持" aria-label="Anchor">#</a></h2>
+<ul class="doc-list">
+<li><strong>闲置开销 ≤ 500 Tokens</strong>：未触发时 11 套 Playbook 不驻留主提示词。侦察发现对应特征或匹配测试假设时，Agent 通过 <code>ToolSearch</code> → <code>Skill</code> 动态挂载，并在后续追问轮次保持会话粘性（子 Agent 采用分级意图匹配：优先匹配自身子任务与假设，其次回退父任务目标）。</li>
+<li><strong>不可信目标响应绝不左右 Playbook 选择</strong>：意图匹配器<strong>仅读取</strong>操作员目标、任务标题与 Agent 创建的假设元数据，完全忽略目标返回的 HTTP 响应体与网页文本，防止恶意目标返回伪造指令干扰测试路线。</li>
+</ul>
+<h2 id="openapi-自动导入与-接口-角色-覆盖率矩阵" class="doc-heading doc-h2">OpenAPI 自动导入与 <code>接口 × 角色</code> 覆盖率矩阵<a class="doc-anchor" href="#openapi-自动导入与-接口-角色-覆盖率矩阵" aria-label="Anchor">#</a></h2>
+<p>在包含几十个接口与三四种业务角色的系统里，仅靠对话上下文极易漏测超过 40% 的“次要角色 × 边角接口”组合。</p>
+<h3 id="一键导入-openapi-3-swagger-2-规范" class="doc-heading doc-h3">一键导入 OpenAPI 3 / Swagger 2 规范<a class="doc-anchor" href="#一键导入-openapi-3-swagger-2-规范" aria-label="Anchor">#</a></h3>
+<p>通过 <code>sync_recon</code> 即可从内联文本、本地文件或范围内的在线 URL 导入接口定义：</p>
+<div class="doc-code"><div class="doc-code-bar"><span>sync_recon 导入 OpenAPI</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>{
+  &quot;source&quot;: &quot;openapi&quot;,
+  &quot;target&quot;: &quot;https://api.acme.test&quot;,
+  &quot;openapi_json&quot;: &quot;https://api.acme.test/openapi.json&quot;
+}</code></pre></div>
+<p>解析器会自动把所有 <code>(HTTP 方法, 归一化路径模板)</code> 写入 <code>assets</code> 表，附带鉴权要求元数据，并自动识别已被 RoE 排除的禁测接口（标记 <code>excluded</code> / <code>blocked</code>）。</p>
+<h3 id="endpointrolecoverage-防刷分计算规则" class="doc-heading doc-h3"><code>EndpointRoleCoverage</code> 防刷分计算规则<a class="doc-anchor" href="#endpointrolecoverage-防刷分计算规则" aria-label="Anchor">#</a></h3>
+<p>PwnTerm 根据 <code>assets</code> 中的接口模板与 <code>traffic.identity_role</code> 实时计算笛卡尔积覆盖矩阵（<code>internal/platform/coverage.go</code>）：</p>
+<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>覆盖率矩阵示例（9 个 OpenAPI 接口 × 3 种身份 = 27 个测试单元格）
+┌────────┬──────────────────────────────┬─────────┬───────────┬────────┐
+│ Method │ Path Template                │ admin   │ analyst   │ unauth │
+├────────┼──────────────────────────────┼─────────┼───────────┼────────┤
+│ GET    │ /api/v1/invoices/{id}        │ 200 (✓) │ 200 (BOLA)│ 401(✓) │
+│ POST   │ /api/v1/admin/reindex        │ 200 (✓) │ 403 (门禁)│ 401(✓) │
+│ GET    │ /api/v1/backup/users.json    │ 200 (✓) │ 200 (✓)   │ 200(!) │
+│ DELETE │ /api/v1/internal/purge       │ 已由 RoE 排除（零发包跳过）  │
+└────────┴──────────────────────────────┴─────────┴───────────┴────────┘</code></pre></div>
+<ul class="doc-list">
+<li><strong>必须具备真实身份归属</strong>：<code>http_request(role=&quot;analyst&quot;, ...)</code> 与 <code>traffic_replay_matrix</code> 会记录精确的 <code>identity_role</code>（其中 <code>unauth</code> 自动强制剥离认证头与 Cookie）。未标注身份的裸请求绝不填充单元格。</li>
+<li><strong>剔除噪声请求</strong>：验证器发出的 <code>nc-&lt;16hex&gt;</code> 随机负对照请求、未命中接口模板的 404 探测、以及没有真实网关流量的纯候选记录均<strong>不会</strong>虚增覆盖率。</li>
+<li><strong>驱动系统化补漏</strong>：Agent 可随时调用 <code>list_untested_assets</code> 精确获取尚未覆盖的 <code>(接口, 角色)</code> 缺口，并在 <code>technical</code> 深度技术报告中完整导出覆盖率矩阵。</li>
+</ul>
+      </div>
+
+      <nav class="docs-pager" aria-label="Pagination">
+<a class="docs-pager-card is-prev" href="/zh/docs/verification-and-proof/"><span>← 上一篇</span><strong>服务端真值、确定性验证器与证据胶囊</strong></a>
+<a class="docs-pager-card is-next" href="/zh/docs/browser-workbench/"><span>下一篇 →</span><strong>受控 Chrome 浏览器工作台</strong></a>
+</nav>
+    </article>
+
+    <aside class="docs-onpage" aria-label="本页目录">
+      <div class="docs-toc-title">本页目录</div>
+      <ul class="docs-toc-list">
+        <li><a href="#11-套内置漏洞挖掘-playbook-全景表">11 套内置漏洞挖掘 Playbook 全景表</a></li>
+<li><a href="#统一-七问分诊与证据卫生门禁">统一“七问分诊与证据卫生门禁”</a></li>
+<li><a href="#渐进式触发加载与防污点劫持">渐进式触发加载与防污点劫持</a></li>
+<li><a href="#openapi-自动导入与-接口-角色-覆盖率矩阵">OpenAPI 自动导入与 接口 × 角色 覆盖率矩阵</a></li>
+<li class="is-sub"><a href="#一键导入-openapi-3-swagger-2-规范">一键导入 OpenAPI 3 / Swagger 2 规范</a></li>
+<li class="is-sub"><a href="#endpointrolecoverage-防刷分计算规则">EndpointRoleCoverage 防刷分计算规则</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="docs-wrap footer-inner">
+      <p><strong>PwnTerm v3.5.0</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/zh/">首页</a>
+        <a href="/zh/docs/">文档总览</a>
+        <a href="/zh/docs/playbooks-and-coverage/index.md">Docs.md</a>
+        <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">版本下载</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/docs/playbooks-and-coverage/" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

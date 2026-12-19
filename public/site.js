@@ -205,9 +205,9 @@
     onScroll();
   }
 
-  // Docs TOC scrollspy + code block copy buttons.
-  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.docs-toc-list a'));
-  var docSecs = Array.prototype.slice.call(document.querySelectorAll('.doc-sec[id]'));
+  // Docs TOC scrollspy, sidebar instant filter + code block copy buttons.
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.docs-onpage .docs-toc-list a'));
+  var docSecs = Array.prototype.slice.call(document.querySelectorAll('.doc-heading[id], .doc-sec[id]'));
   if (tocLinks.length && docSecs.length) {
     var setTocActive = function () {
       var y = window.scrollY + 130;
@@ -222,6 +222,22 @@
     window.addEventListener('scroll', setTocActive, { passive: true });
     setTocActive();
   }
+
+  document.querySelectorAll('.docs-filter').forEach(function (inp) {
+    inp.addEventListener('input', function () {
+      var q = inp.value.trim().toLowerCase();
+      var root = inp.closest('.docs-sidebar, .docs-mobile-nav-inner') || document;
+      root.querySelectorAll('.docs-nav-group').forEach(function (grp) {
+        var any = false;
+        grp.querySelectorAll('.docs-nav-list li').forEach(function (li) {
+          var show = !q || li.textContent.toLowerCase().indexOf(q) !== -1;
+          li.style.display = show ? '' : 'none';
+          if (show) any = true;
+        });
+        grp.style.display = any ? '' : 'none';
+      });
+    });
+  });
 
   document.querySelectorAll('.doc-code').forEach(function (box) {
     var btn = box.querySelector('.doc-code-copy');

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Controlled Browser Workbench — PwnTerm v3.5.0 Docs</title>
+  <meta name="description" content="Complete guide to PwnTerm&#x27;s scope-routed Go CDP browser engine: persistent profiles, HttpOnly cookies, multi-tab control, HAR/console/file capture, browser_agent, screencast replay, and Web human takeover.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#efede8">
+  <meta name="author" content="PwnTerm Contributors">
+
+  <link rel="canonical" href="https://pwnterm.sh/docs/browser-workbench/">
+  <link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/browser-workbench/">
+  <link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/browser-workbench/">
+  <link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/browser-workbench/">
+  <link rel="alternate" type="text/markdown" href="/docs/browser-workbench/index.md" title="Markdown">
+  <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PwnTerm Docs">
+  <meta property="og:title" content="Controlled Browser Workbench — PwnTerm v3.5.0 Docs">
+  <meta property="og:description" content="Complete guide to PwnTerm&#x27;s scope-routed Go CDP browser engine: persistent profiles, HttpOnly cookies, multi-tab control, HAR/console/file capture, browser_agent, screencast replay, and Web human takeover.">
+  <meta property="og:url" content="https://pwnterm.sh/docs/browser-workbench/">
+  <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Controlled Browser Workbench — PwnTerm v3.5.0 Docs">
+  <meta name="twitter:description" content="Complete guide to PwnTerm&#x27;s scope-routed Go CDP browser engine: persistent profiles, HttpOnly cookies, multi-tab control, HAR/console/file capture, browser_agent, screencast replay, and Web human takeover.">
+  <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Controlled Browser Workbench — PwnTerm v3.5.0 Docs",
+  "description": "Complete guide to PwnTerm's scope-routed Go CDP browser engine: persistent profiles, HttpOnly cookies, multi-tab control, HAR/console/file capture, browser_agent, screencast replay, and Web human takeover.",
+  "url": "https://pwnterm.sh/docs/browser-workbench/",
+  "inLanguage": "en",
+  "version": "3.5.0",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "PwnTerm Documentation",
+    "url": "https://pwnterm.sh/docs/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PwnTerm"
+  }
+}
+  </script>
+</head>
+<body class="is-docs-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="docs-wrap nav">
+      <a href="/" class="brand" aria-label="PwnTerm">PwnTerm</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#features">Features</a><a href="/#compare">Compare</a><a href="/#models">Models</a><a href="/#faq">FAQ</a><a href="/docs/" class="nav-docs is-current">Docs</a>
+      </nav>
+      <div class="nav-actions">
+        <details class="lang">
+          <summary aria-label="Language: English"><svg class="lang-globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M2.75 12h18.5M12 2.75c2.5 2.6 3.75 5.68 3.75 9.25S14.5 18.65 12 21.25M12 2.75C9.5 5.35 8.25 8.43 8.25 12S9.5 18.65 12 21.25"/></svg><span class="lang-full">English</span><span class="lang-code">EN</span><svg class="lang-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></summary>
+          <ul class="lang-menu">
+            <li><a href="/docs/browser-workbench/" hreflang="en" lang="en" aria-current="page">English<span>EN</span></a></li>
+            <li><a href="/zh/docs/browser-workbench/" hreflang="zh-CN" lang="zh-CN">简体中文<span>CN</span></a></li>
+          </ul>
+        </details>
+        <a href="https://github.com/expiol/pwnterm" class="nav-gh" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="docs-wrap docs-three-col">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="Filter 18 chapters..." aria-label="Filter 18 chapters...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Start Here</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/install-and-first-task/">Install &amp; First Engagement</a></li>
+<li><a href="/docs/how-it-works/">How It Works</a></li>
+<li><a href="/docs/everyday-use/">Everyday Use &amp; Tasks</a></li>
+<li><a href="/docs/scenarios/">Real-World Scenarios</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Core Architecture</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/architecture/">World Graph &amp; Compaction</a></li>
+<li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
+<li><a href="/docs/verification-and-proof/">Oracles &amp; Proof Capsules</a></li>
+<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Coverage</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Workbenches &amp; Fleet</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/browser-workbench/" class="active" aria-current="page">Controlled Browser</a></li>
+<li><a href="/docs/remote-and-fleet/">/remote, Hub &amp; Drones</a></li>
+<li><a href="/docs/orchestration-and-subagents/">Hypothesis DAG &amp; Sub-Agents</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
+<li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Security &amp; Reference</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
+<li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+</ul></div>
+    </aside>
+
+    <article class="docs-article">
+      <div class="docs-mobile-bars">
+        <details class="docs-mobile-toc">
+          <summary>Browse all 18 docs pages</summary>
+          <div class="docs-mobile-nav-inner">
+            <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="Filter 18 chapters..." aria-label="Filter 18 chapters...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Start Here</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/install-and-first-task/">Install &amp; First Engagement</a></li>
+<li><a href="/docs/how-it-works/">How It Works</a></li>
+<li><a href="/docs/everyday-use/">Everyday Use &amp; Tasks</a></li>
+<li><a href="/docs/scenarios/">Real-World Scenarios</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Core Architecture</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/architecture/">World Graph &amp; Compaction</a></li>
+<li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
+<li><a href="/docs/verification-and-proof/">Oracles &amp; Proof Capsules</a></li>
+<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Coverage</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Workbenches &amp; Fleet</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/browser-workbench/" class="active" aria-current="page">Controlled Browser</a></li>
+<li><a href="/docs/remote-and-fleet/">/remote, Hub &amp; Drones</a></li>
+<li><a href="/docs/orchestration-and-subagents/">Hypothesis DAG &amp; Sub-Agents</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
+<li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Security &amp; Reference</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
+<li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+</ul></div>
+          </div>
+        </details>
+        <details class="docs-mobile-toc"><summary>On this page</summary><ul><li><a href="#gateway-bound-browser-architecture">Gateway-Bound Browser Architecture</a></li>
+<li><a href="#complete-browser-tool-action-reference">Complete browser Tool Action Reference</a></li>
+<li><a href="#high-level-delegation-browser-agent">High-Level Delegation: browser_agent</a></li>
+<li><a href="#web-workspace-live-view-human-takeover-screencast-replay">Web Workspace Live View, Human Takeover &amp; Screencast Replay</a></li>
+<li><a href="#remote-browser-sessions-on-zero-key-drones">Remote Browser Sessions on Zero-Key Drones</a></li></ul></details>
+      </div>
+
+      <header class="docs-page-head">
+        <div class="docs-breadcrumb">
+          <a href="/docs/">Docs</a>
+          <span>/</span>
+          <span>Workbenches &amp; Fleet</span>
+          <span class="docs-ver-pill">v3.5.0</span>
+        </div>
+        <h1>Controlled Browser Workbench</h1>
+        <p class="docs-page-desc">Complete guide to PwnTerm&#x27;s scope-routed Go CDP browser engine: persistent profiles, HttpOnly cookies, multi-tab control, HAR/console/file capture, browser_agent, screencast replay, and Web human takeover.</p>
+        <div class="docs-page-actions">
+          <a href="/docs/browser-workbench/index.md" type="text/markdown">Markdown</a>
+          <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog ↗</a>
+        </div>
+      </header>
+
+      <div class="docs-prose">
+<p>Modern web applications rely on client-side routing, GraphQL/fetch interceptors, short-lived CSRF tokens, OAuth2 PKCE redirects, and hardware MFA flows that raw HTTP clients cannot navigate alone. At the same time, plugging an external Playwright or Puppeteer MCP server into an LLM agent bypasses your scope rules and leaks your real IP.</p>
+<p>PwnTerm includes a <strong>native pure-Go Chrome DevTools Protocol (CDP) Controlled Browser</strong> (<code>internal/browser</code>, built on <code>chromedp</code>) wired directly into the Egress Scope Gateway, Proof Vault, <code>/remote</code> Web Workspace, and zero-key <code>pwnterm drone</code> fleet.</p>
+<h2 id="gateway-bound-browser-architecture" class="doc-heading doc-h2">Gateway-Bound Browser Architecture<a class="doc-anchor" href="#gateway-bound-browser-architecture" aria-label="Anchor">#</a></h2>
+<p>When <code>browser(action=&quot;open&quot;)</code> launches Chrome/Chromium:</p>
+<ol class="doc-list">
+<li><strong>Forced Loopback Egress Proxy</strong>: Chrome starts with an isolated profile directory (<code>0700</code>) pointed at a task-bound loopback Egress Gateway listener, including <code>--proxy-bypass-list=&lt;-loopback&gt;</code> so even page scripts attempting <code>fetch(&quot;http://127.0.0.1:...&quot;)</code> or <code>302</code> redirects to out-of-scope hosts/cloud metadata IPs are intercepted and blocked by PwnTerm&#x27;s <code>ScopePolicy</code> and <code>RoE</code>.</li>
+<li><strong>Proxy Profile Pinning</strong>: Passing <code>proxy_profile: &quot;corp-exit&quot;</code> on <code>open</code> binds a dedicated per-session gateway for the lifetime of that browser session. Reusing an open session re-validates the profile against the task&#x27;s <code>allowedProxyProfiles</code> on every call.</li>
+<li><strong>Bounded Timeouts &amp; Smart Selectors</strong>: Navigation caps at <code>45s</code> and interactions at <code>20s</code>. <code>snapshot</code> extracts both accessibility text and bounded interactive <code>elements</code> with usable CSS selectors; hidden legacy inputs return fast actionable errors, and <code>type</code> with an omitted/stale selector automatically falls back to the first visible editable control (<code>fallback: true</code>).</li>
+</ol>
+<h2 id="complete-browser-tool-action-reference" class="doc-heading doc-h2">Complete <code>browser</code> Tool Action Reference<a class="doc-anchor" href="#complete-browser-tool-action-reference" aria-label="Anchor">#</a></h2>
+<p>The <code>browser</code> tool is loaded on demand via <code>ToolSearch</code> (or delegated at high level via <code>browser_agent</code>):</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
+<th>Category</th>
+<th>Actions</th>
+<th>Behavior &amp; Security Boundaries</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Session &amp; Profile Lifecycle</strong></td>
+<td><code>open</code>, <code>close</code>, <code>profiles</code>, <code>profile_delete</code></td>
+<td><code>open</code> accepts <code>url</code>, <code>profile</code> (<code>[a-z0-9_-]{1,64}</code> under <code>~/.pwnterm/browser-profiles/</code>, <code>0700</code>, symlink-guarded), <code>headed</code> (<code>bool</code> override of <code>PWNTERM_BROWSER_HEADED</code>), <code>proxy_profile</code>, <code>dialog_auto_dismiss</code>, and remote <code>node</code>/<code>via</code>. <code>profiles</code> lists names/active state (never cookie values); <code>profile_delete</code> requires operator confirmation and refuses active profiles.</td>
+</tr>
+<tr>
+<td><strong>Navigation &amp; DOM Observation</strong></td>
+<td><code>navigate</code>, <code>snapshot</code>, <code>dom</code>, <code>wait</code>, <code>scroll</code>, <code>screenshot</code></td>
+<td><code>snapshot</code> returns visible text + interactive <code>elements</code> + dialog history; <code>dom</code> returns bounded HTML for selector crafting; <code>screenshot</code> saves full-page/viewport PNGs directly as task artifacts + <code>TrustTarget</code> <code>screenshot</code> Evidence.</td>
+</tr>
+<tr>
+<td><strong>Page Interaction</strong></td>
+<td><code>click</code>, <code>type</code>, <code>press</code>, <code>evaluate</code>, <code>dialog</code></td>
+<td><code>click</code> / <code>type</code> / <code>press</code> (<code>Enter</code>, <code>Tab</code>, <code>Escape</code>, <code>Backspace</code>, <code>Delete</code>, <code>Arrow*</code>); <code>evaluate</code> runs bounded JS expressions (classified <code>controlled_poc</code> under RoE); <code>dialog</code> auto-dismisses by default or accepts/prompts one-shot dialogs.</td>
+</tr>
+<tr>
+<td><strong>Multi-Tab Control</strong></td>
+<td><code>tabs</code>, <code>new_tab</code>, <code>switch_tab</code>, <code>close_tab</code></td>
+<td>Stable tab IDs (<code>tab-1</code>, <code>tab-2</code>, ...), active-tab targeting, and last-tab-close protection.</td>
+</tr>
+<tr>
+<td><strong>Session State &amp; Cookies</strong></td>
+<td><code>storage</code>, <code>cookies</code>, <code>cookie_set</code>, <code>cookie_delete</code></td>
+<td><code>storage</code> dumps page-visible <code>localStorage</code>/<code>sessionStorage</code>; <code>cookies</code> uses CDP to export/set/delete up to 512 cookies **including <code>HttpOnly</code> session cookies** (without echoing raw secret values into public timelines) for seamless sync into <code>upsert_identity</code>.</td>
+</tr>
+<tr>
+<td><strong>Telemetry &amp; Files</strong></td>
+<td><code>console</code>, <code>console_clear</code>, <code>har</code>, <code>har_clear</code>, <code>upload</code>, <code>download</code>, <code>downloads</code>, <code>download_wait</code></td>
+<td>Captures console errors/logs and redacted HAR network summaries; <code>upload</code> validates paths (≤8 files, ≤64 MiB local / ≤8 MiB remote RPC, workspace symlink guard + permission prompt); <code>download</code> persists files into isolated session dirs and optional task <code>file</code> Evidence.</td>
+</tr>
+<tr>
+<td><strong>Collaboration</strong></td>
+<td><code>annotations</code></td>
+<td>Reads up to 200 operator pins/notes (<code>≤4 KiB</code> each, normalized <code>(x, y)</code> viewport coordinates + URL/title context) dropped in the <code>/remote</code> Web UI.</td>
+</tr>
+</tbody></table></div>
+<h2 id="high-level-delegation-browser-agent" class="doc-heading doc-h2">High-Level Delegation: <code>browser_agent</code><a class="doc-anchor" href="#high-level-delegation-browser-agent" aria-label="Anchor">#</a></h2>
+<p>For multi-step browser investigations (such as *&quot;Map every settings tab in <code>https://app.acme.test</code>, test role-restricted UI buttons, and capture screenshot evidence&quot;*), the main agent can invoke <code>browser_agent</code>:</p>
+<ul class="doc-list">
+<li>Synthesizes a browser-first sub-agent sharing the parent task&#x27;s <code>RoE</code>, <code>ProxyProfile</code> inheritance, model configuration, and SQLite evidence store.</li>
+<li>Supports <code>start_url</code>, foreground or <code>background: true</code> execution, and remote <code>node</code> / <code>via</code> drone execution.</li>
+</ul>
+<h2 id="web-workspace-live-view-human-takeover-screencast-replay" class="doc-heading doc-h2">Web Workspace Live View, Human Takeover &amp; Screencast Replay<a class="doc-anchor" href="#web-workspace-live-view-human-takeover-screencast-replay" aria-label="Anchor">#</a></h2>
+<p>Open <code>/remote</code> (or <code>pwnterm hub</code>) and select the <strong>Browser</strong> workspace to collaborate live with the agent:</p>
+<ol class="doc-list">
+<li>**Authenticated Live Viewport (<code>~1 fps</code>, <code>no-store</code>)**: Streams live session thumbnails and active URL/title metadata for both local and remote Fleet browser sessions (<code>GET /api/v1/browser/sessions</code> &amp; <code>/{id}/frame</code>).</li>
+<li>**5-Minute Operator Takeover Lease (<code>Take Control</code> / <code>Release Control</code>)<strong>: - Clicking </strong>Take Control** acquires an expiring 5-minute operator lease (<code>POST .../control</code>). - While your lease is active, you can click directly on the live viewport, type text, send special keys (<code>Enter</code>, <code>Tab</code>, <code>Esc</code>, arrows), and scroll (<code>POST .../input</code>). - Any concurrent agent <code>browser</code> page action or <code>close</code> is deterministically <strong>blocked</strong> while you hold control, preventing the agent from navigating away mid-MFA! Lease expiry automatically releases control; agent attempts never extend your lease.</li>
+<li><strong>Visual Coordinate Annotations &amp; 500-Event Safe Timeline</strong>: - Pin notes directly onto <code>(x, y)</code> coordinates of the page (<code>POST .../annotations</code>); the agent reads them via <code>browser(action=&quot;annotations&quot;)</code>. - Every browser action, lease change, operator click, and screenshot thumbnail records into a 500-event privacy-scrubbed timeline (typed passwords, cookie values, and <code>evaluate</code> outputs are never written into timeline summaries).</li>
+<li><strong>Local Screencast Ring &amp; Scrub Player</strong>: - Local active tabs automatically record via CDP <code>Page.startScreencast</code> (<code>JPEG q60</code>, <code>≤1280×900</code>) into a bounded in-memory ring buffer (<code>300 frames</code> / <code>5 minutes</code> / <code>20 MiB</code>, disable via <code>PWNTERM_BROWSER_RECORDING=0</code>). - Play, pause, frame-step, or click any timeline event in the Web UI to jump directly to the nearest recorded frame.</li>
+</ol>
+<h2 id="remote-browser-sessions-on-zero-key-drones" class="doc-heading doc-h2">Remote Browser Sessions on Zero-Key Drones<a class="doc-anchor" href="#remote-browser-sessions-on-zero-key-drones" aria-label="Anchor">#</a></h2>
+<p>Passing <code>node: &quot;dmz-pivot&quot;</code> (or <code>node</code> + <code>via</code>) to <code>browser(action=&quot;open&quot;)</code> launches Chrome <strong>on the remote drone</strong> with full v3.1+ action parity (<code>press</code>, <code>dialog</code>, <code>console</code>, <code>har</code>, <code>upload</code>/<code>download</code> up to 8 files / 8 MiB over RPC, named per-task profiles <code>&lt;root&gt;/tasks/&lt;sha256(taskID)[:32]&gt;/&lt;name&gt;</code>, Web UI live takeover, annotations, and timeline).</p>
+<p>Plain-HTTP exchanges traversing a node-only drone&#x27;s browser gateway buffer in a bounded 128-record <code>TrafficBuffer</code> and drain automatically back into the Coordinator&#x27;s <code>platform.db</code> (<code>traffic</code> table with <code>source = &quot;remote_browser&quot;</code>) on every action and session close.</p>
+      </div>
+
+      <nav class="docs-pager" aria-label="Pagination">
+<a class="docs-pager-card is-prev" href="/docs/playbooks-and-coverage/"><span>← Previous</span><strong>11 Bug-Hunt Playbooks &amp; Endpoint×Role Coverage</strong></a>
+<a class="docs-pager-card is-next" href="/docs/remote-and-fleet/"><span>Next →</span><strong>Web Workspace (/remote) &amp; Zero-Key Distributed Fleet</strong></a>
+</nav>
+    </article>
+
+    <aside class="docs-onpage" aria-label="On this page">
+      <div class="docs-toc-title">On this page</div>
+      <ul class="docs-toc-list">
+        <li><a href="#gateway-bound-browser-architecture">Gateway-Bound Browser Architecture</a></li>
+<li><a href="#complete-browser-tool-action-reference">Complete browser Tool Action Reference</a></li>
+<li><a href="#high-level-delegation-browser-agent">High-Level Delegation: browser_agent</a></li>
+<li><a href="#web-workspace-live-view-human-takeover-screencast-replay">Web Workspace Live View, Human Takeover &amp; Screencast Replay</a></li>
+<li><a href="#remote-browser-sessions-on-zero-key-drones">Remote Browser Sessions on Zero-Key Drones</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="docs-wrap footer-inner">
+      <p><strong>PwnTerm v3.5.0</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/docs/">Docs</a>
+        <a href="/docs/browser-workbench/index.md">Docs.md</a>
+        <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/zh/docs/browser-workbench/" hreflang="zh-CN" lang="zh-CN">简体中文</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

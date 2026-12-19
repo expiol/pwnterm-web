@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Authoring, Signing &amp; Packing Custom Plugins — PwnTerm v3.5.0 Docs</title>
+  <meta name="description" content="Full developer specification for pwnterm-plugin.json v1, Playbook &amp; Report content packs, read-only Stdio/HTTP MCP adapters, the pwnterm-c2/1 NDJSON JSON-RPC 2.0 protocol, and Ed25519 .pwnterm-plugin bundles.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#efede8">
+  <meta name="author" content="PwnTerm Contributors">
+
+  <link rel="canonical" href="https://pwnterm.sh/docs/plugins-authoring/">
+  <link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/plugins-authoring/">
+  <link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/plugins-authoring/">
+  <link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/plugins-authoring/">
+  <link rel="alternate" type="text/markdown" href="/docs/plugins-authoring/index.md" title="Markdown">
+  <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PwnTerm Docs">
+  <meta property="og:title" content="Authoring, Signing &amp; Packing Custom Plugins — PwnTerm v3.5.0 Docs">
+  <meta property="og:description" content="Full developer specification for pwnterm-plugin.json v1, Playbook &amp; Report content packs, read-only Stdio/HTTP MCP adapters, the pwnterm-c2/1 NDJSON JSON-RPC 2.0 protocol, and Ed25519 .pwnterm-plugin bundles.">
+  <meta property="og:url" content="https://pwnterm.sh/docs/plugins-authoring/">
+  <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Authoring, Signing &amp; Packing Custom Plugins — PwnTerm v3.5.0 Docs">
+  <meta name="twitter:description" content="Full developer specification for pwnterm-plugin.json v1, Playbook &amp; Report content packs, read-only Stdio/HTTP MCP adapters, the pwnterm-c2/1 NDJSON JSON-RPC 2.0 protocol, and Ed25519 .pwnterm-plugin bundles.">
+  <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Authoring, Signing & Packing Custom Plugins — PwnTerm v3.5.0 Docs",
+  "description": "Full developer specification for pwnterm-plugin.json v1, Playbook & Report content packs, read-only Stdio/HTTP MCP adapters, the pwnterm-c2/1 NDJSON JSON-RPC 2.0 protocol, and Ed25519 .pwnterm-plugin bundles.",
+  "url": "https://pwnterm.sh/docs/plugins-authoring/",
+  "inLanguage": "en",
+  "version": "3.5.0",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "PwnTerm Documentation",
+    "url": "https://pwnterm.sh/docs/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PwnTerm"
+  }
+}
+  </script>
+</head>
+<body class="is-docs-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="docs-wrap nav">
+      <a href="/" class="brand" aria-label="PwnTerm">PwnTerm</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#features">Features</a><a href="/#compare">Compare</a><a href="/#models">Models</a><a href="/#faq">FAQ</a><a href="/docs/" class="nav-docs is-current">Docs</a>
+      </nav>
+      <div class="nav-actions">
+        <details class="lang">
+          <summary aria-label="Language: English"><svg class="lang-globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M2.75 12h18.5M12 2.75c2.5 2.6 3.75 5.68 3.75 9.25S14.5 18.65 12 21.25M12 2.75C9.5 5.35 8.25 8.43 8.25 12S9.5 18.65 12 21.25"/></svg><span class="lang-full">English</span><span class="lang-code">EN</span><svg class="lang-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></summary>
+          <ul class="lang-menu">
+            <li><a href="/docs/plugins-authoring/" hreflang="en" lang="en" aria-current="page">English<span>EN</span></a></li>
+            <li><a href="/zh/docs/plugins-authoring/" hreflang="zh-CN" lang="zh-CN">简体中文<span>CN</span></a></li>
+          </ul>
+        </details>
+        <a href="https://github.com/expiol/pwnterm" class="nav-gh" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="docs-wrap docs-three-col">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="Filter 18 chapters..." aria-label="Filter 18 chapters...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Start Here</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/install-and-first-task/">Install &amp; First Engagement</a></li>
+<li><a href="/docs/how-it-works/">How It Works</a></li>
+<li><a href="/docs/everyday-use/">Everyday Use &amp; Tasks</a></li>
+<li><a href="/docs/scenarios/">Real-World Scenarios</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Core Architecture</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/architecture/">World Graph &amp; Compaction</a></li>
+<li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
+<li><a href="/docs/verification-and-proof/">Oracles &amp; Proof Capsules</a></li>
+<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Coverage</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Workbenches &amp; Fleet</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/browser-workbench/">Controlled Browser</a></li>
+<li><a href="/docs/remote-and-fleet/">/remote, Hub &amp; Drones</a></li>
+<li><a href="/docs/orchestration-and-subagents/">Hypothesis DAG &amp; Sub-Agents</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-authoring/" class="active" aria-current="page">Authoring, MCP &amp; C2</a></li>
+<li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Security &amp; Reference</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
+<li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+</ul></div>
+    </aside>
+
+    <article class="docs-article">
+      <div class="docs-mobile-bars">
+        <details class="docs-mobile-toc">
+          <summary>Browse all 18 docs pages</summary>
+          <div class="docs-mobile-nav-inner">
+            <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="Filter 18 chapters..." aria-label="Filter 18 chapters...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Start Here</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/install-and-first-task/">Install &amp; First Engagement</a></li>
+<li><a href="/docs/how-it-works/">How It Works</a></li>
+<li><a href="/docs/everyday-use/">Everyday Use &amp; Tasks</a></li>
+<li><a href="/docs/scenarios/">Real-World Scenarios</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Core Architecture</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/architecture/">World Graph &amp; Compaction</a></li>
+<li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
+<li><a href="/docs/verification-and-proof/">Oracles &amp; Proof Capsules</a></li>
+<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Coverage</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Workbenches &amp; Fleet</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/browser-workbench/">Controlled Browser</a></li>
+<li><a href="/docs/remote-and-fleet/">/remote, Hub &amp; Drones</a></li>
+<li><a href="/docs/orchestration-and-subagents/">Hypothesis DAG &amp; Sub-Agents</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-authoring/" class="active" aria-current="page">Authoring, MCP &amp; C2</a></li>
+<li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Security &amp; Reference</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
+<li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+</ul></div>
+          </div>
+        </details>
+        <details class="docs-mobile-toc"><summary>On this page</summary><ul><li><a href="#strict-pwnterm-plugin-json-schema-v1">Strict pwnterm-plugin.json Schema v1</a></li>
+<li class="is-sub"><a href="#annotated-manifest-example-stdio-mcp-sandboxed-binary">Annotated Manifest Example (stdio-mcp Sandboxed Binary)</a></li>
+<li><a href="#the-five-plugin-kinds">The Five Plugin Kinds</a></li>
+<li class="is-sub"><a href="#1-playbook-tactical-skill-content-pack">1. playbook — Tactical Skill Content Pack</a></li>
+<li class="is-sub"><a href="#2-report-safe-placeholder-report-pack">2. report — Safe Placeholder Report Pack</a></li>
+<li class="is-sub"><a href="#3-stdio-mcp-4-http-mcp-read-only-mcp-tool-adapters">3. stdio-mcp &amp; 4. http-mcp — Read-Only MCP Tool Adapters</a></li>
+<li class="is-sub"><a href="#5-c2-adapter-the-pwnterm-c2-1-broker-protocol">5. c2-adapter — The pwnterm-c2/1 Broker Protocol</a></li>
+<li><a href="#signing-single-file-pwnterm-plugin-packaging-v3-5">Signing &amp; Single-File .pwnterm-plugin Packaging (v3.5)</a></li></ul></details>
+      </div>
+
+      <header class="docs-page-head">
+        <div class="docs-breadcrumb">
+          <a href="/docs/">Docs</a>
+          <span>/</span>
+          <span>Plugins &amp; OS Sandbox</span>
+          <span class="docs-ver-pill">v3.5.0</span>
+        </div>
+        <h1>Authoring, Signing &amp; Packing Custom Plugins</h1>
+        <p class="docs-page-desc">Full developer specification for pwnterm-plugin.json v1, Playbook &amp; Report content packs, read-only Stdio/HTTP MCP adapters, the pwnterm-c2/1 NDJSON JSON-RPC 2.0 protocol, and Ed25519 .pwnterm-plugin bundles.</p>
+        <div class="docs-page-actions">
+          <a href="/docs/plugins-authoring/index.md" type="text/markdown">Markdown</a>
+          <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog ↗</a>
+        </div>
+      </header>
+
+      <div class="docs-prose">
+<p>Every PwnTerm plugin is an immutable directory, <code>.zip</code>, or signed <code>.pwnterm-plugin</code> bundle rooted by a single strict manifest: **<code>pwnterm-plugin.json</code>** (<code>schemaVersion: 1</code>).</p>
+<h2 id="strict-pwnterm-plugin-json-schema-v1" class="doc-heading doc-h2">Strict <code>pwnterm-plugin.json</code> Schema v1<a class="doc-anchor" href="#strict-pwnterm-plugin-json-schema-v1" aria-label="Anchor">#</a></h2>
+<p><code>ParseManifest</code> enforces <code>DisallowUnknownFields</code>, duplicate-JSON-key rejection, trailing-byte rejection, size caps (<code>manifest ≤ 256 KiB</code>, <code>single file ≤ 8 MiB</code>, <code>package ≤ 32 MiB</code>, <code>≤ 256 files</code>, <code>zip compression ratio ≤ 200x</code>), and per-file SHA-256 verification.</p>
+<ul class="doc-list">
+<li>**<code>id</code> Grammar**: <code>^[a-z0-9][a-z0-9-]{1,47}$</code> (lowercase kebab-case, <strong>no underscores</strong>, so <code>mcp__&lt;plugin-id&gt;__&lt;tool&gt;</code> never has delimiter ambiguity; prefixes <code>bughunt-</code> and <code>pwnterm-</code> are reserved).</li>
+<li>**<code>kind</code> Values**: <code>playbook</code> | <code>report</code> | <code>stdio-mcp</code> | <code>http-mcp</code> | <code>c2-adapter</code>.</li>
+<li>**<code>entrypoint.type</code> Values**: <code>builtin</code> | <code>binary</code> | <code>http</code> (no arbitrary shell <code>command</code>/<code>args</code> field exists in schema v1!).</li>
+</ul>
+<h3 id="annotated-manifest-example-stdio-mcp-sandboxed-binary" class="doc-heading doc-h3">Annotated Manifest Example (<code>stdio-mcp</code> Sandboxed Binary)<a class="doc-anchor" href="#annotated-manifest-example-stdio-mcp-sandboxed-binary" aria-label="Anchor">#</a></h3>
+<div class="doc-code"><div class="doc-code-bar"><span>my-adapter/pwnterm-plugin.json</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>{
+  &quot;schemaVersion&quot;: 1,
+  &quot;id&quot;: &quot;corp-asset-kb&quot;,
+  &quot;version&quot;: &quot;1.2.0&quot;,
+  &quot;name&quot;: &quot;Corporate Asset Inventory MCP&quot;,
+  &quot;description&quot;: &quot;Read-only lookup over internal CMDB export&quot;,
+  &quot;license&quot;: &quot;MIT&quot;,
+  &quot;kind&quot;: &quot;stdio-mcp&quot;,
+  &quot;compat&quot;: {
+    &quot;pwnterm&quot;: &quot;&gt;=3.4.0 &lt;4.0.0&quot;
+  },
+  &quot;capabilities&quot;: [&quot;tools&quot;],
+  &quot;entrypoint&quot;: {
+    &quot;type&quot;: &quot;binary&quot;,
+    &quot;path&quot;: &quot;bin/corp-asset-kb&quot;
+  },
+  &quot;permissions&quot;: {
+    &quot;spawn&quot;: true,
+    &quot;network&quot;: [&quot;cmdb.corp.internal:443&quot;],
+    &quot;secrets&quot;: [&quot;env:CMDB_READ_TOKEN&quot;],
+    &quot;pluginData&quot;: true
+  },
+  &quot;tools&quot;: [
+    {
+      &quot;name&quot;: &quot;lookup-host&quot;,
+      &quot;description&quot;: &quot;Query CMDB metadata for an in-scope hostname&quot;,
+      &quot;readOnly&quot;: true,
+      &quot;risk&quot;: &quot;read&quot;,
+      &quot;scopeArgs&quot;: [&quot;host&quot;]
+    }
+  ],
+  &quot;files&quot;: {
+    &quot;bin/corp-asset-kb&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;
+  }
+}</code></pre></div>
+<div class="doc-callout doc-callout--tip"><strong>Tip:</strong> Compute exact <code>files</code> digests or package pins anytime with <code>pwnterm plugin hash ./my-adapter</code>.</div>
+<h2 id="the-five-plugin-kinds" class="doc-heading doc-h2">The Five Plugin Kinds<a class="doc-anchor" href="#the-five-plugin-kinds" aria-label="Anchor">#</a></h2>
+<h3 id="1-playbook-tactical-skill-content-pack" class="doc-heading doc-h3">1. <code>playbook</code> — Tactical Skill Content Pack<a class="doc-anchor" href="#1-playbook-tactical-skill-content-pack" aria-label="Anchor">#</a></h3>
+<ul class="doc-list">
+<li><strong>Purpose</strong>: Distributes team-specific assessment methodologies (<code>SKILL.md</code> + optional sidecar reference files listed in <code>files</code>).</li>
+<li><strong>Rules</strong>: Unsigned allowed (with mandatory SHA-256 pin at install). Never auto-injected into global prompts; loaded only on tasks where the operator granted the plugin, via <code>Skill</code> name <code>plugin:&lt;id&gt;</code>. Sidecar loads are restricted strictly to paths declared in <code>manifest.files</code>.</li>
+</ul>
+<div class="doc-code"><div class="doc-code-bar"><span>Playbook Manifest Excerpt</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>{
+  &quot;kind&quot;: &quot;playbook&quot;,
+  &quot;capabilities&quot;: [&quot;playbook&quot;],
+  &quot;playbook&quot;: { &quot;skill&quot;: &quot;SKILL.md&quot; },
+  &quot;files&quot;: { &quot;SKILL.md&quot;: &quot;&lt;64-hex-sha256&gt;&quot; }
+}</code></pre></div>
+<h3 id="2-report-safe-placeholder-report-pack" class="doc-heading doc-h3">2. <code>report</code> — Safe Placeholder Report Pack<a class="doc-anchor" href="#2-report-safe-placeholder-report-pack" aria-label="Anchor">#</a></h3>
+<ul class="doc-list">
+<li><strong>Purpose</strong>: Custom customer/compliance report formats (<code>markdown</code>, <code>html</code>, or <code>json</code>).</li>
+<li><strong>Rules</strong>: Rendered exclusively by the operator CLI (<code>pwnterm plugin render &lt;id&gt; --task PWN-1</code>), never by the agent. Uses <strong>pure deterministic placeholder substitution</strong>—Go <code>text/template</code> execution, scripts, and includes are never evaluated.</li>
+</ul>
+<h3 id="3-stdio-mcp-4-http-mcp-read-only-mcp-tool-adapters" class="doc-heading doc-h3">3. <code>stdio-mcp</code> &amp; 4. <code>http-mcp</code> — Read-Only MCP Tool Adapters<a class="doc-anchor" href="#3-stdio-mcp-4-http-mcp-read-only-mcp-tool-adapters" aria-label="Anchor">#</a></h3>
+<p>PwnTerm runs plugin MCP servers through a dedicated hardened launcher (<code>internal/plugin/mcplauncher</code>), completely separate from generic developer MCP tools:</p>
+<ul class="doc-list">
+<li><strong>Strictly Read-Only</strong>: Every entry in <code>manifest.tools</code> must declare <code>&quot;readOnly&quot;: true</code> and <code>&quot;risk&quot;: &quot;read&quot;</code>. Any tool returned by the MCP server at runtime that is omitted from <code>manifest.tools</code> is <strong>silently dropped</strong>, and server-advertised <code>readOnlyHint</code> is never trusted over the manifest.</li>
+<li><strong>Namespacing &amp; Taint Fencing</strong>: Tools mount as <code>mcp__&lt;plugin-id&gt;__&lt;tool-name&gt;</code> (tool names also enforce <code>^[a-z0-9][a-z0-9-]{0,63}$</code>). Every tool response is capped (<code>1 MiB</code> frame / <code>256 KiB</code> result, <code>30s</code> timeout, <code>0</code> auto-retries, process-group kill on timeout) and wrapped inside untrusted target-data fences.</li>
+<li>**<code>scopeArgs</code> &amp; Egress Enforcement**: Parameter names listed in <code>scopeArgs</code> (e.g., <code>[&quot;host&quot;, &quot;url&quot;]</code>) undergo strict type + active task Scope/RoE + Target Gate validation <strong>before</strong> the MCP call is dispatched. If the host egress gateway is kill-switch-locked or pinned to a task <code>ProxyProfile</code>, network-enabled MCP adapters fail closed rather than bypassing the tunnel.</li>
+<li>**<code>http-mcp</code> Transport Hardening**: Accepts <code>https://</code> (or loopback <code>http://127.0.0.1</code>) only, requires the endpoint <code>host:port</code> to appear in <code>permissions.network</code>, blocks cross-host redirects, and pins resolved IPs against DNS rebinding and cloud metadata addresses.</li>
+</ul>
+<h3 id="5-c2-adapter-the-pwnterm-c2-1-broker-protocol" class="doc-heading doc-h3">5. <code>c2-adapter</code> — The <code>pwnterm-c2/1</code> Broker Protocol<a class="doc-anchor" href="#5-c2-adapter-the-pwnterm-c2-1-broker-protocol" aria-label="Anchor">#</a></h3>
+<p>PwnTerm bundles <strong>zero</strong> implants, payloads, or C2 listeners. Instead, <code>kind: &quot;c2-adapter&quot;</code> bridges an existing operator-run C2 server (Caldera, Sliver bridge, or custom framework) over a narrow <strong>NDJSON JSON-RPC 2.0</strong> stdio contract (<code>pwnterm-c2/1</code>):</p>
+<ul class="doc-list">
+<li><strong>Fixed Six-Method Surface (No Arbitrary RPC Passthrough)</strong>: <code>handshake</code>, <code>list_sessions</code>, <code>list_listeners</code>, <code>list_operations</code>, <code>task_execute</code>, <code>task_output</code>, <code>task_stop</code> — exposed to the agent only as the six fixed tools <code>c2_list_sessions</code>, <code>c2_list_listeners</code>, <code>c2_list_operations</code>, <code>c2_task_execute</code>, <code>c2_task_output</code>, and <code>c2_task_stop</code> (filtered to the subset declared in <code>manifest.c2.operations</code>).</li>
+<li><strong>Mandatory Live Per-Call Approval Tickets</strong>: Read listings (<code>c2_list_*</code>, <code>c2_task_output</code>) check task + plugin authorization. Mutating operations (<code>c2_task_execute</code>, <code>c2_task_stop</code>) <strong>always</strong> present a full interactive operator ticket showing <code>plugin</code>, <code>version</code>, <code>session</code>, <code>host</code>, <code>operation</code>, <code>command</code>, and full <code>args</code>. <code>--yes</code>, <code>AutoApprove</code>, <code>bypassPermissions</code>, and non-interactive <code>-p</code> runs <strong>always deny</strong> <code>c2_task_execute</code> and <code>c2_task_stop</code>.</li>
+<li><strong>Idempotent State Machine &amp; Evidence Boundary</strong>: Every execution writes an action-ID-unique row in <code>c2_actions</code> (<code>pending</code> → <code>accepted</code> → <code>completed</code> | <code>stopped</code> | <code>failed</code> | <code>unknown_crash</code>; zero automatic retries on crash so commands never double-fire). Outputs are stored as artifacts + <code>TrustAgent</code> evidence and <strong>never</strong> auto-promote findings or mutate World Graph edges.</li>
+</ul>
+<h2 id="signing-single-file-pwnterm-plugin-packaging-v3-5" class="doc-heading doc-h2">Signing &amp; Single-File <code>.pwnterm-plugin</code> Packaging (<code>v3.5</code>)<a class="doc-anchor" href="#signing-single-file-pwnterm-plugin-packaging-v3-5" aria-label="Anchor">#</a></h2>
+<p>PwnTerm includes native Ed25519 key generation, detached signing (over BLAKE2b-512 / canonical manifest digests), and single-file bundle packing—no external <code>openssl</code> or <code>minisign</code> binary needed:</p>
+<div class="doc-code"><div class="doc-code-bar"><span>End-to-End Plugin Packaging Workflow</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code># 1. Generate an operator Ed25519 keypair (0600 PKCS#8 under ~/.pwnterm/plugin-keys/)
+pwnterm plugin keygen --name redteam-release
+
+# 2. Option A: Pack a self-contained .pwnterm-plugin bundle (manifest + pubkey + sig + files)
+pwnterm plugin pack ./my-adapter --key redteam-release -o ./corp-asset-kb.pwnterm-plugin
+
+#    Option B: Or create a detached signature (.sig written OUTSIDE the package dir)
+pwnterm plugin sign ./my-adapter --key redteam-release
+
+# 3. Validate with dry-run, then install + enable + authorize for PWN-1 in one command
+pwnterm plugin use ./corp-asset-kb.pwnterm-plugin --task PWN-1 --dry-run
+pwnterm plugin use ./corp-asset-kb.pwnterm-plugin --task PWN-1
+
+# 4. Re-verify lockfile integrity anytime
+pwnterm plugin verify corp-asset-kb</code></pre></div>
+      </div>
+
+      <nav class="docs-pager" aria-label="Pagination">
+<a class="docs-pager-card is-prev" href="/docs/plugins-overview/"><span>← Previous</span><strong>Plugin Platform Architecture &amp; v3.5 Quick Start</strong></a>
+<a class="docs-pager-card is-next" href="/docs/os-sandbox/"><span>Next →</span><strong>OS Kernel Sandbox: macOS Seatbelt &amp; Linux bubblewrap</strong></a>
+</nav>
+    </article>
+
+    <aside class="docs-onpage" aria-label="On this page">
+      <div class="docs-toc-title">On this page</div>
+      <ul class="docs-toc-list">
+        <li><a href="#strict-pwnterm-plugin-json-schema-v1">Strict pwnterm-plugin.json Schema v1</a></li>
+<li class="is-sub"><a href="#annotated-manifest-example-stdio-mcp-sandboxed-binary">Annotated Manifest Example (stdio-mcp Sandboxed Binary)</a></li>
+<li><a href="#the-five-plugin-kinds">The Five Plugin Kinds</a></li>
+<li class="is-sub"><a href="#1-playbook-tactical-skill-content-pack">1. playbook — Tactical Skill Content Pack</a></li>
+<li class="is-sub"><a href="#2-report-safe-placeholder-report-pack">2. report — Safe Placeholder Report Pack</a></li>
+<li class="is-sub"><a href="#3-stdio-mcp-4-http-mcp-read-only-mcp-tool-adapters">3. stdio-mcp &amp; 4. http-mcp — Read-Only MCP Tool Adapters</a></li>
+<li class="is-sub"><a href="#5-c2-adapter-the-pwnterm-c2-1-broker-protocol">5. c2-adapter — The pwnterm-c2/1 Broker Protocol</a></li>
+<li><a href="#signing-single-file-pwnterm-plugin-packaging-v3-5">Signing &amp; Single-File .pwnterm-plugin Packaging (v3.5)</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="docs-wrap footer-inner">
+      <p><strong>PwnTerm v3.5.0</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/docs/">Docs</a>
+        <a href="/docs/plugins-authoring/index.md">Docs.md</a>
+        <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/zh/docs/plugins-authoring/" hreflang="zh-CN" lang="zh-CN">简体中文</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

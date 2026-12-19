@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hypothesis DAG Scheduler, Sub-Agents &amp; Worker Traces — PwnTerm v3.5.0 Docs</title>
+  <meta name="description" content="How PwnTerm coordinates parallel exploration: acyclic hypothesis prerequisite graphs, trusted-evidence-gated branch scheduling, non-blocking L3 approvals, live steering, and redacted worker trace search.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#efede8">
+  <meta name="author" content="PwnTerm Contributors">
+
+  <link rel="canonical" href="https://pwnterm.sh/docs/orchestration-and-subagents/">
+  <link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/orchestration-and-subagents/">
+  <link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/orchestration-and-subagents/">
+  <link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/orchestration-and-subagents/">
+  <link rel="alternate" type="text/markdown" href="/docs/orchestration-and-subagents/index.md" title="Markdown">
+  <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PwnTerm Docs">
+  <meta property="og:title" content="Hypothesis DAG Scheduler, Sub-Agents &amp; Worker Traces — PwnTerm v3.5.0 Docs">
+  <meta property="og:description" content="How PwnTerm coordinates parallel exploration: acyclic hypothesis prerequisite graphs, trusted-evidence-gated branch scheduling, non-blocking L3 approvals, live steering, and redacted worker trace search.">
+  <meta property="og:url" content="https://pwnterm.sh/docs/orchestration-and-subagents/">
+  <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hypothesis DAG Scheduler, Sub-Agents &amp; Worker Traces — PwnTerm v3.5.0 Docs">
+  <meta name="twitter:description" content="How PwnTerm coordinates parallel exploration: acyclic hypothesis prerequisite graphs, trusted-evidence-gated branch scheduling, non-blocking L3 approvals, live steering, and redacted worker trace search.">
+  <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Hypothesis DAG Scheduler, Sub-Agents & Worker Traces — PwnTerm v3.5.0 Docs",
+  "description": "How PwnTerm coordinates parallel exploration: acyclic hypothesis prerequisite graphs, trusted-evidence-gated branch scheduling, non-blocking L3 approvals, live steering, and redacted worker trace search.",
+  "url": "https://pwnterm.sh/docs/orchestration-and-subagents/",
+  "inLanguage": "en",
+  "version": "3.5.0",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "PwnTerm Documentation",
+    "url": "https://pwnterm.sh/docs/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PwnTerm"
+  }
+}
+  </script>
+</head>
+<body class="is-docs-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="docs-wrap nav">
+      <a href="/" class="brand" aria-label="PwnTerm">PwnTerm</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#features">Features</a><a href="/#compare">Compare</a><a href="/#models">Models</a><a href="/#faq">FAQ</a><a href="/docs/" class="nav-docs is-current">Docs</a>
+      </nav>
+      <div class="nav-actions">
+        <details class="lang">
+          <summary aria-label="Language: English"><svg class="lang-globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M2.75 12h18.5M12 2.75c2.5 2.6 3.75 5.68 3.75 9.25S14.5 18.65 12 21.25M12 2.75C9.5 5.35 8.25 8.43 8.25 12S9.5 18.65 12 21.25"/></svg><span class="lang-full">English</span><span class="lang-code">EN</span><svg class="lang-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></summary>
+          <ul class="lang-menu">
+            <li><a href="/docs/orchestration-and-subagents/" hreflang="en" lang="en" aria-current="page">English<span>EN</span></a></li>
+            <li><a href="/zh/docs/orchestration-and-subagents/" hreflang="zh-CN" lang="zh-CN">简体中文<span>CN</span></a></li>
+          </ul>
+        </details>
+        <a href="https://github.com/expiol/pwnterm" class="nav-gh" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="docs-wrap docs-three-col">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="Filter 18 chapters..." aria-label="Filter 18 chapters...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Start Here</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/install-and-first-task/">Install &amp; First Engagement</a></li>
+<li><a href="/docs/how-it-works/">How It Works</a></li>
+<li><a href="/docs/everyday-use/">Everyday Use &amp; Tasks</a></li>
+<li><a href="/docs/scenarios/">Real-World Scenarios</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Core Architecture</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/architecture/">World Graph &amp; Compaction</a></li>
+<li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
+<li><a href="/docs/verification-and-proof/">Oracles &amp; Proof Capsules</a></li>
+<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Coverage</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Workbenches &amp; Fleet</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/browser-workbench/">Controlled Browser</a></li>
+<li><a href="/docs/remote-and-fleet/">/remote, Hub &amp; Drones</a></li>
+<li><a href="/docs/orchestration-and-subagents/" class="active" aria-current="page">Hypothesis DAG &amp; Sub-Agents</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
+<li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Security &amp; Reference</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
+<li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+</ul></div>
+    </aside>
+
+    <article class="docs-article">
+      <div class="docs-mobile-bars">
+        <details class="docs-mobile-toc">
+          <summary>Browse all 18 docs pages</summary>
+          <div class="docs-mobile-nav-inner">
+            <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="Filter 18 chapters..." aria-label="Filter 18 chapters...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Start Here</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/install-and-first-task/">Install &amp; First Engagement</a></li>
+<li><a href="/docs/how-it-works/">How It Works</a></li>
+<li><a href="/docs/everyday-use/">Everyday Use &amp; Tasks</a></li>
+<li><a href="/docs/scenarios/">Real-World Scenarios</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Core Architecture</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/architecture/">World Graph &amp; Compaction</a></li>
+<li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
+<li><a href="/docs/verification-and-proof/">Oracles &amp; Proof Capsules</a></li>
+<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Coverage</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Workbenches &amp; Fleet</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/browser-workbench/">Controlled Browser</a></li>
+<li><a href="/docs/remote-and-fleet/">/remote, Hub &amp; Drones</a></li>
+<li><a href="/docs/orchestration-and-subagents/" class="active" aria-current="page">Hypothesis DAG &amp; Sub-Agents</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
+<li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Security &amp; Reference</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
+<li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+</ul></div>
+          </div>
+        </details>
+        <details class="docs-mobile-toc"><summary>On this page</summary><ul><li><a href="#acyclic-hypothesis-prerequisite-dag-depends-on-json">Acyclic Hypothesis Prerequisite DAG (depends_on_json)</a></li>
+<li class="is-sub"><a href="#deterministic-scheduler-rules-internal-orchestrator">Deterministic Scheduler Rules (internal/orchestrator)</a></li>
+<li><a href="#non-blocking-l3-branch-approvals-live-steering">Non-Blocking L3 Branch Approvals &amp; Live Steering</a></li>
+<li><a href="#sub-agent-isolation-policy-inheritance-agent-browser-agent">Sub-Agent Isolation &amp; Policy Inheritance (Agent / browser_agent)</a></li>
+<li><a href="#cross-worker-trace-sharing-search-worker-traces">Cross-Worker Trace Sharing (search_worker_traces)</a></li>
+<li class="is-sub"><a href="#how-worker-traces-works-schema-v17">How worker_traces Works (Schema v17)</a></li></ul></details>
+      </div>
+
+      <header class="docs-page-head">
+        <div class="docs-breadcrumb">
+          <a href="/docs/">Docs</a>
+          <span>/</span>
+          <span>Workbenches &amp; Fleet</span>
+          <span class="docs-ver-pill">v3.5.0</span>
+        </div>
+        <h1>Hypothesis DAG Scheduler, Sub-Agents &amp; Worker Traces</h1>
+        <p class="docs-page-desc">How PwnTerm coordinates parallel exploration: acyclic hypothesis prerequisite graphs, trusted-evidence-gated branch scheduling, non-blocking L3 approvals, live steering, and redacted worker trace search.</p>
+        <div class="docs-page-actions">
+          <a href="/docs/orchestration-and-subagents/index.md" type="text/markdown">Markdown</a>
+          <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog ↗</a>
+        </div>
+      </header>
+
+      <div class="docs-prose">
+<p>Complex security engagements rarely proceed down a single linear thread. While probing authentication on <code>sso.acme.test</code>, you may simultaneously want a recon worker distilling OpenAPI routes on <code>api.acme.test</code> and a browser worker inspecting post-login GraphQL mutations—without burning tokens testing downstream exploitation steps whose prerequisites turned out to be false.</p>
+<p>PwnTerm coordinates parallel reasoning through an <strong>Acyclic Hypothesis Prerequisite DAG</strong>, <strong>Non-Blocking L3 Branch Approvals</strong>, **Context-Bound Sub-Agents (<code>Agent</code> / <code>browser_agent</code>)<strong>, and </strong>Redacted Worker Trace Sharing**.</p>
+<h2 id="acyclic-hypothesis-prerequisite-dag-depends-on-json" class="doc-heading doc-h2">Acyclic Hypothesis Prerequisite DAG (<code>depends_on_json</code>)<a class="doc-anchor" href="#acyclic-hypothesis-prerequisite-dag-depends-on-json" aria-label="Anchor">#</a></h2>
+<p>Every hypothesis stored in <code>platform.db</code> (<code>hypotheses</code> table, proposed via <code>propose_hypothesis</code> and updated via <code>update_hypothesis</code>) can declare immutable same-task prerequisite IDs (<code>depends_on</code>):</p>
+<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>[H1: Unauth backup leaks staff emails] ──(verified!)──► [H2: OIDC token exchange accepts staff email]
+                                                               │
+[H3: Legacy /debug endpoint exposed]   ──(falsified!)─┐        ▼
+                                                      ✕  [H4: Replay exchanged token on /v1/admin]
+                                                 (auto-cascaded to falsified: zero wasted turns!)</code></pre></div>
+<h3 id="deterministic-scheduler-rules-internal-orchestrator" class="doc-heading doc-h3">Deterministic Scheduler Rules (<code>internal/orchestrator</code>)<a class="doc-anchor" href="#deterministic-scheduler-rules-internal-orchestrator" aria-label="Anchor">#</a></h3>
+<ol class="doc-list">
+<li><strong>Cycle &amp; Cross-Task Rejection</strong>: <code>propose_hypothesis</code> validates at creation time that all <code>depends_on</code> IDs belong to the same task and form a strict Directed Acyclic Graph (DAG).</li>
+<li><strong>Trusted-Evidence Claim Gate</strong>: The autonomous branch scheduler will <strong>only</strong> claim and launch a downstream hypothesis (<code>H2</code>) once every upstream prerequisite (<code>H1</code>) is backed by <strong>trusted verification authority</strong> (<code>operator</code> or <code>deterministic_rule</code> oracle receipt). A model merely calling <code>update_hypothesis(status=&quot;confirmed&quot;)</code> without trusted evidence <strong>does not</strong> unlock dependent branches!</li>
+<li><strong>Automatic Falsification Cascade</strong>: If <code>H3</code> terminates as <code>falsified</code>, any dependent branch waiting on <code>H3</code> cascades deterministically to <code>falsified</code> instead of spinning up doomed LLM worker turns.</li>
+<li><strong>Target Gate &amp; Crash Hygiene</strong>: Scheduler workers also honor wildcard <code>target_approvals</code> (waiting rather than failing while a host is <code>pending</code>) and automatically reset leftover <code>running</code> branches back to <code>pending</code> after an unclean process restart.</li>
+<li><strong>Truth Provenance on Attack Paths</strong>: <code>attack_paths</code> computes both <code>HypothesisTruth</code> and <code>AttackPath.EvidenceGrade</code> (<code>evidence_backed</code> vs <code>possible</code>) at read time so reports clearly distinguish fully verified multi-step chains from partially hypothesized paths.</li>
+</ol>
+<h2 id="non-blocking-l3-branch-approvals-live-steering" class="doc-heading doc-h2">Non-Blocking L3 Branch Approvals &amp; Live Steering<a class="doc-anchor" href="#non-blocking-l3-branch-approvals-live-steering" aria-label="Anchor">#</a></h2>
+<p>When an autonomous worker reaches a high-impact action ( classified as Level 3 under RoE—for example a state-mutating PoC or sensitive credential check), PwnTerm <strong>freezes only that branch</strong> rather than deadlocking the entire assessment:</p>
+<div class="doc-code"><div class="doc-code-bar"><span>Inspect &amp; Resolve Frozen L3 Branches</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code># List pending branch approval tickets
+pwnterm approval list
+
+# Approve or deny one branch while sibling workers keep running
+pwnterm approval decide &lt;approval-id&gt; --approve --note &quot;Cleared with staging owner&quot;</code></pre></div>
+<p>Need to redirect an active autonomous task or running session without killing it? Push a real-time directive into the task&#x27;s <strong>Steering Inbox</strong>:</p>
+<div class="doc-code"><div class="doc-code-bar"><span>Live Steering Without Restarting</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>pwnterm steer PWN-1 &quot;Prioritize /api/v2/exports and skip GraphQL introspection on sso.acme.test&quot;</code></pre></div>
+<p>The engine drains the Steering Inbox before the next model turn (also available directly from the bottom bar of the <code>/remote</code> Kanban board).</p>
+<h2 id="sub-agent-isolation-policy-inheritance-agent-browser-agent" class="doc-heading doc-h2">Sub-Agent Isolation &amp; Policy Inheritance (<code>Agent</code> / <code>browser_agent</code>)<a class="doc-anchor" href="#sub-agent-isolation-policy-inheritance-agent-browser-agent" aria-label="Anchor">#</a></h2>
+<p>When the primary session delegates focused work via <code>Agent</code> or <code>browser_agent</code>:</p>
+<ul class="doc-list">
+<li><strong>Fresh Context Window, Shared SQLite World Graph</strong>: Sub-agents run in isolated message histories (preventing noisy sub-tasks from filling the coordinator&#x27;s context window) while writing structured assets, traffic, and candidate findings directly into the shared task in <code>platform.db</code>.</li>
+<li><strong>Strict Run-Context Task &amp; Proxy Binding</strong>: - If <code>Agent(task_id=&quot;PWN-2&quot;)</code> runs in the background while <code>PWN-1</code> is displayed in the TUI, <code>PWN-2</code>&#x27;s narrow <code>RoE</code>, <code>ScopePolicy</code>, <code>~/.pwnterm</code> host guards, and <code>ProxyProfile</code> listener tokens (<code>&lt;taskID&gt;:&lt;token&gt;@</code>) bind strictly to <code>PWN-2</code>&#x27;s Go <code>context.Context</code>. - Playbook selection for sub-agents uses <strong>tiered intent matching</strong>: matching the sub-agent&#x27;s own narrow sub-task/hypothesis first, falling back to the parent task goal only when unspecified. - Read-only MCP plugin tools authorized for the bound task are automatically exposed to task-bound sub-agents.</li>
+</ul>
+<h2 id="cross-worker-trace-sharing-search-worker-traces" class="doc-heading doc-h2">Cross-Worker Trace Sharing (<code>search_worker_traces</code>)<a class="doc-anchor" href="#cross-worker-trace-sharing-search-worker-traces" aria-label="Anchor">#</a></h2>
+<p>When multiple scheduler branch workers and sub-agents explore different parts of a target in parallel, Worker B often needs to know *&quot;Did Worker A already probe <code>/api/v1/oauth/token</code> or observe a custom header?&quot;*—without exposing raw unredacted secrets or bloating context.</p>
+<h3 id="how-worker-traces-works-schema-v17" class="doc-heading doc-h3">How <code>worker_traces</code> Works (Schema v17)<a class="doc-anchor" href="#how-worker-traces-works-schema-v17" aria-label="Anchor">#</a></h3>
+<ol class="doc-list">
+<li><strong>Automatic Bounded Capture</strong>: Every tool call executed by scheduler planners, branch workers, and sub-agents records a compact summary row into <code>worker_traces</code> via <code>OnToolCall</code> hooks: - Input capped at <code>800</code> runes, output at <code>1,500</code> runes, error at <code>600</code> runes; ring-capped to the newest <code>2,000</code> rows per task (no raw unbounded I/O column exists).</li>
+<li><strong>Pre-Persistence Secret Scrubbing</strong>: Before writing to SQLite, PwnTerm scrubs <code>Authorization</code> / <code>Cookie</code> values, Bearer/JWT/API tokens, passwords, URL userinfo (<code>user:pass@</code>), PEM private keys, and base64 image blobs.</li>
+<li>**Task-Scoped Read-Only Search (<code>search_worker_traces</code>)**: - Filterable by <code>worker_kind</code> (<code>planner</code>, <code>branch_worker</code>, <code>subagent</code>), <code>tool</code>, <code>worker_ref</code>, <code>hypothesis_id</code>, <code>agent_run_id</code>, and keyword query. - Enforces strict foreign-task rejection (a worker bound to <code>PWN-2</code> can never query <code>PWN-1</code> traces) and wraps returned snippets in an explicit **<code>UNTRUSTED</code> target-data notice** so target payloads inside tool outputs cannot hijack downstream workers.</li>
+</ol>
+      </div>
+
+      <nav class="docs-pager" aria-label="Pagination">
+<a class="docs-pager-card is-prev" href="/docs/remote-and-fleet/"><span>← Previous</span><strong>Web Workspace (/remote) &amp; Zero-Key Distributed Fleet</strong></a>
+<a class="docs-pager-card is-next" href="/docs/plugins-overview/"><span>Next →</span><strong>Plugin Platform Architecture &amp; v3.5 Quick Start</strong></a>
+</nav>
+    </article>
+
+    <aside class="docs-onpage" aria-label="On this page">
+      <div class="docs-toc-title">On this page</div>
+      <ul class="docs-toc-list">
+        <li><a href="#acyclic-hypothesis-prerequisite-dag-depends-on-json">Acyclic Hypothesis Prerequisite DAG (depends_on_json)</a></li>
+<li class="is-sub"><a href="#deterministic-scheduler-rules-internal-orchestrator">Deterministic Scheduler Rules (internal/orchestrator)</a></li>
+<li><a href="#non-blocking-l3-branch-approvals-live-steering">Non-Blocking L3 Branch Approvals &amp; Live Steering</a></li>
+<li><a href="#sub-agent-isolation-policy-inheritance-agent-browser-agent">Sub-Agent Isolation &amp; Policy Inheritance (Agent / browser_agent)</a></li>
+<li><a href="#cross-worker-trace-sharing-search-worker-traces">Cross-Worker Trace Sharing (search_worker_traces)</a></li>
+<li class="is-sub"><a href="#how-worker-traces-works-schema-v17">How worker_traces Works (Schema v17)</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="docs-wrap footer-inner">
+      <p><strong>PwnTerm v3.5.0</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/docs/">Docs</a>
+        <a href="/docs/orchestration-and-subagents/index.md">Docs.md</a>
+        <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/zh/docs/orchestration-and-subagents/" hreflang="zh-CN" lang="zh-CN">简体中文</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

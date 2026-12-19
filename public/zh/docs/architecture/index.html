@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>系统总体架构与 SQLite 攻防世界图 — PwnTerm v3.5.0 Docs</title>
+  <meta name="description" content="深度拆解单二进制 Go 分层架构、platform.db SQLite v19 核心数据表、内容寻址归档库、6 类扫描器输出蒸馏器与上下文压缩回注机制。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#efede8">
+  <meta name="author" content="PwnTerm Contributors">
+
+  <link rel="canonical" href="https://pwnterm.sh/zh/docs/architecture/">
+  <link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/architecture/">
+  <link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/architecture/">
+  <link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/architecture/">
+  <link rel="alternate" type="text/markdown" href="/zh/docs/architecture/index.md" title="Markdown">
+  <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PwnTerm Docs">
+  <meta property="og:title" content="系统总体架构与 SQLite 攻防世界图 — PwnTerm v3.5.0 Docs">
+  <meta property="og:description" content="深度拆解单二进制 Go 分层架构、platform.db SQLite v19 核心数据表、内容寻址归档库、6 类扫描器输出蒸馏器与上下文压缩回注机制。">
+  <meta property="og:url" content="https://pwnterm.sh/zh/docs/architecture/">
+  <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="系统总体架构与 SQLite 攻防世界图 — PwnTerm v3.5.0 Docs">
+  <meta name="twitter:description" content="深度拆解单二进制 Go 分层架构、platform.db SQLite v19 核心数据表、内容寻址归档库、6 类扫描器输出蒸馏器与上下文压缩回注机制。">
+  <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "系统总体架构与 SQLite 攻防世界图 — PwnTerm v3.5.0 Docs",
+  "description": "深度拆解单二进制 Go 分层架构、platform.db SQLite v19 核心数据表、内容寻址归档库、6 类扫描器输出蒸馏器与上下文压缩回注机制。",
+  "url": "https://pwnterm.sh/zh/docs/architecture/",
+  "inLanguage": "zh-CN",
+  "version": "3.5.0",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "PwnTerm Documentation",
+    "url": "https://pwnterm.sh/zh/docs/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PwnTerm"
+  }
+}
+  </script>
+</head>
+<body class="is-docs-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="docs-wrap nav">
+      <a href="/zh/" class="brand" aria-label="PwnTerm">PwnTerm</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/zh/#features">能力</a><a href="/zh/#compare">对比</a><a href="/zh/#models">模型</a><a href="/zh/#faq">常见问题</a><a href="/zh/docs/" class="nav-docs is-current">文档</a>
+      </nav>
+      <div class="nav-actions">
+        <details class="lang">
+          <summary aria-label="语言：简体中文"><svg class="lang-globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M2.75 12h18.5M12 2.75c2.5 2.6 3.75 5.68 3.75 9.25S14.5 18.65 12 21.25M12 2.75C9.5 5.35 8.25 8.43 8.25 12S9.5 18.65 12 21.25"/></svg><span class="lang-full">简体中文</span><span class="lang-code">CN</span><svg class="lang-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></summary>
+          <ul class="lang-menu">
+            <li><a href="/docs/architecture/" hreflang="en" lang="en">English<span>EN</span></a></li>
+            <li><a href="/zh/docs/architecture/" hreflang="zh-CN" lang="zh-CN" aria-current="page">简体中文<span>CN</span></a></li>
+          </ul>
+        </details>
+        <a href="https://github.com/expiol/pwnterm" class="nav-gh" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="docs-wrap docs-three-col">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="筛选 18 篇技术文档..." aria-label="筛选 18 篇技术文档...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">快速开始</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/">总览与核心概念</a></li>
+<li><a href="/zh/docs/install-and-first-task/">安装与首次实战</a></li>
+<li><a href="/zh/docs/how-it-works/">四阶段工作原理</a></li>
+<li><a href="/zh/docs/everyday-use/">日常使用与任务管理</a></li>
+<li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">核心架构</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/architecture/" class="active" aria-current="page">攻防世界图与压缩</a></li>
+<li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与覆盖率</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">工作台与多机集群</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/browser-workbench/">受控浏览器工作台</a></li>
+<li><a href="/zh/docs/remote-and-fleet/">/remote、Hub 与多机跳板</a></li>
+<li><a href="/zh/docs/orchestration-and-subagents/">假设调度与子 Agent</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">插件平台与系统沙箱</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/plugins-overview/">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-authoring/">开发插件、MCP 与 C2 协议</a></li>
+<li><a href="/zh/docs/os-sandbox/">Seatbelt 与 bwrap 沙箱</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">安全加固与参考附录</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+</ul></div>
+    </aside>
+
+    <article class="docs-article">
+      <div class="docs-mobile-bars">
+        <details class="docs-mobile-toc">
+          <summary>浏览全部 18 篇文档目录</summary>
+          <div class="docs-mobile-nav-inner">
+            <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="筛选 18 篇技术文档..." aria-label="筛选 18 篇技术文档...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">快速开始</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/">总览与核心概念</a></li>
+<li><a href="/zh/docs/install-and-first-task/">安装与首次实战</a></li>
+<li><a href="/zh/docs/how-it-works/">四阶段工作原理</a></li>
+<li><a href="/zh/docs/everyday-use/">日常使用与任务管理</a></li>
+<li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">核心架构</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/architecture/" class="active" aria-current="page">攻防世界图与压缩</a></li>
+<li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与覆盖率</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">工作台与多机集群</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/browser-workbench/">受控浏览器工作台</a></li>
+<li><a href="/zh/docs/remote-and-fleet/">/remote、Hub 与多机跳板</a></li>
+<li><a href="/zh/docs/orchestration-and-subagents/">假设调度与子 Agent</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">插件平台与系统沙箱</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/plugins-overview/">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-authoring/">开发插件、MCP 与 C2 协议</a></li>
+<li><a href="/zh/docs/os-sandbox/">Seatbelt 与 bwrap 沙箱</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">安全加固与参考附录</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+</ul></div>
+          </div>
+        </details>
+        <details class="docs-mobile-toc"><summary>本页章节跳转</summary><ul><li><a href="#go-核心子系统分层">Go 核心子系统分层</a></li>
+<li><a href="#统一运行态存储与权限硬隔离-pwnterm">统一运行态存储与权限硬隔离 (~/.pwnterm)</a></li>
+<li><a href="#sqlite-攻防世界图-platform-db-schema-v19">SQLite 攻防世界图 (platform.db，Schema v19)</a></li>
+<li class="is-sub"><a href="#六大核心数据表族">六大核心数据表族</a></li>
+<li class="is-sub"><a href="#核心实体关联拓扑">核心实体关联拓扑</a></li>
+<li><a href="#扫描器输出蒸馏器与内容寻址冷存储">扫描器输出蒸馏器与内容寻址冷存储</a></li>
+<li><a href="#compact-抗损上下文压缩原理">/compact 抗损上下文压缩原理</a></li></ul></details>
+      </div>
+
+      <header class="docs-page-head">
+        <div class="docs-breadcrumb">
+          <a href="/zh/docs/">技术文档</a>
+          <span>/</span>
+          <span>核心架构</span>
+          <span class="docs-ver-pill">v3.5.0</span>
+        </div>
+        <h1>系统总体架构与 SQLite 攻防世界图</h1>
+        <p class="docs-page-desc">深度拆解单二进制 Go 分层架构、platform.db SQLite v19 核心数据表、内容寻址归档库、6 类扫描器输出蒸馏器与上下文压缩回注机制。</p>
+        <div class="docs-page-actions">
+          <a href="/zh/docs/architecture/index.md" type="text/markdown">Markdown 纯文本</a>
+          <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志 ↗</a>
+        </div>
+      </header>
+
+      <div class="docs-prose">
+<p>PwnTerm 采用 Go（<code>1.26+</code>，<code>CGO_ENABLED=0</code>）模块化单体架构构建。同一个静态二进制既可作为本地交互式终端（<code>pwnterm</code>）、无头批处理引擎（<code>pwnterm -p</code>）、可视化控制面（<code>pwnterm daemon</code> / <code>pwnterm hub</code>），也可作为无状态边缘执行节点（<code>pwnterm drone</code>）与内置只读插件子进程入口（<code>pwnterm __plugin-adapter</code>）。</p>
+<h2 id="go-核心子系统分层" class="doc-heading doc-h2">Go 核心子系统分层<a class="doc-anchor" href="#go-核心子系统分层" aria-label="Anchor">#</a></h2>
+<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>cmd/pwnterm/                 命令行总入口：TUI、config、task、target、proof、plugin、node、hub、drone
+├── internal/cli/            终端流式 UI、斜杠命令补全菜单、首次引导与 [y/N/a] 审批卡片
+├── internal/query/          模型回合引擎、工具调度、CNY/USD 成本门禁、/compact 状态回注压缩
+├── internal/orchestrator/   无环假设 DAG 调度器、非阻塞 L3 分支审批与并行分支 Worker
+├── internal/prompt/         按厂商自动匹配的提示词模板 (aggressive/relaxed/guarded) 与态势拼装
+├── internal/tools/          65 个内置 Agent 工具 + 11 套按触发条件加载的 MIT 漏洞狩猎 Playbook
+├── internal/verify/         纯 Go 在线真值验证器 (bola-diff / unauth-exposure / auth-boundary) 与证据胶囊
+├── internal/egress/         套接字级范围/RoE 网关、通配符 Target Gate 与 v3.2 命名代理路由器
+├── internal/browser/        原生 Go CDP Chrome 受控浏览器、300 帧录屏环、人工接管租约与远端协同中心
+├── internal/plugin/         v3.3–v3.5 不可变插件仓库、Ed25519 单文件包、只读 MCP 与 pwnterm-c2/1 代理
+├── internal/sandbox/        OS 内核级强制沙箱：macOS Seatbelt (sandbox-exec) 与 Linux bubblewrap (bwrap)
+├── internal/daemon/ &amp; fleet/ Web 工作台 API、CSRF/TLS 1.3 守卫、SSH 零端口托管与边缘 Drone RPC
+├── internal/platform/       纯 Go WAL SQLite 攻防世界图 (Schema v19)、扫描蒸馏器、真值账本与报告引擎
+├── internal/sanitize/       ANSI/OSC 终端转义剥离器、凭据脱敏器与不可信目标污点围栏
+└── internal/storage/        统一收拢于 ~/.pwnterm (PWNTERM_HOME) 的 0600/0700 文件系统布局</code></pre></div>
+<h2 id="统一运行态存储与权限硬隔离-pwnterm" class="doc-heading doc-h2">统一运行态存储与权限硬隔离 (<code>~/.pwnterm</code>)<a class="doc-anchor" href="#统一运行态存储与权限硬隔离-pwnterm" aria-label="Anchor">#</a></h2>
+<p>与在每个项目目录塞满隐藏文件夹的编程工具不同，PwnTerm 将所有持久化状态统一收纳在单一主目录下（默认 <code>~/.pwnterm</code>，可通过 <code>PWNTERM_HOME</code> 覆盖）。</p>
+<div class="doc-callout doc-callout--important"><strong>重要:</strong> 整个 <code>~/.pwnterm</code> 目录树在权限网关层受到<strong>无条件硬保护</strong>（不依赖污点追踪）：无论是交互会话还是后台调度器/子 Agent，<code>Read</code>、<code>Glob</code>、<code>Grep</code>、<code>Write</code>、<code>Edit</code>、<code>MultiEdit</code>、<code>Bash</code>、<code>session_open</code> 与 <code>session_send</code>（含命令参数、工作目录、标准输入与软链接真实路径解析）一旦触碰 <code>~/.pwnterm</code> 即被直接拒绝，彻底杜绝目标通过提示注入诱导读取 <code>config.json</code>、<code>platform.db</code> 或签名私钥。</div>
+<h2 id="sqlite-攻防世界图-platform-db-schema-v19" class="doc-heading doc-h2">SQLite 攻防世界图 (<code>platform.db</code>，Schema v19)<a class="doc-anchor" href="#sqlite-攻防世界图-platform-db-schema-v19" aria-label="Anchor">#</a></h2>
+<p><code>platform.db</code> 运行在纯 Go SQLite 的 <code>WAL</code>（预写式日志）并发模式下，文件权限强制 <code>0600</code>，同时支撑前台 TUI、并行子 Agent 与 <code>/remote</code> 网页控制台的高并发读写。</p>
+<h3 id="六大核心数据表族" class="doc-heading doc-h3">六大核心数据表族<a class="doc-anchor" href="#六大核心数据表族" aria-label="Anchor">#</a></h3>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
+<th>表族分类</th>
+<th>代表数据表（演进至 Migration v19）</th>
+<th>核心职责</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>任务与边界策略</strong></td>
+<td><code>tasks</code>、<code>roe_versions</code>、<code>target_approvals</code>、<code>task_criteria</code></td>
+<td>存储任务授权范围、带版本与 SHA-256 的不可变 RoE 合约、通配符新主机审批状态（<code>pending</code>/<code>approved</code>/<code>denied</code>）、任务级代理白名单、插件授权列表（<code>allowed_plugins</code> + <code>task_restricted</code>）及验收目标。</td>
+</tr>
+<tr>
+<td><strong>攻击面与关系图谱</strong></td>
+<td><code>assets</code>、<code>identities</code>、<code>graph_edges</code>、<code>facts</code></td>
+<td>存活主机、开放端口、服务指纹、OpenAPI 路由模板；命名测试身份（<code>admin</code>、<code>user_b</code>）；以及有向图边（<code>exposes</code>、<code>authenticates_to</code>、<code>pivots_to</code>）。</td>
+</tr>
+<tr>
+<td><strong>流量与冷归档产物</strong></td>
+<td><code>traffic</code>、<code>artifacts</code></td>
+<td>自动关联 <code>identity_role</code>（请求角色）、<code>proxy_profile</code>（出口代理 ID）与 <code>source</code>（如 <code>http_request</code>、<code>oracle</code>、<code>browser</code>、<code>remote_browser</code>）的报文记录及冷存储 SHA-256 文件索引。</td>
+</tr>
+<tr>
+<td><strong>假设推理与轨迹</strong></td>
+<td><code>hypotheses</code>、<code>agent_runs</code>、<code>run_events</code>、<code>worker_traces</code></td>
+<td>带不可变 <code>depends_on_json</code> 无环依赖图的攻击假设；含 CNY/USD 精确成本累计的断点恢复日志；以及预先剥离密钥的子 Agent 工具轨迹摘要（每任务保留最新 2,000 条）。</td>
+</tr>
+<tr>
+<td><strong>真值、门禁与复测</strong></td>
+<td><code>findings</code>、<code>evidence</code>、<code>evidence_links</code>、<code>evidence_verifications</code>、<code>retests</code></td>
+<td>严格区分 <code>candidate</code> 候选与 <code>verified</code> 正式漏洞、<code>TrustAgent</code> 与 <code>TrustTarget</code> 证据来源、<code>operator</code> / <code>oracle:*:v1</code> 验证收据、<code>control_verified</code> 门禁反证与胶囊回归记录。</td>
+</tr>
+<tr>
+<td><strong>多机集群与 C2 审计</strong></td>
+<td><code>nodes</code>、<code>relay_audit</code>、<code>c2_actions</code>、<code>activities</code></td>
+<td>已注册边缘节点、<code>pwn_rt_</code> 令牌哈希、跨节点二跳穿透预检/双端审计记录，以及幂等 <code>pwnterm-c2/1</code> 动作状态机（<code>pending</code> → <code>accepted</code> → <code>completed</code>/<code>stopped</code>/<code>failed</code>/<code>unknown_crash</code>）。</td>
+</tr>
+</tbody></table></div>
+<h3 id="核心实体关联拓扑" class="doc-heading doc-h3">核心实体关联拓扑<a class="doc-anchor" href="#核心实体关联拓扑" aria-label="Anchor">#</a></h3>
+<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>  tasks (PWN-1)
+   ├──&lt; roe_versions (不可变版本号 + SHA-256 哈希)
+   ├──&lt; target_approvals (通配符新主机门禁: pending | approved | denied)
+   ├──&lt; identities (角色名 -&gt; 请求头/Cookie; 导出证据包自动脱敏值)
+   ├──&lt; assets (主机 / 端口 / 服务 / OpenAPI 接口模板)
+   │     └──&lt; traffic (报文对 + identity_role + proxy_profile)
+   ├──&lt; hypotheses (depends_on_json 无环前置依赖图)
+   │     └──&lt; worker_traces (脱敏后的并行子 Agent / Worker 工具摘要)
+   └──&lt; findings (默认仅创建为 candidate 候选)
+         └──&lt; evidence_links (supports | reproduces | contradicts)
+               └──&gt; evidence (TrustAgent | TrustTarget)
+                     └──&lt; evidence_verifications (operator | oracle:*:v1 权威收据)</code></pre></div>
+<h2 id="扫描器输出蒸馏器与内容寻址冷存储" class="doc-heading doc-h2">扫描器输出蒸馏器与内容寻址冷存储<a class="doc-anchor" href="#扫描器输出蒸馏器与内容寻址冷存储" aria-label="Anchor">#</a></h2>
+<p>在普通 CLI Agent 里直接运行一次端口扫描或目录枚举，动辄产生数万行输出瞬间塞满上下文窗口。PwnTerm 内置了面向 <code>subfinder</code>、<code>httpx</code>、<code>naabu</code>、<code>nmap</code>、<code>ffuf</code>、<code>nuclei</code> 与 OpenAPI 的结构化蒸馏管线：</p>
+<ol class="doc-list">
+<li><strong>原始输出冷归档</strong>：完整原始输出按内容 SHA-256 一次性落盘为任务 <code>artifact</code>，完全不进入对话历史。</li>
+<li><strong>强类型资产入图</strong>：解析器提取存活子域、端口服务、状态码、Web 指纹与接口定义，去重合并进 <code>assets</code> 表（遇到通配符新主机自动登记到 <code>target_approvals</code>）。</li>
+<li><strong>高信噪比增量回传</strong>：返回给大模型的仅是精简增量统计（新增了哪些主机/接口）以及可供 <code>read_artifact_slice</code> 按行或字节区间精确翻阅的产物 ID。</li>
+</ol>
+<h2 id="compact-抗损上下文压缩原理" class="doc-heading doc-h2"><code>/compact</code> 抗损上下文压缩原理<a class="doc-anchor" href="#compact-抗损上下文压缩原理" aria-label="Anchor">#</a></h2>
+<p>当长周期评估接近 <code>ContextWindow - ContextReserveTokens</code>（或手动执行 <code>/compact</code>）时：</p>
+<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>压缩前：
+  [系统提示词] + [180 轮探测请求、终端日志与推理历史]          ──► ~260k tokens
+
+抗损压缩管线：
+  1. 完整保留尾部最新活跃交互窗口 (`KeepRecentTokens`)，确保当前工具链不断裂；
+  2. 折叠早期冗余对话文本，剔除已失效的中间探针噪声；
+  3. 实时查询 `platform.db` 生成确定性【任务状态回注快照】：
+     • 当前绑定任务、允许/禁测范围、RoE 哈希与锁定的代理配置状态
+     • 已登记的角色身份名列表，以及仍在线的 PTY / 受控浏览器 / 监听器句柄
+     • 已确认漏洞 (Verified) vs 待复核候选 (Candidate) vs 已验证安全门禁 (Controls)
+     • 已证伪死路 (Falsified Hypotheses) 与尚未覆盖的接口×角色重点缺口
+  4. 将结构化数据库真值快照 + 最新交互尾部重新拼装             ──► ~24k tokens</code></pre></div>
+<p>由于回注快照直接取自 <strong>关系型 SQLite 真值表</strong> 而非仅靠大模型自由文本总结，压缩后绝不会出现“忘掉禁测路径、丢失活跃 Shell 句柄、把已经排除的死路重新盲扫一遍”的失忆退化。</p>
+      </div>
+
+      <nav class="docs-pager" aria-label="Pagination">
+<a class="docs-pager-card is-prev" href="/zh/docs/scenarios/"><span>← 上一篇</span><strong>真实红队与安全评估场景实战</strong></a>
+<a class="docs-pager-card is-next" href="/zh/docs/egress-and-proxies/"><span>下一篇 →</span><strong>授权规则 RoE、目标门禁与命名代理路由</strong></a>
+</nav>
+    </article>
+
+    <aside class="docs-onpage" aria-label="本页目录">
+      <div class="docs-toc-title">本页目录</div>
+      <ul class="docs-toc-list">
+        <li><a href="#go-核心子系统分层">Go 核心子系统分层</a></li>
+<li><a href="#统一运行态存储与权限硬隔离-pwnterm">统一运行态存储与权限硬隔离 (~/.pwnterm)</a></li>
+<li><a href="#sqlite-攻防世界图-platform-db-schema-v19">SQLite 攻防世界图 (platform.db，Schema v19)</a></li>
+<li class="is-sub"><a href="#六大核心数据表族">六大核心数据表族</a></li>
+<li class="is-sub"><a href="#核心实体关联拓扑">核心实体关联拓扑</a></li>
+<li><a href="#扫描器输出蒸馏器与内容寻址冷存储">扫描器输出蒸馏器与内容寻址冷存储</a></li>
+<li><a href="#compact-抗损上下文压缩原理">/compact 抗损上下文压缩原理</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="docs-wrap footer-inner">
+      <p><strong>PwnTerm v3.5.0</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/zh/">首页</a>
+        <a href="/zh/docs/">文档总览</a>
+        <a href="/zh/docs/architecture/index.md">Docs.md</a>
+        <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">版本下载</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/docs/architecture/" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

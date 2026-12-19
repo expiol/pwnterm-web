@@ -1,51 +1,113 @@
-# PwnTerm
+# PwnTerm Documentation
 
 > Remembers the engagement, locks your proxy and scope, and backs every finding with oracle-verified proof. Open-source red-team CLI agent (v3.5.0) for macOS, Linux and Windows. Free, MIT license.
 
-PwnTerm is used from a terminal: install it with one of the commands below, then run `pwnterm`.
-Use it only against systems you are authorized to test.
-
 ```sh
-# macOS / Linux
 curl -fsSL https://pwnterm.sh/install.sh | sh
-# Windows (PowerShell)
 irm https://pwnterm.sh/install.ps1 | iex
-# Homebrew
-brew tap expiol/tap && brew install pwnterm
-# npm
-npm install -g pwnterm
-# Go
-go install github.com/expiol/pwnterm/cmd/pwnterm@latest
 ```
 
-## Pages
+## English Documentation (18 Chapters)
 
-- [Homepage (Markdown)](https://pwnterm.sh/index.md): install, core capabilities, comparison with coding agents, supported models, FAQ.
-- [Homepage](https://pwnterm.sh/): the same content as HTML.
-- [Technical Documentation (Markdown)](https://pwnterm.sh/docs/index.md): deep architecture reference — SQLite world graph, Target Gate & proxy profiles, deterministic verification oracles & Proof Capsules, 11 bug-hunt playbooks, controlled Chrome workbench, zero-key remote fleet, and OS-sandboxed plugins.
-- [Technical Documentation](https://pwnterm.sh/docs/): full 9-chapter HTML operator manual.
-- [首页（Markdown，简体中文）](https://pwnterm.sh/zh/index.md): Chinese version of the homepage.
-- [技术文档（Markdown，简体中文）](https://pwnterm.sh/zh/docs/index.md): Chinese 9-chapter technical manual.
+### Start Here
 
-## Repository & Releases
+- [What is PwnTerm?](https://pwnterm.sh/docs/index.md): Overview of PwnTerm v3.5.0: persistent SQLite attack-graph memory, socket-level scope and proxy kill-switches, deterministic verification oracles, controlled browser, zero-key fleet, and OS-sandboxed plugins.
 
-- [GitHub Repository & README](https://github.com/expiol/pwnterm#readme): quick start, usage and plugin commands.
-- [README (简体中文)](https://github.com/expiol/pwnterm/blob/main/README.zh-CN.md): Chinese README.
-- [Changelog](https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md): what changed in each release up to v3.5.0.
-- [Releases](https://github.com/expiol/pwnterm/releases): prebuilt binaries for macOS, Linux, and Windows.
+- [Install & First Engagement](https://pwnterm.sh/docs/install-and-first-task/index.md): Install PwnTerm on macOS, Linux, or Windows, complete first-run model and proxy setup, run your first scoped security assessment, and verify findings.
 
-## Capabilities
+- [How It Works: The 4-Phase Assessment Loop](https://pwnterm.sh/docs/how-it-works/index.md): Understand PwnTerm's 4-phase execution engine: Scope & Route, Explore & Distill, Verify with Oracles, and Deliver & Replay, plus prompt posture selection and deferred tool loading.
 
-- **Attack memory**: Assets, credentials, and dead ends stay across compaction; resume anytime.
-- **Auth & browser**: Compare multi-role API responses in one step and drive controlled Chrome sessions.
-- **Oracle-verified proof**: Live deterministic oracles verify findings and seal replayable Proof Capsules.
-- **Proxy kill-switch**: Named proxy profiles block off-limits targets and lock direct traffic on drop.
-- **Sandboxed plugins**: Extend with Ed25519-signed bundles, MCP tools, and Seatbelt / bubblewrap OS sandboxes.
-- **Zero-key fleet**: Opt in to `/remote` to coordinate local and remote boxes without leaking API keys.
+- [Everyday Use: CLI, Slash Palette, Tasks & Upgrades](https://pwnterm.sh/docs/everyday-use/index.md): Master interactive TUI workflows, natural-language runtime configuration, PWN-N task management, context compaction, CNY/USD cost caps, headless JSON runs, and SHA-256 self-updates.
 
-## Optional
+- [Real-World Security Assessment Scenarios](https://pwnterm.sh/docs/scenarios/index.md): Step-by-step operator playbooks for multi-tenant SaaS BOLA audits, SSO/MFA SPA assessments, Burp/WireGuard proxy pinning, multi-hop internal pivoting, and patch regression replay.
 
-- [AI catalog](https://pwnterm.sh/.well-known/ai-catalog.json): machine-readable list of the agent-facing resources above.
-- [install.sh](https://pwnterm.sh/install.sh): macOS / Linux installer script.
-- [install.ps1](https://pwnterm.sh/install.ps1): Windows PowerShell installer script.
-- [License (MIT)](https://github.com/expiol/pwnterm/blob/main/LICENSE)
+### Core Architecture
+
+- [System Architecture & SQLite World Graph](https://pwnterm.sh/docs/architecture/index.md): Deep dive into PwnTerm's single-binary Go subsystem architecture, platform.db SQLite schema (v19), content-addressed blob archive, scanner output distillers, and compaction rehydration.
+
+- [Rules of Engagement, Target Gate & Proxy Profiles](https://pwnterm.sh/docs/egress-and-proxies/index.md): How PwnTerm enforces network boundaries at the socket layer: immutable versioned RoE contracts, wildcard Target Gate approvals, global fail-closed proxy kill-switches, and v3.2 named ProxyProfiles.
+
+- [Server Truth, Deterministic Oracles & Proof Capsules](https://pwnterm.sh/docs/verification-and-proof/index.md): Why model prose never counts as a verified bug: TrustAgent vs TrustTarget authority, bola-diff / unauth-exposure / auth-boundary live oracles, soft-200 SPA negative controls, and Proof Capsule v1.
+
+- [11 Bug-Hunt Playbooks & Endpoint×Role Coverage](https://pwnterm.sh/docs/playbooks-and-coverage/index.md): Reference for PwnTerm's 11 trigger-loaded MIT vulnerability playbooks (BOLA to OWASP LLM Top 10), the 7-question triage gate, OpenAPI 3/Swagger 2 ingestion, and route×role coverage matrices.
+
+### Workbenches & Fleet
+
+- [Controlled Browser Workbench](https://pwnterm.sh/docs/browser-workbench/index.md): Complete guide to PwnTerm's scope-routed Go CDP browser engine: persistent profiles, HttpOnly cookies, multi-tab control, HAR/console/file capture, browser_agent, screencast replay, and Web human takeover.
+
+- [Web Workspace (/remote) & Zero-Key Distributed Fleet](https://pwnterm.sh/docs/remote-and-fleet/index.md): Operate across laptops, cloud VPS boxes, and internal SSH jumpboxes with zero API keys on edge nodes: /remote security, pwnterm hub, SSH zero-port drones, TLS fingerprint pinning, and node+via pivoting.
+
+- [Hypothesis DAG Scheduler, Sub-Agents & Worker Traces](https://pwnterm.sh/docs/orchestration-and-subagents/index.md): How PwnTerm coordinates parallel exploration: acyclic hypothesis prerequisite graphs, trusted-evidence-gated branch scheduling, non-blocking L3 approvals, live steering, and redacted worker trace search.
+
+### Plugins & OS Sandbox
+
+- [Plugin Platform Architecture & v3.5 Quick Start](https://pwnterm.sh/docs/plugins-overview/index.md): Explore PwnTerm's operator-only plugin platform: the 4-layer authorization gate, 6 offline embedded demo plugins, one-command plugin demo/use workflows, and inspect/doctor diagnostics.
+
+- [Authoring, Signing & Packing Custom Plugins](https://pwnterm.sh/docs/plugins-authoring/index.md): Full developer specification for pwnterm-plugin.json v1, Playbook & Report content packs, read-only Stdio/HTTP MCP adapters, the pwnterm-c2/1 NDJSON JSON-RPC 2.0 protocol, and Ed25519 .pwnterm-plugin bundles.
+
+- [OS Kernel Sandbox: macOS Seatbelt & Linux bubblewrap](https://pwnterm.sh/docs/os-sandbox/index.md): Technical deep dive into v3.4+ mandatory kernel sandboxing for third-party binary plugins: generated Seatbelt SBPL profiles, Linux bubblewrap namespaces, symlink & child-exec denial, and fail-closed rules.
+
+### Security & Reference
+
+- [Host Hardening, Prompt-Injection Defense & Kestrel Benchmark](https://pwnterm.sh/docs/security-and-eval/index.md): How PwnTerm defends the operator host against hostile targets and measures real capability: taint fencing, terminal escape stripping, ~/.pwnterm permission guards, and the native Kestrel SQLite benchmark.
+
+- [Appendix A: File Paths, config.json, RoE & Environment Reference](https://pwnterm.sh/docs/reference-paths-and-config/index.md): Complete reference tables for ~/.pwnterm directory layout and file modes, config.json v2 fields, ProxyProfiles schema, Rules of Engagement YAML/JSON contract, and PWNTERM_* environment variables.
+
+- [Appendix B: CLI Subcommands, Slash Commands & 65 Agent Tools](https://pwnterm.sh/docs/reference-commands-and-tools/index.md): Exhaustive cheat sheet covering all 24 pwnterm CLI subcommands and flags, every interactive TUI /slash command, all 65 built-in agent tools with risk/concurrency attributes, and v2.0–v3.5 release milestones.
+
+## 简体中文技术文档 (18 篇)
+
+### 快速开始
+
+- [什么是 PwnTerm？](https://pwnterm.sh/zh/docs/index.md): PwnTerm v3.5.0 架构与文档总览：持久 SQLite 攻防记忆、套接字级范围与代理熔断、确定性在线真值验证器、受控浏览器、免密钥多机集群与系统沙箱插件。
+
+- [安装与第一场评估任务](https://pwnterm.sh/zh/docs/install-and-first-task/index.md): 在 macOS、Linux 或 Windows 安装 PwnTerm，完成模型与代理首次引导，跑通第一场带范围边界与真值验证的授权测试任务。
+
+- [工作原理：四阶段评估闭环](https://pwnterm.sh/zh/docs/how-it-works/index.md): 深入理解 PwnTerm 的定界路由、探测蒸馏、真值核验、交付重放四阶段引擎，以及提示词姿态自动匹配与按需工具挂载机制。
+
+- [日常使用：CLI、斜杠命令、任务与升级](https://pwnterm.sh/zh/docs/everyday-use/index.md): 掌握交互终端操作、自然语言设置、PWN-N 任务生命周期、上下文预算与抗损压缩、CNY/USD 成本上限、无头 JSON 模式与在线安全升级。
+
+- [真实红队与安全评估场景实战](https://pwnterm.sh/zh/docs/scenarios/index.md): 五个端到端实战剧本：多租户 API 越权审计、SSO/MFA 现代前端评估、Burp/WireGuard 代理锁死测试、跨公网与内网跳板机穿透，以及修复后免凭证回归重放。
+
+### 核心架构
+
+- [系统总体架构与 SQLite 攻防世界图](https://pwnterm.sh/zh/docs/architecture/index.md): 深度拆解单二进制 Go 分层架构、platform.db SQLite v19 核心数据表、内容寻址归档库、6 类扫描器输出蒸馏器与上下文压缩回注机制。
+
+- [授权规则 RoE、目标门禁与命名代理路由](https://pwnterm.sh/zh/docs/egress-and-proxies/index.md): 详解套接字层网络边界控制：带版本哈希的 RoE 授权合约、通配符新主机 Target Gate 审批、全局代理断连熔断与 v3.2 任务级命名代理路由器。
+
+- [服务端真值、确定性验证器与证据胶囊](https://pwnterm.sh/zh/docs/verification-and-proof/index.md): 解析候选线索与正式漏洞的权威边界：TrustAgent 与 TrustTarget 分级、三大内置在线验证器、防 SPA 软 200 随机负对照，以及免凭证 Proof Capsule v1 规范。
+
+- [11 套漏洞挖掘 Playbook 与接口覆盖率矩阵](https://pwnterm.sh/zh/docs/playbooks-and-coverage/index.md): 详解 11 套按需挂载的内置漏洞狩猎 Playbook（从 BOLA/SSRF/竞态到 LLM 红队测试）、七问分诊门禁、OpenAPI 导入与接口×角色覆盖率账本。
+
+### 工作台与多机集群
+
+- [受控 Chrome 浏览器工作台](https://pwnterm.sh/zh/docs/browser-workbench/index.md): 内置纯 Go CDP 受控浏览器完整指南：命名持久化配置、HttpOnly Cookie 与多标签操控、上传下载与 HAR 采集、本地录屏回放及 Web 实时人工接管租约。
+
+- [Web 工作台 (/remote) 与免密钥分布式集群](https://pwnterm.sh/zh/docs/remote-and-fleet/index.md): 零模型密钥下放的多机红队协同架构：本地 /remote 安全引导、自托管 pwnterm hub、SSH 零端口与 TLS 指纹锁定 drone 节点、node+via 二跳穿透与双端审计。
+
+- [假设依赖图调度、子 Agent 与工作轨迹共享](https://pwnterm.sh/zh/docs/orchestration-and-subagents/index.md): 多分支并行评估编排机制：无环假设前置依赖图（DAG）、基于可信证据的调度解锁、非阻塞 L3 分支审批、实时 Steer 纠偏与脱敏 Worker 轨迹检索。
+
+### 插件平台与系统沙箱
+
+- [插件平台安全架构与 v3.5 快速上手](https://pwnterm.sh/zh/docs/plugins-overview/index.md): 解析仅限操作员管控的四层插件门禁模型、二进制内置的 6 个离线示例插件、v3.5 一键体验命令（demo/use）以及 inspect/doctor 逐项排障工具。
+
+- [开发、签名与打包自定义插件](https://pwnterm.sh/zh/docs/plugins-authoring/index.md): 插件开发者完整规范：pwnterm-plugin.json v1 清单校验、战术与报告内容包、只读 MCP 适配器、pwnterm-c2/1 JSON-RPC 协议以及 Ed25519 签名打包全流程。
+
+- [OS 内核级沙箱：macOS Seatbelt 与 Linux bubblewrap](https://pwnterm.sh/zh/docs/os-sandbox/index.md): 深入解析第三方二进制插件强制沙箱机制：macOS Seatbelt SBPL 策略生成、Linux bubblewrap 命名空间隔离、子进程派生拦截、代理联动锁死与跨平台失败关闭边界。
+
+### 安全加固与参考附录
+
+- [宿主机加固、防提示注入与 Kestrel 基准评测](https://pwnterm.sh/zh/docs/security-and-eval/index.md): 面对恶意目标时的宿主机自保机制与量化评测体系：污点边界隔离、终端转义剥离、~/.pwnterm 权限网关硬拦截，以及 Kestrel 靶场与原生 SQLite 真值评分器。
+
+- [附录 A：目录路径、config.json、RoE 与环境变量参考](https://pwnterm.sh/zh/docs/reference-paths-and-config/index.md): PwnTerm 完整路径与配置字典：~/.pwnterm 全目录权限说明、config.json v2 字段详解、命名代理配置规范、RoE YAML/JSON 完整字段表与全部环境变量。
+
+- [附录 B：CLI 子命令、斜杠面板与 65 个内置工具速查表](https://pwnterm.sh/zh/docs/reference-commands-and-tools/index.md): 一站式速查手册：24 个 CLI 子命令与参数、全量交互式 / 斜杠命令、按职责分类的 65 个 Agent 内置工具（含只读/并发属性）以及 v2.0 至 v3.5 版本演进脉络。
+
+## Landing Pages & Installers
+
+- [Homepage (Markdown)](https://pwnterm.sh/index.md)
+- [首页 (Markdown, 简体中文)](https://pwnterm.sh/zh/index.md)
+- [GitHub Repository](https://github.com/expiol/pwnterm)
+- [Changelog](https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md)
+- [install.sh](https://pwnterm.sh/install.sh)
+- [install.ps1](https://pwnterm.sh/install.ps1)

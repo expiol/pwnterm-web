@@ -1,92 +1,91 @@
-# PwnTerm v3.5.0 技术架构与操作文档
+> Canonical HTML: https://pwnterm.sh/zh/docs/ | Full index: https://pwnterm.sh/llms.txt
 
-> PwnTerm 完整技术手册：持久 SQLite 攻防世界图、套接字级范围门禁与多代理熔断、确定性在线真值验证器（Oracles）、受控 Chrome 浏览器工作台、免密钥多机集群，以及带 OS 内核沙箱的签名插件平台。
+# 什么是 PwnTerm？
 
-- 版本: 3.5.0
-- 原始页面: https://pwnterm.sh/zh/docs/
-- English version: https://pwnterm.sh/docs/
-- 代码仓库: https://github.com/expiol/pwnterm
+PwnTerm 是一个开源、单二进制分发的终端安全评估与红队工程运行时（当前版本 `v3.5.0`，MIT 许可）。它将 20+ 主流大模型推理能力约束在纯 Go 编写的确定性安全引擎之上，专为**获得授权的渗透测试、多租户 API 权限审计、现代 Web 应用评估以及多跳板机协同测试**而构建。
 
-## 01. 快速开始与命令参考 {#quickstart}
+> [!IMPORTANT]
+> 通用编程 Agent（如 Claude Code、Codex、Pi、Cursor）围绕“修改本地代码文件与查看 Git Diff”设计。直接拿来做安全测试时，普遍存在四大硬伤：**上下文压缩后忘掉已测资产与死路、代理掉线回退直连暴露真实 IP、被扫描器海量原始输出刷爆上下文、把未经复核的模型口头猜测当成严重漏洞上报**。PwnTerm 从底层存储、网络网关、确定性验证器到内核沙箱逐一解决了这些问题。
 
-PwnTerm 编译为零外部依赖的单个静态 Go 二进制文件（`CGO_ENABLED=0`），支持 macOS、Linux 与 Windows。
+## 18 篇技术文档导航地图
 
-```sh
-# macOS / Linux
-curl -fsSL https://pwnterm.sh/install.sh | sh
+本站按五大模块组织了完整的架构与操作员参考手册，可通过左侧导航栏（支持即时关键词筛选）或下方卡片直达：
 
-# Windows（PowerShell）
-irm https://pwnterm.sh/install.ps1 | iex
+- **[安装与第一场评估任务](/zh/docs/install-and-first-task/)** (快速开始) — 5 分钟完成单二进制安装、代理/模型首次引导，跑通第一场带真值验证的授权测试。
+- **[工作原理：四阶段闭环](/zh/docs/how-it-works/)** (快速开始) — 理解定界路由、探测蒸馏、在线真值核验、交付重放闭环，以及三档提示词姿态与按需工具挂载。
+- **[系统架构与 SQLite 攻防世界图](/zh/docs/architecture/)** (核心架构) — 深入 Go 模块分层、platform.db v19 数据表关系、6 类扫描蒸馏器与抗损压缩回注。
+- **[授权规则 RoE、目标门禁与命名代理](/zh/docs/egress-and-proxies/)** (核心架构) — 套接字层边界拦截、通配符新主机 Target Gate 审批、全局代理熔断与 v3.2 任务级多代理路由。
+- **[服务端真值、在线验证器与证据胶囊](/zh/docs/verification-and-proof/)** (核心架构) — 严格区分候选线索与正式漏洞，详解三大内置验证器、防 SPA 软 200 负对照与免凭证胶囊重放。
+- **[11 套战术 Playbook 与覆盖率矩阵](/zh/docs/playbooks-and-coverage/)** (核心架构) — 按需触发 11 类漏洞狩猎手册（含 OWASP LLM 红队），自动追踪 OpenAPI 接口 × 角色覆盖账本。
+- **[受控 Chrome 浏览器工作台](/zh/docs/browser-workbench/)** (工作台与多机集群) — 走范围网关的原生 Go CDP 浏览器：持久化配置、HttpOnly Cookie、本地录屏回放与 Web 人工接管租约。
+- **[/remote 工作台与免密钥多机集群](/zh/docs/remote-and-fleet/)** (工作台与多机集群) — 零模型密钥下放：统管本机、公网 VPS 与 SSH 零端口内网跳板机，支持 node+via 二跳穿透与双端审计。
+- **[插件平台架构与系统内核沙箱](/zh/docs/plugins-overview/)** (插件与系统沙箱) — 四层插件授权门禁、6 个内置离线示例、Ed25519 签名打包与 macOS Seatbelt / Linux bubblewrap 沙箱。
+- **[附录 A & B：配置、路径、CLI 与 65 个工具](/zh/docs/reference-commands-and-tools/)** (参考附录) — ~/.pwnterm 全路径字典、config.json 规范、24 个 CLI 子命令与 65 个内置工具速查手册。
 
-# Homebrew / npm / Go
-brew tap expiol/tap && brew install pwnterm
-npm install -g pwnterm
-go install github.com/expiol/pwnterm/cmd/pwnterm@latest
-```
+## 核心概念速览
 
-终端输入 `pwnterm` 即可进入交互界面。常用子命令与斜杠命令：
+| 核心原语 | 在 PwnTerm 中的职责 | 存储位置 / 操作入口 |
+| --- | --- | --- |
+| **评估任务 (`PWN-N`)** | 顶层隔离单元，绑定授权范围、RoE 版本、代理策略、多角色凭证、资产、假设、漏洞与成本预算。 | `platform.db` (`tasks`)、`/task`、`pwnterm task` |
+| **攻防世界图 (World Graph)** | 跨上下文压缩持久保存主机、路由模板、服务、角色身份、假设依赖、门禁反证、证据与拓扑边的关系型图谱。 | `~/.pwnterm/platform.db` (纯 Go WAL SQLite, `0600`) |
+| **交战规则 (RoE)** | 不可篡改、带版本号与 SHA-256 摘要的授权策略，约束域名/CIDR、禁测路径、端口、速率、时间窗与紧急停机开关。 | `/roe`、`--roe <file>`、`internal/egress` |
+| **新目标门禁 (Target Gate)** | 在通配符范围（如 `*.acme.test`）下自动挂起新发现的子域名，未经操作员批准前禁止发包（拒绝永久生效）。 | `/targets`、`pwnterm target list\|approve\|deny` |
+| **命名代理配置 (Proxy Profiles)** | 操作员在 `config.json` 定义的多套 HTTP/SOCKS5 隧道（如 `burp`、`wg-exit`），支持按任务或单次调用绑定且独立断连熔断。 | `config.json` (`proxyProfiles`)、`/proxy` |
+| **确定性验证器 (Oracles)** | 不依赖 LLM 的纯 Go 实时 HTTP 验证器（`bola-diff`、`unauth-exposure`、`auth-boundary`），自带随机路径负对照防软 200 误报。 | `run_oracle`、`internal/verify` |
+| **证据胶囊 (`Proof Capsule v1`)** | 零凭证落盘、SHA-256 签封的可移植回归验证文件（`pcap_<24hex>`），支持修复后一键执行 `pwnterm proof replay` 复核。 | `pwnterm proof export`、`pwnterm proof replay` |
+| **受控浏览器 (Controlled Browser)** | 强制经由范围网关出网的原生 Go CDP Chrome 引擎，支持命名持久化登录态、HAR/控制台采集、本地录屏与 Web 5 分钟接管租约。 | `browser`、`browser_agent`、`/remote` |
+| **免密钥边缘节点 (`drone`)** | 不存放任何 LLM API Key 与数据库的无状态远端执行器，支持 SSH 零端口 `--stdio` 托管或 TLS 1.3 指纹锁定反向连接。 | `pwnterm drone`、`pwnterm node`、`pwnterm hub` |
+| **签名插件与内核沙箱** | 含战术包、纯占位符报告包、只读 MCP 与逐次审批 `pwnterm-c2/1` 桥接器；第三方二进制强制运行于 Seatbelt / `bubblewrap` 沙箱。 | `pwnterm plugin`、`/plugin`、`plugin-lock.json` |
 
-- `pwnterm` / `pwnterm resume --last` — 启动交互式终端或从检查点恢复任务（`--task PWN-1`）。
-- `pwnterm -p "..."` — 非交互单次执行模式（支持 `--json`、`--roe`、`--proxy`）。
-- `pwnterm proof export` / `pwnterm proof replay` — 导出并在线重放免凭证证据胶囊；`pwnterm verify-bundle <zip>` 离线校验证据包哈希完整性。
-- `pwnterm plugin <subcmd>` — 插件全生命周期管理（`examples`、`demo`、`use`、`inspect`、`doctor`、`pack`、`keygen`、`sign`、`verify`）。
-- `pwnterm drone` / `pwnterm hub` — 启动免密钥边缘执行节点或 TLS 1.3 多机控制中心。
-- `/model`、`/proxy`、`/browser`、`/plugin`、`/remote`、`/compact`、`/export`、`/update` — 交互式运行时控制。
+## 与通用编程 Agent 及传统扫描器的本质对比
 
-## 02. 攻防世界图与抗压缩记忆 {#architecture}
+| 维度 | 通用编程 Agent (`Claude Code` / `Codex` / `Pi`) | 传统自动化扫描器 (`Nuclei` / `ZAP`) | **PwnTerm (`v3.5.0`)** |
+| --- | --- | --- | --- |
+| **状态与记忆模型** | 纯聊天上下文 + 本地 Git 工作区 | 离散 JSONL / XML 扫描输出文件 | **事务级 SQLite 攻防世界图 + SHA-256 内容寻址冷归档库** |
+| **长对话压缩 (`/compact`)** | 文本摘要丢失已探测路由、角色凭证与排除死路 | 无多轮推理上下文 | **压缩前刷盘结构化事实，压缩后从数据库确定性回注任务快照** |
+| **范围与真实 IP 保护** | 靠 `HTTP_PROXY` 环境变量，子进程易绕过或断连直连 | 仅目标列表参数，无通配符动态审批门禁 | **Go 套接字层出口网关 + 通配符 Target Gate + 代理掉线即锁死** |
+| **多身份越权验证** | 每轮手写临时 `curl` 脚本，易漏对比组 | 静态规则模板不懂业务多角色权限 | **持久化 `identities` 角色库 + 一键 `traffic_replay_matrix` + `bola-diff` 验证器** |
+| **漏洞权威定级** | 模型口头宣称“发现严重越权”即算结论 | 静态匹配易被 SPA 软 200 页面刷出大量误报 | **服务端真值隔离：`candidate`（候选）vs `control`（门禁反证）vs `verified`（真值）** |
+| **现代前端与复杂登录** | 外挂 Playwright MCP 脱离代理熔断与范围管控 | 无头爬虫遇到 SSO / 硬件 MFA 即中断 | **走范围网关的原生 Go CDP 受控浏览器 + Web 界面一键人工接管** |
+| **跨跳板机多机协同** | 需将昂贵 API Key 拷入远端跳板机 | 手工拼装多级 `proxychains` | **主控独占模型密钥；无状态 `pwnterm drone` 走 SSH 零端口或 TLS 指纹锁定接入** |
+| **插件与工具扩展安全** | 宿主机裸跑任意脚本与高危读写 MCP | 固定 YAML 模板 DSL | **Ed25519 签名 `.pwnterm-plugin` 单文件包 + 任务级授权 + Seatbelt / `bwrap` 内核沙箱** |
 
-每场测试状态均持久化至本地 `~/.pwnterm/state/pwnterm.db`（纯 Go WAL 模式 SQLite，权限 `0600`）与 `~/.pwnterm/blobs/sha256/` 内容寻址归档库：
+## 九大技术支柱快速锚点
 
-- **结构化攻击图谱：** 主机、接口路由、服务指纹、多角色凭据、攻击假设、门禁反证、HTTP 证据对与已确认漏洞均落入强类型表，而非仅留在易丢失的对话上下文中。
-- **扫描器输出自动蒸馏：** `subfinder`、`httpx`、`naabu`、`nmap`、`ffuf`、`nuclei` 的海量原始输出自动按 SHA-256 归档冷存储，仅将结构化资产增量写入图谱并馈送模型。
-- **状态回注式 `/compact`：** 上下文压缩裁剪历史对话前，引擎先刷盘关键事实，并自动回注当前任务快照（授权范围、代理锁状态、活跃接口、角色凭据、已确认漏洞与已排除死路），避免重复盲扫。
+以下小节与 GitHub README 及 CLI 帮助链接保持锚点一一对应，并指向各自的深度专章：
 
-## 03. 范围门禁与命名代理路由 {#egress}
+### 01. 快速开始与对话式 CLI
 
-PwnTerm 在 Go 套接字与进程网关层强制执行边界控制，拒绝依赖易被子进程绕过的环境变量：
+一条命令即可在 macOS/Linux（`curl -fsSL https://pwnterm.sh/install.sh | sh`）或 Windows（`irm https://pwnterm.sh/install.ps1 | iex`）完成 SHA-256 校验安装，输入 `pwnterm` 启动首次向导配置代理与任意模型。完整步骤见 [安装与第一场评估任务](/zh/docs/install-and-first-task/) 与 [日常使用手册](/zh/docs/everyday-use/)。
 
-- **授权范围与目标门禁（Target Gate）：** 允许域名/CIDR、禁测路径（如 `!/admin/delete`）与速率限制在每次 HTTP 请求、重定向跳转、DNS 解析、受控浏览器导航及插件调用时逐跳核验。首次触碰未声明目标时自动弹出交互门禁（仅放行范围 / 放行并强制绑定代理 / 拒绝）。
-- **命名代理配置（`/proxy`）：** 支持维护多套命名代理（如 `burp`、`corp-jump`、`wireguard-exit`），覆盖 `http`、`https`、`socks5`、`socks5h`、认证凭据与自定义 CA 证书，支持按任务绑定（`--proxy-llm` 可同时接管模型 API 流量）。
-- **断连即锁死（Fail-Closed Kill-Switch）：** 一旦锁定的上游代理掉线或探活失败，立即掐断活动连接并锁死直连出口，严防回退宿主机真实 IP。
+### 02. 攻防世界图与上下文压缩
 
-## 04. 真值体系、在线验证器与证据胶囊 {#verification}
+全部持久化数据收纳于 `~/.pwnterm/`（`0700`）下的 `platform.db`（WAL SQLite，`0600`）。`subfinder`、`httpx`、`naabu`、`nmap`、`ffuf`、`nuclei` 的海量原始输出自动归档冷存储并蒸馏为结构化资产。详见 [系统总体架构与 SQLite 攻防世界图](/zh/docs/architecture/)。
 
-PwnTerm 严格区分“模型猜测”与“服务端真值”：
+### 03. 范围门禁与命名代理路由
 
-1. **候选线索（`candidate`）：** 模型的初步怀疑或单次异常观测仅进入候选队列（`finding_candidates`），绝不直接虚增正式漏洞计数。
-2. **已验证门禁反证（`control`）：** 目标正常拦截的 `401/403`、租户隔离与归属校验被记录为有效安全门禁（`security_controls`），与真漏洞清晰剥离。
-3. **验证器确认漏洞（`verified`）：** 内置纯 Go 确定性在线验证器（`authz_diff`、`idor_object_probe`、`oob_canary`、`reflection_context`、`state_transition`）自动对目标重放基线请求、越权请求与负向对照请求。仅当出现可复现的权限/状态差异时才晋升为正式漏洞，并封存免凭证 SHA-256 签封的 **证据胶囊（Proof Capsule）**，支持 `pwnterm proof replay` 修复回归重放与 `pwnterm verify-bundle` 离线审计。
+所有 HTTP 探针、多身份矩阵、`WebFetch`、`Bash` 回环代理、持久 PTY 会话与受控 Chrome 均经由 `internal/egress` 出网，内置云元数据防重绑定校验（`ValidateDialIP`）、通配符 Target Gate 与 v3.2 任务级命名代理熔断。详见 [授权规则 RoE、目标门禁与命名代理路由](/zh/docs/egress-and-proxies/)。
 
-## 05. 战术 Playbook 与 OpenAPI 覆盖率矩阵 {#playbooks}
+### 04. 真值体系、验证器与证据胶囊
 
-- **11 套内置漏洞挖掘 Playbook：** 按需渐进加载，覆盖 BOLA/BFLA 多角色权限矩阵、IDOR 与 GraphQL 对象图遍历、JWT/OIDC 会话缺陷、并发竞态（Race Condition）、SSRF 与云元数据探测、业务状态机跳步、批量赋值（Mass Assignment）、文件上传解析链、XSS/CSP DOM 验证、路径穿越及分页/导出越权泄露。
-- **接口 × 角色覆盖率账本：** 自动导入 OpenAPI/Swagger、HAR 流量与爬取路由，维护 `接口 × 身份 × 测试类别` 覆盖矩阵，跨压缩轮次持续追踪漏测面。
+模型调用 `report_finding` 默认仅记为 `candidate` 候选；唯有通过 `pwnterm evidence verify` 操作员确认或内置实时验证器（`bola-diff`、`unauth-exposure`，含 `nc-<16hex>` 随机路径负对照）签发收据后才晋升为 `verified` 正式漏洞，并可导出零凭证 `pwnterm.proof-capsule/1` 供修复回归重放。详见 [服务端真值、确定性验证器与证据胶囊](/zh/docs/verification-and-proof/)。
 
-## 06. 受控浏览器工作台 {#browser-fleet}
+### 05. 战术 Playbook 与覆盖率矩阵
 
-内置纯 Go Chrome DevTools Protocol（CDP）受控浏览器引擎，专为现代 SPA 前端、复杂 SSO/MFA 登录态与 DOM 级验证打造：
+二进制内置 11 套按需触发的 MIT 漏洞狩猎 Playbook（闲置上下文开销 ≤500 tokens）以及支持 OpenAPI 3 / Swagger 2 自动导入的 `(method, path_template) × role` 覆盖率账本。详见 [11 套漏洞挖掘 Playbook 与接口覆盖率矩阵](/zh/docs/playbooks-and-coverage/)。
 
-- **无头沙箱或接管已登录标签页：** 可启动预绑定任务代理与范围门禁的独立 Chrome 实例，也可通过 `--cdp-url` 附着到测试人员已登录的浏览器实例，将最新 Cookie / Bearer Token 一键同步至 `auth_matrix` 角色槽位。
-- **DOM 与网络双栈取证：** 直接采集无障碍 DOM 树、存储状态、控制台日志、XHR/Fetch 报文对与页面截图并封入证据胶囊；开启 `/remote` 时支持远端画面流预览与人工接管。
+### 06. 受控浏览器工作台
 
-## 07. 免密钥分布式多机集群（`/remote`、`hub`、`drone`） {#fleet}
+内置 `browser` 与 `browser_agent` 驱动强制走范围网关的 Chrome 实例（`--proxy-bypass-list=<-loopback>`），支持命名持久化 Profile、`HttpOnly` Cookie 提取、HAR/控制台采集、本地 300 帧录屏回放与 Web 端 5 分钟人工接管租约。详见 [受控 Chrome 浏览器工作台](/zh/docs/browser-workbench/)。
 
-在一个加密工作台内统筹本机、公网 VPS 与内网 SSH 跳板机，且无需向任何边缘机器下放昂贵的大模型 API Key：
+### 07. 免密钥分布式多机集群
 
-- **主控推理 + 免密钥边缘节点：** 模型密钥仅保存在主控机；远端跳板机以 `pwnterm drone` 运行（支持 TLS 1.3 + SHA-256 证书指纹锁死反向连接，或零监听端口 SSH stdio 隧道），仅执行经范围与代理校验的受控工具调用。
-- **按需开启 `/remote` 控制台：** 默认零监听端口；开启后在一个页面查看 `PWN-1..N` 任务看板、资产拓扑、HTTP 证据库、实时终端流、远端浏览器画面与 `[y/N/a]` 审批同步。
+默认零监听端口；按需开启 `/remote` 或独立部署 `pwnterm hub`，即可在同一工作台查看任务看板、资产地图、证据库与多机分屏实时终端，并通过 SSH 零端口 `--stdio` 或 TLS 指纹锁定调度免密钥 `pwnterm drone` 节点（支持 `node` + `via` 二跳穿透与双端审计）。详见 [Web 工作台与免密钥分布式集群](/zh/docs/remote-and-fleet/) 与 [假设依赖图调度与子 Agent](/zh/docs/orchestration-and-subagents/)。
 
-## 08. 签名插件平台与 OS 内核沙箱（`v3.5`） {#plugins}
+### 08. 签名插件与 OS 内核沙箱 (`v3.5`)
 
-支持通过 JSON-over-stdio 脚本、HTTP/SSE 服务、MCP Server、C2 桥接器或自定义二进制扩展工具面，并置于最小权限隔离之下：
+通过四层严格门禁扩展战术包、安全占位符报告包、只读 MCP（`mcp__<id>__<tool>`）与逐次审批 `pwnterm-c2/1` 适配器（Caldera、Sliver、Mock）；第三方二进制插件强制运行于 macOS Seatbelt 或 Linux `bubblewrap` 默认拒绝内核沙箱中。详见 [插件平台总览](/zh/docs/plugins-overview/)、[开发与打包自定义插件](/zh/docs/plugins-authoring/) 与 [OS 内核级沙箱](/zh/docs/os-sandbox/)。
 
-- **Ed25519 数字签名与任务级白名单：** 支持生成密钥并打包单文件 `.pwnterm-plugin`（`pwnterm plugin keygen` / `pack`），结合本地信任库与 `plugins.lock.json` 校验摘要，按单场任务（`--task PWN-1`）显式授权启用而非全局裸奔。
-- **OS 内核级沙箱强制隔离：** 插件清单声明的网络策略（`none` / `proxy-only` / `scoped`）、文件系统路径、环境变量白名单与超时上限，在 **macOS** 编译为原生 **Seatbelt**（`sandbox-exec` SBPL）规则，在 **Linux** 编译为 **`bubblewrap`**（`bwrap --unshare-net` 命名空间隔离）策略，确保第三方插件无法绕过代理熔断或偷读宿主机私钥。
+### 09. 不可信目标隔离与基准评测
 
-## 09. 不可信目标防注入、宿主机加固与 Kestrel 基准评测 {#security}
-
-- **终端转义剥离与污点隔离：** 工具输出在渲染前自动剥离危险 ANSI/OSC 控制序列，并对不可信目标响应附加污点边界，防止目标返回内容通过提示注入劫持测试流程。
-- **宿主机凭据与运行态硬保护：** 文件、搜索、Bash 与持久终端统一拦截对 `~/.ssh`、云凭据及 `~/.pwnterm` 状态目录的读写访问。
-- **Kestrel 权限审计基准靶场：** 内置可复现多租户评测靶场与原生 SQLite 真值评分器（`scripts/eval/kestrel_lab.py` & `native_score.py`），直接核验验证器确认的真阳性漏洞、安全门禁反证记录以及越界陷阱零发包。
-
-请仅在获得明确授权的目标上使用。
+目标返回内容自动剥离危险 ANSI/OSC 终端控制序列并施加污点围栏，`~/.pwnterm` 与宿主机敏感凭据在权限网关层无条件硬拦截；仓库内置 Kestrel 多租户靶场与不看口头报告、直读 SQLite 真值的 `native_score.py` 基准评测器。详见 [宿主机加固与 Kestrel 基准评测](/zh/docs/security-and-eval/)。

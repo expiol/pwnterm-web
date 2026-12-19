@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install &amp; First Engagement — PwnTerm v3.5.0 Docs</title>
+  <meta name="description" content="Install PwnTerm on macOS, Linux, or Windows, complete first-run model and proxy setup, run your first scoped security assessment, and verify findings.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#efede8">
+  <meta name="author" content="PwnTerm Contributors">
+
+  <link rel="canonical" href="https://pwnterm.sh/docs/install-and-first-task/">
+  <link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/install-and-first-task/">
+  <link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/install-and-first-task/">
+  <link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/install-and-first-task/">
+  <link rel="alternate" type="text/markdown" href="/docs/install-and-first-task/index.md" title="Markdown">
+  <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PwnTerm Docs">
+  <meta property="og:title" content="Install &amp; First Engagement — PwnTerm v3.5.0 Docs">
+  <meta property="og:description" content="Install PwnTerm on macOS, Linux, or Windows, complete first-run model and proxy setup, run your first scoped security assessment, and verify findings.">
+  <meta property="og:url" content="https://pwnterm.sh/docs/install-and-first-task/">
+  <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Install &amp; First Engagement — PwnTerm v3.5.0 Docs">
+  <meta name="twitter:description" content="Install PwnTerm on macOS, Linux, or Windows, complete first-run model and proxy setup, run your first scoped security assessment, and verify findings.">
+  <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Install & First Engagement — PwnTerm v3.5.0 Docs",
+  "description": "Install PwnTerm on macOS, Linux, or Windows, complete first-run model and proxy setup, run your first scoped security assessment, and verify findings.",
+  "url": "https://pwnterm.sh/docs/install-and-first-task/",
+  "inLanguage": "en",
+  "version": "3.5.0",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "PwnTerm Documentation",
+    "url": "https://pwnterm.sh/docs/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PwnTerm"
+  }
+}
+  </script>
+</head>
+<body class="is-docs-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="docs-wrap nav">
+      <a href="/" class="brand" aria-label="PwnTerm">PwnTerm</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#features">Features</a><a href="/#compare">Compare</a><a href="/#models">Models</a><a href="/#faq">FAQ</a><a href="/docs/" class="nav-docs is-current">Docs</a>
+      </nav>
+      <div class="nav-actions">
+        <details class="lang">
+          <summary aria-label="Language: English"><svg class="lang-globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M2.75 12h18.5M12 2.75c2.5 2.6 3.75 5.68 3.75 9.25S14.5 18.65 12 21.25M12 2.75C9.5 5.35 8.25 8.43 8.25 12S9.5 18.65 12 21.25"/></svg><span class="lang-full">English</span><span class="lang-code">EN</span><svg class="lang-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></summary>
+          <ul class="lang-menu">
+            <li><a href="/docs/install-and-first-task/" hreflang="en" lang="en" aria-current="page">English<span>EN</span></a></li>
+            <li><a href="/zh/docs/install-and-first-task/" hreflang="zh-CN" lang="zh-CN">简体中文<span>CN</span></a></li>
+          </ul>
+        </details>
+        <a href="https://github.com/expiol/pwnterm" class="nav-gh" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="docs-wrap docs-three-col">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="Filter 18 chapters..." aria-label="Filter 18 chapters...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Start Here</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/install-and-first-task/" class="active" aria-current="page">Install &amp; First Engagement</a></li>
+<li><a href="/docs/how-it-works/">How It Works</a></li>
+<li><a href="/docs/everyday-use/">Everyday Use &amp; Tasks</a></li>
+<li><a href="/docs/scenarios/">Real-World Scenarios</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Core Architecture</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/architecture/">World Graph &amp; Compaction</a></li>
+<li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
+<li><a href="/docs/verification-and-proof/">Oracles &amp; Proof Capsules</a></li>
+<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Coverage</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Workbenches &amp; Fleet</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/browser-workbench/">Controlled Browser</a></li>
+<li><a href="/docs/remote-and-fleet/">/remote, Hub &amp; Drones</a></li>
+<li><a href="/docs/orchestration-and-subagents/">Hypothesis DAG &amp; Sub-Agents</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
+<li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Security &amp; Reference</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
+<li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+</ul></div>
+    </aside>
+
+    <article class="docs-article">
+      <div class="docs-mobile-bars">
+        <details class="docs-mobile-toc">
+          <summary>Browse all 18 docs pages</summary>
+          <div class="docs-mobile-nav-inner">
+            <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="Filter 18 chapters..." aria-label="Filter 18 chapters...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Start Here</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/install-and-first-task/" class="active" aria-current="page">Install &amp; First Engagement</a></li>
+<li><a href="/docs/how-it-works/">How It Works</a></li>
+<li><a href="/docs/everyday-use/">Everyday Use &amp; Tasks</a></li>
+<li><a href="/docs/scenarios/">Real-World Scenarios</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Core Architecture</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/architecture/">World Graph &amp; Compaction</a></li>
+<li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
+<li><a href="/docs/verification-and-proof/">Oracles &amp; Proof Capsules</a></li>
+<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Coverage</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Workbenches &amp; Fleet</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/browser-workbench/">Controlled Browser</a></li>
+<li><a href="/docs/remote-and-fleet/">/remote, Hub &amp; Drones</a></li>
+<li><a href="/docs/orchestration-and-subagents/">Hypothesis DAG &amp; Sub-Agents</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
+<li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Security &amp; Reference</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
+<li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+</ul></div>
+          </div>
+        </details>
+        <details class="docs-mobile-toc"><summary>On this page</summary><ul><li><a href="#system-requirements">System Requirements</a></li>
+<li><a href="#installation-methods">Installation Methods</a></li>
+<li class="is-sub"><a href="#1-verified-shell-installer-macos-linux-recommended">1. Verified Shell Installer (macOS &amp; Linux — Recommended)</a></li>
+<li class="is-sub"><a href="#2-verified-powershell-installer-windows">2. Verified PowerShell Installer (Windows)</a></li>
+<li class="is-sub"><a href="#3-homebrew-npm-or-go-toolchain">3. Homebrew, npm, or Go Toolchain</a></li>
+<li class="is-sub"><a href="#4-environment-health-check">4. Environment Health Check</a></li>
+<li><a href="#first-run-onboarding-proxy-model-setup">First-Run Onboarding: Proxy &amp; Model Setup</a></li>
+<li><a href="#walkthrough-your-first-scoped-engagement">Walkthrough: Your First Scoped Engagement</a></li>
+<li class="is-sub"><a href="#step-1-define-scope-exclusions-roles-naturally">Step 1: Define Scope, Exclusions &amp; Roles Naturally</a></li>
+<li class="is-sub"><a href="#step-2-multi-role-replay-oracle-verification">Step 2: Multi-Role Replay &amp; Oracle Verification</a></li>
+<li class="is-sub"><a href="#step-3-inspect-findings-export-proof-reports">Step 3: Inspect Findings, Export Proof &amp; Reports</a></li>
+<li><a href="#crash-recovery-resuming-runs">Crash Recovery &amp; Resuming Runs</a></li>
+<li><a href="#keeping-pwnterm-updated">Keeping PwnTerm Updated</a></li></ul></details>
+      </div>
+
+      <header class="docs-page-head">
+        <div class="docs-breadcrumb">
+          <a href="/docs/">Docs</a>
+          <span>/</span>
+          <span>Start Here</span>
+          <span class="docs-ver-pill">v3.5.0</span>
+        </div>
+        <h1>Install &amp; First Engagement</h1>
+        <p class="docs-page-desc">Install PwnTerm on macOS, Linux, or Windows, complete first-run model and proxy setup, run your first scoped security assessment, and verify findings.</p>
+        <div class="docs-page-actions">
+          <a href="/docs/install-and-first-task/index.md" type="text/markdown">Markdown</a>
+          <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog ↗</a>
+        </div>
+      </header>
+
+      <div class="docs-prose">
+<p>PwnTerm compiles to a single static Go binary (<code>CGO_ENABLED=0</code>) containing the terminal UI, pure-Go SQLite engine, Egress Scope Gateway, deterministic HTTP verification oracles, CDP browser controller, <code>/remote</code> web workspace, <code>hub</code>/<code>drone</code> fleet runtime, and six offline demo plugins. No Python, Node.js, or external database daemon is required.</p>
+<h2 id="system-requirements" class="doc-heading doc-h2">System Requirements<a class="doc-anchor" href="#system-requirements" aria-label="Anchor">#</a></h2>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
+<th>Platform</th>
+<th>Architectures</th>
+<th>Optional Host Binaries</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>macOS</strong> (<code>13+</code>)</td>
+<td><code>arm64</code> (Apple Silicon), <code>amd64</code></td>
+<td>Chrome / Chromium (for <code>browser</code> tool); <code>/usr/bin/sandbox-exec</code> is built into macOS for binary plugins</td>
+</tr>
+<tr>
+<td><strong>Linux</strong></td>
+<td><code>amd64</code>, <code>arm64</code></td>
+<td>Chrome / Chromium (for <code>browser</code> tool); <code>bwrap</code> (<code>bubblewrap</code>) required if running third-party binary plugins; <code>tmux</code> optional for detachable PTY backend</td>
+</tr>
+<tr>
+<td><strong>Windows</strong> (<code>10/11</code>)</td>
+<td><code>amd64</code>, <code>arm64</code></td>
+<td>Chrome / Edge Chromium (for <code>browser</code> tool); Note: third-party <code>entrypoint.type=binary</code> plugins fail closed on Windows because no Seatbelt/bwrap kernel sandbox is available</td>
+</tr>
+</tbody></table></div>
+<h2 id="installation-methods" class="doc-heading doc-h2">Installation Methods<a class="doc-anchor" href="#installation-methods" aria-label="Anchor">#</a></h2>
+<h3 id="1-verified-shell-installer-macos-linux-recommended" class="doc-heading doc-h3">1. Verified Shell Installer (macOS &amp; Linux — Recommended)<a class="doc-anchor" href="#1-verified-shell-installer-macos-linux-recommended" aria-label="Anchor">#</a></h3>
+<p>The POSIX installer detects your OS/CPU, downloads the release archive and <code>checksums.txt</code> over HTTPS, verifies the SHA-256 digest before extraction, and installs <code>pwnterm</code> into <code>~/.local/bin</code> (or <code>/usr/local/bin</code> when writable):</p>
+<div class="doc-code"><div class="doc-code-bar"><span>macOS / Linux</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>curl -fsSL https://pwnterm.sh/install.sh | sh
+pwnterm version</code></pre></div>
+<h3 id="2-verified-powershell-installer-windows" class="doc-heading doc-h3">2. Verified PowerShell Installer (Windows)<a class="doc-anchor" href="#2-verified-powershell-installer-windows" aria-label="Anchor">#</a></h3>
+<p>The PowerShell installer verifies the archive hash with <code>Get-FileHash -Algorithm SHA256</code> against <code>checksums.txt</code>, places <code>pwnterm.exe</code> under <code>%LOCALAPPDATA%\Programs\pwnterm\bin</code>, and adds it to your user <code>PATH</code>:</p>
+<div class="doc-code"><div class="doc-code-bar"><span>Windows PowerShell</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>irm https://pwnterm.sh/install.ps1 | iex
+pwnterm version</code></pre></div>
+<h3 id="3-homebrew-npm-or-go-toolchain" class="doc-heading doc-h3">3. Homebrew, npm, or Go Toolchain<a class="doc-anchor" href="#3-homebrew-npm-or-go-toolchain" aria-label="Anchor">#</a></h3>
+<div class="doc-code"><div class="doc-code-bar"><span>Package Managers</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code># Homebrew (macOS &amp; Linux)
+brew tap expiol/tap &amp;&amp; brew install pwnterm
+
+# npm global wrapper (downloads platform-matched verified binary)
+npm install -g pwnterm
+
+# Build from source (requires Go 1.26+)
+go install github.com/expiol/pwnterm/cmd/pwnterm@latest</code></pre></div>
+<h3 id="4-environment-health-check" class="doc-heading doc-h3">4. Environment Health Check<a class="doc-anchor" href="#4-environment-health-check" aria-label="Anchor">#</a></h3>
+<p>Run <code>pwnterm doctor</code> anytime (or <code>/doctor</code> inside the TUI) to inspect configuration permissions, SQLite WAL state, catalog adapters, Chrome availability, and OS sandbox readiness:</p>
+<div class="doc-code"><div class="doc-code-bar"><span>Diagnostic Check</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>pwnterm doctor</code></pre></div>
+<h2 id="first-run-onboarding-proxy-model-setup" class="doc-heading doc-h2">First-Run Onboarding: Proxy &amp; Model Setup<a class="doc-anchor" href="#first-run-onboarding-proxy-model-setup" aria-label="Anchor">#</a></h2>
+<p>Run <code>pwnterm</code> with no arguments to launch the interactive terminal UI:</p>
+<div class="doc-code"><div class="doc-code-bar"><span>bash</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>pwnterm</code></pre></div>
+<p>When <code>~/.pwnterm/config.json</code> has no configured model profile yet, PwnTerm opens the guided setup screen:</p>
+<ol class="doc-list">
+<li>**Optional Egress Proxy First (<code>⇄ Configure proxy</code>)**: If your workstation sits behind a corporate proxy, or if you want both model discovery (<code>/v1/models</code>) and tool traffic routed through a local SOCKS5/HTTP tunnel (<code>socks5://127.0.0.1:1080</code> or <code>http://127.0.0.1:8080</code>) from packet zero, select the proxy entry first. PwnTerm probes the upstream and pins the fail-closed dialer immediately.</li>
+<li><strong>Choose Any Model Provider</strong>: Pick from 20+ built-in providers (DeepSeek, Anthropic Claude, OpenAI, Google Gemini, OpenRouter, Groq, Mistral, xAI, Qwen, GLM, Kimi, Bedrock, Vertex, local Ollama, vLLM, LM Studio) or choose <strong>Custom OpenAI-Compatible Gateway</strong> to enter a base URL and auto-discover available models.</li>
+<li><strong>Automatic Context Window Detection</strong>: PwnTerm reads the model&#x27;s native context window automatically (for example <code>1,048,576</code> tokens on 1M-context models or <code>128,000</code> / <code>200,000</code> tokens on standard models) without artificially clamping you to legacy limits.</li>
+</ol>
+<div class="doc-callout doc-callout--tip"><strong>Tip:</strong> Prefer headless setup for CI or disposable VMs? Configure a profile directly from the CLI without echoing secrets into shell history by passing environment variables or <code>pwnterm config set</code>: <code>pwnterm config set --provider deepseek --model deepseek-chat --api-key &quot;$DEEPSEEK_API_KEY&quot;</code></div>
+<h2 id="walkthrough-your-first-scoped-engagement" class="doc-heading doc-h2">Walkthrough: Your First Scoped Engagement<a class="doc-anchor" href="#walkthrough-your-first-scoped-engagement" aria-label="Anchor">#</a></h2>
+<p>You do not need to memorize complex CLI flags to run an assessment. Start <code>pwnterm</code> and describe the authorized engagement in plain language.</p>
+<h3 id="step-1-define-scope-exclusions-roles-naturally" class="doc-heading doc-h3">Step 1: Define Scope, Exclusions &amp; Roles Naturally<a class="doc-anchor" href="#step-1-define-scope-exclusions-roles-naturally" aria-label="Anchor">#</a></h3>
+<p>Type a natural prompt in the TUI:</p>
+<div class="doc-code"><div class="doc-code-bar"><span>Interactive Prompt</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>Assess https://api.staging.acme.test for cross-tenant authorization bugs.
+Keep /api/v1/admin/purge strictly out of scope.
+Use these two test accounts:
+- tenant_a_owner: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6...
+- tenant_b_member: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6...
+Import https://api.staging.acme.test/openapi.json first and check invoice and API-key endpoints.</code></pre></div>
+<p>Behind the scenes, PwnTerm executes deterministic workspace mutations (prompting for operator confirmation where policy requires):</p>
+<ul class="doc-list">
+<li>Creates and binds task <code>PWN-1</code> with <code>include: [&quot;api.staging.acme.test&quot;]</code> and <code>exclude: [&quot;api.staging.acme.test/api/v1/admin/purge&quot;]</code>.</li>
+<li>Stores <code>tenant_a_owner</code> and <code>tenant_b_member</code> in the encrypted/0600-guarded <code>identities</code> table (redacting raw tokens from future summaries and export bundles).</li>
+<li>Calls <code>sync_recon</code> to parse <code>openapi.json</code>, seeding every documented <code>(method, path_template)</code> into the <code>assets</code> table and initializing the <code>Endpoint × Role</code> coverage matrix.</li>
+</ul>
+<h3 id="step-2-multi-role-replay-oracle-verification" class="doc-heading doc-h3">Step 2: Multi-Role Replay &amp; Oracle Verification<a class="doc-anchor" href="#step-2-multi-role-replay-oracle-verification" aria-label="Anchor">#</a></h3>
+<p>Instead of writing fragile <code>curl</code> loops, the agent:</p>
+<ol class="doc-list">
+<li>Trigger-loads the <code>bughunt-bola</code> playbook via <code>Skill</code>.</li>
+<li>Calls <code>traffic_replay_matrix</code> across <code>tenant_a_owner</code>, <code>tenant_b_member</code>, and <code>unauth</code> on <code>/api/v1/tenants/42/keys</code>.</li>
+<li>Observes a <code>200 OK</code> cross-tenant read and logs a <strong>Candidate</strong> finding via <code>report_finding</code> (<code>verificationState = candidate</code>).</li>
+<li>Calls <code>run_oracle(oracle=&quot;bola-diff&quot;, ...)</code> to prove the vulnerability deterministically. The Go oracle sends live scoped probes for <code>owner</code>, <code>attacker</code>, <code>unauth</code>, plus a randomized nonexistent-resource negative control (<code>/api/v1/tenants/nc-9f41c08a2b1e7d04/keys</code>) to rule out soft-200 catch-all responses.</li>
+<li>Only when every assertion passes does the server write a <code>deterministic_rule</code> receipt (<code>oracle:bola-diff:v1</code>) and promote the finding from <code>candidate</code> to **<code>verified</code>**.</li>
+</ol>
+<h3 id="step-3-inspect-findings-export-proof-reports" class="doc-heading doc-h3">Step 3: Inspect Findings, Export Proof &amp; Reports<a class="doc-anchor" href="#step-3-inspect-findings-export-proof-reports" aria-label="Anchor">#</a></h3>
+<p>Check your verified results and generate deliverables directly from the TUI or CLI:</p>
+<div class="doc-code"><div class="doc-code-bar"><span>Inspect &amp; Export</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code># Inside TUI:
+/finding list
+/board
+/report markdown technical
+/report zip
+
+# Or from the terminal CLI:
+pwnterm finding list --task PWN-1
+pwnterm proof export --finding &lt;finding-id&gt; -o pwn1-bola.capsule.json
+pwnterm report bundle --task PWN-1 -o pwn1-evidence.zip
+pwnterm verify-bundle pwn1-evidence.zip</code></pre></div>
+<h2 id="crash-recovery-resuming-runs" class="doc-heading doc-h2">Crash Recovery &amp; Resuming Runs<a class="doc-anchor" href="#crash-recovery-resuming-runs" aria-label="Anchor">#</a></h2>
+<p>Every completed model turn and tool result checkpoints safely into <code>platform.db</code> (<code>agent_runs</code> and <code>run_events</code>), including token usage and CNY/USD cost accumulators. If your terminal closes, SSH disconnects, or a proxy kill-switch halts execution:</p>
+<div class="doc-code"><div class="doc-code-bar"><span>Resume Without Replaying Mutating Calls</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code># Resume the most recent interrupted run
+pwnterm resume --last
+
+# Or list durable runs and pick a specific run ID
+pwnterm runs --task PWN-1
+pwnterm resume run_01j8...</code></pre></div>
+<p><code>pwnterm resume</code> reconstructs exact state from the last committed safe point without double-executing mutating tool calls.</p>
+<h2 id="keeping-pwnterm-updated" class="doc-heading doc-h2">Keeping PwnTerm Updated<a class="doc-anchor" href="#keeping-pwnterm-updated" aria-label="Anchor">#</a></h2>
+<p>In interactive TUI sessions, PwnTerm performs a silent, non-blocking 24-hour cached release check (skipped automatically when opted out or locked) and shows a subtle single-line hint when a newer release is available.</p>
+<ul class="doc-list">
+<li>Run <code>/update</code> inside the TUI (or <code>pwnterm update</code> in your shell) to check and upgrade.</li>
+<li>The updater routes through your active proxy policy (including task <code>DefaultProxyProfile</code>), downloads <code>checksums.txt</code>, verifies the binary&#x27;s SHA-256 digest before staging, and prompts you to restart.</li>
+</ul>
+      </div>
+
+      <nav class="docs-pager" aria-label="Pagination">
+<a class="docs-pager-card is-prev" href="/docs/"><span>← Previous</span><strong>What is PwnTerm?</strong></a>
+<a class="docs-pager-card is-next" href="/docs/how-it-works/"><span>Next →</span><strong>How It Works: The 4-Phase Assessment Loop</strong></a>
+</nav>
+    </article>
+
+    <aside class="docs-onpage" aria-label="On this page">
+      <div class="docs-toc-title">On this page</div>
+      <ul class="docs-toc-list">
+        <li><a href="#system-requirements">System Requirements</a></li>
+<li><a href="#installation-methods">Installation Methods</a></li>
+<li class="is-sub"><a href="#1-verified-shell-installer-macos-linux-recommended">1. Verified Shell Installer (macOS &amp; Linux — Recommended)</a></li>
+<li class="is-sub"><a href="#2-verified-powershell-installer-windows">2. Verified PowerShell Installer (Windows)</a></li>
+<li class="is-sub"><a href="#3-homebrew-npm-or-go-toolchain">3. Homebrew, npm, or Go Toolchain</a></li>
+<li class="is-sub"><a href="#4-environment-health-check">4. Environment Health Check</a></li>
+<li><a href="#first-run-onboarding-proxy-model-setup">First-Run Onboarding: Proxy &amp; Model Setup</a></li>
+<li><a href="#walkthrough-your-first-scoped-engagement">Walkthrough: Your First Scoped Engagement</a></li>
+<li class="is-sub"><a href="#step-1-define-scope-exclusions-roles-naturally">Step 1: Define Scope, Exclusions &amp; Roles Naturally</a></li>
+<li class="is-sub"><a href="#step-2-multi-role-replay-oracle-verification">Step 2: Multi-Role Replay &amp; Oracle Verification</a></li>
+<li class="is-sub"><a href="#step-3-inspect-findings-export-proof-reports">Step 3: Inspect Findings, Export Proof &amp; Reports</a></li>
+<li><a href="#crash-recovery-resuming-runs">Crash Recovery &amp; Resuming Runs</a></li>
+<li><a href="#keeping-pwnterm-updated">Keeping PwnTerm Updated</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="docs-wrap footer-inner">
+      <p><strong>PwnTerm v3.5.0</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/docs/">Docs</a>
+        <a href="/docs/install-and-first-task/index.md">Docs.md</a>
+        <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/zh/docs/install-and-first-task/" hreflang="zh-CN" lang="zh-CN">简体中文</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

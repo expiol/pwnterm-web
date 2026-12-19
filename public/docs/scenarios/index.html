@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Real-World Security Assessment Scenarios — PwnTerm v3.5.0 Docs</title>
+  <meta name="description" content="Step-by-step operator playbooks for multi-tenant SaaS BOLA audits, SSO/MFA SPA assessments, Burp/WireGuard proxy pinning, multi-hop internal pivoting, and patch regression replay.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#efede8">
+  <meta name="author" content="PwnTerm Contributors">
+
+  <link rel="canonical" href="https://pwnterm.sh/docs/scenarios/">
+  <link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/scenarios/">
+  <link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/scenarios/">
+  <link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/scenarios/">
+  <link rel="alternate" type="text/markdown" href="/docs/scenarios/index.md" title="Markdown">
+  <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PwnTerm Docs">
+  <meta property="og:title" content="Real-World Security Assessment Scenarios — PwnTerm v3.5.0 Docs">
+  <meta property="og:description" content="Step-by-step operator playbooks for multi-tenant SaaS BOLA audits, SSO/MFA SPA assessments, Burp/WireGuard proxy pinning, multi-hop internal pivoting, and patch regression replay.">
+  <meta property="og:url" content="https://pwnterm.sh/docs/scenarios/">
+  <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Real-World Security Assessment Scenarios — PwnTerm v3.5.0 Docs">
+  <meta name="twitter:description" content="Step-by-step operator playbooks for multi-tenant SaaS BOLA audits, SSO/MFA SPA assessments, Burp/WireGuard proxy pinning, multi-hop internal pivoting, and patch regression replay.">
+  <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Real-World Security Assessment Scenarios — PwnTerm v3.5.0 Docs",
+  "description": "Step-by-step operator playbooks for multi-tenant SaaS BOLA audits, SSO/MFA SPA assessments, Burp/WireGuard proxy pinning, multi-hop internal pivoting, and patch regression replay.",
+  "url": "https://pwnterm.sh/docs/scenarios/",
+  "inLanguage": "en",
+  "version": "3.5.0",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "PwnTerm Documentation",
+    "url": "https://pwnterm.sh/docs/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PwnTerm"
+  }
+}
+  </script>
+</head>
+<body class="is-docs-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="docs-wrap nav">
+      <a href="/" class="brand" aria-label="PwnTerm">PwnTerm</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#features">Features</a><a href="/#compare">Compare</a><a href="/#models">Models</a><a href="/#faq">FAQ</a><a href="/docs/" class="nav-docs is-current">Docs</a>
+      </nav>
+      <div class="nav-actions">
+        <details class="lang">
+          <summary aria-label="Language: English"><svg class="lang-globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M2.75 12h18.5M12 2.75c2.5 2.6 3.75 5.68 3.75 9.25S14.5 18.65 12 21.25M12 2.75C9.5 5.35 8.25 8.43 8.25 12S9.5 18.65 12 21.25"/></svg><span class="lang-full">English</span><span class="lang-code">EN</span><svg class="lang-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></summary>
+          <ul class="lang-menu">
+            <li><a href="/docs/scenarios/" hreflang="en" lang="en" aria-current="page">English<span>EN</span></a></li>
+            <li><a href="/zh/docs/scenarios/" hreflang="zh-CN" lang="zh-CN">简体中文<span>CN</span></a></li>
+          </ul>
+        </details>
+        <a href="https://github.com/expiol/pwnterm" class="nav-gh" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="docs-wrap docs-three-col">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="Filter 18 chapters..." aria-label="Filter 18 chapters...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Start Here</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/install-and-first-task/">Install &amp; First Engagement</a></li>
+<li><a href="/docs/how-it-works/">How It Works</a></li>
+<li><a href="/docs/everyday-use/">Everyday Use &amp; Tasks</a></li>
+<li><a href="/docs/scenarios/" class="active" aria-current="page">Real-World Scenarios</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Core Architecture</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/architecture/">World Graph &amp; Compaction</a></li>
+<li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
+<li><a href="/docs/verification-and-proof/">Oracles &amp; Proof Capsules</a></li>
+<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Coverage</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Workbenches &amp; Fleet</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/browser-workbench/">Controlled Browser</a></li>
+<li><a href="/docs/remote-and-fleet/">/remote, Hub &amp; Drones</a></li>
+<li><a href="/docs/orchestration-and-subagents/">Hypothesis DAG &amp; Sub-Agents</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
+<li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Security &amp; Reference</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
+<li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+</ul></div>
+    </aside>
+
+    <article class="docs-article">
+      <div class="docs-mobile-bars">
+        <details class="docs-mobile-toc">
+          <summary>Browse all 18 docs pages</summary>
+          <div class="docs-mobile-nav-inner">
+            <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="Filter 18 chapters..." aria-label="Filter 18 chapters...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Start Here</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/install-and-first-task/">Install &amp; First Engagement</a></li>
+<li><a href="/docs/how-it-works/">How It Works</a></li>
+<li><a href="/docs/everyday-use/">Everyday Use &amp; Tasks</a></li>
+<li><a href="/docs/scenarios/" class="active" aria-current="page">Real-World Scenarios</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Core Architecture</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/architecture/">World Graph &amp; Compaction</a></li>
+<li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
+<li><a href="/docs/verification-and-proof/">Oracles &amp; Proof Capsules</a></li>
+<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Coverage</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Workbenches &amp; Fleet</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/browser-workbench/">Controlled Browser</a></li>
+<li><a href="/docs/remote-and-fleet/">/remote, Hub &amp; Drones</a></li>
+<li><a href="/docs/orchestration-and-subagents/">Hypothesis DAG &amp; Sub-Agents</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
+<li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Security &amp; Reference</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
+<li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+</ul></div>
+          </div>
+        </details>
+        <details class="docs-mobile-toc"><summary>On this page</summary><ul><li><a href="#scenario-1-multi-tenant-saas-api-authorization-audit-bola-bfla">Scenario 1: Multi-Tenant SaaS API Authorization Audit (BOLA &amp; BFLA)</a></li>
+<li class="is-sub"><a href="#operator-workflow">Operator Workflow</a></li>
+<li><a href="#scenario-2-modern-spa-with-enterprise-sso-hardware-mfa">Scenario 2: Modern SPA with Enterprise SSO / Hardware MFA</a></li>
+<li class="is-sub"><a href="#operator-workflow-2">Operator Workflow</a></li>
+<li><a href="#scenario-3-multi-proxy-stealth-burp-suite-inspection">Scenario 3: Multi-Proxy Stealth &amp; Burp Suite Inspection</a></li>
+<li class="is-sub"><a href="#operator-workflow-3">Operator Workflow</a></li>
+<li><a href="#scenario-4-distributed-multi-hop-internal-assessment-zero-key-fleet">Scenario 4: Distributed Multi-Hop Internal Assessment (Zero-Key Fleet)</a></li>
+<li class="is-sub"><a href="#operator-workflow-4">Operator Workflow</a></li></ul></details>
+      </div>
+
+      <header class="docs-page-head">
+        <div class="docs-breadcrumb">
+          <a href="/docs/">Docs</a>
+          <span>/</span>
+          <span>Start Here</span>
+          <span class="docs-ver-pill">v3.5.0</span>
+        </div>
+        <h1>Real-World Security Assessment Scenarios</h1>
+        <p class="docs-page-desc">Step-by-step operator playbooks for multi-tenant SaaS BOLA audits, SSO/MFA SPA assessments, Burp/WireGuard proxy pinning, multi-hop internal pivoting, and patch regression replay.</p>
+        <div class="docs-page-actions">
+          <a href="/docs/scenarios/index.md" type="text/markdown">Markdown</a>
+          <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog ↗</a>
+        </div>
+      </header>
+
+      <div class="docs-prose">
+<p>This chapter walks through five end-to-end engagement patterns showing how PwnTerm&#x27;s World Graph, proxy profiles, verification oracles, controlled browser, zero-key drones, and Proof Capsules compose in practice.</p>
+<h2 id="scenario-1-multi-tenant-saas-api-authorization-audit-bola-bfla" class="doc-heading doc-h2">Scenario 1: Multi-Tenant SaaS API Authorization Audit (BOLA &amp; BFLA)<a class="doc-anchor" href="#scenario-1-multi-tenant-saas-api-authorization-audit-bola-bfla" aria-label="Anchor">#</a></h2>
+<p><strong>Goal:</strong> Audit a 60-endpoint REST API (<code>api.acme.test</code>) across three roles (<code>org_admin</code>, <code>billing_viewer</code>, and <code>tenant_b_admin</code>) without missing untested route×role combinations or reporting soft-200 false positives.</p>
+<h3 id="operator-workflow" class="doc-heading doc-h3">Operator Workflow<a class="doc-anchor" href="#operator-workflow" aria-label="Anchor">#</a></h3>
+<ol class="doc-list">
+<li><strong>Seed Scope, OpenAPI &amp; Identities</strong>: Start <code>pwnterm</code> and provide the OpenAPI URL plus test tokens for the three roles. PwnTerm creates <code>PWN-1</code>, stores the three identities in <code>platform.db</code>, and imports all 60 route templates via <code>sync_recon(openapi_json=...)</code>.</li>
+<li><strong>Track Untested Cells</strong>: Switch to <code>/mode recon</code> for cheap initial surface mapping, then <code>/mode attack</code>. The agent calls <code>list_untested_assets</code> and sees <code>60 routes × 4 roles (including unauth) = 240</code> cells in the <code>EndpointRoleCoverage</code> matrix.</li>
+<li><strong>Differential Replay &amp; Live Oracle Proof</strong>: - On <code>GET /api/v1/orgs/100/invoices/9001</code>, <code>traffic_replay_matrix</code> shows <code>org_admin -&gt; 200</code>, <code>tenant_b_admin -&gt; 200</code>, <code>unauth -&gt; 401</code>. - The agent files a <code>candidate</code> finding and immediately runs <code>run_oracle</code> with <code>oracle=&quot;bola-diff&quot;</code>, <code>owner=&quot;org_admin&quot;</code>, <code>attacker=&quot;tenant_b_admin&quot;</code>, <code>owner_field=&quot;org_id&quot;</code>, <code>owner_value=&quot;100&quot;</code>. - The oracle verifies the live cross-tenant leak AND probes <code>/api/v1/orgs/100/invoices/nc-a81f04c92d11e07b</code> to confirm nonexistent IDs return <code>404</code> rather than a generic <code>200</code>, promoting the finding to **<code>verified</code>**. - On <code>POST /api/v1/admin/users</code>, <code>run_oracle(oracle=&quot;auth-boundary&quot;, admin=&quot;org_admin&quot;, restricted=[&quot;billing_viewer&quot;, &quot;unauth&quot;], control_url=&quot;https://api.acme.test/api/v1/profile&quot;)</code> confirms <code>403 Forbidden</code> is properly enforced and records a **<code>control_verified</code>** entry instead of a false positive.</li>
+<li><strong>Deliver</strong>: Run <code>/report markdown technical</code> to output the verified BOLA proof alongside the complete <code>60 × 4</code> route-by-role coverage appendix.</li>
+</ol>
+<hr class="doc-hr">
+<h2 id="scenario-2-modern-spa-with-enterprise-sso-hardware-mfa" class="doc-heading doc-h2">Scenario 2: Modern SPA with Enterprise SSO / Hardware MFA<a class="doc-anchor" href="#scenario-2-modern-spa-with-enterprise-sso-hardware-mfa" aria-label="Anchor">#</a></h2>
+<p><strong>Goal:</strong> Test an authenticated React single-page application (<code>app.acme.test</code>) gated behind Okta WebAuthn/Passkey MFA that headless scripts cannot log into autonomously.</p>
+<h3 id="operator-workflow-2" class="doc-heading doc-h3">Operator Workflow<a class="doc-anchor" href="#operator-workflow-2" aria-label="Anchor">#</a></h3>
+<ol class="doc-list">
+<li>**Open <code>/remote</code> &amp; Launch Named Persistent Browser Profile**: Run <code>/remote local</code> in the TUI to open the local Web Workspace. Ask the agent (or let it call <code>browser</code>) to open <code>https://app.acme.test</code> using a persistent named profile: ``<code>json {&quot;action&quot;: &quot;open&quot;, &quot;url&quot;: &quot;https://app.acme.test&quot;, &quot;profile&quot;: &quot;acme-okta-admin&quot;} </code>`<code> Because </code>browser<code> routes Chrome through the PwnTerm Egress Scope Gateway (</code>--proxy-bypass-list=&lt;-loopback&gt;`), even third-party tracker subresources or out-of-scope redirects are blocked automatically.</li>
+<li><strong>Human Takeover for MFA</strong>: In the Web Workspace <strong>Browser</strong> tab, click <strong>Take Control</strong>. This acquires a 5-minute operator lease (blocking agent <code>browser</code> actions with HTTP <code>409</code> / tool refusal while you interact). Complete the Okta SSO + MFA flow directly in the live viewport, drop an annotation pin on the billing settings widget (<code>&quot;Check GraphQL mutation when toggling seat count&quot;</code>), and click <strong>Release Control</strong>.</li>
+<li>**Sync Session Cookies &amp; Delegate to <code>browser_agent</code>**: - The agent reads your annotation via <code>browser(action=&quot;annotations&quot;)</code>, exports <code>HttpOnly</code> session cookies via <code>browser(action=&quot;cookies&quot;)</code> into <code>upsert_identity(role=&quot;sso_admin&quot;)</code>, and delegates DOM/XHR testing to <code>browser_agent</code>. - All plain-HTTP gateway traffic, HAR exports, console errors, and full-page PNG screenshots attach automatically to <code>PWN-2</code> as <code>TrustTarget</code> evidence, and the local 300-frame JPEG screencast player lets you scrub every step visually.</li>
+</ol>
+<hr class="doc-hr">
+<h2 id="scenario-3-multi-proxy-stealth-burp-suite-inspection" class="doc-heading doc-h2">Scenario 3: Multi-Proxy Stealth &amp; Burp Suite Inspection<a class="doc-anchor" href="#scenario-3-multi-proxy-stealth-burp-suite-inspection" aria-label="Anchor">#</a></h2>
+<p><strong>Goal:</strong> Route general API reconnaissance through a dedicated corporate WireGuard SOCKS5 exit node (<code>socks5h://10.8.0.1:1080</code>) while routing targeted manual PoC probes through a local Burp Suite listener (<code>http://127.0.0.1:8080</code>), guaranteeing zero real-IP packets if either tunnel drops.</p>
+<h3 id="operator-workflow-3" class="doc-heading doc-h3">Operator Workflow<a class="doc-anchor" href="#operator-workflow-3" aria-label="Anchor">#</a></h3>
+<ol class="doc-list">
+<li>**Define Named Proxy Profiles in <code>~/.pwnterm/config.json</code>**: ``<code>json title=&quot;~/.pwnterm/config.json (excerpt)&quot; { &quot;proxyProfiles&quot;: { &quot;wg-exit&quot;: { &quot;url&quot;: &quot;socks5h://${WG_SOCKS_USER}:${WG_SOCKS_PASS}@10.8.0.1:1080&quot;, &quot;remoteDns&quot;: true, &quot;allowedTasks&quot;: [&quot;PWN-3&quot;], &quot;description&quot;: &quot;Dedicated customer-whitelisted WireGuard exit&quot; }, &quot;burp-local&quot;: { &quot;url&quot;: &quot;http://127.0.0.1:8080&quot;, &quot;allowedTasks&quot;: [&quot;PWN-3&quot;], &quot;description&quot;: &quot;Local Burp Suite Pro listener&quot; } } } </code>`<code> </code>${WG_SOCKS_USER}<code> and </code>${WG_SOCKS_PASS}<code> are resolved purely in memory and stripped from every </code>Bash` / PTY / MCP child environment.</li>
+<li><strong>Bind Task Default &amp; Allowlist</strong>: In the TUI, bind <code>PWN-3</code> to default through <code>wg-exit</code> while allowing <code>burp-local</code> overrides: ``<code>text /proxy task set --default wg-exit --allow wg-exit,burp-local </code>``</li>
+<li><strong>Per-Call Routing &amp; Isolated Fail-Closed Circuits</strong>: - Normal <code>Bash</code>, <code>http_request</code>, and <code>browser</code> sessions automatically tunnel through <code>wg-exit</code> using a task-scoped loopback listener token (<code>&lt;taskID&gt;:&lt;randomToken&gt;@</code>). - When the agent needs a payload visible in Burp Logger, it passes <code>proxy_profile: &quot;burp-local&quot;</code> on <code>http_request</code> or <code>traffic_replay_matrix</code>. - If <code>wg-exit</code> drops mid-scan, its profile circuit trips fail-closed immediately—no packets fall back to direct egress or to <code>burp-local</code>—until you run <code>/proxy profile reconnect wg-exit</code>.</li>
+</ol>
+<hr class="doc-hr">
+<h2 id="scenario-4-distributed-multi-hop-internal-assessment-zero-key-fleet" class="doc-heading doc-h2">Scenario 4: Distributed Multi-Hop Internal Assessment (Zero-Key Fleet)<a class="doc-anchor" href="#scenario-4-distributed-multi-hop-internal-assessment-zero-key-fleet" aria-label="Anchor">#</a></h2>
+<p><strong>Goal:</strong> Coordinate external perimeter recon from a cloud VPS (<code>recon-vps</code>) and internal subnet verification (<code>10.24.0.0/16</code>) through an SSH-only DMZ jumpbox (<code>dmz-pivot</code>)—while keeping your LLM API keys and <code>platform.db</code> exclusively on your local MacBook.</p>
+<h3 id="operator-workflow-4" class="doc-heading doc-h3">Operator Workflow<a class="doc-anchor" href="#operator-workflow-4" aria-label="Anchor">#</a></h3>
+<ol class="doc-list">
+<li><strong>Enroll SSH Zero-Port Jumpbox &amp; TLS-Pinned Cloud Drone</strong>: ``<code>bash title=&quot;On Your Local Coordinator&quot; # Option A: Zero-port SSH enrollment (pushes matching pwnterm binary &amp; supervises </code>pwnterm drone --stdio`) pwnterm node add dmz-pivot --ssh operator@203.0.113.45:22 --tags internal,dmz</li>
+</ol>
+<p># Option B: Reverse TLS 1.3 drone connecting back to self-hosted pwnterm hub # (On recon-vps — zero API keys, zero DB, SHA-256 cert fingerprint pinned) printf &#x27;%s\n&#x27; &quot;$PWN_RT_TOKEN&quot; | pwnterm drone \ --connect wss://hub.example.test:8787 \ --tls-fingerprint sha256:4b9e...c01a \ --token-stdin --name recon-vps --tags external</p>
+<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>2. **Execute Single-Hop &amp; Two-Hop (`node` + `via`) Work**:
+   - External recon runs on `node=&quot;recon-vps&quot;`.
+   - Internal checks against `10.24.0.8:6379` or `https://intranet.acme.internal` run with `node=&quot;dmz-pivot&quot;` (or `node=&quot;internal-worker&quot;, via=&quot;dmz-pivot&quot;`).
+   - Both the Coordinator and the executing Drone independently verify the signed `RoESyncPayload` before opening any socket, logging every cross-node hop (including preflight denials) into the **Relay Audit** ledger.
+3. **Monitor in Split-Pin Live CLI**:
+   Open `/remote` to watch `macbook-pro`, `recon-vps`, and `dmz-pivot` streaming side-by-side in Split-Pin CLI panes while approving `[y/N/a]` prompts from one browser tab.
+
+---
+
+## Scenario 5: Developer Handoff &amp; Post-Patch CI Regression (`Proof Capsule`)
+
+**Goal:** Hand an application engineering team a reproducible proof of a verified vulnerability without sharing your test credentials, then automatically verify their fix in CI.
+
+### Operator Workflow
+
+1. **Export Token-Free Proof Capsule**:</code></pre></div>
+<p>pwnterm proof export --finding fnd_8aaddd0ceaf7 -o capsules/fnd-bola-invoices.json</p>
+<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>   The exported `pwnterm.proof-capsule/1` file contains role names (`org_admin`, `tenant_b_admin`, `unauth`), redacted URLs, the pinned `nc-&lt;16hex&gt;` negative-control URL, oracle assertions, scope/RoE hash snapshots, and `capsuleDigest`—**zero** `Authorization` headers, cookies, or response bodies.
+2. **Replay Against Patched Staging Build**:
+   The engineering team supplies fresh staging tokens via environment variables referenced in `roles.json` and runs:</code></pre></div>
+<p>ADMIN_TOK=&quot;...&quot; TENANT_B_TOK=&quot;...&quot; \ pwnterm proof replay capsules/fnd-bola-invoices.json \ --identities-file ./roles.json \ --task PWN-1</p>
+<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>3. **Deterministic Exit Codes for CI Gates**:
+   - Exit `0` (`PASS`): Vulnerability **still reproduces** across both agreement runs -&gt; fail the PR!
+   - Exit `10` (`FIXED`): Vulnerable cross-tenant read is now denied (`403`/`404`) while owner baseline and negative control still behave validly -&gt; patch verified!
+   - Exit `20` (`INCONCLUSIVE`), `30` (`SCOPE` mismatch), or `40` (`INVALID`/tampered capsule): surfaces configuration drift instead of silently claiming a fix.</code></pre></div>
+      </div>
+
+      <nav class="docs-pager" aria-label="Pagination">
+<a class="docs-pager-card is-prev" href="/docs/everyday-use/"><span>← Previous</span><strong>Everyday Use: CLI, Slash Palette, Tasks &amp; Upgrades</strong></a>
+<a class="docs-pager-card is-next" href="/docs/architecture/"><span>Next →</span><strong>System Architecture &amp; SQLite World Graph</strong></a>
+</nav>
+    </article>
+
+    <aside class="docs-onpage" aria-label="On this page">
+      <div class="docs-toc-title">On this page</div>
+      <ul class="docs-toc-list">
+        <li><a href="#scenario-1-multi-tenant-saas-api-authorization-audit-bola-bfla">Scenario 1: Multi-Tenant SaaS API Authorization Audit (BOLA &amp; BFLA)</a></li>
+<li class="is-sub"><a href="#operator-workflow">Operator Workflow</a></li>
+<li><a href="#scenario-2-modern-spa-with-enterprise-sso-hardware-mfa">Scenario 2: Modern SPA with Enterprise SSO / Hardware MFA</a></li>
+<li class="is-sub"><a href="#operator-workflow-2">Operator Workflow</a></li>
+<li><a href="#scenario-3-multi-proxy-stealth-burp-suite-inspection">Scenario 3: Multi-Proxy Stealth &amp; Burp Suite Inspection</a></li>
+<li class="is-sub"><a href="#operator-workflow-3">Operator Workflow</a></li>
+<li><a href="#scenario-4-distributed-multi-hop-internal-assessment-zero-key-fleet">Scenario 4: Distributed Multi-Hop Internal Assessment (Zero-Key Fleet)</a></li>
+<li class="is-sub"><a href="#operator-workflow-4">Operator Workflow</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="docs-wrap footer-inner">
+      <p><strong>PwnTerm v3.5.0</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/docs/">Docs</a>
+        <a href="/docs/scenarios/index.md">Docs.md</a>
+        <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/zh/docs/scenarios/" hreflang="zh-CN" lang="zh-CN">简体中文</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

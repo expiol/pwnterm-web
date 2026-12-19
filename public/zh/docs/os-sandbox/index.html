@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OS 内核级沙箱：macOS Seatbelt 与 Linux bubblewrap — PwnTerm v3.5.0 Docs</title>
+  <meta name="description" content="深入解析第三方二进制插件强制沙箱机制：macOS Seatbelt SBPL 策略生成、Linux bubblewrap 命名空间隔离、子进程派生拦截、代理联动锁死与跨平台失败关闭边界。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#efede8">
+  <meta name="author" content="PwnTerm Contributors">
+
+  <link rel="canonical" href="https://pwnterm.sh/zh/docs/os-sandbox/">
+  <link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/os-sandbox/">
+  <link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/os-sandbox/">
+  <link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/os-sandbox/">
+  <link rel="alternate" type="text/markdown" href="/zh/docs/os-sandbox/index.md" title="Markdown">
+  <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PwnTerm Docs">
+  <meta property="og:title" content="OS 内核级沙箱：macOS Seatbelt 与 Linux bubblewrap — PwnTerm v3.5.0 Docs">
+  <meta property="og:description" content="深入解析第三方二进制插件强制沙箱机制：macOS Seatbelt SBPL 策略生成、Linux bubblewrap 命名空间隔离、子进程派生拦截、代理联动锁死与跨平台失败关闭边界。">
+  <meta property="og:url" content="https://pwnterm.sh/zh/docs/os-sandbox/">
+  <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OS 内核级沙箱：macOS Seatbelt 与 Linux bubblewrap — PwnTerm v3.5.0 Docs">
+  <meta name="twitter:description" content="深入解析第三方二进制插件强制沙箱机制：macOS Seatbelt SBPL 策略生成、Linux bubblewrap 命名空间隔离、子进程派生拦截、代理联动锁死与跨平台失败关闭边界。">
+  <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "OS 内核级沙箱：macOS Seatbelt 与 Linux bubblewrap — PwnTerm v3.5.0 Docs",
+  "description": "深入解析第三方二进制插件强制沙箱机制：macOS Seatbelt SBPL 策略生成、Linux bubblewrap 命名空间隔离、子进程派生拦截、代理联动锁死与跨平台失败关闭边界。",
+  "url": "https://pwnterm.sh/zh/docs/os-sandbox/",
+  "inLanguage": "zh-CN",
+  "version": "3.5.0",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "PwnTerm Documentation",
+    "url": "https://pwnterm.sh/zh/docs/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PwnTerm"
+  }
+}
+  </script>
+</head>
+<body class="is-docs-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="docs-wrap nav">
+      <a href="/zh/" class="brand" aria-label="PwnTerm">PwnTerm</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/zh/#features">能力</a><a href="/zh/#compare">对比</a><a href="/zh/#models">模型</a><a href="/zh/#faq">常见问题</a><a href="/zh/docs/" class="nav-docs is-current">文档</a>
+      </nav>
+      <div class="nav-actions">
+        <details class="lang">
+          <summary aria-label="语言：简体中文"><svg class="lang-globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M2.75 12h18.5M12 2.75c2.5 2.6 3.75 5.68 3.75 9.25S14.5 18.65 12 21.25M12 2.75C9.5 5.35 8.25 8.43 8.25 12S9.5 18.65 12 21.25"/></svg><span class="lang-full">简体中文</span><span class="lang-code">CN</span><svg class="lang-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></summary>
+          <ul class="lang-menu">
+            <li><a href="/docs/os-sandbox/" hreflang="en" lang="en">English<span>EN</span></a></li>
+            <li><a href="/zh/docs/os-sandbox/" hreflang="zh-CN" lang="zh-CN" aria-current="page">简体中文<span>CN</span></a></li>
+          </ul>
+        </details>
+        <a href="https://github.com/expiol/pwnterm" class="nav-gh" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="docs-wrap docs-three-col">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="筛选 18 篇技术文档..." aria-label="筛选 18 篇技术文档...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">快速开始</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/">总览与核心概念</a></li>
+<li><a href="/zh/docs/install-and-first-task/">安装与首次实战</a></li>
+<li><a href="/zh/docs/how-it-works/">四阶段工作原理</a></li>
+<li><a href="/zh/docs/everyday-use/">日常使用与任务管理</a></li>
+<li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">核心架构</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
+<li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与覆盖率</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">工作台与多机集群</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/browser-workbench/">受控浏览器工作台</a></li>
+<li><a href="/zh/docs/remote-and-fleet/">/remote、Hub 与多机跳板</a></li>
+<li><a href="/zh/docs/orchestration-and-subagents/">假设调度与子 Agent</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">插件平台与系统沙箱</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/plugins-overview/">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-authoring/">开发插件、MCP 与 C2 协议</a></li>
+<li><a href="/zh/docs/os-sandbox/" class="active" aria-current="page">Seatbelt 与 bwrap 沙箱</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">安全加固与参考附录</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+</ul></div>
+    </aside>
+
+    <article class="docs-article">
+      <div class="docs-mobile-bars">
+        <details class="docs-mobile-toc">
+          <summary>浏览全部 18 篇文档目录</summary>
+          <div class="docs-mobile-nav-inner">
+            <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="筛选 18 篇技术文档..." aria-label="筛选 18 篇技术文档...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">快速开始</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/">总览与核心概念</a></li>
+<li><a href="/zh/docs/install-and-first-task/">安装与首次实战</a></li>
+<li><a href="/zh/docs/how-it-works/">四阶段工作原理</a></li>
+<li><a href="/zh/docs/everyday-use/">日常使用与任务管理</a></li>
+<li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">核心架构</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
+<li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与覆盖率</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">工作台与多机集群</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/browser-workbench/">受控浏览器工作台</a></li>
+<li><a href="/zh/docs/remote-and-fleet/">/remote、Hub 与多机跳板</a></li>
+<li><a href="/zh/docs/orchestration-and-subagents/">假设调度与子 Agent</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">插件平台与系统沙箱</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/plugins-overview/">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-authoring/">开发插件、MCP 与 C2 协议</a></li>
+<li><a href="/zh/docs/os-sandbox/" class="active" aria-current="page">Seatbelt 与 bwrap 沙箱</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">安全加固与参考附录</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+</ul></div>
+          </div>
+        </details>
+        <details class="docs-mobile-toc"><summary>本页章节跳转</summary><ul><li><a href="#结构化防裸跑保证-launchmodesandboxedbinary">结构化防裸跑保证 (LaunchModeSandboxedBinary)</a></li>
+<li><a href="#跨平台内核沙箱后端矩阵">跨平台内核沙箱后端矩阵</a></li>
+<li><a href="#默认拒绝沙箱的权限边界图">默认拒绝沙箱的权限边界图</a></li>
+<li class="is-sub"><a href="#macos-seatbelt-实现细节-internal-sandbox-seatbelt-go">macOS Seatbelt 实现细节 (internal/sandbox/seatbelt.go)</a></li>
+<li class="is-sub"><a href="#linux-bubblewrap-实现细节-internal-sandbox-bwrap-go">Linux bubblewrap 实现细节 (internal/sandbox/bwrap.go)</a></li>
+<li><a href="#与宿主机代理熔断器的联动保护">与宿主机代理熔断器的联动保护</a></li></ul></details>
+      </div>
+
+      <header class="docs-page-head">
+        <div class="docs-breadcrumb">
+          <a href="/zh/docs/">技术文档</a>
+          <span>/</span>
+          <span>插件平台与系统沙箱</span>
+          <span class="docs-ver-pill">v3.5.0</span>
+        </div>
+        <h1>OS 内核级沙箱：macOS Seatbelt 与 Linux bubblewrap</h1>
+        <p class="docs-page-desc">深入解析第三方二进制插件强制沙箱机制：macOS Seatbelt SBPL 策略生成、Linux bubblewrap 命名空间隔离、子进程派生拦截、代理联动锁死与跨平台失败关闭边界。</p>
+        <div class="docs-page-actions">
+          <a href="/zh/docs/os-sandbox/index.md" type="text/markdown">Markdown 纯文本</a>
+          <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志 ↗</a>
+        </div>
+      </header>
+
+      <div class="docs-prose">
+<p>当你加载一个由编译型二进制作为入口（<code>entrypoint.type = &quot;binary&quot;</code>）的第三方 <code>stdio-mcp</code> 或 <code>c2-adapter</code> 插件时，Ed25519 数字签名只能证明“这个二进制确实出自某个签名者”，却无法保证该二进制内部没有内存漏洞、供应链后门或越界文件读取行为。一旦没有操作系统内核级隔离，插件进程便能轻易偷读 <code>~/.ssh/id_ed25519</code>、窃取 <code>~/.pwnterm/config.json</code> 里的模型密钥，或直接发起 TCP 连接绕过你锁定的 SOCKS5 代理。</p>
+<p>自 <code>v3.4</code> 起（<code>internal/sandbox</code> + <code>internal/plugin/sandboxexec.go</code>），PwnTerm 对所有 <code>entrypoint.type = &quot;binary&quot;</code> 插件实施<strong>强制、默认拒绝（Default-Deny）的 OS 内核级沙箱隔离</strong>。</p>
+<h2 id="结构化防裸跑保证-launchmodesandboxedbinary" class="doc-heading doc-h2">结构化防裸跑保证 (<code>LaunchModeSandboxedBinary</code>)<a class="doc-anchor" href="#结构化防裸跑保证-launchmodesandboxedbinary" aria-label="Anchor">#</a></h2>
+<p>在代码结构层面，PwnTerm 彻底封死了直接 <code>exec.Command(binaryPath)</code> 裸跑二进制插件的路径：</p>
+<ul class="doc-list">
+<li>无论是只读 MCP 启动器（<code>mcplauncher</code>）还是 C2 进程执行器（<code>ProcessRunner</code>），只要遇到 <code>entrypoint.type = &quot;binary&quot;</code>，都只能通过 <code>SandboxArgv</code>（<code>LaunchModeSandboxedBinary</code>）构造受控沙箱进程。</li>
+<li>启动前对插件包目录、二进制入口与私有工作目录执行真实路径规范化（<code>filepath.EvalSymlinks</code>），一旦检测到指向包目录之外的软链接逃逸立即拒绝启动。</li>
+<li><strong>纯净最小环境变量</strong>：子进程仅获得基础区域设置及 <code>permissions.secrets</code> 显式声明的 <code>env:VAR</code>；<code>HOME</code> 与 <code>TMPDIR</code> 全部重定向至该插件的私有临时目录；所有 PwnTerm 内部控制变量与 <code>${ENV}</code> 代理密码全部预先剥离。</li>
+</ul>
+<h2 id="跨平台内核沙箱后端矩阵" class="doc-heading doc-h2">跨平台内核沙箱后端矩阵<a class="doc-anchor" href="#跨平台内核沙箱后端矩阵" aria-label="Anchor">#</a></h2>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
+<th>宿主机系统</th>
+<th>内核隔离机制</th>
+<th>底层调用原语</th>
+<th>沙箱不可用时的行为</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>macOS</strong></td>
+<td>Apple Seatbelt (<code>sandbox(7)</code> SBPL 内核策略)</td>
+<td><code>/usr/bin/sandbox-exec -p &lt;profile&gt; -- &lt;bin&gt;</code></td>
+<td><strong>失败关闭（Fail-Closed）</strong>，拒绝启动该二进制。</td>
+</tr>
+<tr>
+<td><strong>Linux</strong></td>
+<td>User / Mount / PID / Network 命名空间隔离</td>
+<td><code>bwrap</code> (<code>bubblewrap</code>)</td>
+<td>预检探测 <code>bwrap</code> 与非特权 User Namespace；被系统禁用或缺失时<strong>立即失败关闭</strong>。</td>
+</tr>
+<tr>
+<td><strong>Windows / 其他</strong></td>
+<td>无同级非特权默认拒绝内核沙箱</td>
+<td><em>(无)</em></td>
+<td><strong>失败关闭</strong>（拒绝运行 <code>binary</code> 插件；<code>builtin</code>、<code>playbook</code>、<code>report</code>、<code>http-mcp</code> 正常可用）。</td>
+</tr>
+</tbody></table></div>
+<h2 id="默认拒绝沙箱的权限边界图" class="doc-heading doc-h2">默认拒绝沙箱的权限边界图<a class="doc-anchor" href="#默认拒绝沙箱的权限边界图" aria-label="Anchor">#</a></h2>
+<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>┌───────────────────────────────────────────────────────────────────────────┐
+│              沙箱内的插件二进制进程 (entrypoint.type = binary)            │
+│                                                                           │
+│  内核显式放行 (ALLOWED)：                                                 │
+│   ✓ 只读访问不可变插件包目录 (plugins/packages/&lt;id&gt;/&lt;version&gt;/)           │
+│   ✓ 只读访问系统动态链接库 (/usr/lib、/System/Library、/lib* 等)          │
+│   ✓ 读写访问该插件专属私有工作/数据目录 (0700 独立隔离目录)               │
+│   ✓ 通过继承的标准输入输出管道 (stdio) 与 PwnTerm 主进程交换 JSON-RPC     │
+│   ✓ 仅当清单声明了非空 `permissions.network` 且宿主代理未锁死时才允许出网 │
+│     （macOS 精确过滤目标 TCP/UDP 端口；Linux 未声明网络时彻底断网隔离）   │
+│                                                                           │
+│  内核级硬拦截 (DENIED — 直接返回 EPERM / EACCES / ENETUNREACH)：          │
+│   ✗ 读取 ~/.pwnterm（config.json、platform.db、plugin-lock、签名私钥）    │
+│   ✗ 读取 ~/.ssh、~/.aws、~/.kube、浏览器登录态或用户桌面/文档目录         │
+│   ✗ 向私有工作目录以外的任何宿主机路径写入文件                            │
+│   ✗ 派生子进程或外部 Shell（macOS Seatbelt 禁止 process-fork / 子 exec）  │
+│   ✗ 未声明 `permissions.network` 时创建任何外部网络套接字                 │
+└───────────────────────────────────────────────────────────────────────────┘</code></pre></div>
+<h3 id="macos-seatbelt-实现细节-internal-sandbox-seatbelt-go" class="doc-heading doc-h3">macOS Seatbelt 实现细节 (<code>internal/sandbox/seatbelt.go</code>)<a class="doc-anchor" href="#macos-seatbelt-实现细节-internal-sandbox-seatbelt-go" aria-label="Anchor">#</a></h3>
+<p>在 macOS 上，每次启动都会动态编译一份最小化的 SBPL 沙箱策略：</p>
+<ul class="doc-list">
+<li>以 <code>(version 1) (deny default)</code> 默认全拒起步。</li>
+<li>仅对动态链接必需的系统只读目录及规范化后的插件包目录授予 <code>file-read*</code>。</li>
+<li>显式封锁操作员主目录、<code>~/.pwnterm</code>、<code>~/.ssh</code>、钥匙串与系统临时套接字，仅对该插件专属私有工作目录（及声明 <code>pluginData: true</code> 时的数据目录）开放 <code>file-read*</code> 与 <code>file-write*</code>。</li>
+<li><strong>封禁子进程派生</strong>：禁止入口程序之外的 <code>process-fork</code> 与 <code>process-exec*</code>，即使插件二进制存在命令注入漏洞也无法弹起 <code>/bin/sh</code> 或调用系统 <code>curl</code>。</li>
+<li><strong>端口级网络白名单</strong>：若 <code>permissions.network</code> 为空则完全禁止 <code>network*</code>；若声明了 <code>host:port</code>，Seatbelt 仅放行指向对应远端 TCP/UDP 端口的出站连接。</li>
+</ul>
+<h3 id="linux-bubblewrap-实现细节-internal-sandbox-bwrap-go" class="doc-heading doc-h3">Linux <code>bubblewrap</code> 实现细节 (<code>internal/sandbox/bwrap.go</code>)<a class="doc-anchor" href="#linux-bubblewrap-实现细节-internal-sandbox-bwrap-go" aria-label="Anchor">#</a></h3>
+<p>在 Linux 上（已在 Ubuntu 24.04 CI 实机验证）：</p>
+<ul class="doc-list">
+<li>使用 <code>--tmpfs /</code> 构建全新空白根文件系统，仅将 <code>/usr</code>、<code>/lib</code>、<code>/lib64</code>、CA 证书等系统运行库以 <code>--ro-bind</code> <strong>只读挂载</strong>，并开启 <code>--unshare-pid --die-with-parent --new-session</code>（主进程退出时内核保证同组进程立即消亡）。</li>
+<li>插件包目录以 <code>--ro-bind</code> 只读挂载，插件私有工作目录以 <code>--bind</code> 读写挂载——**操作员真实的 <code>$HOME</code>、<code>~/.pwnterm</code>、<code>~/.ssh</code> 与代码仓库在沙箱挂载命名空间里根本不存在**。</li>
+<li>当 <code>permissions.network</code> 为空时附加 <code>--unshare-net</code>，赋予进程完全断网的独立网络命名空间。</li>
+</ul>
+<h2 id="与宿主机代理熔断器的联动保护" class="doc-heading doc-h2">与宿主机代理熔断器的联动保护<a class="doc-anchor" href="#与宿主机代理熔断器的联动保护" aria-label="Anchor">#</a></h2>
+<p>内核沙箱与 PwnTerm 出口代理熔断器严格协同：当操作员开启了全局 <code>/proxy</code> 锁定、固定了会话代理，或当前任务绑定了命名 <code>ProxyProfile</code> 时，**所有声明了 <code>permissions.network</code> 的沙箱二进制插件会在预检阶段直接拒绝启动**，防止沙箱内原生二进制绕过回环代理直连外网；而纯离线沙箱二进制插件（无网络权限）由于已被内核剥夺网卡能力，在代理熔断锁定期间依然可安全调用。</p>
+<div class="doc-callout doc-callout--tip"><strong>提示:</strong> 在 Ubuntu 23.10+ 等启用了 <code>apparmor_restrict_unprivileged_userns</code> 的 Linux 发行版上，运行 <code>pwnterm plugin doctor &lt;id&gt;</code> 可一键检测沙箱就绪状态；安装系统官方 <code>apt install bubblewrap</code> 包（自带 <code>/etc/apparmor.d/bwrap</code> 配置）即可正常启用非特权沙箱。</div>
+      </div>
+
+      <nav class="docs-pager" aria-label="Pagination">
+<a class="docs-pager-card is-prev" href="/zh/docs/plugins-authoring/"><span>← 上一篇</span><strong>开发、签名与打包自定义插件</strong></a>
+<a class="docs-pager-card is-next" href="/zh/docs/security-and-eval/"><span>下一篇 →</span><strong>宿主机加固、防提示注入与 Kestrel 基准评测</strong></a>
+</nav>
+    </article>
+
+    <aside class="docs-onpage" aria-label="本页目录">
+      <div class="docs-toc-title">本页目录</div>
+      <ul class="docs-toc-list">
+        <li><a href="#结构化防裸跑保证-launchmodesandboxedbinary">结构化防裸跑保证 (LaunchModeSandboxedBinary)</a></li>
+<li><a href="#跨平台内核沙箱后端矩阵">跨平台内核沙箱后端矩阵</a></li>
+<li><a href="#默认拒绝沙箱的权限边界图">默认拒绝沙箱的权限边界图</a></li>
+<li class="is-sub"><a href="#macos-seatbelt-实现细节-internal-sandbox-seatbelt-go">macOS Seatbelt 实现细节 (internal/sandbox/seatbelt.go)</a></li>
+<li class="is-sub"><a href="#linux-bubblewrap-实现细节-internal-sandbox-bwrap-go">Linux bubblewrap 实现细节 (internal/sandbox/bwrap.go)</a></li>
+<li><a href="#与宿主机代理熔断器的联动保护">与宿主机代理熔断器的联动保护</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="docs-wrap footer-inner">
+      <p><strong>PwnTerm v3.5.0</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/zh/">首页</a>
+        <a href="/zh/docs/">文档总览</a>
+        <a href="/zh/docs/os-sandbox/index.md">Docs.md</a>
+        <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">版本下载</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/docs/os-sandbox/" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

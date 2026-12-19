@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web 工作台 (/remote) 与免密钥分布式集群 — PwnTerm v3.5.0 Docs</title>
+  <meta name="description" content="零模型密钥下放的多机红队协同架构：本地 /remote 安全引导、自托管 pwnterm hub、SSH 零端口与 TLS 指纹锁定 drone 节点、node+via 二跳穿透与双端审计。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#efede8">
+  <meta name="author" content="PwnTerm Contributors">
+
+  <link rel="canonical" href="https://pwnterm.sh/zh/docs/remote-and-fleet/">
+  <link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/remote-and-fleet/">
+  <link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/remote-and-fleet/">
+  <link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/remote-and-fleet/">
+  <link rel="alternate" type="text/markdown" href="/zh/docs/remote-and-fleet/index.md" title="Markdown">
+  <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PwnTerm Docs">
+  <meta property="og:title" content="Web 工作台 (/remote) 与免密钥分布式集群 — PwnTerm v3.5.0 Docs">
+  <meta property="og:description" content="零模型密钥下放的多机红队协同架构：本地 /remote 安全引导、自托管 pwnterm hub、SSH 零端口与 TLS 指纹锁定 drone 节点、node+via 二跳穿透与双端审计。">
+  <meta property="og:url" content="https://pwnterm.sh/zh/docs/remote-and-fleet/">
+  <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Web 工作台 (/remote) 与免密钥分布式集群 — PwnTerm v3.5.0 Docs">
+  <meta name="twitter:description" content="零模型密钥下放的多机红队协同架构：本地 /remote 安全引导、自托管 pwnterm hub、SSH 零端口与 TLS 指纹锁定 drone 节点、node+via 二跳穿透与双端审计。">
+  <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Web 工作台 (/remote) 与免密钥分布式集群 — PwnTerm v3.5.0 Docs",
+  "description": "零模型密钥下放的多机红队协同架构：本地 /remote 安全引导、自托管 pwnterm hub、SSH 零端口与 TLS 指纹锁定 drone 节点、node+via 二跳穿透与双端审计。",
+  "url": "https://pwnterm.sh/zh/docs/remote-and-fleet/",
+  "inLanguage": "zh-CN",
+  "version": "3.5.0",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "PwnTerm Documentation",
+    "url": "https://pwnterm.sh/zh/docs/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PwnTerm"
+  }
+}
+  </script>
+</head>
+<body class="is-docs-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="docs-wrap nav">
+      <a href="/zh/" class="brand" aria-label="PwnTerm">PwnTerm</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/zh/#features">能力</a><a href="/zh/#compare">对比</a><a href="/zh/#models">模型</a><a href="/zh/#faq">常见问题</a><a href="/zh/docs/" class="nav-docs is-current">文档</a>
+      </nav>
+      <div class="nav-actions">
+        <details class="lang">
+          <summary aria-label="语言：简体中文"><svg class="lang-globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M2.75 12h18.5M12 2.75c2.5 2.6 3.75 5.68 3.75 9.25S14.5 18.65 12 21.25M12 2.75C9.5 5.35 8.25 8.43 8.25 12S9.5 18.65 12 21.25"/></svg><span class="lang-full">简体中文</span><span class="lang-code">CN</span><svg class="lang-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></summary>
+          <ul class="lang-menu">
+            <li><a href="/docs/remote-and-fleet/" hreflang="en" lang="en">English<span>EN</span></a></li>
+            <li><a href="/zh/docs/remote-and-fleet/" hreflang="zh-CN" lang="zh-CN" aria-current="page">简体中文<span>CN</span></a></li>
+          </ul>
+        </details>
+        <a href="https://github.com/expiol/pwnterm" class="nav-gh" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="docs-wrap docs-three-col">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="筛选 18 篇技术文档..." aria-label="筛选 18 篇技术文档...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">快速开始</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/">总览与核心概念</a></li>
+<li><a href="/zh/docs/install-and-first-task/">安装与首次实战</a></li>
+<li><a href="/zh/docs/how-it-works/">四阶段工作原理</a></li>
+<li><a href="/zh/docs/everyday-use/">日常使用与任务管理</a></li>
+<li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">核心架构</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
+<li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与覆盖率</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">工作台与多机集群</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/browser-workbench/">受控浏览器工作台</a></li>
+<li><a href="/zh/docs/remote-and-fleet/" class="active" aria-current="page">/remote、Hub 与多机跳板</a></li>
+<li><a href="/zh/docs/orchestration-and-subagents/">假设调度与子 Agent</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">插件平台与系统沙箱</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/plugins-overview/">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-authoring/">开发插件、MCP 与 C2 协议</a></li>
+<li><a href="/zh/docs/os-sandbox/">Seatbelt 与 bwrap 沙箱</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">安全加固与参考附录</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+</ul></div>
+    </aside>
+
+    <article class="docs-article">
+      <div class="docs-mobile-bars">
+        <details class="docs-mobile-toc">
+          <summary>浏览全部 18 篇文档目录</summary>
+          <div class="docs-mobile-nav-inner">
+            <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="筛选 18 篇技术文档..." aria-label="筛选 18 篇技术文档...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">快速开始</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/">总览与核心概念</a></li>
+<li><a href="/zh/docs/install-and-first-task/">安装与首次实战</a></li>
+<li><a href="/zh/docs/how-it-works/">四阶段工作原理</a></li>
+<li><a href="/zh/docs/everyday-use/">日常使用与任务管理</a></li>
+<li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">核心架构</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
+<li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与覆盖率</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">工作台与多机集群</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/browser-workbench/">受控浏览器工作台</a></li>
+<li><a href="/zh/docs/remote-and-fleet/" class="active" aria-current="page">/remote、Hub 与多机跳板</a></li>
+<li><a href="/zh/docs/orchestration-and-subagents/">假设调度与子 Agent</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">插件平台与系统沙箱</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/plugins-overview/">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-authoring/">开发插件、MCP 与 C2 协议</a></li>
+<li><a href="/zh/docs/os-sandbox/">Seatbelt 与 bwrap 沙箱</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">安全加固与参考附录</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+</ul></div>
+          </div>
+        </details>
+        <details class="docs-mobile-toc"><summary>本页章节跳转</summary><ul><li><a href="#三种典型部署拓扑">三种典型部署拓扑</a></li>
+<li><a href="#web-工作台传输加密与防跨站攻击加固">Web 工作台传输加密与防跨站攻击加固</a></li>
+<li><a href="#免密钥边缘执行节点-pwnterm-drone">免密钥边缘执行节点 (pwnterm drone)</a></li></ul></details>
+      </div>
+
+      <header class="docs-page-head">
+        <div class="docs-breadcrumb">
+          <a href="/zh/docs/">技术文档</a>
+          <span>/</span>
+          <span>工作台与多机集群</span>
+          <span class="docs-ver-pill">v3.5.0</span>
+        </div>
+        <h1>Web 工作台 (/remote) 与免密钥分布式集群</h1>
+        <p class="docs-page-desc">零模型密钥下放的多机红队协同架构：本地 /remote 安全引导、自托管 pwnterm hub、SSH 零端口与 TLS 指纹锁定 drone 节点、node+via 二跳穿透与双端审计。</p>
+        <div class="docs-page-actions">
+          <a href="/zh/docs/remote-and-fleet/index.md" type="text/markdown">Markdown 纯文本</a>
+          <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志 ↗</a>
+        </div>
+      </header>
+
+      <div class="docs-prose">
+<p>PwnTerm <strong>默认零监听端口、纯本地运行</strong>。当你需要多任务看板、受控浏览器人工接管、离开电脑时远程监看审批，或者需要同时调度公网侦察 VPS 与内网多层 SSH 跳板机协同完成复杂红队任务时，只需按需启用 <code>/remote</code>、<code>pwnterm daemon</code>、<code>pwnterm hub</code> 与无状态 <code>pwnterm drone</code> 边缘节点。</p>
+<h2 id="三种典型部署拓扑" class="doc-heading doc-h2">三种典型部署拓扑<a class="doc-anchor" href="#三种典型部署拓扑" aria-label="Anchor">#</a></h2>
+<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>拓扑 A — 本机按需可视化 (/remote local)
+  [本地 TUI 主控] ◄── 127.0.0.1:8787 (60 秒一次性引导 Cookie + HMAC CSRF) ──► [本地浏览器工作台]
+
+拓扑 B — SSH 零开放端口多机集群 (pwnterm node add)
+  [操作员笔记本：独享大模型 API Key + platform.db]
+       │
+       ├── SSH 标准输入输出管道 (远端 0 监听端口!) ──► [公网 VPS: pwnterm drone --stdio]
+       └── SSH 标准输入输出管道 (远端 0 监听端口!) ──► [DMZ 跳板机: pwnterm drone --stdio]
+                                                              └──► 内网目标 10.24.0.0/16
+
+拓扑 C — 自托管加密控制中心 (pwnterm hub + TLS 1.3 指纹锁定)
+  [远端浏览器] ── HTTPS TLS 1.3 ──► [pwnterm hub (0.0.0.0:8787, TLS 1.3)]
+                                       ▲                    ▲
+       反向 WSS + SHA-256 证书指纹锁死 │                    │ 反向 WSS + pwn_rt_ 令牌
+                       [笔记本主控节点]┘                    └[不出公网的内网边缘 Drone]</code></pre></div>
+<h2 id="web-工作台传输加密与防跨站攻击加固" class="doc-heading doc-h2">Web 工作台传输加密与防跨站攻击加固<a class="doc-anchor" href="#web-工作台传输加密与防跨站攻击加固" aria-label="Anchor">#</a></h2>
+<p>无论是在 TUI 内输入 <code>/remote</code> 启动本地界面，还是独立运行 <code>pwnterm daemon</code> / <code>pwnterm hub</code>，Web 控制台均内置严格的鉴权与来源校验：</p>
+<ul class="doc-list">
+<li>**本地 60 秒一次性引导与 CSRF 防护（<code>/remote local</code>）**：执行 <code>/remote</code> 时自动在 <code>127.0.0.1</code> 签发有效期仅 60 秒的一次性引导令牌并自动拉起浏览器兑换为 <code>HttpOnly; SameSite=Strict</code> 会话 Cookie，所有状态变更请求强制校验 <code>Origin</code> 与会话绑定的 HMAC-SHA256 <code>X-PwnTerm-CSRF</code> 请求头（任何跨源恶意网页探测均被直接拒绝：<code>cross-origin state-changing request rejected</code>）。</li>
+<li><strong>非回环地址强制 TLS 1.3</strong>：监听非 <code>127.0.0.1</code> 地址时默认严禁明文 HTTP；传入 <code>--tls-auto</code> 会自动生成持久化的 ECDSA P-256 TLS 1.3 证书并打印 SHA-256 指纹，也支持自带证书（<code>--tls-cert</code>/<code>--tls-key</code>）、双向认证 mTLS（<code>--tls-client-ca</code>）与源 IP 白名单（<code>--allow-cidr</code>）。</li>
+<li><strong>一页统管六大视图</strong>： 1. **任务看板（<code>PWN-1..N</code>）<strong>：对齐 Multica/Linear 体验的状态列（待办、进行中、待审批阻塞、复核中、已完成）、活跃节点徽章与底部实时发指令栏。 2. </strong>攻击面与资产地图<strong>：按主机、端口、技术栈指纹、OpenAPI 路由与未测覆盖率单元格快速检索。 3. </strong>漏洞与原始证据库（Proof Vault）**：清晰分栏展示已验证真值漏洞与候选线索、脱敏原始 HTTP 请求响应对，支持一键导出 <code>.zip</code> 证据包与三档报告。 4. <strong>分屏实时 CLI（Split-Pin）</strong>：同一页面分屏并排查看本机与多台跳板机的实时工具执行流，远程处理 <code>[y/N/a]</code> 工具确认与 L3 分支审批。 5. <strong>受控浏览器工作台</strong>：实时画面预览、5 分钟人工接管租约、坐标打点批注与本地 300 帧录屏回放。 6. <strong>语言下拉切换与一键在线热更新</strong>：右上角即时切换简体中文 / English；支持点击更新后自动完成 SHA-256 校验升级并平滑重启服务（可通过 <code>--disable-web-update</code> 或 <code>PWNTERM_WEB_UPDATE=0</code> 禁用）。</li>
+</ul>
+<h2 id="免密钥边缘执行节点-pwnterm-drone" class="doc-heading doc-h2">免密钥边缘执行节点 (<code>pwnterm drone</code>)<a class="doc-anchor" href="#免密钥边缘执行节点-pwnterm-drone" aria-label="Anchor">#</a></h2>
+<p>把昂贵的大模型 API Key 或完整的客户测试数据库拷到公网临时 VPS 或多人共用的内网跳板机上极不安全。<code>pwnterm drone</code> 让同一个 <code>pwnterm</code> 二进制以<strong>无状态、零凭据边缘模式</strong>运行：</p>
+<ul class="doc-list">
+<li><strong>零大模型密钥、零本地数据库</strong>：Drone 节点不保存任何模型配置，也不落盘 <code>platform.db</code>；一切推理决策全部留在你的主控端。</li>
+<li>**接入方式一：SSH 零开放端口自动托管（<code>pwnterm node add</code>）** ``<code>bash title=&quot;通过现有 SSH 一键纳管跳板机&quot; pwnterm node add kali-dmz \ --ssh operator@10.0.4.12:22 \ --key ~/.ssh/id_ed25519 \ --tags dmz,internal </code>`<code> 主控机通过 SSH 连接远端，若远端尚无匹配版本的 </code>pwnterm<code> 会自动上传同架构二进制（加 </code>--no-upload<code> 可跳过），并在后台常驻守护 </code>pwnterm drone --stdio`。<strong>远端机器全程无需开放任何新监听端口</strong>，网络闪断后主控守护协程会自动重连。</li>
+<li>**接入方式二：TLS 1.3 证书指纹锁定反向连接（<code>--connect wss://...</code>）** 当内网机器无法从外部 SSH 连入、但允许向外发起加密连接时： ```bash title=&quot;在 Hub 签发专用节点令牌并从内网反向接入&quot; # 1. 在自托管 Hub 上签发可随时吊销的 pwn_rt_ 节点令牌 pwnterm hub --tls-auto --admin-user admin --admin-pass &quot;$HUB_PASS&quot; --mint-runtime-token internal-box</li>
+</ul>
+<p># 2. 在内网机器上通过标准输入喂入令牌（绝不暴露在 ps 进程命令行中）并锁死 TLS 证书 SHA-256 指纹 printf &#x27;%s\n&#x27; &quot;$PWN_RT_TOKEN&quot; | pwnterm drone \ --connect wss://hub.example.test:8787 \ --tls-fingerprint sha256:8f31c4...9d2e \ --token-stdin \ --name internal-box \ --tags corp-lan</p>
+<div class="doc-code"><div class="doc-code-bar"><span>代码</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>
+## 二跳跨网穿透 (`node` + `via`) 与双端 `relay_audit` 审计
+
+`http_request`、`Bash`、`session_open`、`browser`、`Agent` 与 `browser_agent` 均支持附加 `node` 与 `via` 参数：
+
+- **单跳执行（`node=&quot;kali-dmz&quot;`）**：直接在 `kali-dmz` 节点执行，受该节点同步的任务 RoE 网关约束。
+- **二跳中继穿透（`node=&quot;deep-worker&quot;, via=&quot;kali-dmz&quot;` 或 `pwnterm node relay` 预设默认跳板）**：流量经由 `kali-dmz` 穿透至隔离内网节点。
+- **主控 + 边缘双端范围核验与 `relay_audit`**：
+  1. **主控预检（Preflight）**：请求进入集群流之前先按当前生效 RoE 预检；一旦越界立即拦截并在 `relay_audit` 表写下 `denied` 审计行（记录规范化源节点 ID、`via` 中继节点 ID、目标主机、RoE 哈希与拒绝原因）。
+  2. **边缘二次硬校验**：目标 Drone 收到指令后，在本地拨号或拉起进程前再次对照已同步的版本化 `RoESyncPayload` 核验时间窗、停机开关与范围，杜绝任何状态不同步导致的越界发包。
+
+## 无头守护模式与 Telegram / 飞书通知联动
+
+在长周期值守服务器上运行 `pwnterm daemon`，还可按需配置仅限单一授权 Chat ID 操控的 Telegram Bot 长轮询控制器（`--telegram-token` + `--telegram-chat`），或通过 `pwnterm notify add` 注册带签名校验的 Webhook / 飞书群通知，在高危真值漏洞确认或 L3 分支等待审批时第一时间收到推送。</code></pre></div>
+      </div>
+
+      <nav class="docs-pager" aria-label="Pagination">
+<a class="docs-pager-card is-prev" href="/zh/docs/browser-workbench/"><span>← 上一篇</span><strong>受控 Chrome 浏览器工作台</strong></a>
+<a class="docs-pager-card is-next" href="/zh/docs/orchestration-and-subagents/"><span>下一篇 →</span><strong>假设依赖图调度、子 Agent 与工作轨迹共享</strong></a>
+</nav>
+    </article>
+
+    <aside class="docs-onpage" aria-label="本页目录">
+      <div class="docs-toc-title">本页目录</div>
+      <ul class="docs-toc-list">
+        <li><a href="#三种典型部署拓扑">三种典型部署拓扑</a></li>
+<li><a href="#web-工作台传输加密与防跨站攻击加固">Web 工作台传输加密与防跨站攻击加固</a></li>
+<li><a href="#免密钥边缘执行节点-pwnterm-drone">免密钥边缘执行节点 (pwnterm drone)</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="docs-wrap footer-inner">
+      <p><strong>PwnTerm v3.5.0</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/zh/">首页</a>
+        <a href="/zh/docs/">文档总览</a>
+        <a href="/zh/docs/remote-and-fleet/index.md">Docs.md</a>
+        <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">版本下载</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/docs/remote-and-fleet/" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

@@ -10,49 +10,280 @@
       "displayName": "PwnTerm llms.txt",
       "type": "text/plain",
       "url": "https://pwnterm.sh/llms.txt",
-      "description": "Described index of the site, architecture docs, and install commands for agents."
+      "description": "Complete 18-chapter bilingual documentation index and install commands."
     },
     {
       "identifier": "urn:air:pwnterm.sh:home.en:markdown",
       "displayName": "PwnTerm homepage (Markdown, English)",
       "type": "text/markdown",
       "url": "https://pwnterm.sh/index.md",
-      "description": "The homepage as Markdown: install, v3.5.0 capabilities, comparison, models, FAQ."
+      "description": "Landing page in Markdown."
     },
     {
       "identifier": "urn:air:pwnterm.sh:home.zh-cn:markdown",
-      "displayName": "PwnTerm homepage (Markdown, 简体中文)",
+      "displayName": "PwnTerm 首页 (Markdown, 简体中文)",
       "type": "text/markdown",
       "url": "https://pwnterm.sh/zh/index.md",
-      "description": "首页的 Markdown 版本：安装、v3.5.0 能力、对比、模型、常见问题。"
+      "description": "中文首页 Markdown 版本。"
     },
     {
-      "identifier": "urn:air:pwnterm.sh:docs.en:markdown",
-      "displayName": "PwnTerm v3.5.0 Technical Documentation (Markdown, English)",
+      "identifier": "urn:air:pwnterm.sh:docs.index.en:markdown",
+      "displayName": "What is PwnTerm? (Docs Markdown)",
       "type": "text/markdown",
       "url": "https://pwnterm.sh/docs/index.md",
-      "description": "Full technical architecture manual: SQLite attack graph, Target Gate & proxy profiles, deterministic verification oracles & Proof Capsules, controlled Chrome workbench, zero-key fleet, and OS-sandboxed plugins."
+      "description": "Overview of PwnTerm v3.5.0: persistent SQLite attack-graph memory, socket-level scope and proxy kill-switches, deterministic verification oracles, controlled browser, zero-key fleet, and OS-sandboxed plugins."
     },
     {
-      "identifier": "urn:air:pwnterm.sh:docs.zh-cn:markdown",
-      "displayName": "PwnTerm v3.5.0 技术架构文档 (Markdown, 简体中文)",
+      "identifier": "urn:air:pwnterm.sh:docs.index.zh-cn:markdown",
+      "displayName": "什么是 PwnTerm？ (中文技术文档 Markdown)",
       "type": "text/markdown",
       "url": "https://pwnterm.sh/zh/docs/index.md",
-      "description": "完整技术架构手册：SQLite 攻防世界图、范围门禁与命名代理、在线真值验证器与证据胶囊、受控浏览器、免密钥多机集群与系统沙箱插件。"
+      "description": "PwnTerm v3.5.0 架构与文档总览：持久 SQLite 攻防记忆、套接字级范围与代理熔断、确定性在线真值验证器、受控浏览器、免密钥多机集群与系统沙箱插件。"
     },
     {
-      "identifier": "urn:air:pwnterm.sh:docs.en:html",
-      "displayName": "PwnTerm v3.5.0 Technical Documentation (HTML)",
-      "type": "text/html",
-      "url": "https://pwnterm.sh/docs/",
-      "description": "Interactive 9-chapter operator manual and architecture reference."
+      "identifier": "urn:air:pwnterm.sh:docs.install-and-first-task.en:markdown",
+      "displayName": "Install & First Engagement (Docs Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/docs/install-and-first-task/index.md",
+      "description": "Install PwnTerm on macOS, Linux, or Windows, complete first-run model and proxy setup, run your first scoped security assessment, and verify findings."
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.install-and-first-task.zh-cn:markdown",
+      "displayName": "安装与第一场评估任务 (中文技术文档 Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/zh/docs/install-and-first-task/index.md",
+      "description": "在 macOS、Linux 或 Windows 安装 PwnTerm，完成模型与代理首次引导，跑通第一场带范围边界与真值验证的授权测试任务。"
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.how-it-works.en:markdown",
+      "displayName": "How It Works: The 4-Phase Assessment Loop (Docs Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/docs/how-it-works/index.md",
+      "description": "Understand PwnTerm's 4-phase execution engine: Scope & Route, Explore & Distill, Verify with Oracles, and Deliver & Replay, plus prompt posture selection and deferred tool loading."
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.how-it-works.zh-cn:markdown",
+      "displayName": "工作原理：四阶段评估闭环 (中文技术文档 Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/zh/docs/how-it-works/index.md",
+      "description": "深入理解 PwnTerm 的定界路由、探测蒸馏、真值核验、交付重放四阶段引擎，以及提示词姿态自动匹配与按需工具挂载机制。"
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.everyday-use.en:markdown",
+      "displayName": "Everyday Use: CLI, Slash Palette, Tasks & Upgrades (Docs Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/docs/everyday-use/index.md",
+      "description": "Master interactive TUI workflows, natural-language runtime configuration, PWN-N task management, context compaction, CNY/USD cost caps, headless JSON runs, and SHA-256 self-updates."
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.everyday-use.zh-cn:markdown",
+      "displayName": "日常使用：CLI、斜杠命令、任务与升级 (中文技术文档 Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/zh/docs/everyday-use/index.md",
+      "description": "掌握交互终端操作、自然语言设置、PWN-N 任务生命周期、上下文预算与抗损压缩、CNY/USD 成本上限、无头 JSON 模式与在线安全升级。"
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.scenarios.en:markdown",
+      "displayName": "Real-World Security Assessment Scenarios (Docs Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/docs/scenarios/index.md",
+      "description": "Step-by-step operator playbooks for multi-tenant SaaS BOLA audits, SSO/MFA SPA assessments, Burp/WireGuard proxy pinning, multi-hop internal pivoting, and patch regression replay."
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.scenarios.zh-cn:markdown",
+      "displayName": "真实红队与安全评估场景实战 (中文技术文档 Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/zh/docs/scenarios/index.md",
+      "description": "五个端到端实战剧本：多租户 API 越权审计、SSO/MFA 现代前端评估、Burp/WireGuard 代理锁死测试、跨公网与内网跳板机穿透，以及修复后免凭证回归重放。"
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.architecture.en:markdown",
+      "displayName": "System Architecture & SQLite World Graph (Docs Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/docs/architecture/index.md",
+      "description": "Deep dive into PwnTerm's single-binary Go subsystem architecture, platform.db SQLite schema (v19), content-addressed blob archive, scanner output distillers, and compaction rehydration."
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.architecture.zh-cn:markdown",
+      "displayName": "系统总体架构与 SQLite 攻防世界图 (中文技术文档 Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/zh/docs/architecture/index.md",
+      "description": "深度拆解单二进制 Go 分层架构、platform.db SQLite v19 核心数据表、内容寻址归档库、6 类扫描器输出蒸馏器与上下文压缩回注机制。"
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.egress-and-proxies.en:markdown",
+      "displayName": "Rules of Engagement, Target Gate & Proxy Profiles (Docs Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/docs/egress-and-proxies/index.md",
+      "description": "How PwnTerm enforces network boundaries at the socket layer: immutable versioned RoE contracts, wildcard Target Gate approvals, global fail-closed proxy kill-switches, and v3.2 named ProxyProfiles."
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.egress-and-proxies.zh-cn:markdown",
+      "displayName": "授权规则 RoE、目标门禁与命名代理路由 (中文技术文档 Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/zh/docs/egress-and-proxies/index.md",
+      "description": "详解套接字层网络边界控制：带版本哈希的 RoE 授权合约、通配符新主机 Target Gate 审批、全局代理断连熔断与 v3.2 任务级命名代理路由器。"
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.verification-and-proof.en:markdown",
+      "displayName": "Server Truth, Deterministic Oracles & Proof Capsules (Docs Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/docs/verification-and-proof/index.md",
+      "description": "Why model prose never counts as a verified bug: TrustAgent vs TrustTarget authority, bola-diff / unauth-exposure / auth-boundary live oracles, soft-200 SPA negative controls, and Proof Capsule v1."
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.verification-and-proof.zh-cn:markdown",
+      "displayName": "服务端真值、确定性验证器与证据胶囊 (中文技术文档 Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/zh/docs/verification-and-proof/index.md",
+      "description": "解析候选线索与正式漏洞的权威边界：TrustAgent 与 TrustTarget 分级、三大内置在线验证器、防 SPA 软 200 随机负对照，以及免凭证 Proof Capsule v1 规范。"
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.playbooks-and-coverage.en:markdown",
+      "displayName": "11 Bug-Hunt Playbooks & Endpoint×Role Coverage (Docs Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/docs/playbooks-and-coverage/index.md",
+      "description": "Reference for PwnTerm's 11 trigger-loaded MIT vulnerability playbooks (BOLA to OWASP LLM Top 10), the 7-question triage gate, OpenAPI 3/Swagger 2 ingestion, and route×role coverage matrices."
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.playbooks-and-coverage.zh-cn:markdown",
+      "displayName": "11 套漏洞挖掘 Playbook 与接口覆盖率矩阵 (中文技术文档 Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/zh/docs/playbooks-and-coverage/index.md",
+      "description": "详解 11 套按需挂载的内置漏洞狩猎 Playbook（从 BOLA/SSRF/竞态到 LLM 红队测试）、七问分诊门禁、OpenAPI 导入与接口×角色覆盖率账本。"
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.browser-workbench.en:markdown",
+      "displayName": "Controlled Browser Workbench (Docs Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/docs/browser-workbench/index.md",
+      "description": "Complete guide to PwnTerm's scope-routed Go CDP browser engine: persistent profiles, HttpOnly cookies, multi-tab control, HAR/console/file capture, browser_agent, screencast replay, and Web human takeover."
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.browser-workbench.zh-cn:markdown",
+      "displayName": "受控 Chrome 浏览器工作台 (中文技术文档 Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/zh/docs/browser-workbench/index.md",
+      "description": "内置纯 Go CDP 受控浏览器完整指南：命名持久化配置、HttpOnly Cookie 与多标签操控、上传下载与 HAR 采集、本地录屏回放及 Web 实时人工接管租约。"
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.remote-and-fleet.en:markdown",
+      "displayName": "Web Workspace (/remote) & Zero-Key Distributed Fleet (Docs Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/docs/remote-and-fleet/index.md",
+      "description": "Operate across laptops, cloud VPS boxes, and internal SSH jumpboxes with zero API keys on edge nodes: /remote security, pwnterm hub, SSH zero-port drones, TLS fingerprint pinning, and node+via pivoting."
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.remote-and-fleet.zh-cn:markdown",
+      "displayName": "Web 工作台 (/remote) 与免密钥分布式集群 (中文技术文档 Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/zh/docs/remote-and-fleet/index.md",
+      "description": "零模型密钥下放的多机红队协同架构：本地 /remote 安全引导、自托管 pwnterm hub、SSH 零端口与 TLS 指纹锁定 drone 节点、node+via 二跳穿透与双端审计。"
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.orchestration-and-subagents.en:markdown",
+      "displayName": "Hypothesis DAG Scheduler, Sub-Agents & Worker Traces (Docs Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/docs/orchestration-and-subagents/index.md",
+      "description": "How PwnTerm coordinates parallel exploration: acyclic hypothesis prerequisite graphs, trusted-evidence-gated branch scheduling, non-blocking L3 approvals, live steering, and redacted worker trace search."
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.orchestration-and-subagents.zh-cn:markdown",
+      "displayName": "假设依赖图调度、子 Agent 与工作轨迹共享 (中文技术文档 Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/zh/docs/orchestration-and-subagents/index.md",
+      "description": "多分支并行评估编排机制：无环假设前置依赖图（DAG）、基于可信证据的调度解锁、非阻塞 L3 分支审批、实时 Steer 纠偏与脱敏 Worker 轨迹检索。"
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.plugins-overview.en:markdown",
+      "displayName": "Plugin Platform Architecture & v3.5 Quick Start (Docs Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/docs/plugins-overview/index.md",
+      "description": "Explore PwnTerm's operator-only plugin platform: the 4-layer authorization gate, 6 offline embedded demo plugins, one-command plugin demo/use workflows, and inspect/doctor diagnostics."
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.plugins-overview.zh-cn:markdown",
+      "displayName": "插件平台安全架构与 v3.5 快速上手 (中文技术文档 Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/zh/docs/plugins-overview/index.md",
+      "description": "解析仅限操作员管控的四层插件门禁模型、二进制内置的 6 个离线示例插件、v3.5 一键体验命令（demo/use）以及 inspect/doctor 逐项排障工具。"
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.plugins-authoring.en:markdown",
+      "displayName": "Authoring, Signing & Packing Custom Plugins (Docs Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/docs/plugins-authoring/index.md",
+      "description": "Full developer specification for pwnterm-plugin.json v1, Playbook & Report content packs, read-only Stdio/HTTP MCP adapters, the pwnterm-c2/1 NDJSON JSON-RPC 2.0 protocol, and Ed25519 .pwnterm-plugin bundles."
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.plugins-authoring.zh-cn:markdown",
+      "displayName": "开发、签名与打包自定义插件 (中文技术文档 Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/zh/docs/plugins-authoring/index.md",
+      "description": "插件开发者完整规范：pwnterm-plugin.json v1 清单校验、战术与报告内容包、只读 MCP 适配器、pwnterm-c2/1 JSON-RPC 协议以及 Ed25519 签名打包全流程。"
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.os-sandbox.en:markdown",
+      "displayName": "OS Kernel Sandbox: macOS Seatbelt & Linux bubblewrap (Docs Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/docs/os-sandbox/index.md",
+      "description": "Technical deep dive into v3.4+ mandatory kernel sandboxing for third-party binary plugins: generated Seatbelt SBPL profiles, Linux bubblewrap namespaces, symlink & child-exec denial, and fail-closed rules."
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.os-sandbox.zh-cn:markdown",
+      "displayName": "OS 内核级沙箱：macOS Seatbelt 与 Linux bubblewrap (中文技术文档 Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/zh/docs/os-sandbox/index.md",
+      "description": "深入解析第三方二进制插件强制沙箱机制：macOS Seatbelt SBPL 策略生成、Linux bubblewrap 命名空间隔离、子进程派生拦截、代理联动锁死与跨平台失败关闭边界。"
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.security-and-eval.en:markdown",
+      "displayName": "Host Hardening, Prompt-Injection Defense & Kestrel Benchmark (Docs Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/docs/security-and-eval/index.md",
+      "description": "How PwnTerm defends the operator host against hostile targets and measures real capability: taint fencing, terminal escape stripping, ~/.pwnterm permission guards, and the native Kestrel SQLite benchmark."
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.security-and-eval.zh-cn:markdown",
+      "displayName": "宿主机加固、防提示注入与 Kestrel 基准评测 (中文技术文档 Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/zh/docs/security-and-eval/index.md",
+      "description": "面对恶意目标时的宿主机自保机制与量化评测体系：污点边界隔离、终端转义剥离、~/.pwnterm 权限网关硬拦截，以及 Kestrel 靶场与原生 SQLite 真值评分器。"
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.reference-paths-and-config.en:markdown",
+      "displayName": "Appendix A: File Paths, config.json, RoE & Environment Reference (Docs Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/docs/reference-paths-and-config/index.md",
+      "description": "Complete reference tables for ~/.pwnterm directory layout and file modes, config.json v2 fields, ProxyProfiles schema, Rules of Engagement YAML/JSON contract, and PWNTERM_* environment variables."
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.reference-paths-and-config.zh-cn:markdown",
+      "displayName": "附录 A：目录路径、config.json、RoE 与环境变量参考 (中文技术文档 Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/zh/docs/reference-paths-and-config/index.md",
+      "description": "PwnTerm 完整路径与配置字典：~/.pwnterm 全目录权限说明、config.json v2 字段详解、命名代理配置规范、RoE YAML/JSON 完整字段表与全部环境变量。"
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.reference-commands-and-tools.en:markdown",
+      "displayName": "Appendix B: CLI Subcommands, Slash Commands & 65 Agent Tools (Docs Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/docs/reference-commands-and-tools/index.md",
+      "description": "Exhaustive cheat sheet covering all 24 pwnterm CLI subcommands and flags, every interactive TUI /slash command, all 65 built-in agent tools with risk/concurrency attributes, and v2.0–v3.5 release milestones."
+    },
+    {
+      "identifier": "urn:air:pwnterm.sh:docs.reference-commands-and-tools.zh-cn:markdown",
+      "displayName": "附录 B：CLI 子命令、斜杠面板与 65 个内置工具速查表 (中文技术文档 Markdown)",
+      "type": "text/markdown",
+      "url": "https://pwnterm.sh/zh/docs/reference-commands-and-tools/index.md",
+      "description": "一站式速查手册：24 个 CLI 子命令与参数、全量交互式 / 斜杠命令、按职责分类的 65 个 Agent 内置工具（含只读/并发属性）以及 v2.0 至 v3.5 版本演进脉络。"
     },
     {
       "identifier": "urn:air:pwnterm.sh:pwnterm.install-sh:installer",
       "displayName": "PwnTerm CLI installer (macOS / Linux)",
       "type": "text/x-shellscript",
       "url": "https://pwnterm.sh/install.sh",
-      "description": "POSIX shell installer for the pwnterm CLI: curl -fsSL https://pwnterm.sh/install.sh | sh"
+      "description": "POSIX shell installer: curl -fsSL https://pwnterm.sh/install.sh | sh"
     },
     {
       "identifier": "urn:air:pwnterm.sh:pwnterm.install-ps1:installer",

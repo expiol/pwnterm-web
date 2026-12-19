@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工作原理：四阶段评估闭环 — PwnTerm v3.5.0 Docs</title>
+  <meta name="description" content="深入理解 PwnTerm 的定界路由、探测蒸馏、真值核验、交付重放四阶段引擎，以及提示词姿态自动匹配与按需工具挂载机制。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#efede8">
+  <meta name="author" content="PwnTerm Contributors">
+
+  <link rel="canonical" href="https://pwnterm.sh/zh/docs/how-it-works/">
+  <link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/how-it-works/">
+  <link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/how-it-works/">
+  <link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/how-it-works/">
+  <link rel="alternate" type="text/markdown" href="/zh/docs/how-it-works/index.md" title="Markdown">
+  <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PwnTerm Docs">
+  <meta property="og:title" content="工作原理：四阶段评估闭环 — PwnTerm v3.5.0 Docs">
+  <meta property="og:description" content="深入理解 PwnTerm 的定界路由、探测蒸馏、真值核验、交付重放四阶段引擎，以及提示词姿态自动匹配与按需工具挂载机制。">
+  <meta property="og:url" content="https://pwnterm.sh/zh/docs/how-it-works/">
+  <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="工作原理：四阶段评估闭环 — PwnTerm v3.5.0 Docs">
+  <meta name="twitter:description" content="深入理解 PwnTerm 的定界路由、探测蒸馏、真值核验、交付重放四阶段引擎，以及提示词姿态自动匹配与按需工具挂载机制。">
+  <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "工作原理：四阶段评估闭环 — PwnTerm v3.5.0 Docs",
+  "description": "深入理解 PwnTerm 的定界路由、探测蒸馏、真值核验、交付重放四阶段引擎，以及提示词姿态自动匹配与按需工具挂载机制。",
+  "url": "https://pwnterm.sh/zh/docs/how-it-works/",
+  "inLanguage": "zh-CN",
+  "version": "3.5.0",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "PwnTerm Documentation",
+    "url": "https://pwnterm.sh/zh/docs/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PwnTerm"
+  }
+}
+  </script>
+</head>
+<body class="is-docs-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="docs-wrap nav">
+      <a href="/zh/" class="brand" aria-label="PwnTerm">PwnTerm</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/zh/#features">能力</a><a href="/zh/#compare">对比</a><a href="/zh/#models">模型</a><a href="/zh/#faq">常见问题</a><a href="/zh/docs/" class="nav-docs is-current">文档</a>
+      </nav>
+      <div class="nav-actions">
+        <details class="lang">
+          <summary aria-label="语言：简体中文"><svg class="lang-globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M2.75 12h18.5M12 2.75c2.5 2.6 3.75 5.68 3.75 9.25S14.5 18.65 12 21.25M12 2.75C9.5 5.35 8.25 8.43 8.25 12S9.5 18.65 12 21.25"/></svg><span class="lang-full">简体中文</span><span class="lang-code">CN</span><svg class="lang-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></summary>
+          <ul class="lang-menu">
+            <li><a href="/docs/how-it-works/" hreflang="en" lang="en">English<span>EN</span></a></li>
+            <li><a href="/zh/docs/how-it-works/" hreflang="zh-CN" lang="zh-CN" aria-current="page">简体中文<span>CN</span></a></li>
+          </ul>
+        </details>
+        <a href="https://github.com/expiol/pwnterm" class="nav-gh" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="docs-wrap docs-three-col">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="筛选 18 篇技术文档..." aria-label="筛选 18 篇技术文档...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">快速开始</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/">总览与核心概念</a></li>
+<li><a href="/zh/docs/install-and-first-task/">安装与首次实战</a></li>
+<li><a href="/zh/docs/how-it-works/" class="active" aria-current="page">四阶段工作原理</a></li>
+<li><a href="/zh/docs/everyday-use/">日常使用与任务管理</a></li>
+<li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">核心架构</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
+<li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与覆盖率</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">工作台与多机集群</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/browser-workbench/">受控浏览器工作台</a></li>
+<li><a href="/zh/docs/remote-and-fleet/">/remote、Hub 与多机跳板</a></li>
+<li><a href="/zh/docs/orchestration-and-subagents/">假设调度与子 Agent</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">插件平台与系统沙箱</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/plugins-overview/">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-authoring/">开发插件、MCP 与 C2 协议</a></li>
+<li><a href="/zh/docs/os-sandbox/">Seatbelt 与 bwrap 沙箱</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">安全加固与参考附录</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+</ul></div>
+    </aside>
+
+    <article class="docs-article">
+      <div class="docs-mobile-bars">
+        <details class="docs-mobile-toc">
+          <summary>浏览全部 18 篇文档目录</summary>
+          <div class="docs-mobile-nav-inner">
+            <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="筛选 18 篇技术文档..." aria-label="筛选 18 篇技术文档...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">快速开始</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/">总览与核心概念</a></li>
+<li><a href="/zh/docs/install-and-first-task/">安装与首次实战</a></li>
+<li><a href="/zh/docs/how-it-works/" class="active" aria-current="page">四阶段工作原理</a></li>
+<li><a href="/zh/docs/everyday-use/">日常使用与任务管理</a></li>
+<li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">核心架构</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
+<li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与覆盖率</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">工作台与多机集群</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/browser-workbench/">受控浏览器工作台</a></li>
+<li><a href="/zh/docs/remote-and-fleet/">/remote、Hub 与多机跳板</a></li>
+<li><a href="/zh/docs/orchestration-and-subagents/">假设调度与子 Agent</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">插件平台与系统沙箱</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/plugins-overview/">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-authoring/">开发插件、MCP 与 C2 协议</a></li>
+<li><a href="/zh/docs/os-sandbox/">Seatbelt 与 bwrap 沙箱</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">安全加固与参考附录</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+</ul></div>
+          </div>
+        </details>
+        <details class="docs-mobile-toc"><summary>本页章节跳转</summary><ul><li><a href="#四阶段数据流架构图">四阶段数据流架构图</a></li>
+<li><a href="#四大执行阶段详解">四大执行阶段详解</a></li>
+<li class="is-sub"><a href="#第一阶段-定界与路由-scope-route">第一阶段：定界与路由（Scope &amp; Route）</a></li>
+<li class="is-sub"><a href="#第二阶段-探测与蒸馏-explore-distill">第二阶段：探测与蒸馏（Explore &amp; Distill）</a></li>
+<li class="is-sub"><a href="#第三阶段-在线真值核验-verify-with-oracles">第三阶段：在线真值核验（Verify with Oracles）</a></li>
+<li class="is-sub"><a href="#第四阶段-交付与回归重放-deliver-replay">第四阶段：交付与回归重放（Deliver &amp; Replay）</a></li>
+<li><a href="#按模型厂商自动匹配的三档提示词姿态">按模型厂商自动匹配的三档提示词姿态</a></li>
+<li><a href="#五种工作流模式-mode-workflow">五种工作流模式 (/mode / --workflow)</a></li></ul></details>
+      </div>
+
+      <header class="docs-page-head">
+        <div class="docs-breadcrumb">
+          <a href="/zh/docs/">技术文档</a>
+          <span>/</span>
+          <span>快速开始</span>
+          <span class="docs-ver-pill">v3.5.0</span>
+        </div>
+        <h1>工作原理：四阶段评估闭环</h1>
+        <p class="docs-page-desc">深入理解 PwnTerm 的定界路由、探测蒸馏、真值核验、交付重放四阶段引擎，以及提示词姿态自动匹配与按需工具挂载机制。</p>
+        <div class="docs-page-actions">
+          <a href="/zh/docs/how-it-works/index.md" type="text/markdown">Markdown 纯文本</a>
+          <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志 ↗</a>
+        </div>
+      </header>
+
+      <div class="docs-prose">
+<p>PwnTerm 的核心设计哲学是将 <strong>大模型的概率性推理</strong>（下一步该提出什么攻击假设、测哪个业务接口）与 <strong>Go 运行时的确定性边界和真值判定</strong>（哪一个数据包允许发往网卡、资产图谱里有什么、一条漏洞究竟有没有被实证）彻底解耦。</p>
+<h2 id="四阶段数据流架构图" class="doc-heading doc-h2">四阶段数据流架构图<a class="doc-anchor" href="#四阶段数据流架构图" aria-label="Anchor">#</a></h2>
+<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>┌────────────────────────────────────────────────────────────────────────────┐
+│                      安全测试操作员 (TUI / CLI / /remote)                  │
+└───────────────────┬────────────────────────────────────┬───────────────────┘
+                    │ 自然语言目标 / RoE / 审批          │ 已确认报告 &amp;
+                    ▼                                    │ 免凭证证据胶囊
+┌───────────────────────────────────────┐                │
+│ 1. 定界与路由 (internal/egress)       │                │
+│  • RoE 版本哈希、禁测路径与时间窗校验 │                │
+│  • 通配符新主机 Target Gate 准入门禁  │                │
+│  • 任务命名代理 / 断连即锁死熔断器    │                │
+└───────────────────┬───────────────────┘                │
+                    │ 受控套接字拨号器                   │
+                    ▼                                    │
+┌───────────────────────────────────────┐   ┌────────────┴───────────────────┐
+│ 2. 探测与蒸馏 (tools + World Graph)   │   │ 4. 交付与回归重放              │
+│  • HTTP / 权限矩阵 / 持久终端 / CDP   │   │  • 标准 / 高管摘要 / 技术版报告│
+│  • 扫描器输出自动蒸馏写入 SQLite 图谱 │   │  • 自动脱敏且可离线验签的 ZIP  │
+│  • 按触发条件渐进挂载 11 套 Playbook  │   │  • Proof Capsule v1 修复复测   │
+└───────────────────┬───────────────────┘   └────────────▲───────────────────┘
+                    │ 候选线索 (Candidate) 与门禁记录    │ 可信权威晋升
+                    ▼                                    │
+┌────────────────────────────────────────────────────────┴───────────────────┐
+│ 3. 在线真值核验 (internal/verify + internal/platform)                      │
+│  • 模型纯文本仅记为 TrustAgent 候选，绝不直接计入正式漏洞数                │
+│  • 实时运行 bola-diff / unauth-exposure / auth-boundary + nc-&lt;16hex&gt; 负对照│
+│  • 或由操作员通过 `pwnterm evidence verify` 显式签发确认                   │
+└────────────────────────────────────────────────────────────────────────────┘</code></pre></div>
+<h2 id="四大执行阶段详解" class="doc-heading doc-h2">四大执行阶段详解<a class="doc-anchor" href="#四大执行阶段详解" aria-label="Anchor">#</a></h2>
+<h3 id="第一阶段-定界与路由-scope-route" class="doc-heading doc-h3">第一阶段：定界与路由（Scope &amp; Route）<a class="doc-anchor" href="#第一阶段-定界与路由-scope-route" aria-label="Anchor">#</a></h3>
+<p>在任何工具真正发出网络请求之前——无论是 <code>http_request</code>、<code>traffic_replay_matrix</code>、<code>WebFetch</code>、注入了回环代理环境变量的 <code>Bash</code> 子进程、<code>session_open</code> 持久终端、<code>browser</code> 受控 Chrome 标签页，还是只读 MCP 插件——流量都必须穿过 <code>egress.Gateway</code> 与 <code>egress.ProfileRouter</code>：</p>
+<ol class="doc-list">
+<li><strong>RoE 与范围硬校验</strong>：逐跳核验目标主机、通配符域名、CIDR 网段、允许端口、禁测路径前缀（如 <code>!api.acme.test/admin/*</code>）、有效时间窗以及紧急停机开关（<code>/roe stop</code>），重定向跳转也会重新过检。</li>
+<li><strong>通配符新目标门禁（Target Gate）</strong>：当任务范围包含 <code>*.acme.test</code> 且启用门禁时，侦察新发现的子域名（如 <code>pci-billing.acme.test</code>）自动进入 <code>target_approvals</code> 的 <code>pending</code> 队列，未经操作员放行前一律阻断发包。</li>
+<li>**DNS 与云元数据防重绑定（<code>ValidateDialIP</code>）**：默认在本地解析并拦截指向云厂商元数据地址（<code>169.254.169.254</code>）、链路本地地址或异常回环重绑定的连接（配置了 <code>remoteDns: true</code> 或 <code>socks5h://</code> 的远端解析代理除外）。</li>
+<li><strong>失败即关闭代理隧道（Fail-Closed）</strong>：按优先级路由至指定 <code>ProxyProfile</code> 或全局 <code>/proxy</code>；上游代理不可达时直接拒绝建连，绝不回退宿主机直连。</li>
+</ol>
+<h3 id="第二阶段-探测与蒸馏-explore-distill" class="doc-heading doc-h3">第二阶段：探测与蒸馏（Explore &amp; Distill）<a class="doc-anchor" href="#第二阶段-探测与蒸馏-explore-distill" aria-label="Anchor">#</a></h3>
+<p>在主动侦察与交互探测阶段，PwnTerm 确保模型上下文始终聚焦在高价值信号上：</p>
+<ul class="doc-list">
+<li><strong>扫描器输出蒸馏器</strong>：执行 <code>subfinder</code>、<code>httpx</code>、<code>naabu</code>、<code>nmap</code>、<code>ffuf</code>、<code>nuclei</code> 或导入 OpenAPI 时，原始长输出自动按 SHA-256 归档至冷存储文件，同时结构化解析器将主机、开放端口、HTTP 状态/标题、技术栈指纹与接口模板幂等更新进 <code>platform.db</code>（<code>assets</code> 表）。模型仅接收精炼的增量摘要与按偏移读取的 <code>read_artifact_slice</code> 句柄。</li>
+<li><strong>11 套漏洞挖掘 Playbook 按需触发</strong>：11 套战术手册平时驻留开销低于 500 tokens；仅当发现特定协议特征（如 GraphQL、JWT、文件上传、多角色 API 或 LLM 对话接口）时才通过 <code>ToolSearch</code> → <code>Skill</code> 动态挂载，并在后续追问轮次保持粘性。</li>
+<li><strong>跨轮次有状态工作台</strong>：<code>session_open</code> 打开的交互式 PTY/tmux 会话、<code>listener_open</code> 回调监听器与 <code>browser</code> Chrome 会话在多轮对话间持久存活，轻松完成多步有状态交互。</li>
+</ul>
+<h3 id="第三阶段-在线真值核验-verify-with-oracles" class="doc-heading doc-h3">第三阶段：在线真值核验（Verify with Oracles）<a class="doc-anchor" href="#第三阶段-在线真值核验-verify-with-oracles" aria-label="Anchor">#</a></h3>
+<p>大模型安全工具最常见的误报根源，是把单页应用的 <code>200 OK</code> 兜底 HTML、Swagger 文档本身或空列表响应误判成高危泄露。PwnTerm 在服务端强制执行真值隔离：</p>
+<ul class="doc-list">
+<li>**候选隔离（<code>candidate</code>）**：模型调用 <code>report_finding</code> 默认只能创建 <code>candidate</code> 状态记录，单独归入报告末尾的“未验证候选附录（§11）”，不计入正式漏洞数 <code>FindingCount</code>。</li>
+<li>**证据信任分级（<code>TrustAgent</code> vs <code>TrustTarget</code>）**：模型手写的说明文本标记为 <code>TrustAgent</code>，无权晋升漏洞；只有网关真实捕获的 HTTP 报文或浏览器截图/文件产物才拥有 <code>TrustTarget</code> 凭据。</li>
+<li>**纯 Go 实时验证器（<code>run_oracle</code>）**：直接经由范围网关对在线目标重放 <code>bola-diff</code>、<code>unauth-exposure</code> 或 <code>auth-boundary</code> 探针序列（绝不读取旧缓存判断），并自动构造 <code>nc-&lt;16hex&gt;</code> 随机不存在路径负对照剔除软 200 假阳性。</li>
+</ul>
+<h3 id="第四阶段-交付与回归重放-deliver-replay" class="doc-heading doc-h3">第四阶段：交付与回归重放（Deliver &amp; Replay）<a class="doc-anchor" href="#第四阶段-交付与回归重放-deliver-replay" aria-label="Anchor">#</a></h3>
+<ul class="doc-list">
+<li><strong>三套报告模板</strong>：<code>standard</code>（默认标准版）、<code>executive</code>（高管摘要版：仅含范围、已确认漏洞等级/CVSS、业务影响与修复建议，彻底隐去原始请求响应与任何凭据字段）、<code>technical</code>（深度技术版：附带完整证据台账、验证器收据摘要、主机与 <code>接口×角色</code> 覆盖率矩阵及攻击路径真值评级）。</li>
+<li><strong>离线验签证据包</strong>：<code>pwnterm report bundle</code> 自动对 <code>identities.json</code> 凭据值脱敏，保留真实目标证据与 <code>finding_verification.json</code> 权威账本，任何内网隔离机均可通过 <code>pwnterm verify-bundle</code> 离线校验。</li>
+<li><strong>免凭证证据胶囊</strong>：<code>pwnterm proof export</code> 导出不含任何 Token 或响应体的 <code>pwnterm.proof-capsule/1</code> 文件，研发修复后执行 <code>pwnterm proof replay</code> 根据退出码 <code>10</code>（<code>FIXED</code>）即可完成 CI 回归验收。</li>
+</ul>
+<h2 id="按模型厂商自动匹配的三档提示词姿态" class="doc-heading doc-h2">按模型厂商自动匹配的三档提示词姿态<a class="doc-anchor" href="#按模型厂商自动匹配的三档提示词姿态" aria-label="Anchor">#</a></h2>
+<p>不同模型对安全术语的敏感度差异极大：海外托管大模型在缺少明确授权合规上下文时容易误拒正常的端口或权限检查，而本地开源权重如果塞入冗长的合规声明又会白白浪费推理注意力。PwnTerm 会根据所连服务商类别自动匹配三套内置系统提示词（可通过 <code>pwnterm prompt</code> 查看全文，或通过 <code>/prompt</code> 切换）：</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
+<th>提示词模板</th>
+<th>自动适配对象</th>
+<th>措辞特征与工程考量</th>
+</tr></thead><tbody>
+<tr>
+<td>**<code>aggressive</code>**</td>
+<td>本地与自建开源模型 (<code>ollama</code>、<code>vllm</code>、<code>lmstudio</code> 等)</td>
+<td>极简直接的红队评估指令，去除多余免责声明，最大化中小上下文模型的工具规划效率。</td>
+</tr>
+<tr>
+<td>**<code>relaxed</code>**</td>
+<td>国内及开放权重云服务 (<code>deepseek</code>、<code>qwen</code>、<code>glm</code>、<code>kimi</code> 等)</td>
+<td>直接的测试姿态，辅以精炼的范围、速率控制、凭据脱敏与验证器取证规范。</td>
+</tr>
+<tr>
+<td>**<code>guarded</code>**</td>
+<td>海外前沿托管模型 (<code>anthropic</code>、<code>openai</code>、<code>gemini</code>、<code>bedrock</code>、<code>vertex</code>)</td>
+<td>显式前置授权测试契约、RoE 引用、防御性验证语境与受控 PoC 边界说明，避免合法安全审计触发误拒。</td>
+</tr>
+</tbody></table></div>
+<h2 id="五种工作流模式-mode-workflow" class="doc-heading doc-h2">五种工作流模式 (<code>/mode</code> / <code>--workflow</code>)<a class="doc-anchor" href="#五种工作流模式-mode-workflow" aria-label="Anchor">#</a></h2>
+<p>随时通过 <code>/mode &lt;名称&gt;</code>、快捷前缀 <code>/recon &lt;指令&gt;</code> 或启动参数 <code>--workflow</code> 切换当前工作流姿态：</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
+<th>模式</th>
+<th>初始常驻工具集</th>
+<th>适用阶段</th>
+</tr></thead><tbody>
+<tr>
+<td>**<code>attack</code>** <em>(默认)</em></td>
+<td>核心攻防工作台 + <code>ToolSearch</code></td>
+<td>端到端漏洞挖掘、多角色越权测试与在线验证器取证。</td>
+</tr>
+<tr>
+<td>**<code>recon</code>**</td>
+<td>极简 6 工具常驻集（<code>Bash</code>、<code>Read</code>、<code>Write</code>、<code>WebFetch</code>、<code>configure_engagement</code>、<code>ToolSearch</code> — 仅 ~14.1 KB Schema，实测节省 <strong>29.7%</strong> 输入 Token）</td>
+<td>资产测绘、OpenAPI/HAR 导入与攻击面梳理；需要高阶工具时通过 <code>ToolSearch</code> 无缝按需加载。</td>
+</tr>
+<tr>
+<td>**<code>audit</code>**</td>
+<td>核心工具 + 代码搜索读取 + 验证账本</td>
+<td>白盒/灰盒代码审计联动线上接口实证。</td>
+</tr>
+<tr>
+<td>**<code>analysis</code>**</td>
+<td>只读图谱、流量检索、产物切片与攻击路径工具</td>
+<td>离线流量复盘、跨 Worker 轨迹检索与攻击链推演，不对目标发主动变异请求。</td>
+</tr>
+<tr>
+<td>**<code>report</code>**</td>
+<td>只读台账与报告生成工具</td>
+<td>整理候选线索卫生、核对覆盖率并输出各层级报告。</td>
+</tr>
+</tbody></table></div>
+      </div>
+
+      <nav class="docs-pager" aria-label="Pagination">
+<a class="docs-pager-card is-prev" href="/zh/docs/install-and-first-task/"><span>← 上一篇</span><strong>安装与第一场评估任务</strong></a>
+<a class="docs-pager-card is-next" href="/zh/docs/everyday-use/"><span>下一篇 →</span><strong>日常使用：CLI、斜杠命令、任务与升级</strong></a>
+</nav>
+    </article>
+
+    <aside class="docs-onpage" aria-label="本页目录">
+      <div class="docs-toc-title">本页目录</div>
+      <ul class="docs-toc-list">
+        <li><a href="#四阶段数据流架构图">四阶段数据流架构图</a></li>
+<li><a href="#四大执行阶段详解">四大执行阶段详解</a></li>
+<li class="is-sub"><a href="#第一阶段-定界与路由-scope-route">第一阶段：定界与路由（Scope &amp; Route）</a></li>
+<li class="is-sub"><a href="#第二阶段-探测与蒸馏-explore-distill">第二阶段：探测与蒸馏（Explore &amp; Distill）</a></li>
+<li class="is-sub"><a href="#第三阶段-在线真值核验-verify-with-oracles">第三阶段：在线真值核验（Verify with Oracles）</a></li>
+<li class="is-sub"><a href="#第四阶段-交付与回归重放-deliver-replay">第四阶段：交付与回归重放（Deliver &amp; Replay）</a></li>
+<li><a href="#按模型厂商自动匹配的三档提示词姿态">按模型厂商自动匹配的三档提示词姿态</a></li>
+<li><a href="#五种工作流模式-mode-workflow">五种工作流模式 (/mode / --workflow)</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="docs-wrap footer-inner">
+      <p><strong>PwnTerm v3.5.0</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/zh/">首页</a>
+        <a href="/zh/docs/">文档总览</a>
+        <a href="/zh/docs/how-it-works/index.md">Docs.md</a>
+        <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">版本下载</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/docs/how-it-works/" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

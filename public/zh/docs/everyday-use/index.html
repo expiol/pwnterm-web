@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>日常使用：CLI、斜杠命令、任务与升级 — PwnTerm v3.5.0 Docs</title>
+  <meta name="description" content="掌握交互终端操作、自然语言设置、PWN-N 任务生命周期、上下文预算与抗损压缩、CNY/USD 成本上限、无头 JSON 模式与在线安全升级。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#efede8">
+  <meta name="author" content="PwnTerm Contributors">
+
+  <link rel="canonical" href="https://pwnterm.sh/zh/docs/everyday-use/">
+  <link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/everyday-use/">
+  <link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/everyday-use/">
+  <link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/everyday-use/">
+  <link rel="alternate" type="text/markdown" href="/zh/docs/everyday-use/index.md" title="Markdown">
+  <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PwnTerm Docs">
+  <meta property="og:title" content="日常使用：CLI、斜杠命令、任务与升级 — PwnTerm v3.5.0 Docs">
+  <meta property="og:description" content="掌握交互终端操作、自然语言设置、PWN-N 任务生命周期、上下文预算与抗损压缩、CNY/USD 成本上限、无头 JSON 模式与在线安全升级。">
+  <meta property="og:url" content="https://pwnterm.sh/zh/docs/everyday-use/">
+  <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="日常使用：CLI、斜杠命令、任务与升级 — PwnTerm v3.5.0 Docs">
+  <meta name="twitter:description" content="掌握交互终端操作、自然语言设置、PWN-N 任务生命周期、上下文预算与抗损压缩、CNY/USD 成本上限、无头 JSON 模式与在线安全升级。">
+  <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "日常使用：CLI、斜杠命令、任务与升级 — PwnTerm v3.5.0 Docs",
+  "description": "掌握交互终端操作、自然语言设置、PWN-N 任务生命周期、上下文预算与抗损压缩、CNY/USD 成本上限、无头 JSON 模式与在线安全升级。",
+  "url": "https://pwnterm.sh/zh/docs/everyday-use/",
+  "inLanguage": "zh-CN",
+  "version": "3.5.0",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "PwnTerm Documentation",
+    "url": "https://pwnterm.sh/zh/docs/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PwnTerm"
+  }
+}
+  </script>
+</head>
+<body class="is-docs-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="docs-wrap nav">
+      <a href="/zh/" class="brand" aria-label="PwnTerm">PwnTerm</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/zh/#features">能力</a><a href="/zh/#compare">对比</a><a href="/zh/#models">模型</a><a href="/zh/#faq">常见问题</a><a href="/zh/docs/" class="nav-docs is-current">文档</a>
+      </nav>
+      <div class="nav-actions">
+        <details class="lang">
+          <summary aria-label="语言：简体中文"><svg class="lang-globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M2.75 12h18.5M12 2.75c2.5 2.6 3.75 5.68 3.75 9.25S14.5 18.65 12 21.25M12 2.75C9.5 5.35 8.25 8.43 8.25 12S9.5 18.65 12 21.25"/></svg><span class="lang-full">简体中文</span><span class="lang-code">CN</span><svg class="lang-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></summary>
+          <ul class="lang-menu">
+            <li><a href="/docs/everyday-use/" hreflang="en" lang="en">English<span>EN</span></a></li>
+            <li><a href="/zh/docs/everyday-use/" hreflang="zh-CN" lang="zh-CN" aria-current="page">简体中文<span>CN</span></a></li>
+          </ul>
+        </details>
+        <a href="https://github.com/expiol/pwnterm" class="nav-gh" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="docs-wrap docs-three-col">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="筛选 18 篇技术文档..." aria-label="筛选 18 篇技术文档...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">快速开始</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/">总览与核心概念</a></li>
+<li><a href="/zh/docs/install-and-first-task/">安装与首次实战</a></li>
+<li><a href="/zh/docs/how-it-works/">四阶段工作原理</a></li>
+<li><a href="/zh/docs/everyday-use/" class="active" aria-current="page">日常使用与任务管理</a></li>
+<li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">核心架构</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
+<li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与覆盖率</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">工作台与多机集群</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/browser-workbench/">受控浏览器工作台</a></li>
+<li><a href="/zh/docs/remote-and-fleet/">/remote、Hub 与多机跳板</a></li>
+<li><a href="/zh/docs/orchestration-and-subagents/">假设调度与子 Agent</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">插件平台与系统沙箱</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/plugins-overview/">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-authoring/">开发插件、MCP 与 C2 协议</a></li>
+<li><a href="/zh/docs/os-sandbox/">Seatbelt 与 bwrap 沙箱</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">安全加固与参考附录</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+</ul></div>
+    </aside>
+
+    <article class="docs-article">
+      <div class="docs-mobile-bars">
+        <details class="docs-mobile-toc">
+          <summary>浏览全部 18 篇文档目录</summary>
+          <div class="docs-mobile-nav-inner">
+            <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="筛选 18 篇技术文档..." aria-label="筛选 18 篇技术文档...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">快速开始</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/">总览与核心概念</a></li>
+<li><a href="/zh/docs/install-and-first-task/">安装与首次实战</a></li>
+<li><a href="/zh/docs/how-it-works/">四阶段工作原理</a></li>
+<li><a href="/zh/docs/everyday-use/" class="active" aria-current="page">日常使用与任务管理</a></li>
+<li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">核心架构</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
+<li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与覆盖率</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">工作台与多机集群</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/browser-workbench/">受控浏览器工作台</a></li>
+<li><a href="/zh/docs/remote-and-fleet/">/remote、Hub 与多机跳板</a></li>
+<li><a href="/zh/docs/orchestration-and-subagents/">假设调度与子 Agent</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">插件平台与系统沙箱</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/plugins-overview/">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-authoring/">开发插件、MCP 与 C2 协议</a></li>
+<li><a href="/zh/docs/os-sandbox/">Seatbelt 与 bwrap 沙箱</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">安全加固与参考附录</div>
+<ul class="docs-nav-list">
+<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+</ul></div>
+          </div>
+        </details>
+        <details class="docs-mobile-toc"><summary>本页章节跳转</summary><ul><li><a href="#自然语言自适应配置-pwnterm-settings">自然语言自适应配置 (pwnterm-settings)</a></li>
+<li><a href="#交互式-tui-斜杠命令面板">交互式 TUI 斜杠命令面板 (/)</a></li>
+<li class="is-sub"><a href="#终端交互体验细节">终端交互体验细节</a></li>
+<li><a href="#任务生命周期-pwn-1-n-与原生人民币-美元成本上限">任务生命周期 (PWN-1..N) 与原生人民币/美元成本上限</a></li>
+<li class="is-sub"><a href="#原生人民币-cny-与美元-usd-预算硬门禁">原生人民币 (CNY) 与美元 (USD) 预算硬门禁</a></li>
+<li><a href="#无头自动化模式-p-json-与数据库维护">无头自动化模式 (-p --json) 与数据库维护</a></li></ul></details>
+      </div>
+
+      <header class="docs-page-head">
+        <div class="docs-breadcrumb">
+          <a href="/zh/docs/">技术文档</a>
+          <span>/</span>
+          <span>快速开始</span>
+          <span class="docs-ver-pill">v3.5.0</span>
+        </div>
+        <h1>日常使用：CLI、斜杠命令、任务与升级</h1>
+        <p class="docs-page-desc">掌握交互终端操作、自然语言设置、PWN-N 任务生命周期、上下文预算与抗损压缩、CNY/USD 成本上限、无头 JSON 模式与在线安全升级。</p>
+        <div class="docs-page-actions">
+          <a href="/zh/docs/everyday-use/index.md" type="text/markdown">Markdown 纯文本</a>
+          <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志 ↗</a>
+        </div>
+      </header>
+
+      <div class="docs-prose">
+<p>PwnTerm 的交互体验遵循“默认自然语言驱动，确定性命令兜底”：除了首次填入大模型 API Key 外，绝大多数运行时设置、范围调整、代理挂载和多机节点编排都可以直接在对话里让 Agent 帮你完成；同时所有能力也都对应严谨的 <code>/slash</code> 斜杠命令和 CLI 子命令。</p>
+<h2 id="自然语言自适应配置-pwnterm-settings" class="doc-heading doc-h2">自然语言自适应配置 (<code>pwnterm-settings</code>)<a class="doc-anchor" href="#自然语言自适应配置-pwnterm-settings" aria-label="Anchor">#</a></h2>
+<p>当你在对话中提出配置需求时，Agent 会自动按需挂载内置的 <code>pwnterm-settings</code> 技能，先做连通性或格式预检，再调用 <code>configure_engagement</code> 或 <code>configure_runtime</code>（涉及安全边界放宽的操作始终会弹出操作员确认框）：</p>
+<ul class="doc-list">
+<li>*“先帮我测试一下 <code>socks5://127.0.0.1:7890</code> 通不通，通的话把测试工具流量锁死到这个代理上，模型 API 保持直连。”*</li>
+<li>*“把 <code>sso.acme.test</code> 加进当前任务范围，排除掉 <code>/logout</code> 和 <code>/admin/reset</code>，顺便给这场任务设个 50 元人民币的费用上限。”*</li>
+<li>*“开启通配符新目标门禁（Target Gate），并把默认报告模板切成 <code>technical</code>。”*</li>
+<li>*“通过 SSH 把 <code>ubuntu@10.0.4.12</code> 注册成 <code>dmz-jump</code> 跳板节点，后续 <code>10.24.0.0/16</code> 网段都走它探测。”*</li>
+</ul>
+<div class="doc-callout doc-callout--note"><strong>说明:</strong> 即使开启了 <code>--yes</code> 或 <code>bypassPermissions</code> 免确认模式，以下高危边界依然<strong>只能由人类操作员在交互终端亲自确认</strong>，模型永远无法自行突破：放宽任务允许的代理白名单（<code>allowedProxyProfiles</code>）、安装/启用/授权插件（<code>allowedPlugins</code>），以及执行/终止 C2 会话指令（<code>c2_task_execute</code> / <code>c2_task_stop</code>）。</div>
+<h2 id="交互式-tui-斜杠命令面板" class="doc-heading doc-h2">交互式 TUI 斜杠命令面板 (<code>/</code>)<a class="doc-anchor" href="#交互式-tui-斜杠命令面板" aria-label="Anchor">#</a></h2>
+<p>在 TUI 空行输入 <code>/</code> 即可呼出带模糊匹配与 <code>Tab</code> 补全的斜杠命令菜单：</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
+<th>斜杠命令</th>
+<th>常用子命令 / 参数</th>
+<th>功能说明</th>
+</tr></thead><tbody>
+<tr>
+<td><code>/model</code></td>
+<td><code>&lt;provider&gt;</code>、<code>--proxy &lt;url&gt;</code>、<code>--proxy-llm</code></td>
+<td>打开模型与代理可视化向导，或直接在行内切换模型与会话代理。</td>
+</tr>
+<tr>
+<td><code>/profile</code></td>
+<td><code>&lt;配置名&gt;</code></td>
+<td>在 <code>config.json</code> 保存的多套模型配置间秒切（如 <code>deepseek-fast</code> 与 <code>claude-audit</code>）。</td>
+</tr>
+<tr>
+<td><code>/mode</code></td>
+<td><code>attack</code>、<code>recon</code>、<code>audit</code>、<code>analysis</code>、<code>report</code></td>
+<td>切换五档工作流模式并刷新常驻工具集（也支持 <code>/recon &lt;提示词&gt;</code> 一步执行）。</td>
+</tr>
+<tr>
+<td><code>/prompt</code></td>
+<td><code>auto</code>、<code>aggressive</code>、<code>relaxed</code>、<code>guarded</code></td>
+<td>查看或手动指定系统提示词姿态模板。</td>
+</tr>
+<tr>
+<td><code>/task</code></td>
+<td><code>list</code>、<code>show &lt;id&gt;</code>、<code>use &lt;id&gt;</code>、<code>create</code>、<code>scope</code></td>
+<td>管理 <code>PWN-1..N</code> 评估任务、切换当前绑定任务或增改授权范围。</td>
+</tr>
+<tr>
+<td><code>/roe</code></td>
+<td><code>show</code>、<code>history</code>、<code>explain &lt;url&gt;</code>、<code>stop</code>、<code>resume</code></td>
+<td>查看当前生效的 RoE 与 SHA-256 哈希、诊断某个 URL 为何放行/拦截，或一键拉闸紧急停机。</td>
+</tr>
+<tr>
+<td><code>/targets</code></td>
+<td><code>list</code>、<code>approve &lt;host&gt;</code>、<code>deny &lt;host&gt;</code></td>
+<td>查看并批准/永久拒绝被通配符 Target Gate 挂起的新发现子域名。</td>
+</tr>
+<tr>
+<td><code>/proxy</code></td>
+<td><code>status</code>、<code>custom</code>、<code>reconnect</code>、<code>llm</code>、<code>save</code>、<code>clear</code>、<code>profiles</code>、<code>profile reconnect &lt;id&gt;</code>、<code>task [show|set|clear]</code></td>
+<td>管理全局断连熔断代理以及 v3.2 任务级命名代理配置（Proxy Profiles）。</td>
+</tr>
+<tr>
+<td><code>/plugin</code></td>
+<td><code>list</code>、<code>examples</code>、<code>demo &lt;id&gt;</code>、<code>use &lt;id&gt;</code>、<code>inspect &lt;id&gt;</code>、<code>doctor &lt;id&gt;</code>、<code>help</code></td>
+<td>浏览内置 6 个离线示例、一键启用授权任务插件，以及逐项排障诊断。</td>
+</tr>
+<tr>
+<td><code>/finding</code></td>
+<td><code>list</code></td>
+<td>分组列出当前任务已通过验证器确认的正式漏洞与未验证候选线索。</td>
+</tr>
+<tr>
+<td><code>/report</code></td>
+<td><code>markdown</code>、<code>html</code>、<code>zip</code>、<code>executive</code>、<code>technical</code></td>
+<td>一键导出各模板报告或带 SHA-256 清单的脱敏证据包 ZIP。</td>
+</tr>
+<tr>
+<td><code>/remote</code></td>
+<td><code>local</code></td>
+<td>按需启动并在本地浏览器自动登录打开 Web 可视化工作台（<code>127.0.0.1</code>）。</td>
+</tr>
+<tr>
+<td><code>/context</code></td>
+<td><code>set &lt;tokens|auto&gt;</code>、<code>reserve &lt;tokens&gt;</code>、<code>keep &lt;tokens&gt;</code></td>
+<td>查看实时 Token 占用明细，或自定义触发自动压缩的窗口阈值（如 <code>/context set 300k</code>）。</td>
+</tr>
+<tr>
+<td><code>/compact</code></td>
+<td><em>(无)</em></td>
+<td>立即将关键事实刷入 SQLite 并执行带状态快照回注的上下文压缩。</td>
+</tr>
+<tr>
+<td><code>/permissions</code></td>
+<td><code>default</code>、<code>plan</code>、<code>bypass</code></td>
+<td>切换工具审批模式（<code>plan</code> 为纯只读规划；<code>bypass</code> 需二次确认且保留核心硬门禁）。</td>
+</tr>
+<tr>
+<td><code>/jobs</code> (<code>/bg</code>)</td>
+<td><code>list</code>、<code>kill &lt;id&gt;</code></td>
+<td>查看或终止后台运行的任务与子 Agent。</td>
+</tr>
+<tr>
+<td><code>/runs</code> / <code>/resume</code></td>
+<td><code>last</code>、<code>&lt;run-id&gt;</code></td>
+<td>列出持久化安全检查点记录，或从最近一次中断处无损恢复。</td>
+</tr>
+<tr>
+<td><code>/board</code> (<code>/egress</code>)</td>
+<td><em>(无)</em></td>
+<td>展示当前任务资产/漏洞统计面板与出口网关放行/拦截计数。</td>
+</tr>
+<tr>
+<td><code>/why</code> / <code>/timeline</code></td>
+<td><em>(可选条数)</em></td>
+<td>解释最近的策略/调度决策原因，或回看按时间排序的操作审计流。</td>
+</tr>
+<tr>
+<td><code>/update</code></td>
+<td><em>(无)</em></td>
+<td>立即检查新版本，确认后经由当前代理策略执行 SHA-256 校验在线升级。</td>
+</tr>
+</tbody></table></div>
+<h3 id="终端交互体验细节" class="doc-heading doc-h3">终端交互体验细节<a class="doc-anchor" href="#终端交互体验细节" aria-label="Anchor">#</a></h3>
+<ul class="doc-list">
+<li>**框选即复制与 <code>/copy</code>**：终端流式输出专门优化了换行与边框渲染，鼠标划选区域即可干净复制（无多余表格竖线污染），也可输入 <code>/copy</code> 一键复制最新回复。</li>
+<li>**OSC-8 可点击链接与 <code>/open</code>**：报告路径与目标 URL 支持终端快捷点击打开或通过 <code>/open</code> 调起。</li>
+<li>**会话级智能记忆审批 <code>[y/N/a]</code>**：面对需要确认的工具调用，按 <code>a</code>（<code>always for this session</code>）会按归一化后的工具/命令类别在当前会话内自动放行同类操作，避免侦察阶段反复按回车。</li>
+</ul>
+<h2 id="任务生命周期-pwn-1-n-与原生人民币-美元成本上限" class="doc-heading doc-h2">任务生命周期 (<code>PWN-1..N</code>) 与原生人民币/美元成本上限<a class="doc-anchor" href="#任务生命周期-pwn-1-n-与原生人民币-美元成本上限" aria-label="Anchor">#</a></h2>
+<p>PwnTerm 以任务（<code>PWN-1</code>、<code>PWN-2</code>…）为单位严格隔离不同客户或不同目标系统的资产、角色凭证、流量包、代理白名单和插件授权：</p>
+<div class="doc-code"><div class="doc-code-bar"><span>命令行管理任务</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code># 创建带授权范围与排除路径的任务
+pwnterm task create &quot;Acme 四季度核心 API 评估&quot; \
+  --scope &quot;api.acme.test,*.staging.acme.test,!api.acme.test/v1/admin/destroy&quot;
+
+# 查看任务列表与详情，并直接绑定进入 TUI
+pwnterm task list
+pwnterm --task PWN-1</code></pre></div>
+<h3 id="原生人民币-cny-与美元-usd-预算硬门禁" class="doc-heading doc-h3">原生人民币 (<code>CNY</code>) 与美元 (<code>USD</code>) 预算硬门禁<a class="doc-anchor" href="#原生人民币-cny-与美元-usd-预算硬门禁" aria-label="Anchor">#</a></h3>
+<ul class="doc-list">
+<li>**分时段精准人民币计费（<code>maxCostCny</code>）**：针对 DeepSeek 等按人民币计价（含北京时间忙闲时费率差异）的模型，PwnTerm 按每次响应的真实模型与时间戳原生计算人民币花费并在底栏展示 <code>¥</code> 累计金额，在发起下一次模型请求前严格检查 <code>max_cost_cny</code> 上限。</li>
+<li><strong>跨断点持久累计</strong>：成本累计器随每次安全检查点一同落盘，<code>pwnterm resume</code> 续跑后预算统计依然分毫不差。</li>
+</ul>
+<h2 id="无头自动化模式-p-json-与数据库维护" class="doc-heading doc-h2">无头自动化模式 (<code>-p --json</code>) 与数据库维护<a class="doc-anchor" href="#无头自动化模式-p-json-与数据库维护" aria-label="Anchor">#</a></h2>
+<p>在 CI 流水线、定时巡检或评测脚本中，使用 <code>-p</code> 与 <code>--json</code> 输出纯净的 JSON 事件流（非交互模式下自动静默一切更新提示横幅）：</p>
+<div class="doc-code"><div class="doc-code-bar"><span>无头自动化与日常数据库维护</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code># 无头单次执行并输出 JSON 事件流
+pwnterm -p &quot;复核 https://staging.acme.test 上账单接口跨租户读取是否仍可复现&quot; \
+  --task PWN-1 --roe ./roe.yaml --proxy socks5://127.0.0.1:1080 --json &gt; events.jsonl
+
+# 创建 0600 权限的原子 SQLite 备份快照
+pwnterm backup --output ~/backups/pwnterm-2026-12.db
+
+# 清理 30 天前已完结（done/failed/stopped）的历史任务（不加 --yes 默认先干跑预览）
+pwnterm prune --older-than 720h
+pwnterm prune --older-than 720h --yes</code></pre></div>
+      </div>
+
+      <nav class="docs-pager" aria-label="Pagination">
+<a class="docs-pager-card is-prev" href="/zh/docs/how-it-works/"><span>← 上一篇</span><strong>工作原理：四阶段评估闭环</strong></a>
+<a class="docs-pager-card is-next" href="/zh/docs/scenarios/"><span>下一篇 →</span><strong>真实红队与安全评估场景实战</strong></a>
+</nav>
+    </article>
+
+    <aside class="docs-onpage" aria-label="本页目录">
+      <div class="docs-toc-title">本页目录</div>
+      <ul class="docs-toc-list">
+        <li><a href="#自然语言自适应配置-pwnterm-settings">自然语言自适应配置 (pwnterm-settings)</a></li>
+<li><a href="#交互式-tui-斜杠命令面板">交互式 TUI 斜杠命令面板 (/)</a></li>
+<li class="is-sub"><a href="#终端交互体验细节">终端交互体验细节</a></li>
+<li><a href="#任务生命周期-pwn-1-n-与原生人民币-美元成本上限">任务生命周期 (PWN-1..N) 与原生人民币/美元成本上限</a></li>
+<li class="is-sub"><a href="#原生人民币-cny-与美元-usd-预算硬门禁">原生人民币 (CNY) 与美元 (USD) 预算硬门禁</a></li>
+<li><a href="#无头自动化模式-p-json-与数据库维护">无头自动化模式 (-p --json) 与数据库维护</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="docs-wrap footer-inner">
+      <p><strong>PwnTerm v3.5.0</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/zh/">首页</a>
+        <a href="/zh/docs/">文档总览</a>
+        <a href="/zh/docs/everyday-use/index.md">Docs.md</a>
+        <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">版本下载</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/docs/everyday-use/" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

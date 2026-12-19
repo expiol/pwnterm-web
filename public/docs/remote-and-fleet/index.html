@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Workspace (/remote) &amp; Zero-Key Distributed Fleet — PwnTerm v3.5.0 Docs</title>
+  <meta name="description" content="Operate across laptops, cloud VPS boxes, and internal SSH jumpboxes with zero API keys on edge nodes: /remote security, pwnterm hub, SSH zero-port drones, TLS fingerprint pinning, and node+via pivoting.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#efede8">
+  <meta name="author" content="PwnTerm Contributors">
+
+  <link rel="canonical" href="https://pwnterm.sh/docs/remote-and-fleet/">
+  <link rel="alternate" hreflang="en" href="https://pwnterm.sh/docs/remote-and-fleet/">
+  <link rel="alternate" hreflang="zh-CN" href="https://pwnterm.sh/zh/docs/remote-and-fleet/">
+  <link rel="alternate" hreflang="x-default" href="https://pwnterm.sh/docs/remote-and-fleet/">
+  <link rel="alternate" type="text/markdown" href="/docs/remote-and-fleet/index.md" title="Markdown">
+  <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PwnTerm Docs">
+  <meta property="og:title" content="Web Workspace (/remote) &amp; Zero-Key Distributed Fleet — PwnTerm v3.5.0 Docs">
+  <meta property="og:description" content="Operate across laptops, cloud VPS boxes, and internal SSH jumpboxes with zero API keys on edge nodes: /remote security, pwnterm hub, SSH zero-port drones, TLS fingerprint pinning, and node+via pivoting.">
+  <meta property="og:url" content="https://pwnterm.sh/docs/remote-and-fleet/">
+  <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Web Workspace (/remote) &amp; Zero-Key Distributed Fleet — PwnTerm v3.5.0 Docs">
+  <meta name="twitter:description" content="Operate across laptops, cloud VPS boxes, and internal SSH jumpboxes with zero API keys on edge nodes: /remote security, pwnterm hub, SSH zero-port drones, TLS fingerprint pinning, and node+via pivoting.">
+  <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Web Workspace (/remote) & Zero-Key Distributed Fleet — PwnTerm v3.5.0 Docs",
+  "description": "Operate across laptops, cloud VPS boxes, and internal SSH jumpboxes with zero API keys on edge nodes: /remote security, pwnterm hub, SSH zero-port drones, TLS fingerprint pinning, and node+via pivoting.",
+  "url": "https://pwnterm.sh/docs/remote-and-fleet/",
+  "inLanguage": "en",
+  "version": "3.5.0",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "PwnTerm Documentation",
+    "url": "https://pwnterm.sh/docs/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "PwnTerm"
+  }
+}
+  </script>
+</head>
+<body class="is-docs-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="docs-wrap nav">
+      <a href="/" class="brand" aria-label="PwnTerm">PwnTerm</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#features">Features</a><a href="/#compare">Compare</a><a href="/#models">Models</a><a href="/#faq">FAQ</a><a href="/docs/" class="nav-docs is-current">Docs</a>
+      </nav>
+      <div class="nav-actions">
+        <details class="lang">
+          <summary aria-label="Language: English"><svg class="lang-globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M2.75 12h18.5M12 2.75c2.5 2.6 3.75 5.68 3.75 9.25S14.5 18.65 12 21.25M12 2.75C9.5 5.35 8.25 8.43 8.25 12S9.5 18.65 12 21.25"/></svg><span class="lang-full">English</span><span class="lang-code">EN</span><svg class="lang-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></summary>
+          <ul class="lang-menu">
+            <li><a href="/docs/remote-and-fleet/" hreflang="en" lang="en" aria-current="page">English<span>EN</span></a></li>
+            <li><a href="/zh/docs/remote-and-fleet/" hreflang="zh-CN" lang="zh-CN">简体中文<span>CN</span></a></li>
+          </ul>
+        </details>
+        <a href="https://github.com/expiol/pwnterm" class="nav-gh" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="docs-wrap docs-three-col">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="Filter 18 chapters..." aria-label="Filter 18 chapters...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Start Here</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/install-and-first-task/">Install &amp; First Engagement</a></li>
+<li><a href="/docs/how-it-works/">How It Works</a></li>
+<li><a href="/docs/everyday-use/">Everyday Use &amp; Tasks</a></li>
+<li><a href="/docs/scenarios/">Real-World Scenarios</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Core Architecture</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/architecture/">World Graph &amp; Compaction</a></li>
+<li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
+<li><a href="/docs/verification-and-proof/">Oracles &amp; Proof Capsules</a></li>
+<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Coverage</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Workbenches &amp; Fleet</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/browser-workbench/">Controlled Browser</a></li>
+<li><a href="/docs/remote-and-fleet/" class="active" aria-current="page">/remote, Hub &amp; Drones</a></li>
+<li><a href="/docs/orchestration-and-subagents/">Hypothesis DAG &amp; Sub-Agents</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
+<li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Security &amp; Reference</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
+<li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+</ul></div>
+    </aside>
+
+    <article class="docs-article">
+      <div class="docs-mobile-bars">
+        <details class="docs-mobile-toc">
+          <summary>Browse all 18 docs pages</summary>
+          <div class="docs-mobile-nav-inner">
+            <div class="docs-filter-wrap">
+<input type="search" class="docs-filter" placeholder="Filter 18 chapters..." aria-label="Filter 18 chapters...">
+</div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Start Here</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/install-and-first-task/">Install &amp; First Engagement</a></li>
+<li><a href="/docs/how-it-works/">How It Works</a></li>
+<li><a href="/docs/everyday-use/">Everyday Use &amp; Tasks</a></li>
+<li><a href="/docs/scenarios/">Real-World Scenarios</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Core Architecture</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/architecture/">World Graph &amp; Compaction</a></li>
+<li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
+<li><a href="/docs/verification-and-proof/">Oracles &amp; Proof Capsules</a></li>
+<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Coverage</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Workbenches &amp; Fleet</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/browser-workbench/">Controlled Browser</a></li>
+<li><a href="/docs/remote-and-fleet/" class="active" aria-current="page">/remote, Hub &amp; Drones</a></li>
+<li><a href="/docs/orchestration-and-subagents/">Hypothesis DAG &amp; Sub-Agents</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
+<li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
+</ul></div>
+<div class="docs-nav-group">
+<div class="docs-nav-group-title">Security &amp; Reference</div>
+<ul class="docs-nav-list">
+<li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
+<li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+</ul></div>
+          </div>
+        </details>
+        <details class="docs-mobile-toc"><summary>On this page</summary><ul><li><a href="#deployment-topologies">Deployment Topologies</a></li>
+<li><a href="#security-of-the-local-remote-web-workspace">Security of the Local &amp; Remote Web Workspace</a></li>
+<li><a href="#zero-key-edge-workers-pwnterm-drone">Zero-Key Edge Workers (pwnterm drone)</a></li></ul></details>
+      </div>
+
+      <header class="docs-page-head">
+        <div class="docs-breadcrumb">
+          <a href="/docs/">Docs</a>
+          <span>/</span>
+          <span>Workbenches &amp; Fleet</span>
+          <span class="docs-ver-pill">v3.5.0</span>
+        </div>
+        <h1>Web Workspace (/remote) &amp; Zero-Key Distributed Fleet</h1>
+        <p class="docs-page-desc">Operate across laptops, cloud VPS boxes, and internal SSH jumpboxes with zero API keys on edge nodes: /remote security, pwnterm hub, SSH zero-port drones, TLS fingerprint pinning, and node+via pivoting.</p>
+        <div class="docs-page-actions">
+          <a href="/docs/remote-and-fleet/index.md" type="text/markdown">Markdown</a>
+          <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog ↗</a>
+        </div>
+      </header>
+
+      <div class="docs-prose">
+<p>PwnTerm opens <strong>zero listening ports</strong> by default. When an engagement grows beyond a single terminal—requiring visual Kanban issue tracking, browser human takeover, mobile/remote monitoring, or pivoting across cloud VPS nodes and internal SSH jumpboxes—you can opt into <code>/remote</code>, <code>pwnterm daemon</code>, <code>pwnterm hub</code>, and stateless <code>pwnterm drone</code> workers.</p>
+<h2 id="deployment-topologies" class="doc-heading doc-h2">Deployment Topologies<a class="doc-anchor" href="#deployment-topologies" aria-label="Anchor">#</a></h2>
+<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>Topology A — Local Opt-In (/remote local)
+  [TUI + Coordinator] ◄── 127.0.0.1:8787 (60s single-use cookie + HMAC CSRF) ──► [Local Browser UI]
+
+Topology B — Zero-Port SSH Fleet (pwnterm node add)
+  [Your Laptop: LLM Keys + platform.db]
+       │
+       ├── ssh stdio (0 open ports on remote!) ──► [VPS: pwnterm drone --stdio]
+       └── ssh stdio (0 open ports on remote!) ──► [DMZ Jumpbox: pwnterm drone --stdio]
+                                                          └──► Internal 10.24.0.0/16
+
+Topology C — Self-Hosted Cloud Hub (pwnterm hub + TLS 1.3 Pinning)
+  [Web Browser] ── HTTPS TLS 1.3 ──► [pwnterm hub (0.0.0.0:8787, TLS 1.3)]
+                                        ▲                  ▲
+         Reverse WSS + SHA-256 Cert Pin │                  │ Reverse WSS + pwn_rt_ token
+                        [Laptop Runtime]┘                  └[Internal Pivot Drone]</code></pre></div>
+<h2 id="security-of-the-local-remote-web-workspace" class="doc-heading doc-h2">Security of the Local &amp; Remote Web Workspace<a class="doc-anchor" href="#security-of-the-local-remote-web-workspace" aria-label="Anchor">#</a></h2>
+<p>Whether launched interactively via <code>/remote</code> inside the TUI or headlessly via <code>pwnterm daemon</code> / <code>pwnterm hub</code>, the Web Workspace enforces strict origin and transport security:</p>
+<ul class="doc-list">
+<li>**Single-Use Loopback Bootstrap (<code>/remote local</code>)**: Opening <code>/remote</code> on <code>127.0.0.1</code> mints a 60-second single-use bootstrap token exchanged for an <code>HttpOnly</code>, <code>SameSite=Strict</code> session cookie plus a per-session HMAC-SHA256 <code>X-PwnTerm-CSRF</code> token. Any cross-origin state-changing request (<code>Origin</code> mismatch or missing CSRF header) is rejected immediately (<code>cross-origin state-changing request rejected</code>).</li>
+<li><strong>Non-Loopback TLS 1.3 Mandatory</strong>: Binding <code>pwnterm daemon</code> or <code>pwnterm hub</code> to a non-loopback interface refuses plain HTTP by default (<code>--tls-auto</code> generates a persistent ECDSA P-256 TLS 1.3 certificate and prints its SHA-256 fingerprint, or pass <code>--tls-cert</code>/<code>--tls-key</code> and optional <code>--tls-client-ca</code> for mTLS; <code>--allow-cidr</code> restricts source IPs).</li>
+<li><strong>What the Web Workspace Provides</strong>: 1. **Engagement Board (<code>PWN-1..N</code>)**: Multica/Linear-style Kanban columns (<code>Todo</code>, <code>In Progress</code>, <code>Blocked</code>, <code>In Review</code>, <code>Done</code>), live sub-agent indicators, and steering bar. 2. <strong>Attack Surface &amp; Asset Map</strong>: Filterable hosts, ports, tech stacks, OpenAPI routes, and untested coverage cells. 3. <strong>Findings &amp; Proof Vault</strong>: Side-by-side verified vs candidate findings, raw redacted HTTP request/response pairs, and one-click <code>.zip</code> / report export. 4. <strong>Split-Pin Live CLI</strong>: Watch multiple enrolled nodes streaming tool steps side by side, send live instructions, and resolve <code>[y/N/a]</code> tool or L3 branch approvals remotely. 5. <strong>Browser Workbench</strong>: Live viewport streaming, 5-minute human takeover lease, coordinate annotations, and local JPEG screencast replay. 6. <strong>Language Switcher &amp; Confirm-First Self-Update</strong>: Instant EN / 简体中文 dropdown and one-click binary update + automatic restart (disableable via <code>--disable-web-update</code> or <code>PWNTERM_WEB_UPDATE=0</code>).</li>
+</ul>
+<h2 id="zero-key-edge-workers-pwnterm-drone" class="doc-heading doc-h2">Zero-Key Edge Workers (<code>pwnterm drone</code>)<a class="doc-anchor" href="#zero-key-edge-workers-pwnterm-drone" aria-label="Anchor">#</a></h2>
+<p>Placing expensive frontier LLM API keys or an entire engagement SQLite database onto an exposed reconnaissance VPS or shared internal jumpbox creates unacceptable credential-theft risk if that box is inspected by another party.</p>
+<p><code>pwnterm drone</code> runs the **exact same <code>pwnterm</code> binary<strong> in a </strong>stateless, zero-credential edge mode**:</p>
+<ul class="doc-list">
+<li><strong>Zero API Keys, Zero SQLite DB</strong>: Drones never talk to model providers and store no engagement database on disk. All LLM reasoning stays on your Coordinator.</li>
+<li>**Mode 1 — Zero-Port SSH Supervision (<code>pwnterm node add</code>)**: ``<code>bash title=&quot;Enroll &amp; Supervise Over Existing SSH&quot; pwnterm node add kali-dmz \ --ssh operator@10.0.4.12:22 \ --key ~/.ssh/id_ed25519 \ --tags dmz,internal </code>`<code> The Coordinator connects over SSH, uploads the architecture-matched </code>pwnterm<code> binary if absent (skip with </code>--no-upload<code>), and supervises </code>pwnterm drone --stdio` over the encrypted SSH stdin/stdout pipe. <strong>Zero ports are opened on the remote machine</strong>, and a persistent lifetime supervisor automatically reconnects transient SSH drops.</li>
+<li>**Mode 2 — Reverse TLS 1.3 WebSocket (<code>--connect wss://...</code>)**: When an internal box cannot accept inbound SSH but can dial outbound <code>443</code>/<code>8787</code>: ```bash title=&quot;Mint Token on Hub &amp; Connect Outbound from Drone&quot; # On Hub: mint a revocable pwn_rt_ runtime token pwnterm hub --tls-auto --admin-user admin --admin-pass &quot;$HUB_PASS&quot; --mint-runtime-token internal-box</li>
+</ul>
+<p># On Internal Drone: pass token via stdin (never exposed in ps/argv!) + pin TLS SHA-256 fingerprint printf &#x27;%s\n&#x27; &quot;$PWN_RT_TOKEN&quot; | pwnterm drone \ --connect wss://hub.example.test:8787 \ --tls-fingerprint sha256:8f31c4...9d2e \ --token-stdin \ --name internal-box \ --tags corp-lan</p>
+<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>
+## Two-Hop Pivoting (`node` + `via`) &amp; Dual-End `relay_audit`
+
+Tools such as `http_request`, `Bash`, `session_open`, `browser`, `Agent`, and `browser_agent` accept optional `node` and `via` parameters:
+
+- **Single-Hop (`node=&quot;kali-dmz&quot;`)**: Executes directly on `kali-dmz` under `kali-dmz`&#x27;s synced task RoE gateway.
+- **Two-Hop Relay (`node=&quot;deep-worker&quot;, via=&quot;kali-dmz&quot;` or `pwnterm node relay set deep-worker --via kali-dmz`)**: Tunnels traffic through `kali-dmz` into an isolated network segment.
+- **Dual-End Scope Verification &amp; `relay_audit`**:
+  1. **Coordinator Preflight**: Before a single frame enters the Fleet stream, `canUseTool` evaluates the target against the active task RoE. Denied attempts immediately write a `denied` row into `relay_audit` (recording canonical source runtime ID, `via` runtime ID, target host, RoE SHA-256 hash, and denial reason).
+  2. **Drone Local Enforcement**: The receiving drone re-verifies the target against its synced versioned `RoESyncPayload` before opening any local process or socket, preventing a confused or stale session from bypassing emergency `/roe stop` or time windows.
+
+## Optional Headless Daemon &amp; Telegram Controller
+
+For overnight autonomous runs on a dedicated operator server, `pwnterm daemon` exposes the same guarded control API plus an optional long-polling Telegram Bot controller (`--telegram-token` + `--telegram-chat`, restricted strictly to your single authorized chat ID) and signed outbound Webhook / Feishu notifications (`pwnterm notify add`) for critical findings and L3 approval alerts.</code></pre></div>
+      </div>
+
+      <nav class="docs-pager" aria-label="Pagination">
+<a class="docs-pager-card is-prev" href="/docs/browser-workbench/"><span>← Previous</span><strong>Controlled Browser Workbench</strong></a>
+<a class="docs-pager-card is-next" href="/docs/orchestration-and-subagents/"><span>Next →</span><strong>Hypothesis DAG Scheduler, Sub-Agents &amp; Worker Traces</strong></a>
+</nav>
+    </article>
+
+    <aside class="docs-onpage" aria-label="On this page">
+      <div class="docs-toc-title">On this page</div>
+      <ul class="docs-toc-list">
+        <li><a href="#deployment-topologies">Deployment Topologies</a></li>
+<li><a href="#security-of-the-local-remote-web-workspace">Security of the Local &amp; Remote Web Workspace</a></li>
+<li><a href="#zero-key-edge-workers-pwnterm-drone">Zero-Key Edge Workers (pwnterm drone)</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="docs-wrap footer-inner">
+      <p><strong>PwnTerm v3.5.0</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/docs/">Docs</a>
+        <a href="/docs/remote-and-fleet/index.md">Docs.md</a>
+        <a href="https://github.com/expiol/pwnterm" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/zh/docs/remote-and-fleet/" hreflang="zh-CN" lang="zh-CN">简体中文</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>
