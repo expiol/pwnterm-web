@@ -269,6 +269,56 @@
       });
     });
   });
+
+  // Demo recording: on phones a tap opens it full screen at a readable size.
+  (function () {
+    var panel = document.getElementById('p-gif');
+    var img = panel && panel.querySelector('.demo-gif');
+    if (!img) return;
+    var zh = /^zh/i.test(document.documentElement.lang);
+    var T = zh
+      ? { open: '放大查看演示', hint: '左右滑动查看完整画面', close: '关闭' }
+      : { open: 'Tap to view full size', hint: 'Swipe sideways to see the whole screen', close: 'Close' };
+    var small = window.matchMedia('(max-width: 640px)');
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'demo-zoom';
+    btn.textContent = '⤢ ' + T.open;
+    panel.parentNode.insertBefore(btn, panel.nextSibling);
+
+    var view = document.createElement('div');
+    view.className = 'gif-view';
+    view.hidden = true;
+    view.setAttribute('role', 'dialog');
+    view.setAttribute('aria-modal', 'true');
+    view.setAttribute('aria-label', img.alt);
+    view.innerHTML = '<div class="gif-view-bar"><span></span><button type="button" class="gif-view-close"></button></div><div class="gif-view-scroll"></div>';
+    view.querySelector('.gif-view-bar span').textContent = T.hint;
+    var closeBtn = view.querySelector('.gif-view-close');
+    closeBtn.textContent = T.close;
+    var big = document.createElement('img');
+    big.alt = img.alt;
+    view.querySelector('.gif-view-scroll').appendChild(big);
+    document.body.appendChild(view);
+
+    function open() {
+      if (!big.src) big.src = img.currentSrc || img.src;
+      view.hidden = false;
+      document.body.classList.add('gif-open');
+      closeBtn.focus();
+    }
+    function close() {
+      view.hidden = true;
+      document.body.classList.remove('gif-open');
+      btn.focus();
+    }
+    btn.addEventListener('click', open);
+    img.addEventListener('click', function () { if (small.matches) open(); });
+    closeBtn.addEventListener('click', close);
+    view.addEventListener('click', function (e) { if (e.target === view || e.target.classList.contains('gif-view-scroll')) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !view.hidden) close(); });
+  })();
 })();
 
 // Hero art: a character-halftone ">_" drawn on a canvas.
@@ -282,7 +332,17 @@
   if (!cv || !cv.getContext) return;
   var ctx = cv.getContext('2d');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var BLUE = '58,73,162', INK = '27,28,36';
+  // Ink colours come from the page's CSS tokens, so the art follows light/dark mode.
+  var BLUE, INK;
+  function rgbOf(name, fallback) {
+    var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    var m = /^#([0-9a-f]{6})$/i.exec(v);
+    if (!m) return fallback;
+    var n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255].join(',');
+  }
+  function readInk() { BLUE = rgbOf('--blue', '58,73,162'); INK = rgbOf('--ink', '27,28,36'); }
+  readInk();
   var HI = '#%@&8B', MID = '+*=x:', BAND = 'PWNTERM.SH · ATTACK GRAPH · PINNED EGRESS · ';
   var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
   var T_DOT = 0.2, T_MID = 0.47, T_HI = 0.7, FADE = 0.07;
@@ -450,6 +510,13 @@
   function bootOnce() { if (!booted) { booted = true; boot(); } }
   fontsReady.then(bootOnce, bootOnce);
   setTimeout(bootOnce, 1000);
+
+  var scheme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+  if (scheme) {
+    var onScheme = function () { readInk(); if (base) draw(performance.now()); };
+    if (scheme.addEventListener) scheme.addEventListener('change', onScheme);
+    else if (scheme.addListener) scheme.addListener(onScheme);
+  }
 
   var resizeT;
   window.addEventListener('resize', function () {

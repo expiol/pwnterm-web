@@ -29,6 +29,37 @@
 
   --wrap: 1120px;
   --gutter: 32px;
+
+  --header-bg: rgba(239, 237, 232, 0.9);
+  --code-bg: rgba(27, 28, 36, 0.065);
+  --shadow: rgba(27, 28, 36, 0.25);
+  --c-tip: #0f766e;
+  --c-warn: #b45309;
+  --c-caution: #b91c1c;
+  color-scheme: light;
+}
+
+/* Dark: follows the system setting. Same layout and ink logic, printed on dark paper. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #15161b;
+    --paper-2: #202128;
+    --card: #1b1c22;
+    --ink: #e9e7e1;
+    --ink-2: #b3b1aa;
+    --ink-3: #82817b;
+    --rule: #2a2b32;
+    --rule-2: #393a43;
+    --blue: #8f9cf0;
+    --blue-2: #a9b3f5;
+    --header-bg: rgba(21, 22, 27, 0.88);
+    --code-bg: rgba(233, 231, 225, 0.085);
+    --shadow: rgba(0, 0, 0, 0.6);
+    --c-tip: #2dd4bf;
+    --c-warn: #f59e0b;
+    --c-caution: #f87171;
+    color-scheme: dark;
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -60,7 +91,7 @@ p { margin: 0; }
 code {
   font-family: var(--mono);
   font-size: 0.86em;
-  padding: 0.08em 0.35em;
+  padding: 0.08em 0.28em;
   border-radius: 3px;
   background: var(--paper-2);
   color: var(--ink);
@@ -89,7 +120,7 @@ code {
   transition: background 0.2s, border-color 0.2s;
 }
 .site-header.scrolled {
-  background: rgba(239, 237, 232, 0.9);
+  background: var(--header-bg);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom-color: var(--rule);
@@ -132,7 +163,7 @@ code {
   background: var(--card);
   border: 1px solid var(--rule-2);
   border-radius: 6px;
-  box-shadow: 0 12px 32px -12px rgba(27, 28, 36, 0.25);
+  box-shadow: 0 12px 32px -12px var(--shadow);
 }
 .lang-menu a {
   position: relative; display: flex; align-items: center; gap: 10px;
@@ -794,11 +825,11 @@ html[lang="zh-CN"] .split-head, html[lang="zh-CN"] .closing h2 { letter-spacing:
   transition: background 0.14s, color 0.14s;
 }
 .docs-nav-list a:hover {
-  background: rgba(58, 73, 162, 0.06);
+  background: color-mix(in srgb, var(--blue) 7%, transparent);
   color: var(--ink);
 }
 .docs-nav-list a.active {
-  background: rgba(58, 73, 162, 0.11);
+  background: color-mix(in srgb, var(--blue) 13%, transparent);
   color: var(--blue);
   font-weight: 600;
 }
@@ -841,7 +872,7 @@ html[lang="zh-CN"] .split-head, html[lang="zh-CN"] .closing h2 { letter-spacing:
 .docs-ver-pill {
   padding: 1px 7px;
   border-radius: 99px;
-  background: rgba(58, 73, 162, 0.1);
+  background: color-mix(in srgb, var(--blue) 12%, transparent);
   color: var(--blue);
   font-weight: 500;
 }
@@ -928,7 +959,7 @@ html[lang="zh-CN"] .split-head, html[lang="zh-CN"] .closing h2 { letter-spacing:
 }
 .docs-prose p a, .docs-prose .doc-list a, .docs-prose .doc-table a, .docs-prose .doc-callout a {
   color: var(--blue);
-  border-bottom: 1px solid rgba(58, 73, 162, 0.3);
+  border-bottom: 1px solid color-mix(in srgb, var(--blue) 35%, transparent);
 }
 .docs-prose p a:hover, .docs-prose .doc-list a:hover, .docs-prose .doc-table a:hover {
   border-bottom-color: var(--blue);
@@ -940,9 +971,9 @@ html[lang="zh-CN"] .split-head, html[lang="zh-CN"] .closing h2 { letter-spacing:
 .docs-prose code {
   font-family: var(--mono);
   font-size: 0.84em;
-  padding: 1px 5px;
+  padding: 0.1em 0.28em;
   border-radius: 3px;
-  background: rgba(27, 28, 36, 0.065);
+  background: var(--code-bg);
   color: var(--ink);
 }
 .doc-hr {
@@ -1078,7 +1109,7 @@ html[lang="zh-CN"] .split-head, html[lang="zh-CN"] .closing h2 { letter-spacing:
   cursor: pointer;
 }
 .doc-code-copy:hover { border-color: #89b4fa; color: #fff; }
-.doc-code-copy.copied { background: var(--blue); border-color: var(--blue); color: #fff; }
+.doc-code-copy.copied { background: var(--blue); border-color: var(--blue); color: var(--paper); }
 .doc-code pre {
   margin: 0;
   padding: 15px 18px;
@@ -1104,10 +1135,10 @@ html[lang="zh-CN"] .split-head, html[lang="zh-CN"] .closing h2 { letter-spacing:
   line-height: 1.68;
   color: var(--ink-2);
 }
-.doc-callout--tip { border-left-color: #0f766e; }
-.doc-callout--important { border-left-color: #3a49a2; }
-.doc-callout--warning { border-left-color: #b45309; }
-.doc-callout--caution { border-left-color: #b91c1c; }
+.doc-callout--tip { border-left-color: var(--c-tip); }
+.doc-callout--important { border-left-color: var(--blue); }
+.doc-callout--warning { border-left-color: var(--c-warn); }
+.doc-callout--caution { border-left-color: var(--c-caution); }
 .doc-callout strong { color: var(--ink); font-weight: 600; }
 
 .doc-table-wrap {
@@ -1287,3 +1318,47 @@ html[lang="zh-CN"] .split-head, html[lang="zh-CN"] .closing h2 { letter-spacing:
 .footer-raw { flex-basis: 100%; gap: 6px 16px; font-size: 0.7rem; color: var(--ink-3); opacity: 0.85; }
 .footer-raw span { color: var(--ink-3); opacity: 0.7; }
 .footer-raw span::after { content: ":"; }
+
+/* Demo recording: on narrow screens the GIF is too small to read, so a tap opens it
+   full screen at a readable size; it scrolls sideways when wider than the phone. */
+.demo-zoom { display: none; }
+@media (max-width: 640px) {
+  .demo-zoom {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; padding: 9px 0; border: 0; border-top: 1px solid #2a2c3d;
+    background: var(--t-bar); color: var(--t-dim);
+    font: 500 0.72rem/1 var(--mono); cursor: pointer;
+  }
+  .demo-zoom:hover, .demo-zoom:focus-visible { color: var(--t-fg); }
+  #p-gif .demo-gif { cursor: zoom-in; }
+  #p-gif:not(.active) + .demo-zoom { display: none; }
+}
+.gif-view {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; flex-direction: column;
+  background: #11111b; color: #cdd6f4;
+}
+.gif-view[hidden] { display: none; }
+.gif-view-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 16px; font: 500 0.75rem/1.3 var(--mono); color: #6c7086;
+  border-bottom: 1px solid #24263a;
+}
+.gif-view-close {
+  border: 1px solid #31344d; background: transparent; color: #cdd6f4;
+  border-radius: 4px; padding: 6px 12px; font: 600 0.75rem/1 var(--mono); cursor: pointer;
+}
+.gif-view-scroll {
+  flex: 1; overflow: auto; display: flex; align-items: center;
+  -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+}
+.gif-view-scroll img { display: block; width: min(1060px, max(100vw, 760px)); max-width: none; height: auto; margin: auto; }
+@media (orientation: landscape) {
+  .gif-view-scroll img { width: min(1060px, 100vw, calc((100vh - 52px) * 1060 / 680)); }
+}
+body.gif-open { overflow: hidden; }
+
+@media (prefers-color-scheme: dark) {
+  .term-window { box-shadow: 0 0 0 1px #2c2e3d, 0 30px 60px -30px rgba(0, 0, 0, 0.8); }
+  .doc-code { box-shadow: 0 0 0 1px #2c2e3d; }
+}

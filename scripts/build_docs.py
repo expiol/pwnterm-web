@@ -736,7 +736,8 @@ def render_page_html(idx: int, page: DocPage, body_html: str, toc: list[tuple[in
   <title>{html.escape(full_title)}</title>
   <meta name="description" content="{html.escape(desc, quote=True)}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="theme-color" content="#efede8">
+  <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15161b" media="(prefers-color-scheme: dark)">
   <meta name="author" content="PwnTerm Contributors">
 
   <link rel="canonical" href="{canonical}">
