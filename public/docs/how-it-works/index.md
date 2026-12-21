@@ -95,7 +95,7 @@ Workflow modes adjust tool residency, turn strategy, and reporting expectations.
 
 ## Progressive Disclosure: Resident vs. Deferred Tools
 
-Exposing 65 tool JSON schemas + 11 playbooks + MCP plugins on turn 1 bloats every prompt and degrades tool-calling accuracy. PwnTerm uses two-tier progressive loading:
+Exposing 67 tool JSON schemas + 11 playbooks + MCP plugins on turn 1 bloats every prompt and degrades tool-calling accuracy. PwnTerm uses two-tier progressive loading:
 
-1. **Resident Core**: Essential execution, file/search, engagement setup, and `ToolSearch` / `Skill` tools are immediately callable.
-2. **On-Demand Workbench (`ToolSearch` & `Skill`)**: Specialized tools (`browser`, `browser_agent`, `traffic_replay_matrix`, `run_oracle`, `session_*`, `listener_*`, `c2_*`, `mcp__*`) and tactical playbooks (`bughunt-*`, `pwnterm-settings`, `plugin:*`) advertise lightweight one-line capability descriptors and load full schemas only when selected.
+1. **Resident Core**: Essential execution, file/search, engagement setup, read-only `plugin_search`, and `ToolSearch` / `Skill` tools are immediately callable.
+2. **On-Demand Workbench (`ToolSearch` & `Skill`)**: Specialized tools (`browser`, `browser_agent`, `traffic_replay_matrix`, `run_oracle`, `session_*`, `listener_*`, `c2_*`, `mcp__*`, `plugin_install`) and tactical playbooks (`bughunt-*`, `pwnterm-settings`, `plugin:*`) advertise lightweight one-line capability descriptors and load full schemas only when selected.

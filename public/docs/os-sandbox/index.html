@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OS Kernel Sandbox: macOS Seatbelt &amp; Linux bubblewrap — PwnTerm v3.5.0 Docs</title>
+  <title>OS Kernel Sandbox: macOS Seatbelt &amp; Linux bubblewrap — PwnTerm v3.5.1 Docs</title>
   <meta name="description" content="Technical deep dive into v3.4+ mandatory kernel sandboxing for third-party binary plugins: generated Seatbelt SBPL profiles, Linux bubblewrap namespaces, symlink &amp; child-exec denial, and fail-closed rules.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
@@ -28,7 +28,7 @@
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PwnTerm Docs">
-  <meta property="og:title" content="OS Kernel Sandbox: macOS Seatbelt &amp; Linux bubblewrap — PwnTerm v3.5.0 Docs">
+  <meta property="og:title" content="OS Kernel Sandbox: macOS Seatbelt &amp; Linux bubblewrap — PwnTerm v3.5.1 Docs">
   <meta property="og:description" content="Technical deep dive into v3.4+ mandatory kernel sandboxing for third-party binary plugins: generated Seatbelt SBPL profiles, Linux bubblewrap namespaces, symlink &amp; child-exec denial, and fail-closed rules.">
   <meta property="og:url" content="https://pwnterm.sh/docs/os-sandbox/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
@@ -36,7 +36,7 @@
   <meta property="og:locale:alternate" content="zh_CN">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="OS Kernel Sandbox: macOS Seatbelt &amp; Linux bubblewrap — PwnTerm v3.5.0 Docs">
+  <meta name="twitter:title" content="OS Kernel Sandbox: macOS Seatbelt &amp; Linux bubblewrap — PwnTerm v3.5.1 Docs">
   <meta name="twitter:description" content="Technical deep dive into v3.4+ mandatory kernel sandboxing for third-party binary plugins: generated Seatbelt SBPL profiles, Linux bubblewrap namespaces, symlink &amp; child-exec denial, and fail-closed rules.">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
 
@@ -44,11 +44,11 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "OS Kernel Sandbox: macOS Seatbelt & Linux bubblewrap — PwnTerm v3.5.0 Docs",
+  "headline": "OS Kernel Sandbox: macOS Seatbelt & Linux bubblewrap — PwnTerm v3.5.1 Docs",
   "description": "Technical deep dive into v3.4+ mandatory kernel sandboxing for third-party binary plugins: generated Seatbelt SBPL profiles, Linux bubblewrap namespaces, symlink & child-exec denial, and fail-closed rules.",
   "url": "https://pwnterm.sh/docs/os-sandbox/",
   "inLanguage": "en",
-  "version": "3.5.0",
+  "version": "3.5.1",
   "isPartOf": {
     "@type": "WebSite",
     "name": "PwnTerm Documentation",
@@ -115,7 +115,7 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
 <ul class="docs-nav-list">
-<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Setup</a></li>
 <li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
 <li><a href="/docs/os-sandbox/" class="active" aria-current="page">OS Kernel Sandbox</a></li>
 </ul></div>
@@ -124,7 +124,7 @@
 <ul class="docs-nav-list">
 <li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
 <li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
-<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 67 Tools</a></li>
 </ul></div>
     </aside>
 
@@ -163,7 +163,7 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
 <ul class="docs-nav-list">
-<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Setup</a></li>
 <li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
 <li><a href="/docs/os-sandbox/" class="active" aria-current="page">OS Kernel Sandbox</a></li>
 </ul></div>
@@ -172,7 +172,7 @@
 <ul class="docs-nav-list">
 <li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
 <li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
-<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 67 Tools</a></li>
 </ul></div>
           </div>
         </details>
@@ -190,7 +190,7 @@
           <a href="/docs/">Docs</a>
           <span>/</span>
           <span>Plugins &amp; OS Sandbox</span>
-          <span class="docs-ver-pill">v3.5.0</span>
+          <span class="docs-ver-pill">v3.5.1</span>
         </div>
         <h1>OS Kernel Sandbox: macOS Seatbelt &amp; Linux bubblewrap</h1>
         <p class="docs-page-desc">Technical deep dive into v3.4+ mandatory kernel sandboxing for third-party binary plugins: generated Seatbelt SBPL profiles, Linux bubblewrap namespaces, symlink &amp; child-exec denial, and fail-closed rules.</p>
@@ -305,7 +305,7 @@
 
   <footer class="site-footer">
     <div class="docs-wrap footer-inner">
-      <p><strong>PwnTerm v3.5.0</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
+      <p><strong>PwnTerm v3.5.1</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="/">Home</a>
         <a href="/docs/">Docs</a>

@@ -12,7 +12,7 @@ PwnTerm 的交互体验遵循“默认自然语言驱动，确定性命令兜底
 - *“通过 SSH 把 `ubuntu@10.0.4.12` 注册成 `dmz-jump` 跳板节点，后续 `10.24.0.0/16` 网段都走它探测。”*
 
 > [!NOTE]
-> 即使开启了 `--yes` 或 `bypassPermissions` 免确认模式，以下高危边界依然**只能由人类操作员在交互终端亲自确认**，模型永远无法自行突破：放宽任务允许的代理白名单（`allowedProxyProfiles`）、安装/启用/授权插件（`allowedPlugins`），以及执行/终止 C2 会话指令（`c2_task_execute` / `c2_task_stop`）。
+> 即使开启了 `--yes` 或 `bypassPermissions` 免确认模式，以下高危边界依然**只能由人类操作员在交互终端亲自确认**，模型永远无法自行突破：放宽任务允许的代理白名单（`allowedProxyProfiles`）、静默安装/启用/授权插件（`allowedPlugins`），以及执行/终止 C2 会话指令（`c2_task_execute` / `c2_task_stop`）。插件方面，模型可以只读搜索目录（`plugin_search`）并**提议**安装 bundled 插件（`plugin_install`），但每次安装都会弹出实时审批卡，只有操作员 `y` 才会执行；`--yes`/bypass/非交互都不能绕过，模型也永远不能提供密钥。
 
 ## 交互式 TUI 斜杠命令面板 (`/`)
 
@@ -28,7 +28,7 @@ PwnTerm 的交互体验遵循“默认自然语言驱动，确定性命令兜底
 | `/roe` | `show`、`history`、`explain <url>`、`stop`、`resume` | 查看当前生效的 RoE 与 SHA-256 哈希、诊断某个 URL 为何放行/拦截，或一键拉闸紧急停机。 |
 | `/targets` | `list`、`approve <host>`、`deny <host>` | 查看并批准/永久拒绝被通配符 Target Gate 挂起的新发现子域名。 |
 | `/proxy` | `status`、`custom`、`reconnect`、`llm`、`save`、`clear`、`profiles`、`profile reconnect <id>`、`task [show\|set\|clear]` | 管理全局断连熔断代理以及 v3.2 任务级命名代理配置（Proxy Profiles）。 |
-| `/plugin` | `list`、`examples`、`demo <id>`、`use <id>`、`inspect <id>`、`doctor <id>`、`help` | 浏览内置 6 个离线示例、一键启用授权任务插件，以及逐项排障诊断。 |
+| `/plugin` | `list`、`catalog`、`add <id>`、`setup c2-caldera\|c2-sliver`、`secret set\|clear\|list`、`use <id>`、`inspect <id>`、`doctor <id>`、`help` | 浏览真实 bundled 集成、配置真实 C2 与 0600 密钥仓、启用/授权任务插件，并逐项诊断就绪状态。 |
 | `/finding` | `list` | 分组列出当前任务已通过验证器确认的正式漏洞与未验证候选线索。 |
 | `/report` | `markdown`、`html`、`zip`、`executive`、`technical` | 一键导出各模板报告或带 SHA-256 清单的脱敏证据包 ZIP。 |
 | `/remote` | `local` | 按需启动并在本地浏览器自动登录打开 Web 可视化工作台（`127.0.0.1`）。 |

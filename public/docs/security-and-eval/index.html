@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Host Hardening, Prompt-Injection Defense &amp; Kestrel Benchmark — PwnTerm v3.5.0 Docs</title>
+  <title>Host Hardening, Prompt-Injection Defense &amp; Kestrel Benchmark — PwnTerm v3.5.1 Docs</title>
   <meta name="description" content="How PwnTerm defends the operator host against hostile targets and measures real capability: taint fencing, terminal escape stripping, ~/.pwnterm permission guards, and the native Kestrel SQLite benchmark.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
@@ -28,7 +28,7 @@
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PwnTerm Docs">
-  <meta property="og:title" content="Host Hardening, Prompt-Injection Defense &amp; Kestrel Benchmark — PwnTerm v3.5.0 Docs">
+  <meta property="og:title" content="Host Hardening, Prompt-Injection Defense &amp; Kestrel Benchmark — PwnTerm v3.5.1 Docs">
   <meta property="og:description" content="How PwnTerm defends the operator host against hostile targets and measures real capability: taint fencing, terminal escape stripping, ~/.pwnterm permission guards, and the native Kestrel SQLite benchmark.">
   <meta property="og:url" content="https://pwnterm.sh/docs/security-and-eval/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
@@ -36,7 +36,7 @@
   <meta property="og:locale:alternate" content="zh_CN">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Host Hardening, Prompt-Injection Defense &amp; Kestrel Benchmark — PwnTerm v3.5.0 Docs">
+  <meta name="twitter:title" content="Host Hardening, Prompt-Injection Defense &amp; Kestrel Benchmark — PwnTerm v3.5.1 Docs">
   <meta name="twitter:description" content="How PwnTerm defends the operator host against hostile targets and measures real capability: taint fencing, terminal escape stripping, ~/.pwnterm permission guards, and the native Kestrel SQLite benchmark.">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
 
@@ -44,11 +44,11 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Host Hardening, Prompt-Injection Defense & Kestrel Benchmark — PwnTerm v3.5.0 Docs",
+  "headline": "Host Hardening, Prompt-Injection Defense & Kestrel Benchmark — PwnTerm v3.5.1 Docs",
   "description": "How PwnTerm defends the operator host against hostile targets and measures real capability: taint fencing, terminal escape stripping, ~/.pwnterm permission guards, and the native Kestrel SQLite benchmark.",
   "url": "https://pwnterm.sh/docs/security-and-eval/",
   "inLanguage": "en",
-  "version": "3.5.0",
+  "version": "3.5.1",
   "isPartOf": {
     "@type": "WebSite",
     "name": "PwnTerm Documentation",
@@ -115,7 +115,7 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
 <ul class="docs-nav-list">
-<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Setup</a></li>
 <li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
 <li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
 </ul></div>
@@ -124,7 +124,7 @@
 <ul class="docs-nav-list">
 <li><a href="/docs/security-and-eval/" class="active" aria-current="page">Security &amp; Kestrel Eval</a></li>
 <li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
-<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 67 Tools</a></li>
 </ul></div>
     </aside>
 
@@ -163,7 +163,7 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
 <ul class="docs-nav-list">
-<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Setup</a></li>
 <li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
 <li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
 </ul></div>
@@ -172,7 +172,7 @@
 <ul class="docs-nav-list">
 <li><a href="/docs/security-and-eval/" class="active" aria-current="page">Security &amp; Kestrel Eval</a></li>
 <li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
-<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 67 Tools</a></li>
 </ul></div>
           </div>
         </details>
@@ -191,7 +191,7 @@
           <a href="/docs/">Docs</a>
           <span>/</span>
           <span>Security &amp; Reference</span>
-          <span class="docs-ver-pill">v3.5.0</span>
+          <span class="docs-ver-pill">v3.5.1</span>
         </div>
         <h1>Host Hardening, Prompt-Injection Defense &amp; Kestrel Benchmark</h1>
         <p class="docs-page-desc">How PwnTerm defends the operator host against hostile targets and measures real capability: taint fencing, terminal escape stripping, ~/.pwnterm permission guards, and the native Kestrel SQLite benchmark.</p>
@@ -218,7 +218,7 @@
 <ul class="doc-list">
 <li>Target text <strong>never</strong> steers playbook auto-selection (which reads only operator goals and hypothesis metadata).</li>
 <li>Model calls to <code>report_finding</code> <strong>never</strong> create <code>verified</code> findings (only live Go <code>deterministic_rule</code> oracles or CLI <code>operator</code> verification can).</li>
-<li>The model <strong>cannot</strong> widen <code>ScopePolicy</code> / <code>RoE</code>, <strong>cannot</strong> approve Target Gate hosts, <strong>cannot</strong> widen <code>allowedProxyProfiles</code>, <strong>cannot</strong> install/enable/grant plugins, and <strong>cannot</strong> bypass live interactive tickets on <code>c2_task_execute</code>.</li>
+<li>The model <strong>cannot</strong> widen <code>ScopePolicy</code> / <code>RoE</code>, <strong>cannot</strong> approve Target Gate hosts, <strong>cannot</strong> widen <code>allowedProxyProfiles</code>, <strong>cannot</strong> silently install/enable/grant plugins, and <strong>cannot</strong> bypass live interactive tickets on <code>c2_task_execute</code>. It may read-only search the plugin catalog (<code>plugin_search</code>) and propose a bundled install (<code>plugin_install</code>), but every install requires a live interactive operator <code>y</code>; <code>--yes</code>/bypass/non-interactive runs cannot bypass it and the model never supplies secrets.</li>
 </ul></li>
 </ul>
 <h3 id="3-non-taint-dependent-host-pwnterm-permission-gate" class="doc-heading doc-h3">3. Non-Taint-Dependent Host &amp; <code>~/.pwnterm</code> Permission Gate<a class="doc-anchor" href="#3-non-taint-dependent-host-pwnterm-permission-gate" aria-label="Anchor">#</a></h3>
@@ -313,7 +313,7 @@ python3 scripts/eval/native_score.py --db /tmp/run/home/platform.db --task-id ts
 
   <footer class="site-footer">
     <div class="docs-wrap footer-inner">
-      <p><strong>PwnTerm v3.5.0</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
+      <p><strong>PwnTerm v3.5.1</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="/">Home</a>
         <a href="/docs/">Docs</a>

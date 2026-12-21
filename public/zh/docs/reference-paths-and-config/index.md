@@ -2,7 +2,7 @@
 
 # 附录 A：目录路径、`config.json`、RoE 与环境变量参考
 
-本附录汇总 PwnTerm `v3.5.0` 在 `~/.pwnterm` 下的全部文件与权限、完整的 `config.json`（版本 2）字段定义、交战规则（`RoE`）YAML/JSON 结构以及所有 `PWNTERM_*` 环境变量。
+本附录汇总 PwnTerm `v3.5.1` 在 `~/.pwnterm` 下的全部文件与权限、完整的 `config.json`（版本 2）字段定义、交战规则（`RoE`）YAML/JSON 结构以及所有 `PWNTERM_*` 环境变量。
 
 ## `~/.pwnterm` 目录与文件权限字典 (`internal/storage`)
 
@@ -17,7 +17,8 @@
 | `plugin-lock.json` | `0600` | 插件原子锁文件：固化已安装插件的清单/文件/归档包 SHA-256、Ed25519 公钥指纹、启用开关与信任来源标记。 |
 | `plugins/packages/<id>/<ver>/` | `0700` | 不可变插件解压目录（在 Seatbelt / `bubblewrap` 沙箱内仅以只读方式挂载）。 |
 | `plugins/archives/` | `0700` | 留存的原始 `.zip` / `.pwnterm-plugin` 包与脱离签名 `.sig`，供 `pwnterm plugin verify` 随时复核。 |
-| `plugin-keys/` | `0700` | 由 `pwnterm plugin keygen` 生成的操作员本地 Ed25519 密钥对（`<name>.key` PKCS#8 `0600` 私钥与 `<name>.pub` 公钥）。 |
+| `plugin-keys/` | `0700` | 由 `pwnterm plugin keygen` 生成的操作员本地 Ed25519 密钥对（`<name>.key` PKCS#8 `0600` 私钥与 `<name>.pub` 公钥）；`default` 由 `plugin add`/`plugin setup` 自动创建。 |
+| `plugin-env/<id>.env` | `0600`（目录 `0700`） | 操作员插件密钥仓：只存 manifest 声明的 `env:` refs（`permissions.secrets`）；原子/symlink-safe；进程 env 优先；随插件移除；值绝不打印或写入 manifest/lockfile/audit。 |
 | `browser-profiles/<name>/` | `0700` | 受控浏览器命名持久化配置目录（可通过 `PWNTERM_BROWSER_PROFILES_DIR` 改路径；远端 Drone 按 `tasks/<sha256(taskID)[:32]>/<name>/` 隔离）。 |
 | `scratchpad/` | `0700` | 工具受管临时文件目录（全局代理熔断断连时自动清空）。 |
 | `backups/` | `0700` | `pwnterm backup` 创建的 `0600` 校验备份快照默认存放目录。 |

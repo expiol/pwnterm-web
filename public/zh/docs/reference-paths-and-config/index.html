@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>附录 A：目录路径、config.json、RoE 与环境变量参考 — PwnTerm v3.5.0 Docs</title>
+  <title>附录 A：目录路径、config.json、RoE 与环境变量参考 — PwnTerm v3.5.1 Docs</title>
   <meta name="description" content="PwnTerm 完整路径与配置字典：~/.pwnterm 全目录权限说明、config.json v2 字段详解、命名代理配置规范、RoE YAML/JSON 完整字段表与全部环境变量。">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
@@ -28,7 +28,7 @@
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PwnTerm Docs">
-  <meta property="og:title" content="附录 A：目录路径、config.json、RoE 与环境变量参考 — PwnTerm v3.5.0 Docs">
+  <meta property="og:title" content="附录 A：目录路径、config.json、RoE 与环境变量参考 — PwnTerm v3.5.1 Docs">
   <meta property="og:description" content="PwnTerm 完整路径与配置字典：~/.pwnterm 全目录权限说明、config.json v2 字段详解、命名代理配置规范、RoE YAML/JSON 完整字段表与全部环境变量。">
   <meta property="og:url" content="https://pwnterm.sh/zh/docs/reference-paths-and-config/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
@@ -36,7 +36,7 @@
   <meta property="og:locale:alternate" content="en_US">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="附录 A：目录路径、config.json、RoE 与环境变量参考 — PwnTerm v3.5.0 Docs">
+  <meta name="twitter:title" content="附录 A：目录路径、config.json、RoE 与环境变量参考 — PwnTerm v3.5.1 Docs">
   <meta name="twitter:description" content="PwnTerm 完整路径与配置字典：~/.pwnterm 全目录权限说明、config.json v2 字段详解、命名代理配置规范、RoE YAML/JSON 完整字段表与全部环境变量。">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
 
@@ -44,11 +44,11 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "附录 A：目录路径、config.json、RoE 与环境变量参考 — PwnTerm v3.5.0 Docs",
+  "headline": "附录 A：目录路径、config.json、RoE 与环境变量参考 — PwnTerm v3.5.1 Docs",
   "description": "PwnTerm 完整路径与配置字典：~/.pwnterm 全目录权限说明、config.json v2 字段详解、命名代理配置规范、RoE YAML/JSON 完整字段表与全部环境变量。",
   "url": "https://pwnterm.sh/zh/docs/reference-paths-and-config/",
   "inLanguage": "zh-CN",
-  "version": "3.5.0",
+  "version": "3.5.1",
   "isPartOf": {
     "@type": "WebSite",
     "name": "PwnTerm Documentation",
@@ -115,7 +115,7 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">插件平台与系统沙箱</div>
 <ul class="docs-nav-list">
-<li><a href="/zh/docs/plugins-overview/">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-overview/">插件架构与配置</a></li>
 <li><a href="/zh/docs/plugins-authoring/">开发插件、MCP 与 C2 协议</a></li>
 <li><a href="/zh/docs/os-sandbox/">Seatbelt 与 bwrap 沙箱</a></li>
 </ul></div>
@@ -124,7 +124,7 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
 <li><a href="/zh/docs/reference-paths-and-config/" class="active" aria-current="page">附录 A：路径与配置规范</a></li>
-<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 67 个工具</a></li>
 </ul></div>
     </aside>
 
@@ -163,7 +163,7 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">插件平台与系统沙箱</div>
 <ul class="docs-nav-list">
-<li><a href="/zh/docs/plugins-overview/">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-overview/">插件架构与配置</a></li>
 <li><a href="/zh/docs/plugins-authoring/">开发插件、MCP 与 C2 协议</a></li>
 <li><a href="/zh/docs/os-sandbox/">Seatbelt 与 bwrap 沙箱</a></li>
 </ul></div>
@@ -172,7 +172,7 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
 <li><a href="/zh/docs/reference-paths-and-config/" class="active" aria-current="page">附录 A：路径与配置规范</a></li>
-<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 67 个工具</a></li>
 </ul></div>
           </div>
         </details>
@@ -188,7 +188,7 @@
           <a href="/zh/docs/">技术文档</a>
           <span>/</span>
           <span>安全加固与参考附录</span>
-          <span class="docs-ver-pill">v3.5.0</span>
+          <span class="docs-ver-pill">v3.5.1</span>
         </div>
         <h1>附录 A：目录路径、config.json、RoE 与环境变量参考</h1>
         <p class="docs-page-desc">PwnTerm 完整路径与配置字典：~/.pwnterm 全目录权限说明、config.json v2 字段详解、命名代理配置规范、RoE YAML/JSON 完整字段表与全部环境变量。</p>
@@ -199,7 +199,7 @@
       </header>
 
       <div class="docs-prose">
-<p>本附录汇总 PwnTerm <code>v3.5.0</code> 在 <code>~/.pwnterm</code> 下的全部文件与权限、完整的 <code>config.json</code>（版本 2）字段定义、交战规则（<code>RoE</code>）YAML/JSON 结构以及所有 <code>PWNTERM_*</code> 环境变量。</p>
+<p>本附录汇总 PwnTerm <code>v3.5.1</code> 在 <code>~/.pwnterm</code> 下的全部文件与权限、完整的 <code>config.json</code>（版本 2）字段定义、交战规则（<code>RoE</code>）YAML/JSON 结构以及所有 <code>PWNTERM_*</code> 环境变量。</p>
 <h2 id="pwnterm-目录与文件权限字典-internal-storage" class="doc-heading doc-h2"><code>~/.pwnterm</code> 目录与文件权限字典 (<code>internal/storage</code>)<a class="doc-anchor" href="#pwnterm-目录与文件权限字典-internal-storage" aria-label="Anchor">#</a></h2>
 <p>默认所有运行态数据均位于 <code>~/.pwnterm</code>（可通过环境变量 <code>PWNTERM_HOME</code> 指定其他路径）。所有敏感文件强制 <code>0600</code> 权限，目录强制 <code>0700</code> 权限。</p>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr>
@@ -245,7 +245,12 @@
 <tr>
 <td><code>plugin-keys/</code></td>
 <td><code>0700</code></td>
-<td>由 <code>pwnterm plugin keygen</code> 生成的操作员本地 Ed25519 密钥对（<code>&lt;name&gt;.key</code> PKCS#8 <code>0600</code> 私钥与 <code>&lt;name&gt;.pub</code> 公钥）。</td>
+<td>由 <code>pwnterm plugin keygen</code> 生成的操作员本地 Ed25519 密钥对（<code>&lt;name&gt;.key</code> PKCS#8 <code>0600</code> 私钥与 <code>&lt;name&gt;.pub</code> 公钥）；<code>default</code> 由 <code>plugin add</code>/<code>plugin setup</code> 自动创建。</td>
+</tr>
+<tr>
+<td><code>plugin-env/&lt;id&gt;.env</code></td>
+<td><code>0600</code>（目录 <code>0700</code>）</td>
+<td>操作员插件密钥仓：只存 manifest 声明的 <code>env:</code> refs（<code>permissions.secrets</code>）；原子/symlink-safe；进程 env 优先；随插件移除；值绝不打印或写入 manifest/lockfile/audit。</td>
 </tr>
 <tr>
 <td><code>browser-profiles/&lt;name&gt;/</code></td>
@@ -452,7 +457,7 @@ policies:
 
       <nav class="docs-pager" aria-label="Pagination">
 <a class="docs-pager-card is-prev" href="/zh/docs/security-and-eval/"><span>← 上一篇</span><strong>宿主机加固、防提示注入与 Kestrel 基准评测</strong></a>
-<a class="docs-pager-card is-next" href="/zh/docs/reference-commands-and-tools/"><span>下一篇 →</span><strong>附录 B：CLI 子命令、斜杠面板与 65 个内置工具速查表</strong></a>
+<a class="docs-pager-card is-next" href="/zh/docs/reference-commands-and-tools/"><span>下一篇 →</span><strong>附录 B：CLI 子命令、斜杠面板与 67 个内置工具速查表</strong></a>
 </nav>
     </article>
 
@@ -470,7 +475,7 @@ policies:
 
   <footer class="site-footer">
     <div class="docs-wrap footer-inner">
-      <p><strong>PwnTerm v3.5.0</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
+      <p><strong>PwnTerm v3.5.1</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="/zh/">首页</a>
         <a href="/zh/docs/">文档总览</a>

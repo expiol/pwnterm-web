@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Install &amp; First Engagement — PwnTerm v3.5.0 Docs</title>
+  <title>Install &amp; First Engagement — PwnTerm v3.5.1 Docs</title>
   <meta name="description" content="Install PwnTerm on macOS, Linux, or Windows, complete first-run model and proxy setup, run your first scoped security assessment, and verify findings.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
@@ -28,7 +28,7 @@
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PwnTerm Docs">
-  <meta property="og:title" content="Install &amp; First Engagement — PwnTerm v3.5.0 Docs">
+  <meta property="og:title" content="Install &amp; First Engagement — PwnTerm v3.5.1 Docs">
   <meta property="og:description" content="Install PwnTerm on macOS, Linux, or Windows, complete first-run model and proxy setup, run your first scoped security assessment, and verify findings.">
   <meta property="og:url" content="https://pwnterm.sh/docs/install-and-first-task/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
@@ -36,7 +36,7 @@
   <meta property="og:locale:alternate" content="zh_CN">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Install &amp; First Engagement — PwnTerm v3.5.0 Docs">
+  <meta name="twitter:title" content="Install &amp; First Engagement — PwnTerm v3.5.1 Docs">
   <meta name="twitter:description" content="Install PwnTerm on macOS, Linux, or Windows, complete first-run model and proxy setup, run your first scoped security assessment, and verify findings.">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
 
@@ -44,11 +44,11 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Install & First Engagement — PwnTerm v3.5.0 Docs",
+  "headline": "Install & First Engagement — PwnTerm v3.5.1 Docs",
   "description": "Install PwnTerm on macOS, Linux, or Windows, complete first-run model and proxy setup, run your first scoped security assessment, and verify findings.",
   "url": "https://pwnterm.sh/docs/install-and-first-task/",
   "inLanguage": "en",
-  "version": "3.5.0",
+  "version": "3.5.1",
   "isPartOf": {
     "@type": "WebSite",
     "name": "PwnTerm Documentation",
@@ -115,7 +115,7 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
 <ul class="docs-nav-list">
-<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Setup</a></li>
 <li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
 <li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
 </ul></div>
@@ -124,7 +124,7 @@
 <ul class="docs-nav-list">
 <li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
 <li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
-<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 67 Tools</a></li>
 </ul></div>
     </aside>
 
@@ -163,7 +163,7 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
 <ul class="docs-nav-list">
-<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Setup</a></li>
 <li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
 <li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
 </ul></div>
@@ -172,7 +172,7 @@
 <ul class="docs-nav-list">
 <li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
 <li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
-<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 67 Tools</a></li>
 </ul></div>
           </div>
         </details>
@@ -196,7 +196,7 @@
           <a href="/docs/">Docs</a>
           <span>/</span>
           <span>Start Here</span>
-          <span class="docs-ver-pill">v3.5.0</span>
+          <span class="docs-ver-pill">v3.5.1</span>
         </div>
         <h1>Install &amp; First Engagement</h1>
         <p class="docs-page-desc">Install PwnTerm on macOS, Linux, or Windows, complete first-run model and proxy setup, run your first scoped security assessment, and verify findings.</p>
@@ -207,7 +207,7 @@
       </header>
 
       <div class="docs-prose">
-<p>PwnTerm compiles to a single static Go binary (<code>CGO_ENABLED=0</code>) containing the terminal UI, pure-Go SQLite engine, Egress Scope Gateway, deterministic HTTP verification oracles, CDP browser controller, <code>/remote</code> web workspace, <code>hub</code>/<code>drone</code> fleet runtime, and six offline demo plugins. No Python, Node.js, or external database daemon is required.</p>
+<p>PwnTerm compiles to a single static Go binary (<code>CGO_ENABLED=0</code>) containing the terminal UI, pure-Go SQLite engine, Egress Scope Gateway, deterministic HTTP verification oracles, CDP browser controller, <code>/remote</code> web workspace, <code>hub</code>/<code>drone</code> fleet runtime, and a bundled first-party plugin catalog (real Caldera/Sliver C2 setup, read-only MCP, playbook/report packs). No Python, Node.js, or external database daemon is required.</p>
 <h2 id="system-requirements" class="doc-heading doc-h2">System Requirements<a class="doc-anchor" href="#system-requirements" aria-label="Anchor">#</a></h2>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr>
 <th>Platform</th>
@@ -344,7 +344,7 @@ pwnterm resume run_01j8...</code></pre></div>
 
   <footer class="site-footer">
     <div class="docs-wrap footer-inner">
-      <p><strong>PwnTerm v3.5.0</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
+      <p><strong>PwnTerm v3.5.1</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="/">Home</a>
         <a href="/docs/">Docs</a>

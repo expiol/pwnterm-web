@@ -19,7 +19,7 @@ Before any HTTP response, scanner stdout line, browser DOM snapshot, or MCP payl
 - **Architectural Separation of Authority**: Even if a prompt injection convinces the LLM's text generator, **architectural gates cannot be talked past**:
   - Target text **never** steers playbook auto-selection (which reads only operator goals and hypothesis metadata).
   - Model calls to `report_finding` **never** create `verified` findings (only live Go `deterministic_rule` oracles or CLI `operator` verification can).
-  - The model **cannot** widen `ScopePolicy` / `RoE`, **cannot** approve Target Gate hosts, **cannot** widen `allowedProxyProfiles`, **cannot** install/enable/grant plugins, and **cannot** bypass live interactive tickets on `c2_task_execute`.
+  - The model **cannot** widen `ScopePolicy` / `RoE`, **cannot** approve Target Gate hosts, **cannot** widen `allowedProxyProfiles`, **cannot** silently install/enable/grant plugins, and **cannot** bypass live interactive tickets on `c2_task_execute`. It may read-only search the plugin catalog (`plugin_search`) and propose a bundled install (`plugin_install`), but every install requires a live interactive operator `y`; `--yes`/bypass/non-interactive runs cannot bypass it and the model never supplies secrets.
 
 ### 3. Non-Taint-Dependent Host & `~/.pwnterm` Permission Gate
 

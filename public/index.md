@@ -2,7 +2,7 @@
 
 > Remembers the engagement, locks your proxy and scope, and backs every finding with proof.
 
-- Version: 3.5.0
+- Version: 3.5.1
 - Platforms: macOS, Linux, Windows
 - License and price: Free and open source under the MIT license. No account, no telemetry by default.
 - Canonical: https://pwnterm.sh/
@@ -31,7 +31,7 @@ Then run `pwnterm`.
 - **Auth & browser**: Compare multi-role API responses in one step and drive controlled Chrome sessions.
 - **Oracle-verified proof**: Live deterministic oracles verify findings and seal replayable Proof Capsules.
 - **Proxy kill-switch**: Named proxy profiles block off-limits targets and lock direct traffic on drop.
-- **Sandboxed plugins**: Extend with signed adapters, MCP tools, and Seatbelt / bubblewrap sandboxes.
+- **Sandboxed plugins**: Real C2 (Caldera/Sliver), read-only MCP, and playbooks with operator-approved installs, a 0600 secret store, and Seatbelt / bubblewrap sandboxes.
 - **Zero-key fleet**: Opt in to `/remote` to coordinate local and remote boxes without leaking keys.
 
 ## Compared with coding agents

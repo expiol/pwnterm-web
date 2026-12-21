@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PwnTerm v3.5.0 Documentation — Architecture, Oracles, Browser, Fleet &amp; Plugin Sandbox</title>
-  <meta name="description" content="Overview of PwnTerm v3.5.0: persistent SQLite attack-graph memory, socket-level scope and proxy kill-switches, deterministic verification oracles, controlled browser, zero-key fleet, and OS-sandboxed plugins.">
+  <title>PwnTerm v3.5.1 Documentation — Architecture, Oracles, Browser, Fleet &amp; Plugin Sandbox</title>
+  <meta name="description" content="Overview of PwnTerm v3.5.1: persistent SQLite attack-graph memory, socket-level scope and proxy kill-switches, deterministic verification oracles, controlled browser, zero-key fleet, and OS-sandboxed plugins.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15161b" media="(prefers-color-scheme: dark)">
@@ -28,27 +28,27 @@
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PwnTerm Docs">
-  <meta property="og:title" content="PwnTerm v3.5.0 Documentation — Architecture, Oracles, Browser, Fleet &amp; Plugin Sandbox">
-  <meta property="og:description" content="Overview of PwnTerm v3.5.0: persistent SQLite attack-graph memory, socket-level scope and proxy kill-switches, deterministic verification oracles, controlled browser, zero-key fleet, and OS-sandboxed plugins.">
+  <meta property="og:title" content="PwnTerm v3.5.1 Documentation — Architecture, Oracles, Browser, Fleet &amp; Plugin Sandbox">
+  <meta property="og:description" content="Overview of PwnTerm v3.5.1: persistent SQLite attack-graph memory, socket-level scope and proxy kill-switches, deterministic verification oracles, controlled browser, zero-key fleet, and OS-sandboxed plugins.">
   <meta property="og:url" content="https://pwnterm.sh/docs/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PwnTerm v3.5.0 Documentation — Architecture, Oracles, Browser, Fleet &amp; Plugin Sandbox">
-  <meta name="twitter:description" content="Overview of PwnTerm v3.5.0: persistent SQLite attack-graph memory, socket-level scope and proxy kill-switches, deterministic verification oracles, controlled browser, zero-key fleet, and OS-sandboxed plugins.">
+  <meta name="twitter:title" content="PwnTerm v3.5.1 Documentation — Architecture, Oracles, Browser, Fleet &amp; Plugin Sandbox">
+  <meta name="twitter:description" content="Overview of PwnTerm v3.5.1: persistent SQLite attack-graph memory, socket-level scope and proxy kill-switches, deterministic verification oracles, controlled browser, zero-key fleet, and OS-sandboxed plugins.">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "PwnTerm v3.5.0 Documentation — Architecture, Oracles, Browser, Fleet & Plugin Sandbox",
-  "description": "Overview of PwnTerm v3.5.0: persistent SQLite attack-graph memory, socket-level scope and proxy kill-switches, deterministic verification oracles, controlled browser, zero-key fleet, and OS-sandboxed plugins.",
+  "headline": "PwnTerm v3.5.1 Documentation — Architecture, Oracles, Browser, Fleet & Plugin Sandbox",
+  "description": "Overview of PwnTerm v3.5.1: persistent SQLite attack-graph memory, socket-level scope and proxy kill-switches, deterministic verification oracles, controlled browser, zero-key fleet, and OS-sandboxed plugins.",
   "url": "https://pwnterm.sh/docs/",
   "inLanguage": "en",
-  "version": "3.5.0",
+  "version": "3.5.1",
   "isPartOf": {
     "@type": "WebSite",
     "name": "PwnTerm Documentation",
@@ -115,7 +115,7 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
 <ul class="docs-nav-list">
-<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Setup</a></li>
 <li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
 <li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
 </ul></div>
@@ -124,7 +124,7 @@
 <ul class="docs-nav-list">
 <li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
 <li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
-<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 67 Tools</a></li>
 </ul></div>
     </aside>
 
@@ -163,7 +163,7 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
 <ul class="docs-nav-list">
-<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Setup</a></li>
 <li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
 <li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
 </ul></div>
@@ -172,7 +172,7 @@
 <ul class="docs-nav-list">
 <li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
 <li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
-<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 67 Tools</a></li>
 </ul></div>
           </div>
         </details>
@@ -187,7 +187,7 @@
 <li class="is-sub"><a href="#playbooks">05. Tactical Playbooks &amp; OpenAPI Coverage Matrix</a></li>
 <li class="is-sub"><a href="#browser-fleet">06. Controlled Browser Workbench</a></li>
 <li class="is-sub"><a href="#fleet">07. Zero-Key Distributed Fleet (/remote, hub, drone)</a></li>
-<li class="is-sub"><a href="#plugins">08. Signed Plugins &amp; OS Kernel Sandbox (v3.5)</a></li>
+<li class="is-sub"><a href="#plugins">08. Real C2, MCP &amp; Sandboxed Plugins (v3.5.1)</a></li>
 <li class="is-sub"><a href="#security">09. Host Hardening &amp; Kestrel Benchmark</a></li></ul></details>
       </div>
 
@@ -196,10 +196,10 @@
           <a href="/docs/">Docs</a>
           <span>/</span>
           <span>Start Here</span>
-          <span class="docs-ver-pill">v3.5.0</span>
+          <span class="docs-ver-pill">v3.5.1</span>
         </div>
         <h1>What is PwnTerm?</h1>
-        <p class="docs-page-desc">Overview of PwnTerm v3.5.0: persistent SQLite attack-graph memory, socket-level scope and proxy kill-switches, deterministic verification oracles, controlled browser, zero-key fleet, and OS-sandboxed plugins.</p>
+        <p class="docs-page-desc">Overview of PwnTerm v3.5.1: persistent SQLite attack-graph memory, socket-level scope and proxy kill-switches, deterministic verification oracles, controlled browser, zero-key fleet, and OS-sandboxed plugins.</p>
         <div class="docs-page-actions">
           <a href="/docs/index.md" type="text/markdown">Markdown</a>
           <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog ↗</a>
@@ -207,7 +207,7 @@
       </header>
 
       <div class="docs-prose">
-<p>PwnTerm is an open-source, single-binary security assessment and red-team runtime for your terminal (<code>v3.5.0</code>, MIT License). It connects 20+ large language model providers to a deterministic Go execution engine designed specifically for authorized penetration testing, API authorization audits, modern web application testing, and multi-machine infrastructure assessments.</p>
+<p>PwnTerm is an open-source, single-binary security assessment and red-team runtime for your terminal (<code>v3.5.1</code>, MIT License). It connects 20+ large language model providers to a deterministic Go execution engine designed specifically for authorized penetration testing, API authorization audits, modern web application testing, and multi-machine infrastructure assessments.</p>
 <div class="doc-callout doc-callout--important"><strong>Important:</strong> General coding agents (Claude Code, Codex, Pi, Cursor) optimize for editing local source files and reading Git diffs. When used for security assessments, they lose discovered hosts during context compaction, leak operator IPs if a proxy drops, drown in raw scanner output, and frequently report unverified model hypotheses as confirmed vulnerabilities. PwnTerm solves each of those failure modes at the runtime layer.</div>
 <h2 id="documentation-map" class="doc-heading doc-h2">Documentation Map<a class="doc-anchor" href="#documentation-map" aria-label="Anchor">#</a></h2>
 <p>Explore the 18-chapter operator and architecture manual below:</p>
@@ -220,8 +220,8 @@
 <a class="doc-card doc-card-link" href="/docs/playbooks-and-coverage/"><span class="doc-card-tag">CORE ARCHITECTURE</span><h4>11 Playbooks &amp; Coverage Matrix</h4><p>Trigger-load 11 tactical bug-hunt playbooks and track OpenAPI endpoint × role coverage.</p></a>
 <a class="doc-card doc-card-link" href="/docs/browser-workbench/"><span class="doc-card-tag">WORKBENCHES &amp; FLEET</span><h4>Controlled Browser Workbench</h4><p>Drive scope-routed Chrome sessions with persistent profiles, screencast replay, and Web human takeover.</p></a>
 <a class="doc-card doc-card-link" href="/docs/remote-and-fleet/"><span class="doc-card-tag">WORKBENCHES &amp; FLEET</span><h4>/remote Workspace &amp; Zero-Key Fleet</h4><p>Orchestrate local boxes, cloud VPS nodes, and SSH zero-port jumpboxes without exposing API keys.</p></a>
-<a class="doc-card doc-card-link" href="/docs/plugins-overview/"><span class="doc-card-tag">PLUGINS &amp; SANDBOX</span><h4>Plugin Platform &amp; OS Sandbox</h4><p>Run Ed25519-signed playbooks, reports, read-only MCP tools, and C2 bridges inside Seatbelt / bubblewrap.</p></a>
-<a class="doc-card doc-card-link" href="/docs/reference-commands-and-tools/"><span class="doc-card-tag">REFERENCE</span><h4>Appendices: Config, CLI &amp; 65 Tools</h4><p>Complete dictionary of ~/.pwnterm paths, config.json, RoE schemas, CLI flags, and all 65 agent tools.</p></a>
+<a class="doc-card doc-card-link" href="/docs/plugins-overview/"><span class="doc-card-tag">PLUGINS &amp; SANDBOX</span><h4>Plugin Platform &amp; OS Sandbox</h4><p>Set up real C2 (Caldera/Sliver) with a 0600 secret store, add bundled MCP/playbook packs, and let the agent search + propose installs under live operator approval.</p></a>
+<a class="doc-card doc-card-link" href="/docs/reference-commands-and-tools/"><span class="doc-card-tag">REFERENCE</span><h4>Appendices: Config, CLI &amp; 67 Tools</h4><p>Complete dictionary of ~/.pwnterm paths, config.json, RoE schemas, CLI flags, and all 67 agent tools.</p></a>
 </div>
 <h2 id="core-concepts-at-a-glance" class="doc-heading doc-h2">Core Concepts at a Glance<a class="doc-anchor" href="#core-concepts-at-a-glance" aria-label="Anchor">#</a></h2>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr>
@@ -285,7 +285,7 @@
 <th>Dimension</th>
 <th>Coding Agents (<code>Claude Code</code>, <code>Codex</code>, <code>Pi</code>)</th>
 <th>Legacy Automated Scanners (<code>Nuclei</code>, <code>ZAP</code>)</th>
-<th><strong>PwnTerm (<code>v3.5.0</code>)</strong></th>
+<th><strong>PwnTerm (<code>v3.5.1</code>)</strong></th>
 </tr></thead><tbody>
 <tr>
 <td><strong>Primary State Model</strong></td>
@@ -352,8 +352,8 @@
 <p>The built-in <code>browser</code> and <code>browser_agent</code> tools launch isolated Chrome/Chromium instances forced through the task&#x27;s Egress Scope Gateway (<code>--proxy-bypass-list=&lt;-loopback&gt;</code>), supporting persistent <code>0700</code> named profiles, <code>HttpOnly</code> CDP cookie extraction, HAR/console capture, local JPEG screencast replay, and live Web UI human takeover. See <a href="/docs/browser-workbench/">Controlled Browser Workbench</a>.</p>
 <h3 id="fleet" class="doc-heading doc-h3">07. Zero-Key Distributed Fleet (<code>/remote</code>, <code>hub</code>, <code>drone</code>)<a class="doc-anchor" href="#fleet" aria-label="Anchor">#</a></h3>
 <p>PwnTerm opens zero ports by default. Opting into <code>/remote</code> or running <code>pwnterm hub</code> unlocks a unified Kanban board, asset map, Proof Vault, Split-Pin live CLI, and multi-hop drone orchestration (<code>node</code> + <code>via</code>) across SSH zero-port and TLS-fingerprint-pinned workers that never touch your LLM API keys. See <a href="/docs/remote-and-fleet/">Web Workspace (/remote) &amp; Zero-Key Distributed Fleet</a> and <a href="/docs/orchestration-and-subagents/">Hypothesis DAG &amp; Sub-Agents</a>.</p>
-<h3 id="plugins" class="doc-heading doc-h3">08. Signed Plugins &amp; OS Kernel Sandbox (<code>v3.5</code>)<a class="doc-anchor" href="#plugins" aria-label="Anchor">#</a></h3>
-<p>Extend PwnTerm with offline-verified playbook packs, placeholder-only report templates, read-only MCP servers (<code>mcp__&lt;id&gt;__&lt;tool&gt;</code>), and per-call approval-gated <code>pwnterm-c2/1</code> adapters (Caldera, Sliver, custom). Third-party binary entrypoints require verified Ed25519 signatures and execute exclusively inside macOS Seatbelt or Linux <code>bubblewrap</code>. See <a href="/docs/plugins-overview/">Plugin Platform Overview</a>, <a href="/docs/plugins-authoring/">Authoring &amp; Packing Plugins</a>, and <a href="/docs/os-sandbox/">OS Kernel Sandbox</a>.</p>
+<h3 id="plugins" class="doc-heading doc-h3">08. Real C2, MCP &amp; Sandboxed Plugins (<code>v3.5.1</code>)<a class="doc-anchor" href="#plugins" aria-label="Anchor">#</a></h3>
+<p>Extend PwnTerm with real Caldera/Sliver C2 adapters, read-only MCP (<code>mcp__&lt;id&gt;__&lt;tool&gt;</code>), and playbook/report packs. <code>pwnterm plugin setup</code> configures a real endpoint, asks for the API key via hidden prompt, and stores it in the <code>0600</code> <code>~/.pwnterm/plugin-env/</code> store. The agent can search the catalog (<code>plugin_search</code>) and propose a bundled install (<code>plugin_install</code>), but every install requires a live operator approval; secrets are never model-supplied. Third-party binary entrypoints require verified signatures and execute only inside macOS Seatbelt or Linux <code>bubblewrap</code>. See <a href="/docs/plugins-overview/">Plugin Platform Overview</a>, <a href="/docs/plugins-authoring/">Authoring &amp; Packing Plugins</a>, and <a href="/docs/os-sandbox/">OS Kernel Sandbox</a>.</p>
 <h3 id="security" class="doc-heading doc-h3">09. Host Hardening &amp; Kestrel Benchmark<a class="doc-anchor" href="#security" aria-label="Anchor">#</a></h3>
 <p>All target responses pass through ANSI/OSC escape sanitization and untrusted taint fencing, while <code>~/.pwnterm</code> and host credential stores are blocked at the permission gate across file, search, shell, and PTY tools. Capability is continuously verified against the deterministic multi-tenant Kestrel lab and native SQLite truth scorer (<code>native_score.py</code>). See <a href="/docs/security-and-eval/">Host Hardening &amp; Kestrel Benchmark</a>.</p>
       </div>
@@ -378,7 +378,7 @@
 <li class="is-sub"><a href="#playbooks">05. Tactical Playbooks &amp; OpenAPI Coverage Matrix</a></li>
 <li class="is-sub"><a href="#browser-fleet">06. Controlled Browser Workbench</a></li>
 <li class="is-sub"><a href="#fleet">07. Zero-Key Distributed Fleet (/remote, hub, drone)</a></li>
-<li class="is-sub"><a href="#plugins">08. Signed Plugins &amp; OS Kernel Sandbox (v3.5)</a></li>
+<li class="is-sub"><a href="#plugins">08. Real C2, MCP &amp; Sandboxed Plugins (v3.5.1)</a></li>
 <li class="is-sub"><a href="#security">09. Host Hardening &amp; Kestrel Benchmark</a></li>
       </ul>
     </aside>
@@ -386,7 +386,7 @@
 
   <footer class="site-footer">
     <div class="docs-wrap footer-inner">
-      <p><strong>PwnTerm v3.5.0</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
+      <p><strong>PwnTerm v3.5.1</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="/">Home</a>
         <a href="/docs/">Docs</a>

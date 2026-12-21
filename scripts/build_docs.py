@@ -23,8 +23,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DOCS_SRC = ROOT / "docs-src"
 PUBLIC = ROOT / "public"
-VERSION = "3.5.0"
-LASTMOD = "2026-12-19"
+VERSION = "3.5.1"
+LASTMOD = "2026-12-21"
 
 
 @dataclass(frozen=True)
@@ -61,8 +61,8 @@ PAGES: list[DocPage] = [
         title_zh="什么是 PwnTerm？",
         short_en="Overview",
         short_zh="总览与核心概念",
-        desc_en="Overview of PwnTerm v3.5.0: persistent SQLite attack-graph memory, socket-level scope and proxy kill-switches, deterministic verification oracles, controlled browser, zero-key fleet, and OS-sandboxed plugins.",
-        desc_zh="PwnTerm v3.5.0 架构与文档总览：持久 SQLite 攻防记忆、套接字级范围与代理熔断、确定性在线真值验证器、受控浏览器、免密钥多机集群与系统沙箱插件。",
+        desc_en="Overview of PwnTerm v3.5.1: persistent SQLite attack-graph memory, socket-level scope and proxy kill-switches, deterministic verification oracles, controlled browser, zero-key fleet, and OS-sandboxed plugins.",
+        desc_zh="PwnTerm v3.5.1 架构与文档总览：持久 SQLite 攻防记忆、套接字级范围与代理熔断、确定性在线真值验证器、受控浏览器、免密钥多机集群与系统沙箱插件。",
     ),
     DocPage(
         slug="install-and-first-task",
@@ -192,12 +192,12 @@ PAGES: list[DocPage] = [
         slug="plugins-overview",
         group_en="Plugins & OS Sandbox",
         group_zh="插件平台与系统沙箱",
-        title_en="Plugin Platform Architecture & v3.5 Quick Start",
-        title_zh="插件平台安全架构与 v3.5 快速上手",
-        short_en="Plugin Overview & Demos",
-        short_zh="插件架构与内置示例",
-        desc_en="Explore PwnTerm's operator-only plugin platform: the 4-layer authorization gate, 6 offline embedded demo plugins, one-command plugin demo/use workflows, and inspect/doctor diagnostics.",
-        desc_zh="解析仅限操作员管控的四层插件门禁模型、二进制内置的 6 个离线示例插件、v3.5 一键体验命令（demo/use）以及 inspect/doctor 逐项排障工具。",
+        title_en="Plugin Platform Architecture & Real Plugin Setup (v3.5.1)",
+        title_zh="插件平台安全架构与真实插件配置（v3.5.1）",
+        short_en="Plugin Overview & Setup",
+        short_zh="插件架构与配置",
+        desc_en="Explore PwnTerm's operator-approved plugin platform: 5 real bundled first-party integrations, real C2 setup + 0600 operator secret store, agent plugin_search + live-approved installs, and inspect/doctor diagnostics.",
+        desc_zh="解析操作员审批式的四层插件门禁、5 个真实 bundled 第一方集成、真实 C2 配置 + 0600 操作员密钥仓、Agent plugin_search 与实时审批安装，以及 inspect/doctor 逐项排障。",
     ),
     DocPage(
         slug="plugins-authoring",
@@ -207,8 +207,8 @@ PAGES: list[DocPage] = [
         title_zh="开发、签名与打包自定义插件",
         short_en="Authoring, MCP & C2",
         short_zh="开发插件、MCP 与 C2 协议",
-        desc_en="Full developer specification for pwnterm-plugin.json v1, Playbook & Report content packs, read-only Stdio/HTTP MCP adapters, the pwnterm-c2/1 NDJSON JSON-RPC 2.0 protocol, and Ed25519 .pwnterm-plugin bundles.",
-        desc_zh="插件开发者完整规范：pwnterm-plugin.json v1 清单校验、战术与报告内容包、只读 MCP 适配器、pwnterm-c2/1 JSON-RPC 协议以及 Ed25519 签名打包全流程。",
+        desc_en="Full developer specification for pwnterm-plugin.json v1, Playbook & Report content packs, read-only Stdio/HTTP MCP adapters, the pwnterm-c2/1 NDJSON JSON-RPC 2.0 protocol, real C2 setup/secret store, agent-approved installs, and Ed25519 .pwnterm-plugin bundles.",
+        desc_zh="插件开发者完整规范：pwnterm-plugin.json v1 清单校验、战术与报告内容包、只读 MCP 适配器、pwnterm-c2/1 JSON-RPC 协议、真实 C2 配置/密钥仓、Agent 审批安装以及 Ed25519 签名打包全流程。",
     ),
     DocPage(
         slug="os-sandbox",
@@ -248,12 +248,12 @@ PAGES: list[DocPage] = [
         slug="reference-commands-and-tools",
         group_en="Security & Reference",
         group_zh="安全加固与参考附录",
-        title_en="Appendix B: CLI Subcommands, Slash Commands & 65 Agent Tools",
-        title_zh="附录 B：CLI 子命令、斜杠面板与 65 个内置工具速查表",
-        short_en="Appendix B: CLI & 65 Tools",
-        short_zh="附录 B：命令与 65 个工具",
-        desc_en="Exhaustive cheat sheet covering all 24 pwnterm CLI subcommands and flags, every interactive TUI /slash command, all 65 built-in agent tools with risk/concurrency attributes, and v2.0–v3.5 release milestones.",
-        desc_zh="一站式速查手册：24 个 CLI 子命令与参数、全量交互式 / 斜杠命令、按职责分类的 65 个 Agent 内置工具（含只读/并发属性）以及 v2.0 至 v3.5 版本演进脉络。",
+        title_en="Appendix B: CLI Subcommands, Slash Commands & 67 Agent Tools",
+        title_zh="附录 B：CLI 子命令、斜杠面板与 67 个内置工具速查表",
+        short_en="Appendix B: CLI & 67 Tools",
+        short_zh="附录 B：命令与 67 个工具",
+        desc_en="Exhaustive cheat sheet covering all 24 pwnterm CLI subcommands and flags, every interactive TUI /slash command, all 67 built-in agent tools with risk/concurrency attributes, and v2.0–v3.5.1 release milestones.",
+        desc_zh="一站式速查手册：24 个 CLI 子命令与参数、全量交互式 / 斜杠命令、按职责分类的 67 个 Agent 内置工具（含只读/并发属性）以及 v2.0 至 v3.5.1 版本演进脉络。",
     ),
 ]
 

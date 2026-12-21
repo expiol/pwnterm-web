@@ -1,6 +1,6 @@
 # 什么是 PwnTerm？
 
-PwnTerm 是一个开源、单二进制分发的终端安全评估与红队工程运行时（当前版本 `v3.5.0`，MIT 许可）。它将 20+ 主流大模型推理能力约束在纯 Go 编写的确定性安全引擎之上，专为**获得授权的渗透测试、多租户 API 权限审计、现代 Web 应用评估以及多跳板机协同测试**而构建。
+PwnTerm 是一个开源、单二进制分发的终端安全评估与红队工程运行时（当前版本 `v3.5.1`，MIT 许可）。它将 20+ 主流大模型推理能力约束在纯 Go 编写的确定性安全引擎之上，专为**获得授权的渗透测试、多租户 API 权限审计、现代 Web 应用评估以及多跳板机协同测试**而构建。
 
 > [!IMPORTANT]
 > 通用编程 Agent（如 Claude Code、Codex、Pi、Cursor）围绕“修改本地代码文件与查看 Git Diff”设计。直接拿来做安全测试时，普遍存在四大硬伤：**上下文压缩后忘掉已测资产与死路、代理掉线回退直连暴露真实 IP、被扫描器海量原始输出刷爆上下文、把未经复核的模型口头猜测当成严重漏洞上报**。PwnTerm 从底层存储、网络网关、确定性验证器到内核沙箱逐一解决了这些问题。
@@ -18,8 +18,8 @@ PwnTerm 是一个开源、单二进制分发的终端安全评估与红队工程
 - [核心架构] [11 套战术 Playbook 与覆盖率矩阵](/zh/docs/playbooks-and-coverage/) :: 按需触发 11 类漏洞狩猎手册（含 OWASP LLM 红队），自动追踪 OpenAPI 接口 × 角色覆盖账本。
 - [工作台与多机集群] [受控 Chrome 浏览器工作台](/zh/docs/browser-workbench/) :: 走范围网关的原生 Go CDP 浏览器：持久化配置、HttpOnly Cookie、本地录屏回放与 Web 人工接管租约。
 - [工作台与多机集群] [/remote 工作台与免密钥多机集群](/zh/docs/remote-and-fleet/) :: 零模型密钥下放：统管本机、公网 VPS 与 SSH 零端口内网跳板机，支持 node+via 二跳穿透与双端审计。
-- [插件与系统沙箱] [插件平台架构与系统内核沙箱](/zh/docs/plugins-overview/) :: 四层插件授权门禁、6 个内置离线示例、Ed25519 签名打包与 macOS Seatbelt / Linux bubblewrap 沙箱。
-- [参考附录] [附录 A & B：配置、路径、CLI 与 65 个工具](/zh/docs/reference-commands-and-tools/) :: ~/.pwnterm 全路径字典、config.json 规范、24 个 CLI 子命令与 65 个内置工具速查手册。
+- [插件与系统沙箱] [插件平台架构与系统内核沙箱](/zh/docs/plugins-overview/) :: 四层插件授权门禁、真实 C2（Caldera/Sliver）配置与 0600 密钥仓、Agent 搜索/提议安装与实时审批，以及 Seatbelt / bubblewrap 沙箱。
+- [参考附录] [附录 A & B：配置、路径、CLI 与 67 个工具](/zh/docs/reference-commands-and-tools/) :: ~/.pwnterm 全路径字典、config.json 规范、24 个 CLI 子命令与 67 个内置工具速查手册。
 :::
 
 ## 核心概念速览
@@ -39,7 +39,7 @@ PwnTerm 是一个开源、单二进制分发的终端安全评估与红队工程
 
 ## 与通用编程 Agent 及传统扫描器的本质对比
 
-| 维度 | 通用编程 Agent (`Claude Code` / `Codex` / `Pi`) | 传统自动化扫描器 (`Nuclei` / `ZAP`) | **PwnTerm (`v3.5.0`)** |
+| 维度 | 通用编程 Agent (`Claude Code` / `Codex` / `Pi`) | 传统自动化扫描器 (`Nuclei` / `ZAP`) | **PwnTerm (`v3.5.1`)** |
 | --- | --- | --- | --- |
 | **状态与记忆模型** | 纯聊天上下文 + 本地 Git 工作区 | 离散 JSONL / XML 扫描输出文件 | **事务级 SQLite 攻防世界图 + SHA-256 内容寻址冷归档库** |
 | **长对话压缩 (`/compact`)** | 文本摘要丢失已探测路由、角色凭证与排除死路 | 无多轮推理上下文 | **压缩前刷盘结构化事实，压缩后从数据库确定性回注任务快照** |
@@ -82,9 +82,9 @@ PwnTerm 是一个开源、单二进制分发的终端安全评估与红队工程
 
 默认零监听端口；按需开启 `/remote` 或独立部署 `pwnterm hub`，即可在同一工作台查看任务看板、资产地图、证据库与多机分屏实时终端，并通过 SSH 零端口 `--stdio` 或 TLS 指纹锁定调度免密钥 `pwnterm drone` 节点（支持 `node` + `via` 二跳穿透与双端审计）。详见 [Web 工作台与免密钥分布式集群](/zh/docs/remote-and-fleet/) 与 [假设依赖图调度与子 Agent](/zh/docs/orchestration-and-subagents/)。
 
-### 08. 签名插件与 OS 内核沙箱 (`v3.5`) {#plugins}
+### 08. 真实 C2、MCP 与沙箱插件 (`v3.5.1`) {#plugins}
 
-通过四层严格门禁扩展战术包、安全占位符报告包、只读 MCP（`mcp__<id>__<tool>`）与逐次审批 `pwnterm-c2/1` 适配器（Caldera、Sliver、Mock）；第三方二进制插件强制运行于 macOS Seatbelt 或 Linux `bubblewrap` 默认拒绝内核沙箱中。详见 [插件平台总览](/zh/docs/plugins-overview/)、[开发与打包自定义插件](/zh/docs/plugins-authoring/) 与 [OS 内核级沙箱](/zh/docs/os-sandbox/)。
+扩展真实 Caldera/Sliver C2 适配器、只读 MCP（`mcp__<id>__<tool>`）及 playbook/report 内容包。`pwnterm plugin setup` 配置真实 endpoint、隐藏式询问 API Key，并存入 `0600` 的 `~/.pwnterm/plugin-env/` 密钥仓。Agent 可以搜索目录（`plugin_search`）并提议 bundled 安装（`plugin_install`），但每次安装都必须操作员实时审批；密钥从不交给模型。第三方二进制插件强制验签并只在 macOS Seatbelt 或 Linux `bubblewrap` 沙箱中运行。详见 [插件平台总览](/zh/docs/plugins-overview/)、[开发与打包自定义插件](/zh/docs/plugins-authoring/) 与 [OS 内核级沙箱](/zh/docs/os-sandbox/)。
 
 ### 09. 不可信目标隔离与基准评测 {#security}
 

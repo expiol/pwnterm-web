@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How It Works: The 4-Phase Assessment Loop — PwnTerm v3.5.0 Docs</title>
+  <title>How It Works: The 4-Phase Assessment Loop — PwnTerm v3.5.1 Docs</title>
   <meta name="description" content="Understand PwnTerm&#x27;s 4-phase execution engine: Scope &amp; Route, Explore &amp; Distill, Verify with Oracles, and Deliver &amp; Replay, plus prompt posture selection and deferred tool loading.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
@@ -28,7 +28,7 @@
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PwnTerm Docs">
-  <meta property="og:title" content="How It Works: The 4-Phase Assessment Loop — PwnTerm v3.5.0 Docs">
+  <meta property="og:title" content="How It Works: The 4-Phase Assessment Loop — PwnTerm v3.5.1 Docs">
   <meta property="og:description" content="Understand PwnTerm&#x27;s 4-phase execution engine: Scope &amp; Route, Explore &amp; Distill, Verify with Oracles, and Deliver &amp; Replay, plus prompt posture selection and deferred tool loading.">
   <meta property="og:url" content="https://pwnterm.sh/docs/how-it-works/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
@@ -36,7 +36,7 @@
   <meta property="og:locale:alternate" content="zh_CN">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="How It Works: The 4-Phase Assessment Loop — PwnTerm v3.5.0 Docs">
+  <meta name="twitter:title" content="How It Works: The 4-Phase Assessment Loop — PwnTerm v3.5.1 Docs">
   <meta name="twitter:description" content="Understand PwnTerm&#x27;s 4-phase execution engine: Scope &amp; Route, Explore &amp; Distill, Verify with Oracles, and Deliver &amp; Replay, plus prompt posture selection and deferred tool loading.">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
 
@@ -44,11 +44,11 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "How It Works: The 4-Phase Assessment Loop — PwnTerm v3.5.0 Docs",
+  "headline": "How It Works: The 4-Phase Assessment Loop — PwnTerm v3.5.1 Docs",
   "description": "Understand PwnTerm's 4-phase execution engine: Scope & Route, Explore & Distill, Verify with Oracles, and Deliver & Replay, plus prompt posture selection and deferred tool loading.",
   "url": "https://pwnterm.sh/docs/how-it-works/",
   "inLanguage": "en",
-  "version": "3.5.0",
+  "version": "3.5.1",
   "isPartOf": {
     "@type": "WebSite",
     "name": "PwnTerm Documentation",
@@ -115,7 +115,7 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
 <ul class="docs-nav-list">
-<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Setup</a></li>
 <li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
 <li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
 </ul></div>
@@ -124,7 +124,7 @@
 <ul class="docs-nav-list">
 <li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
 <li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
-<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 67 Tools</a></li>
 </ul></div>
     </aside>
 
@@ -163,7 +163,7 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
 <ul class="docs-nav-list">
-<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Setup</a></li>
 <li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
 <li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
 </ul></div>
@@ -172,7 +172,7 @@
 <ul class="docs-nav-list">
 <li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
 <li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
-<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 67 Tools</a></li>
 </ul></div>
           </div>
         </details>
@@ -192,7 +192,7 @@
           <a href="/docs/">Docs</a>
           <span>/</span>
           <span>Start Here</span>
-          <span class="docs-ver-pill">v3.5.0</span>
+          <span class="docs-ver-pill">v3.5.1</span>
         </div>
         <h1>How It Works: The 4-Phase Assessment Loop</h1>
         <p class="docs-page-desc">Understand PwnTerm&#x27;s 4-phase execution engine: Scope &amp; Route, Explore &amp; Distill, Verify with Oracles, and Deliver &amp; Replay, plus prompt posture selection and deferred tool loading.</p>
@@ -319,10 +319,10 @@
 </tr>
 </tbody></table></div>
 <h2 id="progressive-disclosure-resident-vs-deferred-tools" class="doc-heading doc-h2">Progressive Disclosure: Resident vs. Deferred Tools<a class="doc-anchor" href="#progressive-disclosure-resident-vs-deferred-tools" aria-label="Anchor">#</a></h2>
-<p>Exposing 65 tool JSON schemas + 11 playbooks + MCP plugins on turn 1 bloats every prompt and degrades tool-calling accuracy. PwnTerm uses two-tier progressive loading:</p>
+<p>Exposing 67 tool JSON schemas + 11 playbooks + MCP plugins on turn 1 bloats every prompt and degrades tool-calling accuracy. PwnTerm uses two-tier progressive loading:</p>
 <ol class="doc-list">
-<li><strong>Resident Core</strong>: Essential execution, file/search, engagement setup, and <code>ToolSearch</code> / <code>Skill</code> tools are immediately callable.</li>
-<li><strong>On-Demand Workbench (<code>ToolSearch</code> &amp; <code>Skill</code>)</strong>: Specialized tools (<code>browser</code>, <code>browser_agent</code>, <code>traffic_replay_matrix</code>, <code>run_oracle</code>, <code>session_*</code>, <code>listener_*</code>, <code>c2_*</code>, <code>mcp__*</code>) and tactical playbooks (<code>bughunt-*</code>, <code>pwnterm-settings</code>, <code>plugin:*</code>) advertise lightweight one-line capability descriptors and load full schemas only when selected.</li>
+<li><strong>Resident Core</strong>: Essential execution, file/search, engagement setup, read-only <code>plugin_search</code>, and <code>ToolSearch</code> / <code>Skill</code> tools are immediately callable.</li>
+<li><strong>On-Demand Workbench (<code>ToolSearch</code> &amp; <code>Skill</code>)</strong>: Specialized tools (<code>browser</code>, <code>browser_agent</code>, <code>traffic_replay_matrix</code>, <code>run_oracle</code>, <code>session_*</code>, <code>listener_*</code>, <code>c2_*</code>, <code>mcp__*</code>, <code>plugin_install</code>) and tactical playbooks (<code>bughunt-*</code>, <code>pwnterm-settings</code>, <code>plugin:*</code>) advertise lightweight one-line capability descriptors and load full schemas only when selected.</li>
 </ol>
       </div>
 
@@ -350,7 +350,7 @@
 
   <footer class="site-footer">
     <div class="docs-wrap footer-inner">
-      <p><strong>PwnTerm v3.5.0</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
+      <p><strong>PwnTerm v3.5.1</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="/">Home</a>
         <a href="/docs/">Docs</a>

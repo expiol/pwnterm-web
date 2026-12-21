@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>工作原理：四阶段评估闭环 — PwnTerm v3.5.0 Docs</title>
+  <title>工作原理：四阶段评估闭环 — PwnTerm v3.5.1 Docs</title>
   <meta name="description" content="深入理解 PwnTerm 的定界路由、探测蒸馏、真值核验、交付重放四阶段引擎，以及提示词姿态自动匹配与按需工具挂载机制。">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
@@ -28,7 +28,7 @@
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PwnTerm Docs">
-  <meta property="og:title" content="工作原理：四阶段评估闭环 — PwnTerm v3.5.0 Docs">
+  <meta property="og:title" content="工作原理：四阶段评估闭环 — PwnTerm v3.5.1 Docs">
   <meta property="og:description" content="深入理解 PwnTerm 的定界路由、探测蒸馏、真值核验、交付重放四阶段引擎，以及提示词姿态自动匹配与按需工具挂载机制。">
   <meta property="og:url" content="https://pwnterm.sh/zh/docs/how-it-works/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
@@ -36,7 +36,7 @@
   <meta property="og:locale:alternate" content="en_US">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="工作原理：四阶段评估闭环 — PwnTerm v3.5.0 Docs">
+  <meta name="twitter:title" content="工作原理：四阶段评估闭环 — PwnTerm v3.5.1 Docs">
   <meta name="twitter:description" content="深入理解 PwnTerm 的定界路由、探测蒸馏、真值核验、交付重放四阶段引擎，以及提示词姿态自动匹配与按需工具挂载机制。">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
 
@@ -44,11 +44,11 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "工作原理：四阶段评估闭环 — PwnTerm v3.5.0 Docs",
+  "headline": "工作原理：四阶段评估闭环 — PwnTerm v3.5.1 Docs",
   "description": "深入理解 PwnTerm 的定界路由、探测蒸馏、真值核验、交付重放四阶段引擎，以及提示词姿态自动匹配与按需工具挂载机制。",
   "url": "https://pwnterm.sh/zh/docs/how-it-works/",
   "inLanguage": "zh-CN",
-  "version": "3.5.0",
+  "version": "3.5.1",
   "isPartOf": {
     "@type": "WebSite",
     "name": "PwnTerm Documentation",
@@ -115,7 +115,7 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">插件平台与系统沙箱</div>
 <ul class="docs-nav-list">
-<li><a href="/zh/docs/plugins-overview/">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-overview/">插件架构与配置</a></li>
 <li><a href="/zh/docs/plugins-authoring/">开发插件、MCP 与 C2 协议</a></li>
 <li><a href="/zh/docs/os-sandbox/">Seatbelt 与 bwrap 沙箱</a></li>
 </ul></div>
@@ -124,7 +124,7 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
 <li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
-<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 67 个工具</a></li>
 </ul></div>
     </aside>
 
@@ -163,7 +163,7 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">插件平台与系统沙箱</div>
 <ul class="docs-nav-list">
-<li><a href="/zh/docs/plugins-overview/">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-overview/">插件架构与配置</a></li>
 <li><a href="/zh/docs/plugins-authoring/">开发插件、MCP 与 C2 协议</a></li>
 <li><a href="/zh/docs/os-sandbox/">Seatbelt 与 bwrap 沙箱</a></li>
 </ul></div>
@@ -172,7 +172,7 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
 <li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
-<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 67 个工具</a></li>
 </ul></div>
           </div>
         </details>
@@ -191,7 +191,7 @@
           <a href="/zh/docs/">技术文档</a>
           <span>/</span>
           <span>快速开始</span>
-          <span class="docs-ver-pill">v3.5.0</span>
+          <span class="docs-ver-pill">v3.5.1</span>
         </div>
         <h1>工作原理：四阶段评估闭环</h1>
         <p class="docs-page-desc">深入理解 PwnTerm 的定界路由、探测蒸馏、真值核验、交付重放四阶段引擎，以及提示词姿态自动匹配与按需工具挂载机制。</p>
@@ -341,7 +341,7 @@
 
   <footer class="site-footer">
     <div class="docs-wrap footer-inner">
-      <p><strong>PwnTerm v3.5.0</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
+      <p><strong>PwnTerm v3.5.1</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="/zh/">首页</a>
         <a href="/zh/docs/">文档总览</a>

@@ -103,7 +103,7 @@ PwnTerm includes native Ed25519 key generation, detached signing (over BLAKE2b-5
 pwnterm plugin keygen --name redteam-release
 
 # 2. Option A: Pack a self-contained .pwnterm-plugin bundle (manifest + pubkey + sig + files)
-pwnterm plugin pack ./my-adapter --key redteam-release -o ./corp-asset-kb.pwnterm-plugin
+pwnterm plugin pack ./my-adapter --key redteam-release --out ./corp-asset-kb.pwnterm-plugin
 
 #    Option B: Or create a detached signature (.sig written OUTSIDE the package dir)
 pwnterm plugin sign ./my-adapter --key redteam-release
@@ -115,3 +115,32 @@ pwnterm plugin use ./corp-asset-kb.pwnterm-plugin --task PWN-1
 # 4. Re-verify lockfile integrity anytime
 pwnterm plugin verify corp-asset-kb
 ```
+
+
+## Real C2 Setup, Secret Store & Agent-Approved Installs (`v3.5.1`)
+
+### Bundled first-party plugins: `catalog` / `add` / `setup`
+
+`pwnterm plugin catalog` lists the five real bundled packages (`c2-caldera`, `c2-sliver`, `mcp-cve-kb`, `playbook-authz-review`, `report-executive-brief`) with requirements and the exact next command. `pwnterm plugin add <id> --task PWN-1` installs/enables/authorizes a no-config bundled plugin (`mcp-cve-kb`, playbook/report) with your persistent local operator key (`default`, auto-created; `official=false`). Real C2 needs your own endpoint/config:
+
+```bash
+pwnterm plugin setup c2-caldera --url https://caldera.example:8443 --task PWN-1
+pwnterm plugin setup c2-sliver --config ~/sliver.cfg --bridge-url https://bridge.example:8443 --task PWN-1
+```
+
+`setup` validates the URL/config (https non-loopback, loopback http; no credentials/query/fragment; metadata/link-local blocked; Sliver `.cfg` JSON + PEM), rewrites `permissions.network` to the URL's `host:port`, signs the configured manifest with your local operator key, installs through `Store.Install`, enables it and (with `--task`) authorizes the task. Same config is idempotent; a different config requires `plugin remove` first. `--dry-run` writes nothing; `--no-store` skips the env file and prints export hints; `--api-key-env`, `--api-key-stdin`, `--bridge-token-env`, `--bridge-token-stdin`, `--key` override inputs/keys.
+
+### Operator plugin-env secret store
+
+`plugin setup` reads the Caldera API key (or optional Sliver bridge token) from a hidden terminal prompt, `--api-key-stdin`/`--api-key-env`, an existing stored value, or the process env. Values are stored only in:
+
+```text
+~/.pwnterm/plugin-env/<id>.env     # 0600 file / 0700 dir, atomic, symlink-safe
+```
+
+Only manifest-declared `permissions.secrets` (`env:VAR`) names are stored/injected; process env wins over stored values; `plugin remove` deletes the env file. `pwnterm plugin secret set|clear|list <id> ...` (TUI `/plugin secret set|clear|list`) manages the store; `set` uses a hidden prompt or `--stdin`; `list`/`doctor` show only `set (env)`, `set (stored, hidden)`, or `not set`. Secrets never appear in the manifest, lockfile, audit log, errors, or model context. **`http-mcp` cannot declare `env:` secrets** (no header-injection mapping exists); such manifests are rejected instead of false-green.
+
+### Agent `plugin_search` + operator-approved `plugin_install`
+
+- `plugin_search` is a read-only, always-resident tool available to the main agent and sub-agents. It searches the real bundled catalog and installed plugins by capability/keyword, returning requirements, installed/enabled state, fresh task authorization, secret env **names** set/missing (never values), and whether the agent may propose an install. Internal test adapters and arbitrary bundles are never returned.
+- `plugin_install` is main-agent-only and discovered via `ToolSearch "plugin_install"`. The agent may **propose** installing one bundled first-party plugin (`mcp-cve-kb`, playbook/report packs, `c2-caldera` with `url`, `c2-sliver` with `config` + `bridge_url`); arbitrary bundles/dirs/URLs and test-only adapters are rejected. Every call shows a live approval card (id/version/kind, bundled source + SHA-256, permissions/network/secret names, task, URL/config/bridge URL, action = install + enable + task allow) and proceeds only on an operator `y`. `--yes`, `AutoApprove`, `bypassPermissions`, non-interactive/print/JSON/daemon, sub-agents and plan mode cannot bypass it. The approval is a one-shot 2-minute ticket bound to the exact request; RoE kill-switch/expiry/explicit `local_admin` deny and taint/injection warnings run before the card; non-interactive runs are denied before any config file is read. The model never supplies API keys/tokens — a missing required secret returns the operator `/plugin secret set <id> <VAR>` command. C2 `execute`/`stop` still requires its own live per-call approval.

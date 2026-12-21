@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>插件平台安全架构与 v3.5 快速上手 — PwnTerm v3.5.0 Docs</title>
-  <meta name="description" content="解析仅限操作员管控的四层插件门禁模型、二进制内置的 6 个离线示例插件、v3.5 一键体验命令（demo/use）以及 inspect/doctor 逐项排障工具。">
+  <title>插件平台安全架构与真实插件配置（v3.5.1） — PwnTerm v3.5.1 Docs</title>
+  <meta name="description" content="解析操作员审批式的四层插件门禁、5 个真实 bundled 第一方集成、真实 C2 配置 + 0600 操作员密钥仓、Agent plugin_search 与实时审批安装，以及 inspect/doctor 逐项排障。">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15161b" media="(prefers-color-scheme: dark)">
@@ -28,27 +28,27 @@
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PwnTerm Docs">
-  <meta property="og:title" content="插件平台安全架构与 v3.5 快速上手 — PwnTerm v3.5.0 Docs">
-  <meta property="og:description" content="解析仅限操作员管控的四层插件门禁模型、二进制内置的 6 个离线示例插件、v3.5 一键体验命令（demo/use）以及 inspect/doctor 逐项排障工具。">
+  <meta property="og:title" content="插件平台安全架构与真实插件配置（v3.5.1） — PwnTerm v3.5.1 Docs">
+  <meta property="og:description" content="解析操作员审批式的四层插件门禁、5 个真实 bundled 第一方集成、真实 C2 配置 + 0600 操作员密钥仓、Agent plugin_search 与实时审批安装，以及 inspect/doctor 逐项排障。">
   <meta property="og:url" content="https://pwnterm.sh/zh/docs/plugins-overview/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="插件平台安全架构与 v3.5 快速上手 — PwnTerm v3.5.0 Docs">
-  <meta name="twitter:description" content="解析仅限操作员管控的四层插件门禁模型、二进制内置的 6 个离线示例插件、v3.5 一键体验命令（demo/use）以及 inspect/doctor 逐项排障工具。">
+  <meta name="twitter:title" content="插件平台安全架构与真实插件配置（v3.5.1） — PwnTerm v3.5.1 Docs">
+  <meta name="twitter:description" content="解析操作员审批式的四层插件门禁、5 个真实 bundled 第一方集成、真实 C2 配置 + 0600 操作员密钥仓、Agent plugin_search 与实时审批安装，以及 inspect/doctor 逐项排障。">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "插件平台安全架构与 v3.5 快速上手 — PwnTerm v3.5.0 Docs",
-  "description": "解析仅限操作员管控的四层插件门禁模型、二进制内置的 6 个离线示例插件、v3.5 一键体验命令（demo/use）以及 inspect/doctor 逐项排障工具。",
+  "headline": "插件平台安全架构与真实插件配置（v3.5.1） — PwnTerm v3.5.1 Docs",
+  "description": "解析操作员审批式的四层插件门禁、5 个真实 bundled 第一方集成、真实 C2 配置 + 0600 操作员密钥仓、Agent plugin_search 与实时审批安装，以及 inspect/doctor 逐项排障。",
   "url": "https://pwnterm.sh/zh/docs/plugins-overview/",
   "inLanguage": "zh-CN",
-  "version": "3.5.0",
+  "version": "3.5.1",
   "isPartOf": {
     "@type": "WebSite",
     "name": "PwnTerm Documentation",
@@ -115,7 +115,7 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">插件平台与系统沙箱</div>
 <ul class="docs-nav-list">
-<li><a href="/zh/docs/plugins-overview/" class="active" aria-current="page">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-overview/" class="active" aria-current="page">插件架构与配置</a></li>
 <li><a href="/zh/docs/plugins-authoring/">开发插件、MCP 与 C2 协议</a></li>
 <li><a href="/zh/docs/os-sandbox/">Seatbelt 与 bwrap 沙箱</a></li>
 </ul></div>
@@ -124,7 +124,7 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
 <li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
-<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 67 个工具</a></li>
 </ul></div>
     </aside>
 
@@ -163,7 +163,7 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">插件平台与系统沙箱</div>
 <ul class="docs-nav-list">
-<li><a href="/zh/docs/plugins-overview/" class="active" aria-current="page">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-overview/" class="active" aria-current="page">插件架构与配置</a></li>
 <li><a href="/zh/docs/plugins-authoring/">开发插件、MCP 与 C2 协议</a></li>
 <li><a href="/zh/docs/os-sandbox/">Seatbelt 与 bwrap 沙箱</a></li>
 </ul></div>
@@ -172,15 +172,18 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
 <li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
-<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 67 个工具</a></li>
 </ul></div>
           </div>
         </details>
-        <details class="docs-mobile-toc"><summary>本页章节跳转</summary><ul><li><a href="#四条不可妥协的安全铁律">四条不可妥协的安全铁律</a></li>
+        <details class="docs-mobile-toc"><summary>本页章节跳转</summary><ul><li><a href="#核心安全原则">核心安全原则</a></li>
 <li><a href="#四层串联授权门禁">四层串联授权门禁</a></li>
-<li><a href="#60-秒零配置体验-二进制内置的-6-个离线示例插件">60 秒零配置体验：二进制内置的 6 个离线示例插件</a></li>
-<li class="is-sub"><a href="#一条命令跑通体验-v3-5-plugin-demo">一条命令跑通体验 (v3.5 plugin demo)</a></li>
-<li><a href="#自定义包一键启用-plugin-use-与排障神器-plugin-doctor">自定义包一键启用 (plugin use) 与排障神器 (plugin doctor)</a></li></ul></details>
+<li><a href="#内置第一方插件-5-个真实集成">内置第一方插件（5 个真实集成）</a></li>
+<li><a href="#真实-c2-配置-操作员密钥仓-v3-5-1">真实 C2 配置 + 操作员密钥仓（v3.5.1）</a></li>
+<li><a href="#bundled-plugin-add-与自定义插件-plugin-use">Bundled plugin add 与自定义插件 plugin use</a></li>
+<li><a href="#agent-辅助发现-操作员审批安装-v3-5-1">Agent 辅助发现 + 操作员审批安装（v3.5.1）</a></li>
+<li><a href="#交互式-tui-plugin-命令">交互式 TUI /plugin 命令</a></li>
+<li><a href="#用-plugin-doctor-排障">用 plugin doctor 排障</a></li></ul></details>
       </div>
 
       <header class="docs-page-head">
@@ -188,10 +191,10 @@
           <a href="/zh/docs/">技术文档</a>
           <span>/</span>
           <span>插件平台与系统沙箱</span>
-          <span class="docs-ver-pill">v3.5.0</span>
+          <span class="docs-ver-pill">v3.5.1</span>
         </div>
-        <h1>插件平台安全架构与 v3.5 快速上手</h1>
-        <p class="docs-page-desc">解析仅限操作员管控的四层插件门禁模型、二进制内置的 6 个离线示例插件、v3.5 一键体验命令（demo/use）以及 inspect/doctor 逐项排障工具。</p>
+        <h1>插件平台安全架构与真实插件配置（v3.5.1）</h1>
+        <p class="docs-page-desc">解析操作员审批式的四层插件门禁、5 个真实 bundled 第一方集成、真实 C2 配置 + 0600 操作员密钥仓、Agent plugin_search 与实时审批安装，以及 inspect/doctor 逐项排障。</p>
         <div class="docs-page-actions">
           <a href="/zh/docs/plugins-overview/index.md" type="text/markdown">Markdown 纯文本</a>
           <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志 ↗</a>
@@ -199,100 +202,146 @@
       </header>
 
       <div class="docs-prose">
-<p>PwnTerm 的插件平台（<code>v3.3</code>–<code>v3.5</code>，<code>internal/plugin</code>）允许红队与安全工程团队为 PwnTerm 定制专属战术 Playbook、合规报告模板、只读 MCP 情报/资产查询器，以及带逐次审批门禁的 C2 桥接器（MITRE Caldera、Sliver 或自研系统）——同时从根源上堵死了开放式插件市场常见的供应链投毒与提示注入提权漏洞。</p>
-<h2 id="四条不可妥协的安全铁律" class="doc-heading doc-h2">四条不可妥协的安全铁律<a class="doc-anchor" href="#四条不可妥协的安全铁律" aria-label="Anchor">#</a></h2>
+<p>PwnTerm 的插件平台（<code>v3.3</code>–<code>v3.5.1</code>，<code>internal/plugin</code>）支持为 PwnTerm 增加战术 Playbook、报告模板、只读 MCP 情报/资产查询器，以及带逐次审批门禁的 C2 桥接器（MITRE Caldera、Sliver 或自研系统）——同时避免开放式插件市场常见的供应链投毒与提示注入提权问题。<strong>PwnTerm 核心功能不需要任何插件</strong>；本页内容均为可选扩展。</p>
+<h2 id="核心安全原则" class="doc-heading doc-h2">核心安全原则<a class="doc-anchor" href="#核心安全原则" aria-label="Anchor">#</a></h2>
 <ol class="doc-list">
-<li><strong>仅限操作员管控（零模型自安装）</strong>：只有人类操作员能安装、启用、禁用或把插件授权给某个任务。运行时哨兵（<code>internal/plugin/agentguard.go</code>）会直接拦截大模型在 <code>Bash</code> 或持久终端内偷调 <code>pwnterm plugin ...</code> 或 <code>pwnterm tools ...</code> 的任何企图；哪怕开启 <code>--yes</code> 或 <code>bypassPermissions</code> 也绝不能自动扩大任务的 <code>allowedPlugins</code> 白名单。</li>
-<li><strong>无自动升级、无远程暗装市场、零安装钩子脚本</strong>：插件包以不可变快照形式解压至 <code>~/.pwnterm/plugins/packages/&lt;id&gt;/&lt;version&gt;/</code>，所有文件摘要与公钥指纹原子固化在 <code>0600</code> 权限的 <code>~/.pwnterm/plugin-lock.json</code> 中；安装过程绝不执行任何 <code>postinstall</code> 脚本。</li>
-<li><strong>可执行类插件强制验签</strong>：纯内容包（<code>playbook</code>、<code>report</code>）强制绑定 SHA-256 哈希；凡涉及进程或网络调用的可执行类型（<code>stdio-mcp</code>、<code>http-mcp</code>、<code>c2-adapter</code>）在安装和每次启用时都<strong>必须通过密码学数字签名校验</strong>（Ed25519 / minisign）。</li>
-<li><strong>第三方二进制强制关进 OS 内核沙箱</strong>：任何 <code>entrypoint.type = &quot;binary&quot;</code> 的二进制插件<strong>只能在 macOS Seatbelt（<code>/usr/bin/sandbox-exec</code>）或 Linux <code>bubblewrap</code>（<code>bwrap</code>）默认拒绝内核沙箱中启动</strong>；若当前环境无可用沙箱后端则直接失败关闭，绝不裸跑。</li>
+<li><strong>操作员审批式变更（无静默模型安装）</strong>：安装、启用、移除与任务级授权由操作员控制。模型可以用 <code>plugin_search</code> 只读搜索目录，并通过 <code>plugin_install</code> <strong>提议</strong>安装一个 bundled 第一方插件；但每次提议都会弹出实时审批卡，只有操作员输入 <code>y</code> 才会执行。<code>--yes</code>、<code>AutoApprove</code>、<code>bypassPermissions</code>、非交互/print/JSON/daemon、子 Agent 与 plan 模式都无法绕过；批准请求绑定一次性 2 分钟 ticket。模型永远不能提供密钥，也不能在审批流程之外 enable/remove 或扩大 <code>allowedPlugins</code>。模型在 <code>Bash</code> 中调用 <code>pwnterm plugin ...</code> 仍会被 <code>internal/plugin/agentguard.go</code> 哨兵拦截。</li>
+<li><strong>无自动升级、无远程市场、无安装钩子</strong>：插件包是不可变、SHA-256 固定的快照，解压至 <code>~/.pwnterm/plugins/packages/&lt;id&gt;/&lt;version&gt;/</code>，并原子记入 <code>0600</code> 的 <code>~/.pwnterm/plugin-lock.json</code>；安装过程不执行任何 <code>postinstall</code> 脚本。</li>
+<li><strong>可执行类插件强制验签</strong>：内容包（<code>playbook</code>、<code>report</code>）强制 SHA-256 固定；可执行类型（<code>stdio-mcp</code>、<code>http-mcp</code>、<code>c2-adapter</code>）必须通过密码学签名校验（Ed25519 / minisign）；<code>--pubkey</code> 操作员密钥与内置 official key 都是可接受信任源。</li>
+<li><strong>第三方二进制强制 OS 内核沙箱</strong>：<code>entrypoint.type = &quot;binary&quot;</code> 的插件只能在 macOS Seatbelt（<code>/usr/bin/sandbox-exec</code>）或 Linux <code>bubblewrap</code>（<code>bwrap</code>）中运行；没有可用沙箱后端时直接失败关闭。</li>
+<li><strong>密钥归操作员</strong>：API Key / Token 只由操作员输入（<code>plugin setup</code> 隐藏提示或 <code>/plugin secret set</code>），保存在 <code>~/.pwnterm/plugin-env/&lt;id&gt;.env</code>（文件 <code>0600</code>、目录 <code>0700</code>，原子、symlink-safe），并且只注入 manifest 声明的 <code>env:</code> refs；值不会进入 manifest、lockfile、audit 日志、doctor 输出或模型上下文。</li>
 </ol>
 <h2 id="四层串联授权门禁" class="doc-heading doc-h2">四层串联授权门禁<a class="doc-anchor" href="#四层串联授权门禁" aria-label="Anchor">#</a></h2>
-<p>在任何一轮对话中，一个插件想要加载内容或响应工具调用，必须同时穿过四道独立关卡：</p>
+<p>任何一轮对话中，插件要加载内容或响应工具调用，必须穿过四道独立关卡：</p>
 <div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>[第 1 层：已安装且锁文件哈希一致]
    清单、包内全部文件、归档包 SHA-256 与 Ed25519 签名与 plugin-lock.json 完全吻合
         │
         ▼
 [第 2 层：全局已启用]
-   操作员显式处于启用态 (`plugin enable` / `plugin use` / `plugin demo`)
+   操作员已启用（`plugin enable` / `plugin use` / `plugin add` / `plugin setup`，
+   或经过操作员实时审批的 `plugin_install`）
         │
         ▼
 [第 3 层：双向任务级显式授权]
-   当前任务的 `allowedPlugins` 包含该插件 ID（严格遵守 `TaskRestricted` 锁语义）
-   且插件侧 `allowedTasks`（若有限定）同样放行该任务 ID
+   当前任务的 `allowedPlugins` 包含该插件（严格遵守 `TaskRestricted`）
+   且插件侧 `allowedTasks`（若有限定）同样放行该任务
         │
         ▼
 [第 4 层：单次调用运行时策略]
-   • MCP 工具：仅允许 readOnly=true，`scopeArgs` 参数必须通过 Target Gate 与代理熔断检查
-   • C2 桥接：只读查询按任务放行；`c2_task_execute` / `c2_task_stop` 每次调用都必须在
-             交互终端弹出完整参数审批单由真人批准（任何自动模式一律拒绝！）</code></pre></div>
-<h2 id="60-秒零配置体验-二进制内置的-6-个离线示例插件" class="doc-heading doc-h2">60 秒零配置体验：二进制内置的 6 个离线示例插件<a class="doc-anchor" href="#60-秒零配置体验-二进制内置的-6-个离线示例插件" aria-label="Anchor">#</a></h2>
-<p>每个 <code>pwnterm</code> 二进制内部都预置了 6 个完整的离线参考插件——无需克隆源码仓库、无需联网即可一键体验全部五种插件形态：</p>
+   • MCP：仅允许 readOnly=true，`scopeArgs` 通过 Target Gate 与代理熔断检查
+   • C2：只读查询按任务放行；`c2_task_execute` / `c2_task_stop` 每次调用都必须
+         在交互终端弹出完整参数审批单，由真人批准（任何自动模式一律拒绝）</code></pre></div>
+<h2 id="内置第一方插件-5-个真实集成" class="doc-heading doc-h2">内置第一方插件（5 个真实集成）<a class="doc-anchor" href="#内置第一方插件-5-个真实集成" aria-label="Anchor">#</a></h2>
+<p>每个 <code>pwnterm</code> 二进制都内置 5 个第一方插件包；无需克隆仓库或联网即可查看目录（离线插件可直接安装）：</p>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr>
-<th>示例插件 ID</th>
-<th>类型 (<code>kind</code>)</th>
-<th>功能演示说明</th>
-<th>外部依赖要求</th>
+<th>插件 ID</th>
+<th>类型</th>
+<th>实际用途</th>
+<th>需要什么</th>
 </tr></thead><tbody>
-<tr>
-<td><strong><code>c2-mock</code></strong></td>
-<td><code>c2-adapter</code></td>
-<td>确定性纯内存 <code>pwnterm-c2/1</code> 演练适配器，支持演练会话查询、逐次审批卡片及 <code>mock:crash</code> / <code>mock:slow</code> / <code>mock:reject</code> 故障状态机。</td>
-<td>无（零网络、纯离线）。</td>
-</tr>
 <tr>
 <td><strong><code>c2-caldera</code></strong></td>
 <td><code>c2-adapter</code></td>
-<td>MITRE Caldera REST API v2 官方参考适配器（对接 <code>/api/v2/agents</code>、abilities、operations；支持 <code>shell</code> 与 <code>ability</code> 两种下发模式）。</td>
-<td><code>CALDERA_API_KEY</code>（默认白名单 <code>127.0.0.1:8888</code>，可按需改清单）。</td>
+<td>MITRE Caldera REST API v2 适配器（<code>/api/v2/agents</code>、abilities、operations；<code>command_kind=shell|ability</code>）。</td>
+<td>你的 Caldera URL + <code>CALDERA_API_KEY</code>；<code>plugin setup</code> 会把 network allowlist 改成你的 endpoint。</td>
 </tr>
 <tr>
 <td><strong><code>c2-sliver</code></strong></td>
 <td><code>c2-adapter</code></td>
-<td>在内存中校验真实 Sliver 操作员 <code>.cfg</code> 配置文件（绝不落盘或打印私钥/Token）并对接操作员自建的 HTTP/JSON Sliver 桥接服务。</td>
-<td><code>SLIVER_CONFIG</code>（可选 <code>SLIVER_BRIDGE_URL</code>、<code>SLIVER_BRIDGE_TOKEN</code>）。</td>
+<td>在内存中校验真实 Sliver operator <code>.cfg</code>（绝不打印密钥），并对接你提供的 HTTP/JSON bridge。</td>
+<td>你的 <code>.cfg</code> + bridge URL（可选 <code>SLIVER_BRIDGE_TOKEN</code>）；<code>plugin setup</code> 重写网络白名单。原生 Sliver gRPC 未打包。</td>
 </tr>
 <tr>
 <td><strong><code>mcp-cve-kb</code></strong></td>
 <td><code>stdio-mcp</code></td>
-<td>离线 CVE 知识库只读 MCP 适配器，暴露 <code>mcp__mcp-cve-kb__lookup-cve</code> 与 <code>search-cves</code>（同时演示未在清单声明的写工具如何被自动丢弃）。</td>
-<td>无（零网络、内置子命令）。</td>
+<td>内置离线 CVE 查询/搜索 fixture（<code>mcp__mcp-cve-kb__lookup-cve</code>、<code>mcp__mcp-cve-kb__search-cves</code>）；未声明工具会被丢弃。小型离线 fixture，不是实时 CVE 库。</td>
+<td>无（内置 stdio）。</td>
 </tr>
 <tr>
 <td><strong><code>playbook-authz-review</code></strong></td>
 <td><code>playbook</code></td>
-<td>经审计的 IDOR/BOLA 权限边界排查战术包，授权后由 Agent 按 <code>plugin:playbook-authz-review</code> 按需加载。</td>
-<td>无（纯只读战术内容包）。</td>
+<td>示例 IDOR/BOLA 权限边界测试方法，授权后按需加载为 <code>plugin:playbook-authz-review</code>。</td>
+<td>无（只读内容包）。</td>
 </tr>
 <tr>
 <td><strong><code>report-executive-brief</code></strong></td>
 <td><code>report</code></td>
-<td>纯占位符替换的安全高管简报模板，由操作员通过 <code>pwnterm plugin render</code> 渲染输出（零脚本执行）。</td>
+<td>纯占位符替换的高管简报模板，由操作员用 <code>pwnterm plugin render</code> 渲染（零脚本执行）。</td>
 <td>无（操作员 CLI 渲染）。</td>
 </tr>
 </tbody></table></div>
-<h3 id="一条命令跑通体验-v3-5-plugin-demo" class="doc-heading doc-h3">一条命令跑通体验 (<code>v3.5 plugin demo</code>)<a class="doc-anchor" href="#一条命令跑通体验-v3-5-plugin-demo" aria-label="Anchor">#</a></h3>
-<div class="doc-code"><div class="doc-code-bar"><span>离线一键安装 + 本地临时签发 + 启用 + 授权任务</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code># 1. 查看全部 6 个内置示例及其当前安装状态
-pwnterm plugin examples
+<div class="doc-callout doc-callout--note"><strong>说明:</strong> PwnTerm 自身 E2E 使用的内部 test-only adapter 不出现在 catalog、help、补全和 Agent 工具描述中，也不能通过正常命令安装。</div>
+<h2 id="真实-c2-配置-操作员密钥仓-v3-5-1" class="doc-heading doc-h2">真实 C2 配置 + 操作员密钥仓（<code>v3.5.1</code>）<a class="doc-anchor" href="#真实-c2-配置-操作员密钥仓-v3-5-1" aria-label="Anchor">#</a></h2>
+<p>用一条操作员命令配置真实 C2；密钥会被隐藏式询问并安全保存，不会写入 manifest 或日志：</p>
+<div class="doc-code"><div class="doc-code-bar"><span>配置 + 安装 + 启用 + 授权真实 C2 适配器</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code># Caldera：缺少 --url 时会询问；API key 使用隐藏输入
+pwnterm plugin setup c2-caldera --url https://caldera.example:8443 --task PWN-1
 
-# 2. 一步完成安装、验签、启用并授权给任务 PWN-1
-pwnterm plugin demo mcp-cve-kb --task PWN-1
-pwnterm plugin demo c2-mock --task PWN-1
-
-# 3. 查看插件权限摘要、签名指纹、暴露工具与任务授权状态
-pwnterm plugin inspect c2-mock --task PWN-1</code></pre></div>
-<p>在绑定了 <code>PWN-1</code> 的交互式 TUI 会话内，同样支持斜杠命令与 <code>Tab</code> 补全：</p>
-<div class="doc-code"><div class="doc-code-bar"><span>TUI 内置 /plugin 快捷操作</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>/plugin examples
-/plugin demo mcp-cve-kb
-/plugin list
-/plugin inspect mcp-cve-kb
-/plugin doctor c2-caldera</code></pre></div>
-<p>启用后直接用自然语言对 Agent 说：<em>“用 CVE 知识库插件查一下 CVE-2021-44228”</em> 或 <em>“列出 c2-mock 当前的会话”</em> 即可触发调用。</p>
-<h2 id="自定义包一键启用-plugin-use-与排障神器-plugin-doctor" class="doc-heading doc-h2">自定义包一键启用 (<code>plugin use</code>) 与排障神器 (<code>plugin doctor</code>)<a class="doc-anchor" href="#自定义包一键启用-plugin-use-与排障神器-plugin-doctor" aria-label="Anchor">#</a></h2>
+# Sliver：你的 operator .cfg + 你的 HTTP/JSON bridge
+pwnterm plugin setup c2-sliver --config ~/sliver.cfg --bridge-url https://bridge.example:8443 --task PWN-1</code></pre></div>
+<p><code>plugin setup</code> 会：</p>
+<ol class="doc-list">
+<li>校验 URL/配置（非回环强制 https，回环允许 http；禁止 userinfo/query/fragment；拒绝 metadata/link-local；Sliver <code>.cfg</code> 校验 JSON + PEM）；</li>
+<li>把 <code>permissions.network</code> 改为 URL 的 <code>host:port</code>，重写 bundled manifest，并用本地 operator key（<code>~/.pwnterm/plugin-keys/default.key</code>，首次自动创建；<code>official=false</code>）签名；</li>
+<li>通过 <code>Store.Install</code> 安装、启用，并在提供 <code>--task</code> 时授权任务；相同配置幂等复用，不同配置会被拒绝，需要先 <code>plugin remove</code>；</li>
+<li>将 API key/bridge token（以及 URL/配置路径）存入操作员 plugin-env，打印可用工具和 <code>doctor</code> 下一步。</li>
+</ol>
+<p>常用 flag：<code>--dry-run</code>（只校验/打印计划，不写盘）、<code>--no-store</code>（不写 env 文件，打印 export 指引；若旧文件仍在会警告）、<code>--api-key-env &lt;VAR&gt;</code> / <code>--api-key-stdin</code>、<code>--bridge-token-env &lt;VAR&gt;</code> / <code>--bridge-token-stdin</code>、<code>--key &lt;name|path&gt;</code>。</p>
+<div class="doc-code"><div class="doc-code-bar"><span>操作员 plugin-env 密钥仓</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>~/.pwnterm/plugin-env/&lt;id&gt;.env     # 0600（目录 0700），原子、symlink-safe</code></pre></div>
 <ul class="doc-list">
-<li><strong><code>pwnterm plugin use &lt;id|目录|zip|.pwnterm-plugin&gt; --task PWN-1 [--dry-run]</code></strong>：自动识别目标形态，幂等串联“验签 → 安装（若是路径或单文件包）→ 全局启用 → 写入任务白名单”；加上 <code>--dry-run</code> 可在不改写任何文件的前提下完整预览执行计划。本地密钥环（<code>~/.pwnterm/plugin-keys/</code>）签发的包自动识别信任；外部协作者密钥签发的可执行包则强制要求显式传入 <code>--pubkey</code> 锚定信任。</li>
-<li><strong><code>pwnterm plugin doctor &lt;id&gt; --task PWN-1</code></strong>：当插件未生效或报错时，逐项输出 <code>✓ / ✗ / ○</code> 体检清单（锁文件哈希、签名状态、启用状态、<code>TaskRestricted</code> 任务授权、OS 沙箱后端可用性、环境变量与代理锁冲突），<strong>绝不回显任何环境变量密文</strong>，并直接给出下一步修复命令。</li>
+<li>只保存/注入 manifest 声明的 <code>permissions.secrets</code>（<code>env:VAR</code>）；进程环境变量优先于存储值。</li>
+<li><code>plugin remove</code> 会删除该插件的 env 文件；<code>/plugin secret clear &lt;id&gt; [VAR]</code> 可显式清除。</li>
+<li><code>pwnterm plugin secret set|clear|list &lt;id&gt; ...</code>（TUI：<code>/plugin secret set|clear|list</code>）；<code>set</code> 使用隐藏输入，脚本可用 <code>--stdin</code>；<code>list</code> 只显示变量名与 <code>set (env)</code> / <code>set (stored, hidden)</code> / <code>not set</code>。</li>
+<li><code>plugin doctor</code> 显示 <code>set (stored, hidden)</code> / <code>set (env)</code> / <code>not set</code>，绝不打印值。</li>
+<li>目前 <code>http-mcp</code> 不支持声明 <code>env:</code> secrets（没有 header 注入映射）；PwnTerm 会拒绝这种 manifest，而不是假报就绪。</li>
 </ul>
+<h2 id="bundled-plugin-add-与自定义插件-plugin-use" class="doc-heading doc-h2">Bundled <code>plugin add</code> 与自定义插件 <code>plugin use</code><a class="doc-anchor" href="#bundled-plugin-add-与自定义插件-plugin-use" aria-label="Anchor">#</a></h2>
+<div class="doc-code"><div class="doc-code-bar"><span>离线 bundled 第一方插件</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>pwnterm plugin catalog
+pwnterm plugin add mcp-cve-kb --task PWN-1 --dry-run
+pwnterm plugin add mcp-cve-kb --task PWN-1</code></pre></div>
+<p><code>plugin add</code> 安装 bundled 第一方包、启用并（可选）授权任务；使用持久本地 operator key（自动创建 <code>default</code>；<code>official=false</code>），仍完整执行 <code>Store.Install</code>/签名/lockfile 校验。<code>c2-caldera</code>/<code>c2-sliver</code> 必须用 <code>plugin setup</code>（需要你的真实 endpoint/配置）。</p>
+<p>自己的插件目录、<code>.zip</code> 或已签名的 <code>.pwnterm-plugin</code> 单文件包：</p>
+<div class="doc-code"><div class="doc-code-bar"><span>干跑预览，再校验 + 安装 + 启用 + 授权</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>pwnterm plugin use ./team-recon.pwnterm-plugin --task PWN-1 --dry-run
+pwnterm plugin use ./team-recon.pwnterm-plugin --task PWN-1</code></pre></div>
+<div class="doc-callout doc-callout--tip"><strong>提示:</strong> 本地 keyring（<code>~/.pwnterm/plugin-keys/</code>）签名的 bundle 自动信任；外部协作者密钥签名的可执行 bundle 需要显式传 <code>--pubkey ./teammate.pub</code>（以及可选 <code>--sha256 &lt;digest&gt;</code>）。未知可执行 signer 会被拒绝；内容包会打印 fingerprint。</div>
+<h2 id="agent-辅助发现-操作员审批安装-v3-5-1" class="doc-heading doc-h2">Agent 辅助发现 + 操作员审批安装（<code>v3.5.1</code>）<a class="doc-anchor" href="#agent-辅助发现-操作员审批安装-v3-5-1" aria-label="Anchor">#</a></h2>
+<p>当用户需要核心工具覆盖不了的能力时，Agent 可以搜索插件目录并提议真实集成：</p>
+<ul class="doc-list">
+<li><strong><code>plugin_search</code></strong>（<code>read-only</code>，常驻，main + 子 Agent）：按能力/关键词（<code>caldera</code>、<code>sliver</code>、<code>c2</code>、<code>cve</code>、<code>mcp</code>、<code>playbook</code>、<code>report</code> 等）搜索真实 bundled catalog 与已安装插件。返回 id、类型、要求、能力、安装/启用状态、当前执行任务的实时授权状态、secret 环境变量<strong>名称</strong>的 set/missing（绝不返回值），以及 <code>can_install</code>/下一步命令。隐藏 test adapter 与任意 bundle 永不返回。</li>
+<li><strong><code>plugin_install</code></strong>（仅主 Agent，<code>ToolSearch &quot;plugin_install&quot;</code> 发现）：让 Agent <strong>提议</strong>为任务安装一个 bundled 第一方插件（<code>mcp-cve-kb</code>、playbook/report 包，或带 <code>url</code> 的 <code>c2-caldera</code> / 带 <code>config</code> + <code>bridge_url</code> 的 <code>c2-sliver</code>）。审批卡之前，PwnTerm 会检查任务 RoE（kill-switch、过期、显式 <code>local_admin</code> deny）并附加 taint/injection 警告；非交互/print/JSON/daemon/子 Agent/plan 会在读取任何配置文件<strong>之前</strong>被拒绝。审批卡展示插件 id/版本/类型、bundled 来源 + SHA-256、权限/网络/secret 名称、任务、URL/config/bridge URL 与动作（install + enable + task allow）。只有操作员现场输入 <code>y</code> 才会执行；批准是一次性、2 分钟、绑定该请求的 ticket。<code>--yes</code>/AutoApprove/bypassPermissions 不能绕过。模型永远不提供 API Key/Token；缺少必要 secret 时返回给操作员的精确 <code>/plugin secret set &lt;id&gt; &lt;VAR&gt;</code> 命令。C2 <code>execute</code>/<code>stop</code> 仍需各自逐次审批。</li>
+</ul>
+<p>对话示例：</p>
+<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>用户：我想接 Caldera 做 C2。
+Agent：[plugin_search query=&quot;caldera&quot;] 找到 c2-caldera，需要你的 Caldera URL + API key。
+Agent：[plugin_install {id:&quot;c2-caldera&quot;, url:&quot;https://caldera.example:8443&quot;, task:&quot;PWN-1&quot;}]
+操作员：[审批卡] y
+Agent：已安装并授权。请运行：/plugin secret set c2-caldera CALDERA_API_KEY
+用户：[在 /plugin secret set 中输入隐藏密钥]
+Agent：[c2_list_sessions] ... 之后 c2_task_execute 每次仍需实时审批。</code></pre></div>
+<h2 id="交互式-tui-plugin-命令" class="doc-heading doc-h2">交互式 TUI <code>/plugin</code> 命令<a class="doc-anchor" href="#交互式-tui-plugin-命令" aria-label="Anchor">#</a></h2>
+<div class="doc-code"><div class="doc-code-bar"><span>TUI /plugin 速查</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>/plugin                         # 核心就绪状态 + 真实接入入口（不再列 demo）
+/plugin catalog                 # bundled 第一方插件、要求、add/setup 命令
+/plugin add mcp-cve-kb --task PWN-1
+/plugin setup c2-caldera --url https://caldera.example:8443 --task PWN-1
+/plugin secret set c2-caldera CALDERA_API_KEY
+/plugin secret list c2-caldera
+/plugin use &lt;id|.pwnterm-plugin&gt; --task PWN-1
+/plugin list
+/plugin inspect &lt;id&gt; --task PWN-1
+/plugin doctor &lt;id&gt; --task PWN-1
+/plugin help</code></pre></div>
+<p>参数与 flag（<code>--task</code>、<code>--dry-run</code>、<code>--no-store</code>、<code>--key</code>、<code>--pubkey</code>、<code>--sha256</code> 等）会被严格解析；未知 flag/多余参数会被拒绝，不会静默忽略。</p>
+<h2 id="用-plugin-doctor-排障" class="doc-heading doc-h2">用 <code>plugin doctor</code> 排障<a class="doc-anchor" href="#用-plugin-doctor-排障" aria-label="Anchor">#</a></h2>
+<p>插件工具不出现或拒绝启动时，运行 <code>pwnterm plugin doctor &lt;id&gt; --task &lt;task-ref&gt;</code>（或 <code>/plugin doctor &lt;id&gt;</code>）。它逐项输出 <code>✓ / ✗ / ○</code>，绝不回显 secret 值，并打印<strong>精确的下一步命令</strong>：</p>
+<ol class="doc-list">
+<li>已安装且 manifest/文件/归档摘要与 <code>plugin-lock.json</code> 一致；</li>
+<li>签名验证通过（<code>stdio-mcp</code>、<code>http-mcp</code>、<code>c2-adapter</code>）；</li>
+<li>全局已启用；</li>
+<li>插件侧 <code>TaskRestricted</code> 锁与任务授权；</li>
+<li>OS 内核沙箱后端（<code>sandbox-exec</code> / <code>bwrap</code>）可用（<code>entrypoint.type=binary</code>）；</li>
+<li>所需 <code>permissions.secrets</code>（<code>env:VAR</code>）已设置（env 或 stored）及 egress/network 策略；</li>
+<li>C2 endpoint/config/network 就绪（URL 策略、Sliver 配置结构、network allowlist）。</li>
+</ol>
+<p>不带 <code>--task</code> 时 doctor 报告 <code>READY</code> / <code>NOT READY</code>，并要求至少有一个任务授权该插件；带 <code>--task</code> 时报告 <code>USABLE</code> / <code>NOT USABLE</code>。</p>
       </div>
 
       <nav class="docs-pager" aria-label="Pagination">
@@ -304,18 +353,21 @@ pwnterm plugin inspect c2-mock --task PWN-1</code></pre></div>
     <aside class="docs-onpage" aria-label="本页目录">
       <div class="docs-toc-title">本页目录</div>
       <ul class="docs-toc-list">
-        <li><a href="#四条不可妥协的安全铁律">四条不可妥协的安全铁律</a></li>
+        <li><a href="#核心安全原则">核心安全原则</a></li>
 <li><a href="#四层串联授权门禁">四层串联授权门禁</a></li>
-<li><a href="#60-秒零配置体验-二进制内置的-6-个离线示例插件">60 秒零配置体验：二进制内置的 6 个离线示例插件</a></li>
-<li class="is-sub"><a href="#一条命令跑通体验-v3-5-plugin-demo">一条命令跑通体验 (v3.5 plugin demo)</a></li>
-<li><a href="#自定义包一键启用-plugin-use-与排障神器-plugin-doctor">自定义包一键启用 (plugin use) 与排障神器 (plugin doctor)</a></li>
+<li><a href="#内置第一方插件-5-个真实集成">内置第一方插件（5 个真实集成）</a></li>
+<li><a href="#真实-c2-配置-操作员密钥仓-v3-5-1">真实 C2 配置 + 操作员密钥仓（v3.5.1）</a></li>
+<li><a href="#bundled-plugin-add-与自定义插件-plugin-use">Bundled plugin add 与自定义插件 plugin use</a></li>
+<li><a href="#agent-辅助发现-操作员审批安装-v3-5-1">Agent 辅助发现 + 操作员审批安装（v3.5.1）</a></li>
+<li><a href="#交互式-tui-plugin-命令">交互式 TUI /plugin 命令</a></li>
+<li><a href="#用-plugin-doctor-排障">用 plugin doctor 排障</a></li>
       </ul>
     </aside>
   </main>
 
   <footer class="site-footer">
     <div class="docs-wrap footer-inner">
-      <p><strong>PwnTerm v3.5.0</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
+      <p><strong>PwnTerm v3.5.1</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="/zh/">首页</a>
         <a href="/zh/docs/">文档总览</a>

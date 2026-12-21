@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Appendix B: CLI Subcommands, Slash Commands &amp; 65 Agent Tools — PwnTerm v3.5.0 Docs</title>
-  <meta name="description" content="Exhaustive cheat sheet covering all 24 pwnterm CLI subcommands and flags, every interactive TUI /slash command, all 65 built-in agent tools with risk/concurrency attributes, and v2.0–v3.5 release milestones.">
+  <title>Appendix B: CLI Subcommands, Slash Commands &amp; 67 Agent Tools — PwnTerm v3.5.1 Docs</title>
+  <meta name="description" content="Exhaustive cheat sheet covering all 24 pwnterm CLI subcommands and flags, every interactive TUI /slash command, all 67 built-in agent tools with risk/concurrency attributes, and v2.0–v3.5.1 release milestones.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15161b" media="(prefers-color-scheme: dark)">
@@ -28,27 +28,27 @@
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PwnTerm Docs">
-  <meta property="og:title" content="Appendix B: CLI Subcommands, Slash Commands &amp; 65 Agent Tools — PwnTerm v3.5.0 Docs">
-  <meta property="og:description" content="Exhaustive cheat sheet covering all 24 pwnterm CLI subcommands and flags, every interactive TUI /slash command, all 65 built-in agent tools with risk/concurrency attributes, and v2.0–v3.5 release milestones.">
+  <meta property="og:title" content="Appendix B: CLI Subcommands, Slash Commands &amp; 67 Agent Tools — PwnTerm v3.5.1 Docs">
+  <meta property="og:description" content="Exhaustive cheat sheet covering all 24 pwnterm CLI subcommands and flags, every interactive TUI /slash command, all 67 built-in agent tools with risk/concurrency attributes, and v2.0–v3.5.1 release milestones.">
   <meta property="og:url" content="https://pwnterm.sh/docs/reference-commands-and-tools/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Appendix B: CLI Subcommands, Slash Commands &amp; 65 Agent Tools — PwnTerm v3.5.0 Docs">
-  <meta name="twitter:description" content="Exhaustive cheat sheet covering all 24 pwnterm CLI subcommands and flags, every interactive TUI /slash command, all 65 built-in agent tools with risk/concurrency attributes, and v2.0–v3.5 release milestones.">
+  <meta name="twitter:title" content="Appendix B: CLI Subcommands, Slash Commands &amp; 67 Agent Tools — PwnTerm v3.5.1 Docs">
+  <meta name="twitter:description" content="Exhaustive cheat sheet covering all 24 pwnterm CLI subcommands and flags, every interactive TUI /slash command, all 67 built-in agent tools with risk/concurrency attributes, and v2.0–v3.5.1 release milestones.">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Appendix B: CLI Subcommands, Slash Commands & 65 Agent Tools — PwnTerm v3.5.0 Docs",
-  "description": "Exhaustive cheat sheet covering all 24 pwnterm CLI subcommands and flags, every interactive TUI /slash command, all 65 built-in agent tools with risk/concurrency attributes, and v2.0–v3.5 release milestones.",
+  "headline": "Appendix B: CLI Subcommands, Slash Commands & 67 Agent Tools — PwnTerm v3.5.1 Docs",
+  "description": "Exhaustive cheat sheet covering all 24 pwnterm CLI subcommands and flags, every interactive TUI /slash command, all 67 built-in agent tools with risk/concurrency attributes, and v2.0–v3.5.1 release milestones.",
   "url": "https://pwnterm.sh/docs/reference-commands-and-tools/",
   "inLanguage": "en",
-  "version": "3.5.0",
+  "version": "3.5.1",
   "isPartOf": {
     "@type": "WebSite",
     "name": "PwnTerm Documentation",
@@ -115,7 +115,7 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
 <ul class="docs-nav-list">
-<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Setup</a></li>
 <li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
 <li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
 </ul></div>
@@ -124,7 +124,7 @@
 <ul class="docs-nav-list">
 <li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
 <li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
-<li><a href="/docs/reference-commands-and-tools/" class="active" aria-current="page">Appendix B: CLI &amp; 65 Tools</a></li>
+<li><a href="/docs/reference-commands-and-tools/" class="active" aria-current="page">Appendix B: CLI &amp; 67 Tools</a></li>
 </ul></div>
     </aside>
 
@@ -163,7 +163,7 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
 <ul class="docs-nav-list">
-<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Setup</a></li>
 <li><a href="/docs/plugins-authoring/">Authoring, MCP &amp; C2</a></li>
 <li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
 </ul></div>
@@ -172,18 +172,18 @@
 <ul class="docs-nav-list">
 <li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
 <li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
-<li><a href="/docs/reference-commands-and-tools/" class="active" aria-current="page">Appendix B: CLI &amp; 65 Tools</a></li>
+<li><a href="/docs/reference-commands-and-tools/" class="active" aria-current="page">Appendix B: CLI &amp; 67 Tools</a></li>
 </ul></div>
           </div>
         </details>
         <details class="docs-mobile-toc"><summary>On this page</summary><ul><li><a href="#root-cli-flags-pwnterm-flags-prompt">Root CLI Flags (pwnterm [flags] [prompt])</a></li>
 <li><a href="#all-24-cli-subcommands">All 24 CLI Subcommands</a></li>
-<li><a href="#all-65-built-in-agent-tools-pwnterm-tools-builtin">All 65 Built-In Agent Tools (pwnterm tools builtin)</a></li>
+<li><a href="#all-67-built-in-agent-tools-pwnterm-tools-builtin">All 67 Built-In Agent Tools (pwnterm tools builtin)</a></li>
 <li class="is-sub"><a href="#1-http-probing-multi-role-auth-verification-oracles-7">1. HTTP Probing, Multi-Role Auth &amp; Verification Oracles (7)</a></li>
 <li class="is-sub"><a href="#2-world-graph-recon-distillation-findings-proof-18">2. World Graph, Recon Distillation, Findings &amp; Proof (18)</a></li>
 <li class="is-sub"><a href="#3-persistent-shells-listeners-controlled-browser-12">3. Persistent Shells, Listeners &amp; Controlled Browser (12)</a></li>
-<li class="is-sub"><a href="#4-engagement-policy-sub-agents-c2-broker-host-files-28">4. Engagement Policy, Sub-Agents, C2 Broker &amp; Host Files (28)</a></li>
-<li><a href="#release-milestones-summary-v2-0-v3-5-0">Release Milestones Summary (v2.0 → v3.5.0)</a></li></ul></details>
+<li class="is-sub"><a href="#4-engagement-policy-sub-agents-c2-broker-plugin-approval-host-files-30">4. Engagement Policy, Sub-Agents, C2 Broker, Plugin Approval &amp; Host Files (30)</a></li>
+<li><a href="#release-milestones-summary-v2-0-v3-5-1">Release Milestones Summary (v2.0 → v3.5.1)</a></li></ul></details>
       </div>
 
       <header class="docs-page-head">
@@ -191,10 +191,10 @@
           <a href="/docs/">Docs</a>
           <span>/</span>
           <span>Security &amp; Reference</span>
-          <span class="docs-ver-pill">v3.5.0</span>
+          <span class="docs-ver-pill">v3.5.1</span>
         </div>
-        <h1>Appendix B: CLI Subcommands, Slash Commands &amp; 65 Agent Tools</h1>
-        <p class="docs-page-desc">Exhaustive cheat sheet covering all 24 pwnterm CLI subcommands and flags, every interactive TUI /slash command, all 65 built-in agent tools with risk/concurrency attributes, and v2.0–v3.5 release milestones.</p>
+        <h1>Appendix B: CLI Subcommands, Slash Commands &amp; 67 Agent Tools</h1>
+        <p class="docs-page-desc">Exhaustive cheat sheet covering all 24 pwnterm CLI subcommands and flags, every interactive TUI /slash command, all 67 built-in agent tools with risk/concurrency attributes, and v2.0–v3.5.1 release milestones.</p>
         <div class="docs-page-actions">
           <a href="/docs/reference-commands-and-tools/index.md" type="text/markdown">Markdown</a>
           <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog ↗</a>
@@ -202,7 +202,7 @@
       </header>
 
       <div class="docs-prose">
-<p>Complete command-line and tool-surface cheat sheet for PwnTerm <code>v3.5.0</code>.</p>
+<p>Complete command-line and tool-surface cheat sheet for PwnTerm <code>v3.5.1</code>.</p>
 <h2 id="root-cli-flags-pwnterm-flags-prompt" class="doc-heading doc-h2">Root CLI Flags (<code>pwnterm [flags] [prompt]</code>)<a class="doc-anchor" href="#root-cli-flags-pwnterm-flags-prompt" aria-label="Anchor">#</a></h2>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr>
 <th>Flag</th>
@@ -322,8 +322,8 @@
 </tr>
 <tr>
 <td><code>pwnterm plugin</code></td>
-<td><code>examples</code>, <code>demo</code>, <code>use</code>, <code>inspect</code>, <code>doctor</code>, <code>install</code>, <code>enable</code>, <code>disable</code>, <code>remove</code>, <code>list</code>, <code>show</code>, <code>verify</code>, <code>hash</code>, <code>keygen</code>, <code>sign</code>, <code>pack</code>, <code>task [allow|deny|list|restrict]</code>, <code>render</code>, <code>help</code></td>
-<td>Full v3.5 operator-only plugin registry, Ed25519 <code>.pwnterm-plugin</code> bundler, per-task grants, and report pack renderer.</td>
+<td><code>catalog</code>, <code>add</code>, <code>setup c2-caldera|c2-sliver</code>, <code>secret set|clear|list</code>, <code>use</code>, <code>inspect</code>, <code>doctor</code>, <code>install</code>, <code>enable</code>, <code>disable</code>, <code>remove</code>, <code>list</code>, <code>show</code>, <code>verify</code>, <code>hash</code>, <code>keygen</code>, <code>sign</code>, <code>pack</code>, <code>task [allow|deny|list|restrict]</code>, <code>render</code>, <code>help</code></td>
+<td>Real plugin catalog/C2 setup + 0600 secret store, Ed25519 <code>.pwnterm-plugin</code> bundler, per-task grants, and report renderer.</td>
 </tr>
 <tr>
 <td><code>pwnterm node</code></td>
@@ -368,7 +368,7 @@
 <tr>
 <td><code>pwnterm tools</code></td>
 <td><code>builtin</code>, <code>list</code>, <code>search</code>, <code>show</code>, <code>install</code>, <code>uninstall</code>, <code>ai</code></td>
-<td>Inspect the 65 built-in tools and manage embedded tool adapter <code>SKILL.md</code> guides.</td>
+<td>Inspect the 67 built-in tools and manage embedded tool adapter <code>SKILL.md</code> guides.</td>
 </tr>
 <tr>
 <td><code>pwnterm mcp</code></td>
@@ -396,8 +396,8 @@
 <td>Atomic <code>0600</code> DB backup, dry-run-first terminal task pruning, SHA-256 self-update, version info, and shell completions.</td>
 </tr>
 </tbody></table></div>
-<h2 id="all-65-built-in-agent-tools-pwnterm-tools-builtin" class="doc-heading doc-h2">All 65 Built-In Agent Tools (<code>pwnterm tools builtin</code>)<a class="doc-anchor" href="#all-65-built-in-agent-tools-pwnterm-tools-builtin" aria-label="Anchor">#</a></h2>
-<p>Dynamic plugin MCP tools (<code>mcp__&lt;plugin-id&gt;__&lt;tool&gt;</code>) mount in addition to these 65 compiled-in tools when authorized for the active task.</p>
+<h2 id="all-67-built-in-agent-tools-pwnterm-tools-builtin" class="doc-heading doc-h2">All 67 Built-In Agent Tools (<code>pwnterm tools builtin</code>)<a class="doc-anchor" href="#all-67-built-in-agent-tools-pwnterm-tools-builtin" aria-label="Anchor">#</a></h2>
+<p>Dynamic plugin MCP tools (<code>mcp__&lt;plugin-id&gt;__&lt;tool&gt;</code>) mount in addition to these 67 compiled-in tools when authorized for the active task.</p>
 <h3 id="1-http-probing-multi-role-auth-verification-oracles-7" class="doc-heading doc-h3">1. HTTP Probing, Multi-Role Auth &amp; Verification Oracles (7)<a class="doc-anchor" href="#1-http-probing-multi-role-auth-verification-oracles-7" aria-label="Anchor">#</a></h3>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr>
 <th>Tool</th>
@@ -514,7 +514,7 @@
 <td>Native Go CDP Chrome workbench (25+ actions, persistent profiles, <code>HttpOnly</code> cookies, HAR, Web takeover) and high-level browser sub-agent.</td>
 </tr>
 </tbody></table></div>
-<h3 id="4-engagement-policy-sub-agents-c2-broker-host-files-28" class="doc-heading doc-h3">4. Engagement Policy, Sub-Agents, C2 Broker &amp; Host Files (28)<a class="doc-anchor" href="#4-engagement-policy-sub-agents-c2-broker-host-files-28" aria-label="Anchor">#</a></h3>
+<h3 id="4-engagement-policy-sub-agents-c2-broker-plugin-approval-host-files-30" class="doc-heading doc-h3">4. Engagement Policy, Sub-Agents, C2 Broker, Plugin Approval &amp; Host Files (30)<a class="doc-anchor" href="#4-engagement-policy-sub-agents-c2-broker-plugin-approval-host-files-30" aria-label="Anchor">#</a></h3>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr>
 <th>Group</th>
 <th>Tools</th>
@@ -536,6 +536,11 @@
 <td>Loads <code>bughunt-*</code> / <code>plugin:*</code> playbooks on demand, queries read-only catalog metadata, and asks structured operator clarifications (<code>ToolSearch</code> is injected automatically by the query engine whenever deferred tools exist).</td>
 </tr>
 <tr>
+<td><strong>Plugin Discovery &amp; Approval (2)</strong></td>
+<td><code>plugin_search</code> (<code>read-only</code>, resident, main+sub-agents); <code>plugin_install</code> (<strong>live per-call operator approval</strong>, main only, <code>ToolSearch</code>-deferred)</td>
+<td>Agent can search real bundled plugins and propose a bundled install; every install requires a live <code>y</code> (<code>--yes</code>/bypass/non-interactive/sub-agent/plan deny); model never supplies secrets.</td>
+</tr>
+<tr>
 <td><strong>C2 Broker (<code>pwnterm-c2/1</code>) (6)</strong></td>
 <td><code>c2_list_sessions</code>, <code>c2_list_listeners</code>, <code>c2_list_operations</code>, <code>c2_task_output</code> (<code>read-only</code>); <code>c2_task_execute</code>, <code>c2_task_stop</code> (<strong>per-call live approval</strong>)</td>
 <td>Fixed narrow C2 surface active only when a signed <code>c2-adapter</code> plugin is installed, enabled, and granted to the bound task.</td>
@@ -546,9 +551,10 @@
 <td>Local codebase/report inspection and editing (<code>~/.pwnterm</code> and host credential dirs hard-blocked).</td>
 </tr>
 </tbody></table></div>
-<h2 id="release-milestones-summary-v2-0-v3-5-0" class="doc-heading doc-h2">Release Milestones Summary (<code>v2.0</code> → <code>v3.5.0</code>)<a class="doc-anchor" href="#release-milestones-summary-v2-0-v3-5-0" aria-label="Anchor">#</a></h2>
+<h2 id="release-milestones-summary-v2-0-v3-5-1" class="doc-heading doc-h2">Release Milestones Summary (<code>v2.0</code> → <code>v3.5.1</code>)<a class="doc-anchor" href="#release-milestones-summary-v2-0-v3-5-1" aria-label="Anchor">#</a></h2>
 <ul class="doc-list">
-<li><strong><code>v3.5.0</code></strong>: Zero-friction operator plugin UX — 6 embedded offline demos (<code>plugin examples</code> / <code>plugin demo</code>), one-step <code>plugin use [--dry-run]</code>, built-in Ed25519 <code>keygen</code>/<code>sign</code>/<code>pack</code> (<code>.pwnterm-plugin</code> single-file bundles), <code>plugin inspect</code> &amp; <code>plugin doctor</code>, and TUI <code>/plugin</code> completion.</li>
+<li><strong><code>v3.5.1</code></strong>: Real plugin UX (demo-first removed) — bundled catalog/add/setup for real C2 (Caldera/Sliver) with endpoint validation + local-key signing, 0600 operator <code>plugin-env</code> secret store (hidden prompts, env refs only, never logged), <code>plugin secret</code> tools, <code>inspect</code>/<code>doctor</code> readiness, and agent <code>plugin_search</code> + live-operator-approved <code>plugin_install</code> (one-shot ticket, RoE/taint, secrets never model-supplied); hidden internal test adapters are not user-installable.</li>
+<li><strong><code>v3.5.0</code></strong>: One-step <code>plugin use [--dry-run]</code>, built-in Ed25519 <code>keygen</code>/<code>sign</code>/<code>pack</code> (<code>.pwnterm-plugin</code> single-file bundles), <code>plugin inspect</code> &amp; <code>plugin doctor</code>, and TUI <code>/plugin</code> completion.</li>
 <li><strong><code>v3.4.0</code></strong>: Mandatory OS kernel sandboxing (<code>LaunchModeSandboxedBinary</code>) for third-party binary plugins via macOS Seatbelt (<code>sandbox-exec</code>) and Linux <code>bubblewrap</code> (<code>bwrap</code>).</li>
 <li><strong><code>v3.3.0</code></strong>: First-party immutable plugin registry (<code>pwnterm-plugin.json</code> v1, <code>plugin-lock.json</code>), read-only MCP plugin launcher (<code>mcp__&lt;id&gt;__&lt;tool&gt;</code>), <code>pwnterm-c2/1</code> NDJSON broker (Caldera, Sliver, Mock), and Codex-style proxy-aware <code>/update</code>.</li>
 <li><strong><code>v3.2.0</code></strong>: Server Truth (<code>candidate</code> vs <code>verified</code> vs <code>control</code>), live deterministic HTTP oracles (<code>bola-diff</code>, <code>unauth-exposure</code>, <code>auth-boundary</code>), token-free Proof Capsule v1 (<code>proof export|replay</code>), 11 MIT <code>bughunt-*</code> playbooks, OpenAPI <code>Endpoint × Role</code> coverage + <code>native_score.py</code>, acyclic hypothesis <code>depends_on</code> DAG, wildcard Target Gate, redacted <code>worker_traces</code>, <code>standard</code>/<code>executive</code>/<code>technical</code> report templates, and named per-task <code>ProxyProfiles</code>.</li>
@@ -567,19 +573,19 @@
       <ul class="docs-toc-list">
         <li><a href="#root-cli-flags-pwnterm-flags-prompt">Root CLI Flags (pwnterm [flags] [prompt])</a></li>
 <li><a href="#all-24-cli-subcommands">All 24 CLI Subcommands</a></li>
-<li><a href="#all-65-built-in-agent-tools-pwnterm-tools-builtin">All 65 Built-In Agent Tools (pwnterm tools builtin)</a></li>
+<li><a href="#all-67-built-in-agent-tools-pwnterm-tools-builtin">All 67 Built-In Agent Tools (pwnterm tools builtin)</a></li>
 <li class="is-sub"><a href="#1-http-probing-multi-role-auth-verification-oracles-7">1. HTTP Probing, Multi-Role Auth &amp; Verification Oracles (7)</a></li>
 <li class="is-sub"><a href="#2-world-graph-recon-distillation-findings-proof-18">2. World Graph, Recon Distillation, Findings &amp; Proof (18)</a></li>
 <li class="is-sub"><a href="#3-persistent-shells-listeners-controlled-browser-12">3. Persistent Shells, Listeners &amp; Controlled Browser (12)</a></li>
-<li class="is-sub"><a href="#4-engagement-policy-sub-agents-c2-broker-host-files-28">4. Engagement Policy, Sub-Agents, C2 Broker &amp; Host Files (28)</a></li>
-<li><a href="#release-milestones-summary-v2-0-v3-5-0">Release Milestones Summary (v2.0 → v3.5.0)</a></li>
+<li class="is-sub"><a href="#4-engagement-policy-sub-agents-c2-broker-plugin-approval-host-files-30">4. Engagement Policy, Sub-Agents, C2 Broker, Plugin Approval &amp; Host Files (30)</a></li>
+<li><a href="#release-milestones-summary-v2-0-v3-5-1">Release Milestones Summary (v2.0 → v3.5.1)</a></li>
       </ul>
     </aside>
   </main>
 
   <footer class="site-footer">
     <div class="docs-wrap footer-inner">
-      <p><strong>PwnTerm v3.5.0</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
+      <p><strong>PwnTerm v3.5.1</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="/">Home</a>
         <a href="/docs/">Docs</a>

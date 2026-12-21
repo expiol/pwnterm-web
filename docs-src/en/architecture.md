@@ -10,7 +10,7 @@ cmd/pwnterm/                 CLI entrypoints: TUI, config, task, target, proof, 
 ├── internal/query/          Model turn engine, tool dispatch, cost budget enforcement, /compact rehydration
 ├── internal/orchestrator/   Autonomous hypothesis DAG scheduler, L3 branch approvals & branch workers
 ├── internal/prompt/         Provider posture selector (aggressive/relaxed/guarded) & situation builders
-├── internal/tools/          65 built-in agent tools + 11 trigger-loaded MIT bug-hunt playbooks
+├── internal/tools/          67 built-in agent tools + 11 trigger-loaded MIT bug-hunt playbooks
 ├── internal/verify/         Deterministic live HTTP oracles (bola-diff, unauth-exposure, auth-boundary) & Capsules
 ├── internal/egress/         Socket-level Scope/RoE Gateway, wildcard Target Gate & v3.2 ProxyProfile Router
 ├── internal/browser/        Native Go CDP Chrome workbench, screencast ring, takeover lease & remote hub

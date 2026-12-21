@@ -1,6 +1,6 @@
-# Appendix B: CLI Subcommands, Slash Commands & 65 Agent Tools
+# Appendix B: CLI Subcommands, Slash Commands & 67 Agent Tools
 
-Complete command-line and tool-surface cheat sheet for PwnTerm `v3.5.0`.
+Complete command-line and tool-surface cheat sheet for PwnTerm `v3.5.1`.
 
 ## Root CLI Flags (`pwnterm [flags] [prompt]`)
 
@@ -35,7 +35,7 @@ Complete command-line and tool-surface cheat sheet for PwnTerm `v3.5.0`.
 | `pwnterm proof` | `export --finding <id> -o <file>`, `replay <file> --identities-file <f>` | Export and replay token-free `pwnterm.proof-capsule/1` regression proofs (exits `0`/`10`/`20`/`30`/`40`). |
 | `pwnterm report` | `generate [--template standard\|executive\|technical]`, `bundle`, `findings-csv` | Generate Markdown/HTML reports, redacted ZIP evidence bundles, or CSV exports. |
 | `pwnterm verify-bundle` | `<bundle.zip> [--json]` | Offline SHA-256 & verification-authority auditor for exported evidence ZIPs. |
-| `pwnterm plugin` | `examples`, `demo`, `use`, `inspect`, `doctor`, `install`, `enable`, `disable`, `remove`, `list`, `show`, `verify`, `hash`, `keygen`, `sign`, `pack`, `task [allow\|deny\|list\|restrict]`, `render`, `help` | Full v3.5 operator-only plugin registry, Ed25519 `.pwnterm-plugin` bundler, per-task grants, and report pack renderer. |
+| `pwnterm plugin` | `catalog`, `add`, `setup c2-caldera\|c2-sliver`, `secret set\|clear\|list`, `use`, `inspect`, `doctor`, `install`, `enable`, `disable`, `remove`, `list`, `show`, `verify`, `hash`, `keygen`, `sign`, `pack`, `task [allow\|deny\|list\|restrict]`, `render`, `help` | Real plugin catalog/C2 setup + 0600 secret store, Ed25519 `.pwnterm-plugin` bundler, per-task grants, and report renderer. |
 | `pwnterm node` | `add --ssh <user@host:port>`, `list`, `relay`, `remove` | Enroll SSH zero-port drones, configure default `via` pivot relays, or revoke nodes. |
 | `pwnterm drone` | `--stdio`, `--connect wss://... --tls-fingerprint sha256:... --token-stdin` | Run stateless, zero-API-key, zero-DB remote execution drone. |
 | `pwnterm hub` | `--listen`, `--tls-auto`, `--admin-user`, `--admin-pass`, `--mint-runtime-token` | Self-hosted multi-machine Kanban, Asset/Proof Vault, and Reverse CLI Hub. |
@@ -44,16 +44,16 @@ Complete command-line and tool-surface cheat sheet for PwnTerm `v3.5.0`.
 | `pwnterm steer` | `<task-id> <instruction...>` | Push a live steering directive into a running task's Steering Inbox. |
 | `pwnterm runs` | `[--task <id>] [--limit 25] [--json]` | List durable checkpointed agent runs and accumulated costs. |
 | `pwnterm resume` | `[<run-id> \| --last]` | Recover and continue an interrupted run without replaying mutating calls. |
-| `pwnterm tools` | `builtin`, `list`, `search`, `show`, `install`, `uninstall`, `ai` | Inspect the 65 built-in tools and manage embedded tool adapter `SKILL.md` guides. |
+| `pwnterm tools` | `builtin`, `list`, `search`, `show`, `install`, `uninstall`, `ai` | Inspect the 67 built-in tools and manage embedded tool adapter `SKILL.md` guides. |
 | `pwnterm mcp` | `list`, `tools` | Inspect generic operator-configured MCP servers (`~/.pwnterm/mcp.json`). |
 | `pwnterm prompt` | `[aggressive \| relaxed \| guarded]` | Inspect the three provider-category system prompt templates. |
 | `pwnterm notify` | `add`, `list`, `remove` | Manage signed outbound Webhook and Feishu alert channels. |
 | `pwnterm stats` / `doctor` | *(none)* | Print workspace counters or run full environment & sandbox health checks. |
 | `pwnterm backup` / `prune` / `update` / `version` / `completion` | `--output`, `--older-than 720h --yes` | Atomic `0600` DB backup, dry-run-first terminal task pruning, SHA-256 self-update, version info, and shell completions. |
 
-## All 65 Built-In Agent Tools (`pwnterm tools builtin`)
+## All 67 Built-In Agent Tools (`pwnterm tools builtin`)
 
-Dynamic plugin MCP tools (`mcp__<plugin-id>__<tool>`) mount in addition to these 65 compiled-in tools when authorized for the active task.
+Dynamic plugin MCP tools (`mcp__<plugin-id>__<tool>`) mount in addition to these 67 compiled-in tools when authorized for the active task.
 
 ### 1. HTTP Probing, Multi-Role Auth & Verification Oracles (7)
 
@@ -89,19 +89,21 @@ Dynamic plugin MCP tools (`mcp__<plugin-id>__<tool>`) mount in addition to these
 | `listener_open` / `listener_list` / `listener_close` | `list` `read-only` | Scoped callback and OOB verification listeners. |
 | `browser` / `browser_agent` | `scoped`, `proxy_profile`, `node`/`via` | Native Go CDP Chrome workbench (25+ actions, persistent profiles, `HttpOnly` cookies, HAR, Web takeover) and high-level browser sub-agent. |
 
-### 4. Engagement Policy, Sub-Agents, C2 Broker & Host Files (28)
+### 4. Engagement Policy, Sub-Agents, C2 Broker, Plugin Approval & Host Files (30)
 
 | Group | Tools | Notes |
 | --- | --- | --- |
 | **Engagement & Runtime Setup (4)** | `configure_engagement`, `configure_runtime`, `add_task_scope`, `propose_roe` | Powers conversational configuration (`pwnterm-settings`); security policy mutations still require live interactive operator confirmation. |
 | **Sub-Agents & Orchestration (8)** | `Agent`, `TaskList`, `TaskGet`, `TaskKill`, `search_worker_traces`, `TodoWrite`, `EnterPlanMode`, `ExitPlanMode` | Context-isolated sub-agent delegation, background job control, redacted cross-worker trace search, and read-only planning mode. |
 | **Progressive Discovery & UX (3)** | `Skill`, ` tool_catalog` (`read-only`), `AskUserQuestion` (`read-only`) | Loads `bughunt-*` / `plugin:*` playbooks on demand, queries read-only catalog metadata, and asks structured operator clarifications (`ToolSearch` is injected automatically by the query engine whenever deferred tools exist). |
+| **Plugin Discovery & Approval (2)** | `plugin_search` (`read-only`, resident, main+sub-agents); `plugin_install` (**live per-call operator approval**, main only, `ToolSearch`-deferred) | Agent can search real bundled plugins and propose a bundled install; every install requires a live `y` (`--yes`/bypass/non-interactive/sub-agent/plan deny); model never supplies secrets. |
 | **C2 Broker (`pwnterm-c2/1`) (6)** | `c2_list_sessions`, `c2_list_listeners`, `c2_list_operations`, `c2_task_output` (`read-only`); `c2_task_execute`, `c2_task_stop` (**per-call live approval**) | Fixed narrow C2 surface active only when a signed `c2-adapter` plugin is installed, enabled, and granted to the bound task. |
 | **Workspace Files & Search (7)** | `Read`, `Glob`, `Grep` (`read-only`, `parallel-safe`); `Write`, `Edit`, `MultiEdit` (`destructive`) | Local codebase/report inspection and editing (`~/.pwnterm` and host credential dirs hard-blocked). |
 
-## Release Milestones Summary (`v2.0` → `v3.5.0`)
+## Release Milestones Summary (`v2.0` → `v3.5.1`)
 
-- **`v3.5.0`**: Zero-friction operator plugin UX — 6 embedded offline demos (`plugin examples` / `plugin demo`), one-step `plugin use [--dry-run]`, built-in Ed25519 `keygen`/`sign`/`pack` (`.pwnterm-plugin` single-file bundles), `plugin inspect` & `plugin doctor`, and TUI `/plugin` completion.
+- **`v3.5.1`**: Real plugin UX (demo-first removed) — bundled catalog/add/setup for real C2 (Caldera/Sliver) with endpoint validation + local-key signing, 0600 operator `plugin-env` secret store (hidden prompts, env refs only, never logged), `plugin secret` tools, `inspect`/`doctor` readiness, and agent `plugin_search` + live-operator-approved `plugin_install` (one-shot ticket, RoE/taint, secrets never model-supplied); hidden internal test adapters are not user-installable.
+- **`v3.5.0`**: One-step `plugin use [--dry-run]`, built-in Ed25519 `keygen`/`sign`/`pack` (`.pwnterm-plugin` single-file bundles), `plugin inspect` & `plugin doctor`, and TUI `/plugin` completion.
 - **`v3.4.0`**: Mandatory OS kernel sandboxing (`LaunchModeSandboxedBinary`) for third-party binary plugins via macOS Seatbelt (`sandbox-exec`) and Linux `bubblewrap` (`bwrap`).
 - **`v3.3.0`**: First-party immutable plugin registry (`pwnterm-plugin.json` v1, `plugin-lock.json`), read-only MCP plugin launcher (`mcp__<id>__<tool>`), `pwnterm-c2/1` NDJSON broker (Caldera, Sliver, Mock), and Codex-style proxy-aware `/update`.
 - **`v3.2.0`**: Server Truth (`candidate` vs `verified` vs `control`), live deterministic HTTP oracles (`bola-diff`, `unauth-exposure`, `auth-boundary`), token-free Proof Capsule v1 (`proof export|replay`), 11 MIT `bughunt-*` playbooks, OpenAPI `Endpoint × Role` coverage + `native_score.py`, acyclic hypothesis `depends_on` DAG, wildcard Target Gate, redacted `worker_traces`, `standard`/`executive`/`technical` report templates, and named per-task `ProxyProfiles`.

@@ -21,7 +21,7 @@ PwnTerm 在运行时通过多层确定性护栏保护操作员宿主机，并通
 - **不靠提示词自觉、靠架构硬隔离**：即便极端情况下模型推理被恶意响应带偏，底层 Go 权威门禁依然纹丝不动：
   - 目标返回文本**绝不参与** Playbook 自动选择（意图匹配仅读操作员目标与假设元数据）；
   - 模型调用 `report_finding` **永远只能生成 `candidate` 候选**（只有纯 Go 在线验证器或操作员 CLI 才能签发 `verified`）；
-  - 模型**无权**扩大任务范围与 RoE、**无权**审批 Target Gate 新主机、**无权**扩大 `allowedProxyProfiles`、**无权**安装或授权插件、也**无权**绕过 `c2_task_execute` 的真人审批单。
+  - 模型**无权**扩大任务范围与 RoE、**无权**审批 Target Gate 新主机、**无权**扩大 `allowedProxyProfiles`、**无权**静默安装/启用/授权插件、也**无权**绕过 `c2_task_execute` 的真人审批单。模型可以只读搜索插件目录（`plugin_search`）并提议 bundled 安装（`plugin_install`），但每次安装都要求操作员现场输入 `y`；`--yes`/bypass/非交互不能绕过，模型也永远不能提供密钥。
 
 ### 3. 不依赖污点追踪的 `~/.pwnterm` 与宿主机凭据硬门禁
 

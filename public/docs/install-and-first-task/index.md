@@ -2,7 +2,7 @@
 
 # Install & First Engagement
 
-PwnTerm compiles to a single static Go binary (`CGO_ENABLED=0`) containing the terminal UI, pure-Go SQLite engine, Egress Scope Gateway, deterministic HTTP verification oracles, CDP browser controller, `/remote` web workspace, `hub`/`drone` fleet runtime, and six offline demo plugins. No Python, Node.js, or external database daemon is required.
+PwnTerm compiles to a single static Go binary (`CGO_ENABLED=0`) containing the terminal UI, pure-Go SQLite engine, Egress Scope Gateway, deterministic HTTP verification oracles, CDP browser controller, `/remote` web workspace, `hub`/`drone` fleet runtime, and a bundled first-party plugin catalog (real Caldera/Sliver C2 setup, read-only MCP, playbook/report packs). No Python, Node.js, or external database daemon is required.
 
 ## System Requirements
 

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PwnTerm v3.5.0 技术文档 — 架构、真值验证器、受控浏览器、多机集群与插件沙箱</title>
-  <meta name="description" content="PwnTerm v3.5.0 架构与文档总览：持久 SQLite 攻防记忆、套接字级范围与代理熔断、确定性在线真值验证器、受控浏览器、免密钥多机集群与系统沙箱插件。">
+  <title>PwnTerm v3.5.1 技术文档 — 架构、真值验证器、受控浏览器、多机集群与插件沙箱</title>
+  <meta name="description" content="PwnTerm v3.5.1 架构与文档总览：持久 SQLite 攻防记忆、套接字级范围与代理熔断、确定性在线真值验证器、受控浏览器、免密钥多机集群与系统沙箱插件。">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15161b" media="(prefers-color-scheme: dark)">
@@ -28,27 +28,27 @@
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PwnTerm Docs">
-  <meta property="og:title" content="PwnTerm v3.5.0 技术文档 — 架构、真值验证器、受控浏览器、多机集群与插件沙箱">
-  <meta property="og:description" content="PwnTerm v3.5.0 架构与文档总览：持久 SQLite 攻防记忆、套接字级范围与代理熔断、确定性在线真值验证器、受控浏览器、免密钥多机集群与系统沙箱插件。">
+  <meta property="og:title" content="PwnTerm v3.5.1 技术文档 — 架构、真值验证器、受控浏览器、多机集群与插件沙箱">
+  <meta property="og:description" content="PwnTerm v3.5.1 架构与文档总览：持久 SQLite 攻防记忆、套接字级范围与代理熔断、确定性在线真值验证器、受控浏览器、免密钥多机集群与系统沙箱插件。">
   <meta property="og:url" content="https://pwnterm.sh/zh/docs/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PwnTerm v3.5.0 技术文档 — 架构、真值验证器、受控浏览器、多机集群与插件沙箱">
-  <meta name="twitter:description" content="PwnTerm v3.5.0 架构与文档总览：持久 SQLite 攻防记忆、套接字级范围与代理熔断、确定性在线真值验证器、受控浏览器、免密钥多机集群与系统沙箱插件。">
+  <meta name="twitter:title" content="PwnTerm v3.5.1 技术文档 — 架构、真值验证器、受控浏览器、多机集群与插件沙箱">
+  <meta name="twitter:description" content="PwnTerm v3.5.1 架构与文档总览：持久 SQLite 攻防记忆、套接字级范围与代理熔断、确定性在线真值验证器、受控浏览器、免密钥多机集群与系统沙箱插件。">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "PwnTerm v3.5.0 技术文档 — 架构、真值验证器、受控浏览器、多机集群与插件沙箱",
-  "description": "PwnTerm v3.5.0 架构与文档总览：持久 SQLite 攻防记忆、套接字级范围与代理熔断、确定性在线真值验证器、受控浏览器、免密钥多机集群与系统沙箱插件。",
+  "headline": "PwnTerm v3.5.1 技术文档 — 架构、真值验证器、受控浏览器、多机集群与插件沙箱",
+  "description": "PwnTerm v3.5.1 架构与文档总览：持久 SQLite 攻防记忆、套接字级范围与代理熔断、确定性在线真值验证器、受控浏览器、免密钥多机集群与系统沙箱插件。",
   "url": "https://pwnterm.sh/zh/docs/",
   "inLanguage": "zh-CN",
-  "version": "3.5.0",
+  "version": "3.5.1",
   "isPartOf": {
     "@type": "WebSite",
     "name": "PwnTerm Documentation",
@@ -115,7 +115,7 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">插件平台与系统沙箱</div>
 <ul class="docs-nav-list">
-<li><a href="/zh/docs/plugins-overview/">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-overview/">插件架构与配置</a></li>
 <li><a href="/zh/docs/plugins-authoring/">开发插件、MCP 与 C2 协议</a></li>
 <li><a href="/zh/docs/os-sandbox/">Seatbelt 与 bwrap 沙箱</a></li>
 </ul></div>
@@ -124,7 +124,7 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
 <li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
-<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 67 个工具</a></li>
 </ul></div>
     </aside>
 
@@ -163,7 +163,7 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">插件平台与系统沙箱</div>
 <ul class="docs-nav-list">
-<li><a href="/zh/docs/plugins-overview/">插件架构与内置示例</a></li>
+<li><a href="/zh/docs/plugins-overview/">插件架构与配置</a></li>
 <li><a href="/zh/docs/plugins-authoring/">开发插件、MCP 与 C2 协议</a></li>
 <li><a href="/zh/docs/os-sandbox/">Seatbelt 与 bwrap 沙箱</a></li>
 </ul></div>
@@ -172,7 +172,7 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
 <li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
-<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 65 个工具</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 67 个工具</a></li>
 </ul></div>
           </div>
         </details>
@@ -187,7 +187,7 @@
 <li class="is-sub"><a href="#playbooks">05. 战术 Playbook 与覆盖率矩阵</a></li>
 <li class="is-sub"><a href="#browser-fleet">06. 受控浏览器工作台</a></li>
 <li class="is-sub"><a href="#fleet">07. 免密钥分布式多机集群</a></li>
-<li class="is-sub"><a href="#plugins">08. 签名插件与 OS 内核沙箱 (v3.5)</a></li>
+<li class="is-sub"><a href="#plugins">08. 真实 C2、MCP 与沙箱插件 (v3.5.1)</a></li>
 <li class="is-sub"><a href="#security">09. 不可信目标隔离与基准评测</a></li></ul></details>
       </div>
 
@@ -196,10 +196,10 @@
           <a href="/zh/docs/">技术文档</a>
           <span>/</span>
           <span>快速开始</span>
-          <span class="docs-ver-pill">v3.5.0</span>
+          <span class="docs-ver-pill">v3.5.1</span>
         </div>
         <h1>什么是 PwnTerm？</h1>
-        <p class="docs-page-desc">PwnTerm v3.5.0 架构与文档总览：持久 SQLite 攻防记忆、套接字级范围与代理熔断、确定性在线真值验证器、受控浏览器、免密钥多机集群与系统沙箱插件。</p>
+        <p class="docs-page-desc">PwnTerm v3.5.1 架构与文档总览：持久 SQLite 攻防记忆、套接字级范围与代理熔断、确定性在线真值验证器、受控浏览器、免密钥多机集群与系统沙箱插件。</p>
         <div class="docs-page-actions">
           <a href="/zh/docs/index.md" type="text/markdown">Markdown 纯文本</a>
           <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志 ↗</a>
@@ -207,7 +207,7 @@
       </header>
 
       <div class="docs-prose">
-<p>PwnTerm 是一个开源、单二进制分发的终端安全评估与红队工程运行时（当前版本 <code>v3.5.0</code>，MIT 许可）。它将 20+ 主流大模型推理能力约束在纯 Go 编写的确定性安全引擎之上，专为<strong>获得授权的渗透测试、多租户 API 权限审计、现代 Web 应用评估以及多跳板机协同测试</strong>而构建。</p>
+<p>PwnTerm 是一个开源、单二进制分发的终端安全评估与红队工程运行时（当前版本 <code>v3.5.1</code>，MIT 许可）。它将 20+ 主流大模型推理能力约束在纯 Go 编写的确定性安全引擎之上，专为<strong>获得授权的渗透测试、多租户 API 权限审计、现代 Web 应用评估以及多跳板机协同测试</strong>而构建。</p>
 <div class="doc-callout doc-callout--important"><strong>重要:</strong> 通用编程 Agent（如 Claude Code、Codex、Pi、Cursor）围绕“修改本地代码文件与查看 Git Diff”设计。直接拿来做安全测试时，普遍存在四大硬伤：<strong>上下文压缩后忘掉已测资产与死路、代理掉线回退直连暴露真实 IP、被扫描器海量原始输出刷爆上下文、把未经复核的模型口头猜测当成严重漏洞上报</strong>。PwnTerm 从底层存储、网络网关、确定性验证器到内核沙箱逐一解决了这些问题。</div>
 <h2 id="18-篇技术文档导航地图" class="doc-heading doc-h2">18 篇技术文档导航地图<a class="doc-anchor" href="#18-篇技术文档导航地图" aria-label="Anchor">#</a></h2>
 <p>本站按五大模块组织了完整的架构与操作员参考手册，可通过左侧导航栏（支持即时关键词筛选）或下方卡片直达：</p>
@@ -220,8 +220,8 @@
 <a class="doc-card doc-card-link" href="/zh/docs/playbooks-and-coverage/"><span class="doc-card-tag">核心架构</span><h4>11 套战术 Playbook 与覆盖率矩阵</h4><p>按需触发 11 类漏洞狩猎手册（含 OWASP LLM 红队），自动追踪 OpenAPI 接口 × 角色覆盖账本。</p></a>
 <a class="doc-card doc-card-link" href="/zh/docs/browser-workbench/"><span class="doc-card-tag">工作台与多机集群</span><h4>受控 Chrome 浏览器工作台</h4><p>走范围网关的原生 Go CDP 浏览器：持久化配置、HttpOnly Cookie、本地录屏回放与 Web 人工接管租约。</p></a>
 <a class="doc-card doc-card-link" href="/zh/docs/remote-and-fleet/"><span class="doc-card-tag">工作台与多机集群</span><h4>/remote 工作台与免密钥多机集群</h4><p>零模型密钥下放：统管本机、公网 VPS 与 SSH 零端口内网跳板机，支持 node+via 二跳穿透与双端审计。</p></a>
-<a class="doc-card doc-card-link" href="/zh/docs/plugins-overview/"><span class="doc-card-tag">插件与系统沙箱</span><h4>插件平台架构与系统内核沙箱</h4><p>四层插件授权门禁、6 个内置离线示例、Ed25519 签名打包与 macOS Seatbelt / Linux bubblewrap 沙箱。</p></a>
-<a class="doc-card doc-card-link" href="/zh/docs/reference-commands-and-tools/"><span class="doc-card-tag">参考附录</span><h4>附录 A &amp; B：配置、路径、CLI 与 65 个工具</h4><p>~/.pwnterm 全路径字典、config.json 规范、24 个 CLI 子命令与 65 个内置工具速查手册。</p></a>
+<a class="doc-card doc-card-link" href="/zh/docs/plugins-overview/"><span class="doc-card-tag">插件与系统沙箱</span><h4>插件平台架构与系统内核沙箱</h4><p>四层插件授权门禁、真实 C2（Caldera/Sliver）配置与 0600 密钥仓、Agent 搜索/提议安装与实时审批，以及 Seatbelt / bubblewrap 沙箱。</p></a>
+<a class="doc-card doc-card-link" href="/zh/docs/reference-commands-and-tools/"><span class="doc-card-tag">参考附录</span><h4>附录 A &amp; B：配置、路径、CLI 与 67 个工具</h4><p>~/.pwnterm 全路径字典、config.json 规范、24 个 CLI 子命令与 67 个内置工具速查手册。</p></a>
 </div>
 <h2 id="核心概念速览" class="doc-heading doc-h2">核心概念速览<a class="doc-anchor" href="#核心概念速览" aria-label="Anchor">#</a></h2>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr>
@@ -285,7 +285,7 @@
 <th>维度</th>
 <th>通用编程 Agent (<code>Claude Code</code> / <code>Codex</code> / <code>Pi</code>)</th>
 <th>传统自动化扫描器 (<code>Nuclei</code> / <code>ZAP</code>)</th>
-<th><strong>PwnTerm (<code>v3.5.0</code>)</strong></th>
+<th><strong>PwnTerm (<code>v3.5.1</code>)</strong></th>
 </tr></thead><tbody>
 <tr>
 <td><strong>状态与记忆模型</strong></td>
@@ -352,8 +352,8 @@
 <p>内置 <code>browser</code> 与 <code>browser_agent</code> 驱动强制走范围网关的 Chrome 实例（<code>--proxy-bypass-list=&lt;-loopback&gt;</code>），支持命名持久化 Profile、<code>HttpOnly</code> Cookie 提取、HAR/控制台采集、本地 300 帧录屏回放与 Web 端 5 分钟人工接管租约。详见 <a href="/zh/docs/browser-workbench/">受控 Chrome 浏览器工作台</a>。</p>
 <h3 id="fleet" class="doc-heading doc-h3">07. 免密钥分布式多机集群<a class="doc-anchor" href="#fleet" aria-label="Anchor">#</a></h3>
 <p>默认零监听端口；按需开启 <code>/remote</code> 或独立部署 <code>pwnterm hub</code>，即可在同一工作台查看任务看板、资产地图、证据库与多机分屏实时终端，并通过 SSH 零端口 <code>--stdio</code> 或 TLS 指纹锁定调度免密钥 <code>pwnterm drone</code> 节点（支持 <code>node</code> + <code>via</code> 二跳穿透与双端审计）。详见 <a href="/zh/docs/remote-and-fleet/">Web 工作台与免密钥分布式集群</a> 与 <a href="/zh/docs/orchestration-and-subagents/">假设依赖图调度与子 Agent</a>。</p>
-<h3 id="plugins" class="doc-heading doc-h3">08. 签名插件与 OS 内核沙箱 (<code>v3.5</code>)<a class="doc-anchor" href="#plugins" aria-label="Anchor">#</a></h3>
-<p>通过四层严格门禁扩展战术包、安全占位符报告包、只读 MCP（<code>mcp__&lt;id&gt;__&lt;tool&gt;</code>）与逐次审批 <code>pwnterm-c2/1</code> 适配器（Caldera、Sliver、Mock）；第三方二进制插件强制运行于 macOS Seatbelt 或 Linux <code>bubblewrap</code> 默认拒绝内核沙箱中。详见 <a href="/zh/docs/plugins-overview/">插件平台总览</a>、<a href="/zh/docs/plugins-authoring/">开发与打包自定义插件</a> 与 <a href="/zh/docs/os-sandbox/">OS 内核级沙箱</a>。</p>
+<h3 id="plugins" class="doc-heading doc-h3">08. 真实 C2、MCP 与沙箱插件 (<code>v3.5.1</code>)<a class="doc-anchor" href="#plugins" aria-label="Anchor">#</a></h3>
+<p>扩展真实 Caldera/Sliver C2 适配器、只读 MCP（<code>mcp__&lt;id&gt;__&lt;tool&gt;</code>）及 playbook/report 内容包。<code>pwnterm plugin setup</code> 配置真实 endpoint、隐藏式询问 API Key，并存入 <code>0600</code> 的 <code>~/.pwnterm/plugin-env/</code> 密钥仓。Agent 可以搜索目录（<code>plugin_search</code>）并提议 bundled 安装（<code>plugin_install</code>），但每次安装都必须操作员实时审批；密钥从不交给模型。第三方二进制插件强制验签并只在 macOS Seatbelt 或 Linux <code>bubblewrap</code> 沙箱中运行。详见 <a href="/zh/docs/plugins-overview/">插件平台总览</a>、<a href="/zh/docs/plugins-authoring/">开发与打包自定义插件</a> 与 <a href="/zh/docs/os-sandbox/">OS 内核级沙箱</a>。</p>
 <h3 id="security" class="doc-heading doc-h3">09. 不可信目标隔离与基准评测<a class="doc-anchor" href="#security" aria-label="Anchor">#</a></h3>
 <p>目标返回内容自动剥离危险 ANSI/OSC 终端控制序列并施加污点围栏，<code>~/.pwnterm</code> 与宿主机敏感凭据在权限网关层无条件硬拦截；仓库内置 Kestrel 多租户靶场与不看口头报告、直读 SQLite 真值的 <code>native_score.py</code> 基准评测器。详见 <a href="/zh/docs/security-and-eval/">宿主机加固与 Kestrel 基准评测</a>。</p>
       </div>
@@ -378,7 +378,7 @@
 <li class="is-sub"><a href="#playbooks">05. 战术 Playbook 与覆盖率矩阵</a></li>
 <li class="is-sub"><a href="#browser-fleet">06. 受控浏览器工作台</a></li>
 <li class="is-sub"><a href="#fleet">07. 免密钥分布式多机集群</a></li>
-<li class="is-sub"><a href="#plugins">08. 签名插件与 OS 内核沙箱 (v3.5)</a></li>
+<li class="is-sub"><a href="#plugins">08. 真实 C2、MCP 与沙箱插件 (v3.5.1)</a></li>
 <li class="is-sub"><a href="#security">09. 不可信目标隔离与基准评测</a></li>
       </ul>
     </aside>
@@ -386,7 +386,7 @@
 
   <footer class="site-footer">
     <div class="docs-wrap footer-inner">
-      <p><strong>PwnTerm v3.5.0</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
+      <p><strong>PwnTerm v3.5.1</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="/zh/">首页</a>
         <a href="/zh/docs/">文档总览</a>

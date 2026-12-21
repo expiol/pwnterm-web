@@ -93,7 +93,7 @@ PwnTerm 本体**绝不打包任何木马载荷、Implant 或 C2 服务端**。`c
 pwnterm plugin keygen --name redteam-release
 
 # 2. 签名并打包为自包含单文件 .pwnterm-plugin（内含清单 + 公钥 + 签名 + 包文件）
-pwnterm plugin pack ./my-adapter --key redteam-release -o ./corp-asset-kb.pwnterm-plugin
+pwnterm plugin pack ./my-adapter --key redteam-release --out ./corp-asset-kb.pwnterm-plugin
 
 #    （可选：也可对目录/ZIP 生成外部脱离签名 .sig：pwnterm plugin sign ./my-adapter --key redteam-release）
 
@@ -104,3 +104,32 @@ pwnterm plugin use ./corp-asset-kb.pwnterm-plugin --task PWN-1
 # 4. 随时复核已安装插件与锁文件完整性
 pwnterm plugin verify corp-asset-kb
 ```
+
+
+## 真实 C2 配置、密钥仓与 Agent 审批安装（`v3.5.1`）
+
+### Bundled 第一方插件：`catalog` / `add` / `setup`
+
+`pwnterm plugin catalog` 列出 5 个真实 bundled 包（`c2-caldera`、`c2-sliver`、`mcp-cve-kb`、`playbook-authz-review`、`report-executive-brief`）及其要求与下一步命令。`pwnterm plugin add <id> --task PWN-1` 用持久本地 operator key（`default`，首次自动创建；`official=false`）安装/启用/授权无需配置的 bundled 插件（`mcp-cve-kb`、playbook/report）。真实 C2 需要你自己的 endpoint/配置：
+
+```bash
+pwnterm plugin setup c2-caldera --url https://caldera.example:8443 --task PWN-1
+pwnterm plugin setup c2-sliver --config ~/sliver.cfg --bridge-url https://bridge.example:8443 --task PWN-1
+```
+
+`setup` 校验 URL/配置（非回环 https、回环允许 http；禁止 userinfo/query/fragment；拒绝 metadata/link-local；Sliver `.cfg` 校验 JSON + PEM），把 `permissions.network` 改为 URL 的 `host:port`，用本地 operator key 签名 configured manifest，通过 `Store.Install` 安装、启用，并在有 `--task` 时授权任务。相同配置幂等；不同配置需先 `plugin remove`。`--dry-run` 不写盘；`--no-store` 不写 env 文件、打印 export 指引；`--api-key-env`、`--api-key-stdin`、`--bridge-token-env`、`--bridge-token-stdin`、`--key` 可覆盖输入/密钥。
+
+### 操作员 plugin-env 密钥仓
+
+`plugin setup` 从隐藏终端输入、`--api-key-stdin`/`--api-key-env`、已存值或进程环境读取 Caldera API key（或可选 Sliver bridge token）。值只保存在：
+
+```text
+~/.pwnterm/plugin-env/<id>.env     # 文件 0600 / 目录 0700，原子、symlink-safe
+```
+
+只保存/注入 manifest 声明的 `permissions.secrets`（`env:VAR`）名称；进程 env 优先于存储值；`plugin remove` 删除 env 文件。`pwnterm plugin secret set|clear|list <id> ...`（TUI `/plugin secret set|clear|list`）管理密钥仓；`set` 用隐藏输入或 `--stdin`；`list`/`doctor` 只显示 `set (env)`、`set (stored, hidden)` 或 `not set`。密钥不会出现在 manifest、lockfile、audit 日志、错误或模型上下文中。**`http-mcp` 不能声明 `env:` secrets**（没有 header 注入映射）；这类 manifest 会被拒绝，而不是假报就绪。
+
+### Agent `plugin_search` + 操作员审批的 `plugin_install`
+
+- `plugin_search`：只读、常驻，主 Agent 与子 Agent 可用。按能力/关键词搜索真实 bundled catalog 与已安装插件，返回要求、安装/启用状态、当前任务实时授权、secret 环境变量**名称**的 set/missing（绝不返回值），以及 Agent 是否可以提议安装。内部 test adapter 与任意 bundle 永不返回。
+- `plugin_install`：仅主 Agent，`ToolSearch "plugin_install"` 发现。Agent 可以**提议**安装一个 bundled 第一方插件（`mcp-cve-kb`、playbook/report 包、带 `url` 的 `c2-caldera`、带 `config` + `bridge_url` 的 `c2-sliver`）；任意 bundle/目录/URL 与 test-only adapter 被拒绝。每次调用都弹出实时审批卡（id/版本/类型、bundled 来源 + SHA-256、权限/网络/secret 名称、任务、URL/config/bridge URL、动作 = install + enable + task allow），只有操作员输入 `y` 才执行。`--yes`、`AutoApprove`、`bypassPermissions`、非交互/print/JSON/daemon、子 Agent 和 plan 模式都不能绕过。批准是一次性、2 分钟、绑定精确请求的 ticket；审批卡前会检查 RoE kill-switch/过期/显式 `local_admin` deny 及 taint/injection 警告；非交互运行在读取任何配置文件之前就被拒绝。模型永远不提供 API Key/Token —— 缺少必要 secret 时返回给操作员的 `/plugin secret set <id> <VAR>` 命令。C2 `execute`/`stop` 仍需各自实时逐次审批。

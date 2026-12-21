@@ -1,6 +1,6 @@
 # What is PwnTerm?
 
-PwnTerm is an open-source, single-binary security assessment and red-team runtime for your terminal (`v3.5.0`, MIT License). It connects 20+ large language model providers to a deterministic Go execution engine designed specifically for authorized penetration testing, API authorization audits, modern web application testing, and multi-machine infrastructure assessments.
+PwnTerm is an open-source, single-binary security assessment and red-team runtime for your terminal (`v3.5.1`, MIT License). It connects 20+ large language model providers to a deterministic Go execution engine designed specifically for authorized penetration testing, API authorization audits, modern web application testing, and multi-machine infrastructure assessments.
 
 > [!IMPORTANT]
 > General coding agents (Claude Code, Codex, Pi, Cursor) optimize for editing local source files and reading Git diffs. When used for security assessments, they lose discovered hosts during context compaction, leak operator IPs if a proxy drops, drown in raw scanner output, and frequently report unverified model hypotheses as confirmed vulnerabilities. PwnTerm solves each of those failure modes at the runtime layer.
@@ -18,8 +18,8 @@ Explore the 18-chapter operator and architecture manual below:
 - [CORE ARCHITECTURE] [11 Playbooks & Coverage Matrix](/docs/playbooks-and-coverage/) :: Trigger-load 11 tactical bug-hunt playbooks and track OpenAPI endpoint × role coverage.
 - [WORKBENCHES & FLEET] [Controlled Browser Workbench](/docs/browser-workbench/) :: Drive scope-routed Chrome sessions with persistent profiles, screencast replay, and Web human takeover.
 - [WORKBENCHES & FLEET] [/remote Workspace & Zero-Key Fleet](/docs/remote-and-fleet/) :: Orchestrate local boxes, cloud VPS nodes, and SSH zero-port jumpboxes without exposing API keys.
-- [PLUGINS & SANDBOX] [Plugin Platform & OS Sandbox](/docs/plugins-overview/) :: Run Ed25519-signed playbooks, reports, read-only MCP tools, and C2 bridges inside Seatbelt / bubblewrap.
-- [REFERENCE] [Appendices: Config, CLI & 65 Tools](/docs/reference-commands-and-tools/) :: Complete dictionary of ~/.pwnterm paths, config.json, RoE schemas, CLI flags, and all 65 agent tools.
+- [PLUGINS & SANDBOX] [Plugin Platform & OS Sandbox](/docs/plugins-overview/) :: Set up real C2 (Caldera/Sliver) with a 0600 secret store, add bundled MCP/playbook packs, and let the agent search + propose installs under live operator approval.
+- [REFERENCE] [Appendices: Config, CLI & 67 Tools](/docs/reference-commands-and-tools/) :: Complete dictionary of ~/.pwnterm paths, config.json, RoE schemas, CLI flags, and all 67 agent tools.
 :::
 
 ## Core Concepts at a Glance
@@ -39,7 +39,7 @@ Explore the 18-chapter operator and architecture manual below:
 
 ## Comparison with Coding Harnesses & Legacy Scanners
 
-| Dimension | Coding Agents (`Claude Code`, `Codex`, `Pi`) | Legacy Automated Scanners (`Nuclei`, `ZAP`) | **PwnTerm (`v3.5.0`)** |
+| Dimension | Coding Agents (`Claude Code`, `Codex`, `Pi`) | Legacy Automated Scanners (`Nuclei`, `ZAP`) | **PwnTerm (`v3.5.1`)** |
 | --- | --- | --- | --- |
 | **Primary State Model** | Unstructured chat transcript + local Git worktree | Flat scan output files (JSONL / XML) | **Transactional SQLite World Graph + content-addressed SHA-256 blob store** |
 | **Context Compaction** | Summarizes prose; forgets tested routes, role tokens, and dead ends | N/A (no multi-turn reasoning) | **Flushes structured facts first and re-injects engagement snapshot after `/compact`** |
@@ -82,9 +82,9 @@ The built-in `browser` and `browser_agent` tools launch isolated Chrome/Chromium
 
 PwnTerm opens zero ports by default. Opting into `/remote` or running `pwnterm hub` unlocks a unified Kanban board, asset map, Proof Vault, Split-Pin live CLI, and multi-hop drone orchestration (`node` + `via`) across SSH zero-port and TLS-fingerprint-pinned workers that never touch your LLM API keys. See [Web Workspace (/remote) & Zero-Key Distributed Fleet](/docs/remote-and-fleet/) and [Hypothesis DAG & Sub-Agents](/docs/orchestration-and-subagents/).
 
-### 08. Signed Plugins & OS Kernel Sandbox (`v3.5`) {#plugins}
+### 08. Real C2, MCP & Sandboxed Plugins (`v3.5.1`) {#plugins}
 
-Extend PwnTerm with offline-verified playbook packs, placeholder-only report templates, read-only MCP servers (`mcp__<id>__<tool>`), and per-call approval-gated `pwnterm-c2/1` adapters (Caldera, Sliver, custom). Third-party binary entrypoints require verified Ed25519 signatures and execute exclusively inside macOS Seatbelt or Linux `bubblewrap`. See [Plugin Platform Overview](/docs/plugins-overview/), [Authoring & Packing Plugins](/docs/plugins-authoring/), and [OS Kernel Sandbox](/docs/os-sandbox/).
+Extend PwnTerm with real Caldera/Sliver C2 adapters, read-only MCP (`mcp__<id>__<tool>`), and playbook/report packs. `pwnterm plugin setup` configures a real endpoint, asks for the API key via hidden prompt, and stores it in the `0600` `~/.pwnterm/plugin-env/` store. The agent can search the catalog (`plugin_search`) and propose a bundled install (`plugin_install`), but every install requires a live operator approval; secrets are never model-supplied. Third-party binary entrypoints require verified signatures and execute only inside macOS Seatbelt or Linux `bubblewrap`. See [Plugin Platform Overview](/docs/plugins-overview/), [Authoring & Packing Plugins](/docs/plugins-authoring/), and [OS Kernel Sandbox](/docs/os-sandbox/).
 
 ### 09. Host Hardening & Kestrel Benchmark {#security}
 

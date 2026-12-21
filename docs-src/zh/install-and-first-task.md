@@ -1,6 +1,6 @@
 # 安装与第一场评估任务
 
-PwnTerm 编译为零外部运行时依赖的单个静态 Go 二进制文件（`CGO_ENABLED=0`），单个可执行文件内完整集成了交互式终端 TUI、纯 Go SQLite 引擎、套接字范围与代理网关、确定性 HTTP 验证器、CDP 受控浏览器引擎、`/remote` Web 工作台、`hub`/`drone` 集群协议以及 6 个离线示例插件——无需预先安装 Python、Node.js 或任何外部数据库服务。
+PwnTerm 编译为零外部运行时依赖的单个静态 Go 二进制文件（`CGO_ENABLED=0`），单个可执行文件内完整集成了交互式终端 TUI、纯 Go SQLite 引擎、套接字范围与代理网关、确定性 HTTP 验证器、CDP 受控浏览器引擎、`/remote` Web 工作台、`hub`/`drone` 集群协议以及内置第一方插件目录（真实 Caldera/Sliver C2 配置、只读 MCP、playbook/report 包）——无需预先安装 Python、Node.js 或任何外部数据库服务。
 
 ## 运行环境要求
 

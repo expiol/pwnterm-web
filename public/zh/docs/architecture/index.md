@@ -12,7 +12,7 @@ cmd/pwnterm/                 命令行总入口：TUI、config、task、target�
 ├── internal/query/          模型回合引擎、工具调度、CNY/USD 成本门禁、/compact 状态回注压缩
 ├── internal/orchestrator/   无环假设 DAG 调度器、非阻塞 L3 分支审批与并行分支 Worker
 ├── internal/prompt/         按厂商自动匹配的提示词模板 (aggressive/relaxed/guarded) 与态势拼装
-├── internal/tools/          65 个内置 Agent 工具 + 11 套按触发条件加载的 MIT 漏洞狩猎 Playbook
+├── internal/tools/          67 个内置 Agent 工具 + 11 套按触发条件加载的 MIT 漏洞狩猎 Playbook
 ├── internal/verify/         纯 Go 在线真值验证器 (bola-diff / unauth-exposure / auth-boundary) 与证据胶囊
 ├── internal/egress/         套接字级范围/RoE 网关、通配符 Target Gate 与 v3.2 命名代理路由器
 ├── internal/browser/        原生 Go CDP Chrome 受控浏览器、300 帧录屏环、人工接管租约与远端协同中心

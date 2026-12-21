@@ -12,7 +12,7 @@ Except for initial LLM API key onboarding, almost every runtime setting can be i
 - *"Enroll `ubuntu@10.0.4.12` over SSH as node `dmz-jump` and route `10.24.0.0/16` checks through it."*
 
 > [!NOTE]
-> Security boundaries remain operator-governed even under `--yes` or `bypassPermissions`: the model **cannot** silently widen `allowedProxyProfiles`, **cannot** install or grant plugins (`allowedPlugins`), and **cannot** bypass per-call C2 execution tickets.
+> Security boundaries remain operator-governed even under `--yes` or `bypassPermissions`: the model **cannot** silently widen `allowedProxyProfiles`, **cannot** silently install/enable/grant plugins (`allowedPlugins`), and **cannot** bypass per-call C2 execution tickets. For plugins, the model may read-only search the catalog (`plugin_search`) and **propose** a bundled install (`plugin_install`), but every install shows a live approval card and proceeds only on an operator `y`; `--yes`/bypass/non-interactive runs cannot bypass it, and the model never supplies secrets.
 
 ## Interactive TUI Controls & Slash Palette
 
@@ -28,7 +28,7 @@ Type `/` on an empty line in the TUI to open the interactive fuzzy-filtered comm
 | `/roe` | `show`, `history`, `explain <url>`, `stop`, `resume` | Inspect active Rules of Engagement + SHA-256 hash, test why a URL is allowed/blocked, or trigger emergency stop. |
 | `/targets` | `list`, `approve <host>`, `deny <host>` | Review and approve/deny newly discovered hosts held by the wildcard Target Gate. |
 | `/proxy` | `status`, `custom`, `reconnect`, `llm`, `save`, `clear`, `profiles`, `profile reconnect <id>`, `task [show\|set\|clear]` | Manage the global fail-closed proxy kill-switch and v3.2 named per-task Proxy Profiles. |
-| `/plugin` | `list`, `examples`, `demo <id>`, `use <id>`, `inspect <id>`, `doctor <id>`, `help` | Browse embedded offline demos, enable/authorize task plugins, and diagnose sandbox or env readiness. |
+| `/plugin` | `list`, `catalog`, `add <id>`, `setup c2-caldera\|c2-sliver`, `secret set\|clear\|list`, `use <id>`, `inspect <id>`, `doctor <id>`, `help` | Browse real bundled integrations, configure real C2 + the 0600 secret store, enable/authorize task plugins, and diagnose readiness. |
 | `/finding` | `list` | List verified findings vs unverified candidates for the active task. |
 | `/report` | `markdown`, `html`, `zip`, `executive`, `technical` | Export engagement reports or SHA-256-manifested evidence ZIP bundles. |
 | `/remote` | `local` | Start (if needed) and open the local authenticated Web Workspace (`127.0.0.1`) in your browser. |

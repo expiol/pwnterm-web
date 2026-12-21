@@ -2,7 +2,7 @@
 
 > 记住整场测试的资产与凭证，管住代理与边界，每条结论都带真实证据。
 
-- 版本: 3.5.0
+- 版本: 3.5.1
 - 平台: macOS, Linux, Windows
 - 许可与价格: MIT 许可，免费开源。无需注册账号，默认不发送遥测。
 - 原始页面: https://pwnterm.sh/zh/
@@ -31,7 +31,7 @@ go install github.com/expiol/pwnterm/cmd/pwnterm@latest
 - **越权与浏览器**: 一次对比多身份接口权限，也能驱动受控 Chrome 跑通现代 Web 流程。
 - **真值证据**: 在线确定性验证器复核漏洞，封存报文与一键重放的证据胶囊。
 - **代理熔断**: 命名代理配置拦截越界目标；代理一旦掉线立刻断网锁死，不漏真 IP。
-- **沙箱插件**: 支持 Ed25519 签名插件包、MCP 适配与 Seatbelt / bubblewrap 系统沙箱。
+- **沙箱插件**: 真实 C2（Caldera/Sliver）、只读 MCP 与 playbook；操作员审批安装、0600 密钥仓与 Seatbelt / bubblewrap 系统沙箱。
 - **免密钥多机**: 需要时打开 `/remote`，零模型密钥下放统管本机与远端跳板机。
 
 ## 与编程 Agent 的区别

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Authoring, Signing &amp; Packing Custom Plugins — PwnTerm v3.5.0 Docs</title>
-  <meta name="description" content="Full developer specification for pwnterm-plugin.json v1, Playbook &amp; Report content packs, read-only Stdio/HTTP MCP adapters, the pwnterm-c2/1 NDJSON JSON-RPC 2.0 protocol, and Ed25519 .pwnterm-plugin bundles.">
+  <title>Authoring, Signing &amp; Packing Custom Plugins — PwnTerm v3.5.1 Docs</title>
+  <meta name="description" content="Full developer specification for pwnterm-plugin.json v1, Playbook &amp; Report content packs, read-only Stdio/HTTP MCP adapters, the pwnterm-c2/1 NDJSON JSON-RPC 2.0 protocol, real C2 setup/secret store, agent-approved installs, and Ed25519 .pwnterm-plugin bundles.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15161b" media="(prefers-color-scheme: dark)">
@@ -28,27 +28,27 @@
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PwnTerm Docs">
-  <meta property="og:title" content="Authoring, Signing &amp; Packing Custom Plugins — PwnTerm v3.5.0 Docs">
-  <meta property="og:description" content="Full developer specification for pwnterm-plugin.json v1, Playbook &amp; Report content packs, read-only Stdio/HTTP MCP adapters, the pwnterm-c2/1 NDJSON JSON-RPC 2.0 protocol, and Ed25519 .pwnterm-plugin bundles.">
+  <meta property="og:title" content="Authoring, Signing &amp; Packing Custom Plugins — PwnTerm v3.5.1 Docs">
+  <meta property="og:description" content="Full developer specification for pwnterm-plugin.json v1, Playbook &amp; Report content packs, read-only Stdio/HTTP MCP adapters, the pwnterm-c2/1 NDJSON JSON-RPC 2.0 protocol, real C2 setup/secret store, agent-approved installs, and Ed25519 .pwnterm-plugin bundles.">
   <meta property="og:url" content="https://pwnterm.sh/docs/plugins-authoring/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Authoring, Signing &amp; Packing Custom Plugins — PwnTerm v3.5.0 Docs">
-  <meta name="twitter:description" content="Full developer specification for pwnterm-plugin.json v1, Playbook &amp; Report content packs, read-only Stdio/HTTP MCP adapters, the pwnterm-c2/1 NDJSON JSON-RPC 2.0 protocol, and Ed25519 .pwnterm-plugin bundles.">
+  <meta name="twitter:title" content="Authoring, Signing &amp; Packing Custom Plugins — PwnTerm v3.5.1 Docs">
+  <meta name="twitter:description" content="Full developer specification for pwnterm-plugin.json v1, Playbook &amp; Report content packs, read-only Stdio/HTTP MCP adapters, the pwnterm-c2/1 NDJSON JSON-RPC 2.0 protocol, real C2 setup/secret store, agent-approved installs, and Ed25519 .pwnterm-plugin bundles.">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Authoring, Signing & Packing Custom Plugins — PwnTerm v3.5.0 Docs",
-  "description": "Full developer specification for pwnterm-plugin.json v1, Playbook & Report content packs, read-only Stdio/HTTP MCP adapters, the pwnterm-c2/1 NDJSON JSON-RPC 2.0 protocol, and Ed25519 .pwnterm-plugin bundles.",
+  "headline": "Authoring, Signing & Packing Custom Plugins — PwnTerm v3.5.1 Docs",
+  "description": "Full developer specification for pwnterm-plugin.json v1, Playbook & Report content packs, read-only Stdio/HTTP MCP adapters, the pwnterm-c2/1 NDJSON JSON-RPC 2.0 protocol, real C2 setup/secret store, agent-approved installs, and Ed25519 .pwnterm-plugin bundles.",
   "url": "https://pwnterm.sh/docs/plugins-authoring/",
   "inLanguage": "en",
-  "version": "3.5.0",
+  "version": "3.5.1",
   "isPartOf": {
     "@type": "WebSite",
     "name": "PwnTerm Documentation",
@@ -115,7 +115,7 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
 <ul class="docs-nav-list">
-<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Setup</a></li>
 <li><a href="/docs/plugins-authoring/" class="active" aria-current="page">Authoring, MCP &amp; C2</a></li>
 <li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
 </ul></div>
@@ -124,7 +124,7 @@
 <ul class="docs-nav-list">
 <li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
 <li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
-<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 67 Tools</a></li>
 </ul></div>
     </aside>
 
@@ -163,7 +163,7 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">Plugins &amp; OS Sandbox</div>
 <ul class="docs-nav-list">
-<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Demos</a></li>
+<li><a href="/docs/plugins-overview/">Plugin Overview &amp; Setup</a></li>
 <li><a href="/docs/plugins-authoring/" class="active" aria-current="page">Authoring, MCP &amp; C2</a></li>
 <li><a href="/docs/os-sandbox/">OS Kernel Sandbox</a></li>
 </ul></div>
@@ -172,7 +172,7 @@
 <ul class="docs-nav-list">
 <li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
 <li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
-<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 65 Tools</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 67 Tools</a></li>
 </ul></div>
           </div>
         </details>
@@ -183,7 +183,11 @@
 <li class="is-sub"><a href="#2-report-safe-placeholder-report-pack">2. report — Safe Placeholder Report Pack</a></li>
 <li class="is-sub"><a href="#3-stdio-mcp-4-http-mcp-read-only-mcp-tool-adapters">3. stdio-mcp &amp; 4. http-mcp — Read-Only MCP Tool Adapters</a></li>
 <li class="is-sub"><a href="#5-c2-adapter-the-pwnterm-c2-1-broker-protocol">5. c2-adapter — The pwnterm-c2/1 Broker Protocol</a></li>
-<li><a href="#signing-single-file-pwnterm-plugin-packaging-v3-5">Signing &amp; Single-File .pwnterm-plugin Packaging (v3.5)</a></li></ul></details>
+<li><a href="#signing-single-file-pwnterm-plugin-packaging-v3-5">Signing &amp; Single-File .pwnterm-plugin Packaging (v3.5)</a></li>
+<li><a href="#real-c2-setup-secret-store-agent-approved-installs-v3-5-1">Real C2 Setup, Secret Store &amp; Agent-Approved Installs (v3.5.1)</a></li>
+<li class="is-sub"><a href="#bundled-first-party-plugins-catalog-add-setup">Bundled first-party plugins: catalog / add / setup</a></li>
+<li class="is-sub"><a href="#operator-plugin-env-secret-store">Operator plugin-env secret store</a></li>
+<li class="is-sub"><a href="#agent-plugin-search-operator-approved-plugin-install">Agent plugin_search + operator-approved plugin_install</a></li></ul></details>
       </div>
 
       <header class="docs-page-head">
@@ -191,10 +195,10 @@
           <a href="/docs/">Docs</a>
           <span>/</span>
           <span>Plugins &amp; OS Sandbox</span>
-          <span class="docs-ver-pill">v3.5.0</span>
+          <span class="docs-ver-pill">v3.5.1</span>
         </div>
         <h1>Authoring, Signing &amp; Packing Custom Plugins</h1>
-        <p class="docs-page-desc">Full developer specification for pwnterm-plugin.json v1, Playbook &amp; Report content packs, read-only Stdio/HTTP MCP adapters, the pwnterm-c2/1 NDJSON JSON-RPC 2.0 protocol, and Ed25519 .pwnterm-plugin bundles.</p>
+        <p class="docs-page-desc">Full developer specification for pwnterm-plugin.json v1, Playbook &amp; Report content packs, read-only Stdio/HTTP MCP adapters, the pwnterm-c2/1 NDJSON JSON-RPC 2.0 protocol, real C2 setup/secret store, agent-approved installs, and Ed25519 .pwnterm-plugin bundles.</p>
         <div class="docs-page-actions">
           <a href="/docs/plugins-authoring/index.md" type="text/markdown">Markdown</a>
           <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog ↗</a>
@@ -285,7 +289,7 @@
 pwnterm plugin keygen --name redteam-release
 
 # 2. Option A: Pack a self-contained .pwnterm-plugin bundle (manifest + pubkey + sig + files)
-pwnterm plugin pack ./my-adapter --key redteam-release -o ./corp-asset-kb.pwnterm-plugin
+pwnterm plugin pack ./my-adapter --key redteam-release --out ./corp-asset-kb.pwnterm-plugin
 
 #    Option B: Or create a detached signature (.sig written OUTSIDE the package dir)
 pwnterm plugin sign ./my-adapter --key redteam-release
@@ -296,10 +300,25 @@ pwnterm plugin use ./corp-asset-kb.pwnterm-plugin --task PWN-1
 
 # 4. Re-verify lockfile integrity anytime
 pwnterm plugin verify corp-asset-kb</code></pre></div>
+<h2 id="real-c2-setup-secret-store-agent-approved-installs-v3-5-1" class="doc-heading doc-h2">Real C2 Setup, Secret Store &amp; Agent-Approved Installs (<code>v3.5.1</code>)<a class="doc-anchor" href="#real-c2-setup-secret-store-agent-approved-installs-v3-5-1" aria-label="Anchor">#</a></h2>
+<h3 id="bundled-first-party-plugins-catalog-add-setup" class="doc-heading doc-h3">Bundled first-party plugins: <code>catalog</code> / <code>add</code> / <code>setup</code><a class="doc-anchor" href="#bundled-first-party-plugins-catalog-add-setup" aria-label="Anchor">#</a></h3>
+<p><code>pwnterm plugin catalog</code> lists the five real bundled packages (<code>c2-caldera</code>, <code>c2-sliver</code>, <code>mcp-cve-kb</code>, <code>playbook-authz-review</code>, <code>report-executive-brief</code>) with requirements and the exact next command. <code>pwnterm plugin add &lt;id&gt; --task PWN-1</code> installs/enables/authorizes a no-config bundled plugin (<code>mcp-cve-kb</code>, playbook/report) with your persistent local operator key (<code>default</code>, auto-created; <code>official=false</code>). Real C2 needs your own endpoint/config:</p>
+<div class="doc-code"><div class="doc-code-bar"><span>bash</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>pwnterm plugin setup c2-caldera --url https://caldera.example:8443 --task PWN-1
+pwnterm plugin setup c2-sliver --config ~/sliver.cfg --bridge-url https://bridge.example:8443 --task PWN-1</code></pre></div>
+<p><code>setup</code> validates the URL/config (https non-loopback, loopback http; no credentials/query/fragment; metadata/link-local blocked; Sliver <code>.cfg</code> JSON + PEM), rewrites <code>permissions.network</code> to the URL&#x27;s <code>host:port</code>, signs the configured manifest with your local operator key, installs through <code>Store.Install</code>, enables it and (with <code>--task</code>) authorizes the task. Same config is idempotent; a different config requires <code>plugin remove</code> first. <code>--dry-run</code> writes nothing; <code>--no-store</code> skips the env file and prints export hints; <code>--api-key-env</code>, <code>--api-key-stdin</code>, <code>--bridge-token-env</code>, <code>--bridge-token-stdin</code>, <code>--key</code> override inputs/keys.</p>
+<h3 id="operator-plugin-env-secret-store" class="doc-heading doc-h3">Operator plugin-env secret store<a class="doc-anchor" href="#operator-plugin-env-secret-store" aria-label="Anchor">#</a></h3>
+<p><code>plugin setup</code> reads the Caldera API key (or optional Sliver bridge token) from a hidden terminal prompt, <code>--api-key-stdin</code>/<code>--api-key-env</code>, an existing stored value, or the process env. Values are stored only in:</p>
+<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>~/.pwnterm/plugin-env/&lt;id&gt;.env     # 0600 file / 0700 dir, atomic, symlink-safe</code></pre></div>
+<p>Only manifest-declared <code>permissions.secrets</code> (<code>env:VAR</code>) names are stored/injected; process env wins over stored values; <code>plugin remove</code> deletes the env file. <code>pwnterm plugin secret set|clear|list &lt;id&gt; ...</code> (TUI <code>/plugin secret set|clear|list</code>) manages the store; <code>set</code> uses a hidden prompt or <code>--stdin</code>; <code>list</code>/<code>doctor</code> show only <code>set (env)</code>, <code>set (stored, hidden)</code>, or <code>not set</code>. Secrets never appear in the manifest, lockfile, audit log, errors, or model context. <strong><code>http-mcp</code> cannot declare <code>env:</code> secrets</strong> (no header-injection mapping exists); such manifests are rejected instead of false-green.</p>
+<h3 id="agent-plugin-search-operator-approved-plugin-install" class="doc-heading doc-h3">Agent <code>plugin_search</code> + operator-approved <code>plugin_install</code><a class="doc-anchor" href="#agent-plugin-search-operator-approved-plugin-install" aria-label="Anchor">#</a></h3>
+<ul class="doc-list">
+<li><code>plugin_search</code> is a read-only, always-resident tool available to the main agent and sub-agents. It searches the real bundled catalog and installed plugins by capability/keyword, returning requirements, installed/enabled state, fresh task authorization, secret env <strong>names</strong> set/missing (never values), and whether the agent may propose an install. Internal test adapters and arbitrary bundles are never returned.</li>
+<li><code>plugin_install</code> is main-agent-only and discovered via <code>ToolSearch &quot;plugin_install&quot;</code>. The agent may <strong>propose</strong> installing one bundled first-party plugin (<code>mcp-cve-kb</code>, playbook/report packs, <code>c2-caldera</code> with <code>url</code>, <code>c2-sliver</code> with <code>config</code> + <code>bridge_url</code>); arbitrary bundles/dirs/URLs and test-only adapters are rejected. Every call shows a live approval card (id/version/kind, bundled source + SHA-256, permissions/network/secret names, task, URL/config/bridge URL, action = install + enable + task allow) and proceeds only on an operator <code>y</code>. <code>--yes</code>, <code>AutoApprove</code>, <code>bypassPermissions</code>, non-interactive/print/JSON/daemon, sub-agents and plan mode cannot bypass it. The approval is a one-shot 2-minute ticket bound to the exact request; RoE kill-switch/expiry/explicit <code>local_admin</code> deny and taint/injection warnings run before the card; non-interactive runs are denied before any config file is read. The model never supplies API keys/tokens — a missing required secret returns the operator <code>/plugin secret set &lt;id&gt; &lt;VAR&gt;</code> command. C2 <code>execute</code>/<code>stop</code> still requires its own live per-call approval.</li>
+</ul>
       </div>
 
       <nav class="docs-pager" aria-label="Pagination">
-<a class="docs-pager-card is-prev" href="/docs/plugins-overview/"><span>← Previous</span><strong>Plugin Platform Architecture &amp; v3.5 Quick Start</strong></a>
+<a class="docs-pager-card is-prev" href="/docs/plugins-overview/"><span>← Previous</span><strong>Plugin Platform Architecture &amp; Real Plugin Setup (v3.5.1)</strong></a>
 <a class="docs-pager-card is-next" href="/docs/os-sandbox/"><span>Next →</span><strong>OS Kernel Sandbox: macOS Seatbelt &amp; Linux bubblewrap</strong></a>
 </nav>
     </article>
@@ -315,13 +334,17 @@ pwnterm plugin verify corp-asset-kb</code></pre></div>
 <li class="is-sub"><a href="#3-stdio-mcp-4-http-mcp-read-only-mcp-tool-adapters">3. stdio-mcp &amp; 4. http-mcp — Read-Only MCP Tool Adapters</a></li>
 <li class="is-sub"><a href="#5-c2-adapter-the-pwnterm-c2-1-broker-protocol">5. c2-adapter — The pwnterm-c2/1 Broker Protocol</a></li>
 <li><a href="#signing-single-file-pwnterm-plugin-packaging-v3-5">Signing &amp; Single-File .pwnterm-plugin Packaging (v3.5)</a></li>
+<li><a href="#real-c2-setup-secret-store-agent-approved-installs-v3-5-1">Real C2 Setup, Secret Store &amp; Agent-Approved Installs (v3.5.1)</a></li>
+<li class="is-sub"><a href="#bundled-first-party-plugins-catalog-add-setup">Bundled first-party plugins: catalog / add / setup</a></li>
+<li class="is-sub"><a href="#operator-plugin-env-secret-store">Operator plugin-env secret store</a></li>
+<li class="is-sub"><a href="#agent-plugin-search-operator-approved-plugin-install">Agent plugin_search + operator-approved plugin_install</a></li>
       </ul>
     </aside>
   </main>
 
   <footer class="site-footer">
     <div class="docs-wrap footer-inner">
-      <p><strong>PwnTerm v3.5.0</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
+      <p><strong>PwnTerm v3.5.1</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="/">Home</a>
         <a href="/docs/">Docs</a>
