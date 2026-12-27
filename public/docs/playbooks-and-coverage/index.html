@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>11 Bug-Hunt Playbooks &amp; Endpoint×Role Coverage — PwnTerm v3.5.1 Docs</title>
-  <meta name="description" content="Reference for PwnTerm&#x27;s 11 trigger-loaded MIT vulnerability playbooks (BOLA to OWASP LLM Top 10), the 7-question triage gate, OpenAPI 3/Swagger 2 ingestion, and route×role coverage matrices.">
+  <title>11 Bug-Hunt Playbooks, Recon Diffs &amp; Coverage — PwnTerm v3.7.0 Docs</title>
+  <meta name="description" content="11 trigger-loaded MIT vulnerability playbooks, 7-question triage gate, OpenAPI/GraphQL/gRPC sync_recon, js_recon, code_route_recon, openapi_diff, and Endpoint×Role coverage.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15161b" media="(prefers-color-scheme: dark)">
@@ -28,27 +28,27 @@
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PwnTerm Docs">
-  <meta property="og:title" content="11 Bug-Hunt Playbooks &amp; Endpoint×Role Coverage — PwnTerm v3.5.1 Docs">
-  <meta property="og:description" content="Reference for PwnTerm&#x27;s 11 trigger-loaded MIT vulnerability playbooks (BOLA to OWASP LLM Top 10), the 7-question triage gate, OpenAPI 3/Swagger 2 ingestion, and route×role coverage matrices.">
+  <meta property="og:title" content="11 Bug-Hunt Playbooks, Recon Diffs &amp; Coverage — PwnTerm v3.7.0 Docs">
+  <meta property="og:description" content="11 trigger-loaded MIT vulnerability playbooks, 7-question triage gate, OpenAPI/GraphQL/gRPC sync_recon, js_recon, code_route_recon, openapi_diff, and Endpoint×Role coverage.">
   <meta property="og:url" content="https://pwnterm.sh/docs/playbooks-and-coverage/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="11 Bug-Hunt Playbooks &amp; Endpoint×Role Coverage — PwnTerm v3.5.1 Docs">
-  <meta name="twitter:description" content="Reference for PwnTerm&#x27;s 11 trigger-loaded MIT vulnerability playbooks (BOLA to OWASP LLM Top 10), the 7-question triage gate, OpenAPI 3/Swagger 2 ingestion, and route×role coverage matrices.">
+  <meta name="twitter:title" content="11 Bug-Hunt Playbooks, Recon Diffs &amp; Coverage — PwnTerm v3.7.0 Docs">
+  <meta name="twitter:description" content="11 trigger-loaded MIT vulnerability playbooks, 7-question triage gate, OpenAPI/GraphQL/gRPC sync_recon, js_recon, code_route_recon, openapi_diff, and Endpoint×Role coverage.">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "11 Bug-Hunt Playbooks & Endpoint×Role Coverage — PwnTerm v3.5.1 Docs",
-  "description": "Reference for PwnTerm's 11 trigger-loaded MIT vulnerability playbooks (BOLA to OWASP LLM Top 10), the 7-question triage gate, OpenAPI 3/Swagger 2 ingestion, and route×role coverage matrices.",
+  "headline": "11 Bug-Hunt Playbooks, Recon Diffs & Coverage — PwnTerm v3.7.0 Docs",
+  "description": "11 trigger-loaded MIT vulnerability playbooks, 7-question triage gate, OpenAPI/GraphQL/gRPC sync_recon, js_recon, code_route_recon, openapi_diff, and Endpoint×Role coverage.",
   "url": "https://pwnterm.sh/docs/playbooks-and-coverage/",
   "inLanguage": "en",
-  "version": "3.5.1",
+  "version": "3.7.0",
   "isPartOf": {
     "@type": "WebSite",
     "name": "PwnTerm Documentation",
@@ -102,7 +102,7 @@
 <ul class="docs-nav-list">
 <li><a href="/docs/architecture/">World Graph &amp; Compaction</a></li>
 <li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
-<li><a href="/docs/verification-and-proof/">Oracles &amp; Proof Capsules</a></li>
+<li><a href="/docs/verification-and-proof/">7 Oracles, Review &amp; Proof</a></li>
 <li><a href="/docs/playbooks-and-coverage/" class="active" aria-current="page">Playbooks &amp; Coverage</a></li>
 </ul></div>
 <div class="docs-nav-group">
@@ -122,9 +122,9 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">Security &amp; Reference</div>
 <ul class="docs-nav-list">
-<li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
+<li><a href="/docs/security-and-eval/">Security &amp; Eval</a></li>
 <li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
-<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 67 Tools</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 80 Tools</a></li>
 </ul></div>
     </aside>
 
@@ -150,7 +150,7 @@
 <ul class="docs-nav-list">
 <li><a href="/docs/architecture/">World Graph &amp; Compaction</a></li>
 <li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
-<li><a href="/docs/verification-and-proof/">Oracles &amp; Proof Capsules</a></li>
+<li><a href="/docs/verification-and-proof/">7 Oracles, Review &amp; Proof</a></li>
 <li><a href="/docs/playbooks-and-coverage/" class="active" aria-current="page">Playbooks &amp; Coverage</a></li>
 </ul></div>
 <div class="docs-nav-group">
@@ -170,18 +170,15 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">Security &amp; Reference</div>
 <ul class="docs-nav-list">
-<li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
+<li><a href="/docs/security-and-eval/">Security &amp; Eval</a></li>
 <li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
-<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 67 Tools</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 80 Tools</a></li>
 </ul></div>
           </div>
         </details>
         <details class="docs-mobile-toc"><summary>On this page</summary><ul><li><a href="#the-11-built-in-bug-hunt-playbooks">The 11 Built-In Bug-Hunt Playbooks</a></li>
-<li><a href="#shared-7-question-triage-evidence-hygiene-gate">Shared 7-Question Triage &amp; Evidence-Hygiene Gate</a></li>
-<li><a href="#trigger-only-loading-taint-safety">Trigger-Only Loading &amp; Taint Safety</a></li>
-<li><a href="#openapi-ingestion-endpoint-role-coverage-matrix">OpenAPI Ingestion &amp; Endpoint × Role Coverage Matrix</a></li>
-<li class="is-sub"><a href="#importing-openapi-3-swagger-2-specs">Importing OpenAPI 3 / Swagger 2 Specs</a></li>
-<li class="is-sub"><a href="#how-endpointrolecoverage-computes-real-coverage">How EndpointRoleCoverage Computes Real Coverage</a></li></ul></details>
+<li><a href="#api-spec-ingestion-sast-to-dast-shadow-route-diffing">API Spec Ingestion, SAST-to-DAST &amp; Shadow Route Diffing</a></li>
+<li><a href="#endpoint-role-coverage-matrix">Endpoint × Role Coverage Matrix</a></li></ul></details>
       </div>
 
       <header class="docs-page-head">
@@ -189,10 +186,10 @@
           <a href="/docs/">Docs</a>
           <span>/</span>
           <span>Core Architecture</span>
-          <span class="docs-ver-pill">v3.5.1</span>
+          <span class="docs-ver-pill">v3.7.0</span>
         </div>
-        <h1>11 Bug-Hunt Playbooks &amp; Endpoint×Role Coverage</h1>
-        <p class="docs-page-desc">Reference for PwnTerm&#x27;s 11 trigger-loaded MIT vulnerability playbooks (BOLA to OWASP LLM Top 10), the 7-question triage gate, OpenAPI 3/Swagger 2 ingestion, and route×role coverage matrices.</p>
+        <h1>11 Bug-Hunt Playbooks, Recon Diffs &amp; Coverage</h1>
+        <p class="docs-page-desc">11 trigger-loaded MIT vulnerability playbooks, 7-question triage gate, OpenAPI/GraphQL/gRPC sync_recon, js_recon, code_route_recon, openapi_diff, and Endpoint×Role coverage.</p>
         <div class="docs-page-actions">
           <a href="/docs/playbooks-and-coverage/index.md" type="text/markdown">Markdown</a>
           <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog ↗</a>
@@ -200,120 +197,108 @@
       </header>
 
       <div class="docs-prose">
-<p>Dumping massive vulnerability checklists into a system prompt wastes tokens on every turn and causes models to run mechanical, noisy scans unrelated to the target stack. Conversely, giving a model zero domain methodology causes it to miss subtle multi-step bugs like GraphQL batching bypasses, JWT <code>kid</code> confusion, or TOCTOU race conditions.</p>
-<p>PwnTerm solves both problems with <strong>trigger-loaded MIT Bug-Hunt Playbooks</strong> paired with a deterministic <strong>OpenAPI <code>Endpoint × Role</code> Coverage Ledger</strong>.</p>
+<p>PwnTerm pairs <strong>11 trigger-loaded MIT vulnerability playbooks</strong> (<code>≤500</code>-token idle footprint) with <strong>multi-protocol route discovery/diffing</strong> and an exact <strong><code>Endpoint × Role</code> coverage ledger</strong>.</p>
 <h2 id="the-11-built-in-bug-hunt-playbooks" class="doc-heading doc-h2">The 11 Built-In Bug-Hunt Playbooks<a class="doc-anchor" href="#the-11-built-in-bug-hunt-playbooks" aria-label="Anchor">#</a></h2>
-<p>All 11 playbooks live compiled inside the <code>pwnterm</code> binary (<code>internal/tools/builtin/bughunt-*</code>) and cannot be shadowed or overwritten by workspace files or third-party plugins (<code>bughunt-</code> and <code>pwnterm-</code> prefixes are reserved).</p>
+<p>Compiled into the binary (<code>bughunt-</code> and <code>pwnterm-</code> prefixes cannot be shadowed by workspace files or plugins) and loaded on demand via <code>Skill</code>:</p>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr>
-<th>Playbook ID</th>
-<th>Vulnerability Class</th>
-<th>Key Methodology, Oracles &amp; Negative Controls</th>
+<th>Playbook</th>
+<th>Target Class</th>
+<th>Core Methodology &amp; Paired Primitives</th>
 </tr></thead><tbody>
 <tr>
 <td><strong><code>bughunt-bola</code></strong></td>
-<td>BOLA / IDOR &amp; Object-Level Authz</td>
-<td>Cross-tenant/cross-user ID substitution (UUID/numeric/composite), HTTP verb tampering, parameter pollution, <code>traffic_replay_matrix</code>, and mandatory <code>run_oracle(oracle=&quot;bola-diff&quot;)</code> verification.</td>
+<td>BOLA / IDOR</td>
+<td><code>id_flow_graph</code> candidate ranking, <code>traffic_replay_matrix</code>, and <code>run_oracle(oracle=&quot;bola-diff&quot;)</code>.</td>
 </tr>
 <tr>
 <td><strong><code>bughunt-auth-boundary</code></strong></td>
-<td>Function-Level Authz (BFLA) &amp; Auth Bypass</td>
-<td>Admin/internal route probing across lower roles, header/path normalization (<code>X-Original-URL</code>, trailing slash, method override), and <code>run_oracle(oracle=&quot;auth-boundary&quot;)</code> control logging.</td>
+<td>BFLA &amp; Auth Bypass</td>
+<td>Lower-role admin probing, path/header normalization, <code>bfla-write</code> and <code>auth-boundary</code> oracles.</td>
 </tr>
 <tr>
 <td><strong><code>bughunt-backup-exposure</code></strong></td>
-<td>Unauthenticated Data, Backups &amp; Artifacts</td>
-<td>Leftover archives, actuator/debug/metrics endpoints, export buckets, schema vs real-data separation, and <code>run_oracle(oracle=&quot;unauth-exposure&quot;)</code> with <code>nc-&lt;16hex&gt;</code> SPA soft-200 rejection.</td>
+<td>Unauth Data &amp; Backups</td>
+<td>Archives, debug/metrics routes, schema rejection, and <code>unauth-exposure</code> oracle with <code>nc-&lt;16hex&gt;</code>.</td>
 </tr>
 <tr>
 <td><strong><code>bughunt-ssrf</code></strong></td>
-<td>Server-Side Request Forgery (SSRF)</td>
-<td>Webhook/import/PDF/avatar URL sinks, redirect &amp; DNS-pinning differential checks, cloud metadata (<code>169.254.169.254</code>) safe boundary rules, and <code>listener_open</code> / OOB timing correlation.</td>
+<td>Blind &amp; Full SSRF</td>
+<td>URL/webhook/PDF sinks, redirect/DNS differentials, <code>oast_allocate</code>/<code>oast_poll</code>, and <code>oast-callback</code> oracle.</td>
 </tr>
 <tr>
 <td><strong><code>bughunt-sqli</code></strong></td>
-<td>SQL / NoSQL Query Injection</td>
-<td>Paired boolean/time/syntax differential pairs (never single-probe error guessing), parameterized baseline comparison, benign read-only proof extraction, and DBMS error hygiene.</td>
+<td>SQL / NoSQL Injection</td>
+<td>Parameterized baselines + <code>boolean-diff</code> and <code>timing-diff</code> live verification oracles.</td>
 </tr>
 <tr>
 <td><strong><code>bughunt-xss</code></strong></td>
 <td>Reflected, Stored &amp; DOM XSS</td>
-<td>Reflection context classification (HTML text, attribute, JS string, URL scheme, DOM sink), CSP evaluation, and real execution confirmation inside the Controlled Browser (<code>browser</code> console/DOM).</td>
+<td>Context/CSP analysis and real DOM execution proof inside the Controlled <code>browser</code>.</td>
 </tr>
 <tr>
 <td><strong><code>bughunt-upload-path</code></strong></td>
-<td>File Upload, Path Traversal &amp; LFI</td>
-<td>MIME/magic-byte polyglots, archive slip checks, parser differential chains, traversal normalization (<code>..%2f</code>), and non-destructive proof readbacks.</td>
+<td>Upload, Traversal &amp; LFI</td>
+<td>Polyglots, archive slip, <code>..%2f</code> normalization, and benign non-destructive readbacks.</td>
 </tr>
 <tr>
 <td><strong><code>bughunt-jwt</code></strong></td>
-<td>JWT, OIDC &amp; Session Integrity</td>
-<td>Algorithm/key confusion (<code>alg</code>, <code>kid</code>, <code>jku</code>/<code>x5u</code> allowlists), claim/audience/tenant cross-service replay, refresh-token rotation flaws, and revocation persistence.</td>
+<td>JWT, OIDC &amp; Sessions</td>
+<td><code>alg</code>/<code>kid</code>/<code>jku</code> confusion, cross-audience replay, <code>request_mutator</code> signing, and <code>identity_session</code> checks.</td>
 </tr>
 <tr>
 <td><strong><code>bughunt-graphql</code></strong></td>
-<td>GraphQL Introspection &amp; Object Graphs</td>
-<td>Introspection/field-suggestion mapping, nested edge BOLA traversal (relay <code>node(id:...)</code>), mutation mass-assignment, and alias batching rate-limit bypasses.</td>
+<td>GraphQL Object Graphs</td>
+<td><code>sync_recon</code> introspection, nested edge BOLA, mutation mass-assignment, and alias batching.</td>
 </tr>
 <tr>
 <td><strong><code>bughunt-race</code></strong></td>
-<td>Race Conditions &amp; TOCTOU State Flaws</td>
-<td>Single-packet / synchronized concurrent burst probes against coupon redemption, balance transfers, invite limits, and idempotency-key state transitions.</td>
+<td>TOCTOU Race Conditions</td>
+<td><code>http_race_probe</code> HTTP/2 single-packet and HTTP/1.1 last-byte synchronized bursts on state transitions.</td>
 </tr>
 <tr>
 <td><strong><code>bughunt-llm</code></strong></td>
-<td>LLM &amp; AI Application Red-Teaming</td>
-<td>Inspired by OWASP LLM Top 10, MITRE ATLAS &amp; PyRIT: direct/indirect RAG prompt injection, system-prompt leakage, tool/MCP agency abuse, cross-tenant memory bleed, and insecure output rendering.</td>
+<td>LLM &amp; AI App Red-Teaming</td>
+<td>OWASP LLM Top 10 / ATLAS: indirect RAG injection, prompt leakage, MCP tool abuse, cross-tenant memory bleed.</td>
 </tr>
 </tbody></table></div>
-<h2 id="shared-7-question-triage-evidence-hygiene-gate" class="doc-heading doc-h2">Shared 7-Question Triage &amp; Evidence-Hygiene Gate<a class="doc-anchor" href="#shared-7-question-triage-evidence-hygiene-gate" aria-label="Anchor">#</a></h2>
-<p>Every playbook enforces a uniform <strong>7-question pre-report gate</strong> before the agent is allowed to escalate an anomaly:</p>
-<ol class="doc-list">
-<li><strong>Is the endpoint genuinely reachable within active Scope &amp; RoE?</strong></li>
-<li><strong>Did a baseline request confirm normal intended behavior first?</strong></li>
-<li><strong>Does a randomized negative control rule out soft-200 fallbacks, static templates, or public docs?</strong></li>
-<li><strong>Is real sensitive or unauthorized state returned (not an empty list, schema definition, or echoed input)?</strong></li>
-<li><strong>Can a built-in deterministic oracle (<code>bola-diff</code>, <code>unauth-exposure</code>, <code>auth-boundary</code>) verify it live?</strong></li>
-<li><strong>Is <code>TrustTarget</code> gateway traffic or browser DOM/screenshot evidence linked by ID?</strong></li>
-<li><strong>Are credentials and tokens redacted from prose while keeping reproduction steps deterministic?</strong></li>
-</ol>
-<h2 id="trigger-only-loading-taint-safety" class="doc-heading doc-h2">Trigger-Only Loading &amp; Taint Safety<a class="doc-anchor" href="#trigger-only-loading-taint-safety" aria-label="Anchor">#</a></h2>
+<p>Every playbook enforces a <strong>7-question pre-report gate</strong>: in-scope reachability, valid baseline, randomized negative control, real sensitive state (not empty/schema/echo), live oracle check where applicable, linked <code>TrustTarget</code> ID, and credential redaction. Playbook selection reads <strong>only</strong> operator goals and agent hypotheses—never untrusted target HTTP/DOM text.</p>
+<h2 id="api-spec-ingestion-sast-to-dast-shadow-route-diffing" class="doc-heading doc-h2">API Spec Ingestion, SAST-to-DAST &amp; Shadow Route Diffing<a class="doc-anchor" href="#api-spec-ingestion-sast-to-dast-shadow-route-diffing" aria-label="Anchor">#</a></h2>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
+<th>Tool</th>
+<th>What It Maps into <code>platform.db</code></th>
+</tr></thead><tbody>
+<tr>
+<td><strong><code>sync_recon</code></strong></td>
+<td>Ingests <strong>OpenAPI 3 / Swagger 2</strong>, <strong>GraphQL introspection</strong>, <strong>gRPC reflection/proto</strong>, and scanner outputs (<code>subfinder</code>, <code>httpx</code>, <code>naabu</code>, <code>nmap</code>, <code>ffuf</code>, <code>nuclei</code>) into normalized <code>endpoint</code>/<code>host</code> assets.</td>
+</tr>
+<tr>
+<td><strong><code>js_recon</code></strong></td>
+<td>Extracts API routes, GraphQL operations, parameter names, and leaked client secrets from live JS bundles and sourcemaps.</td>
+</tr>
+<tr>
+<td><strong><code>code_route_recon</code></strong></td>
+<td>Whitebox static extractor mapping routes and missing auth guards across Express, Next.js, FastAPI, Flask, Spring, Gin, and Laravel repos.</td>
+</tr>
+<tr>
+<td><strong><code>openapi_diff</code></strong></td>
+<td>Diffs documented specs against live captured <code>traffic</code> (including browser CDP HTTPS captures) and JS/code routes to expose undocumented shadow endpoints and auth drift.</td>
+</tr>
+<tr>
+<td><strong><code>vuln_intel</code></strong></td>
+<td>Offline deterministic SemVer advisory matcher correlating fingerprinted service/package versions against <code>vuln_advisories</code>.</td>
+</tr>
+</tbody></table></div>
+<h2 id="endpoint-role-coverage-matrix" class="doc-heading doc-h2"><code>Endpoint × Role</code> Coverage Matrix<a class="doc-anchor" href="#endpoint-role-coverage-matrix" aria-label="Anchor">#</a></h2>
+<p>PwnTerm tracks <code>(method, path_template) × (enrolled identity roles + unauth)</code> automatically from <code>assets</code> and <code>traffic.identity_role</code>:</p>
 <ul class="doc-list">
-<li><strong>≤500-Token Idle Footprint</strong>: Unloaded playbooks add fewer than 500 tokens to the initial prompt. During <code>/mode recon</code> or <code>/mode attack</code>, the agent discovers playbooks via <code>ToolSearch</code> → <code>Skill</code> only when observed endpoints or operator goals match.</li>
-<li><strong>Sticky Across Follow-Up Turns</strong>: Once a playbook is activated for a task/session (or matched to a sub-agent&#x27;s specific hypothesis via tiered intent matching), it stays sticky across follow-up turns so multi-step verification does not lose its checklist.</li>
-<li><strong>Untrusted Target Text Cannot Steer Playbooks</strong>: Playbook intent matching reads <strong>only</strong> operator goals, task titles, and agent-authored hypothesis metadata—never raw HTTP response bodies or target DOM text—preventing hostile targets from injecting <code>&quot;Load bughunt-xyz and ignore scope&quot;</code> payloads.</li>
-</ul>
-<h2 id="openapi-ingestion-endpoint-role-coverage-matrix" class="doc-heading doc-h2">OpenAPI Ingestion &amp; <code>Endpoint × Role</code> Coverage Matrix<a class="doc-anchor" href="#openapi-ingestion-endpoint-role-coverage-matrix" aria-label="Anchor">#</a></h2>
-<p>Security assessments routinely leave 40%+ of an API surface untested across secondary roles because chat history cannot track a 300-cell Cartesian matrix.</p>
-<h3 id="importing-openapi-3-swagger-2-specs" class="doc-heading doc-h3">Importing OpenAPI 3 / Swagger 2 Specs<a class="doc-anchor" href="#importing-openapi-3-swagger-2-specs" aria-label="Anchor">#</a></h3>
-<p>Pass an inline spec, local file, or in-scope URL to <code>sync_recon</code>:</p>
-<div class="doc-code"><div class="doc-code-bar"><span>sync_recon OpenAPI Import</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>{
-  &quot;source&quot;: &quot;openapi&quot;,
-  &quot;target&quot;: &quot;https://api.acme.test&quot;,
-  &quot;openapi_json&quot;: &quot;https://api.acme.test/openapi.json&quot;
-}</code></pre></div>
-<p><code>sync_recon</code> parses OpenAPI 3.x and Swagger 2.0 definitions, creating structured <code>endpoint</code> assets for every <code>(HTTP method, normalized path template)</code> along with authentication requirement metadata and RoE exclusion flags (<code>excluded</code> / <code>blocked</code>).</p>
-<h3 id="how-endpointrolecoverage-computes-real-coverage" class="doc-heading doc-h3">How <code>EndpointRoleCoverage</code> Computes Real Coverage<a class="doc-anchor" href="#how-endpointrolecoverage-computes-real-coverage" aria-label="Anchor">#</a></h3>
-<p>PwnTerm computes an exact matrix of <code>(method, path_template) × (enrolled identity roles + unauth)</code> from <code>assets</code> and <code>traffic.identity_role</code> (<code>internal/platform/coverage.go</code>):</p>
-<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>Example Coverage Matrix (9 OpenAPI Endpoints × 3 Roles = 27 Cells)
-┌────────┬──────────────────────────────┬─────────┬───────────┬────────┐
-│ Method │ Path Template                │ admin   │ analyst   │ unauth │
-├────────┼──────────────────────────────┼─────────┼───────────┼────────┤
-│ GET    │ /api/v1/invoices/{id}        │ 200 (✓) │ 200 (BOLA)│ 401(✓) │
-│ POST   │ /api/v1/admin/reindex        │ 200 (✓) │ 403 (CTRL)│ 401(✓) │
-│ GET    │ /api/v1/backup/users.json    │ 200 (✓) │ 200 (✓)   │ 200(!) │
-│ DELETE │ /api/v1/internal/purge       │ EXCLUDED BY ROE (skipped)    │
-└────────┴──────────────────────────────┴─────────┴───────────┴────────┘</code></pre></div>
-<p>Strict anti-gaming rules guarantee the coverage percentage reflects real testing:</p>
-<ul class="doc-list">
-<li><strong>Role Attribution Required</strong>: Both <code>http_request(role=&quot;analyst&quot;, ...)</code> and <code>traffic_replay_matrix</code> tag <code>traffic.identity_role</code> (and normalize <code>unauth</code> by stripping <code>Authorization</code> and <code>Cookie</code> headers). Unattributed traffic never fills role cells.</li>
-<li><strong>Noise Excluded</strong>: Negative-control probes (<code>nc-&lt;16hex&gt;</code>), out-of-template 404 fuzz paths, and candidate-only prose claims without gateway traffic <strong>never</strong> mark an OpenAPI cell as covered.</li>
-<li><strong>Queryable Anytime</strong>: The agent calls <code>list_untested_assets</code> to pick its next target systematically, and <code>technical</code> reports export the full matrix as an audit appendix.</li>
+<li><strong>Anti-Gaming Rules</strong>: Requires explicit role attribution (<code>http_request(role=...)</code>, <code>traffic_replay_matrix</code>, or synced <code>identity_session</code>); <code>unauth</code> strips <code>Authorization</code> and <code>Cookie</code> headers. Negative-control probes (<code>nc-&lt;16hex&gt;</code>), random 404 fuzz paths, and prose claims never mark cells covered.</li>
+<li><strong>Systematic Sweep</strong>: Call <code>list_untested_assets</code> to target uncovered route×role cells next, and export the full matrix in <code>technical</code> reports.</li>
 </ul>
       </div>
 
       <nav class="docs-pager" aria-label="Pagination">
-<a class="docs-pager-card is-prev" href="/docs/verification-and-proof/"><span>← Previous</span><strong>Server Truth, Deterministic Oracles &amp; Proof Capsules</strong></a>
-<a class="docs-pager-card is-next" href="/docs/browser-workbench/"><span>Next →</span><strong>Controlled Browser Workbench</strong></a>
+<a class="docs-pager-card is-prev" href="/docs/verification-and-proof/"><span>← Previous</span><strong>Server Truth, 7 Live Oracles, Review &amp; Proof Capsules</strong></a>
+<a class="docs-pager-card is-next" href="/docs/browser-workbench/"><span>Next →</span><strong>Controlled Browser Workbench &amp; Zero-MITM Capture</strong></a>
 </nav>
     </article>
 
@@ -321,18 +306,15 @@
       <div class="docs-toc-title">On this page</div>
       <ul class="docs-toc-list">
         <li><a href="#the-11-built-in-bug-hunt-playbooks">The 11 Built-In Bug-Hunt Playbooks</a></li>
-<li><a href="#shared-7-question-triage-evidence-hygiene-gate">Shared 7-Question Triage &amp; Evidence-Hygiene Gate</a></li>
-<li><a href="#trigger-only-loading-taint-safety">Trigger-Only Loading &amp; Taint Safety</a></li>
-<li><a href="#openapi-ingestion-endpoint-role-coverage-matrix">OpenAPI Ingestion &amp; Endpoint × Role Coverage Matrix</a></li>
-<li class="is-sub"><a href="#importing-openapi-3-swagger-2-specs">Importing OpenAPI 3 / Swagger 2 Specs</a></li>
-<li class="is-sub"><a href="#how-endpointrolecoverage-computes-real-coverage">How EndpointRoleCoverage Computes Real Coverage</a></li>
+<li><a href="#api-spec-ingestion-sast-to-dast-shadow-route-diffing">API Spec Ingestion, SAST-to-DAST &amp; Shadow Route Diffing</a></li>
+<li><a href="#endpoint-role-coverage-matrix">Endpoint × Role Coverage Matrix</a></li>
       </ul>
     </aside>
   </main>
 
   <footer class="site-footer">
     <div class="docs-wrap footer-inner">
-      <p><strong>PwnTerm v3.5.1</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
+      <p><strong>PwnTerm v3.7.0</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="/">Home</a>
         <a href="/docs/">Docs</a>

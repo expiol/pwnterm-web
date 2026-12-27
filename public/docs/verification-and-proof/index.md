@@ -1,129 +1,56 @@
 > Canonical HTML: https://pwnterm.sh/docs/verification-and-proof/ | Full index: https://pwnterm.sh/llms.txt
 
-# Server Truth, Deterministic Oracles & Proof Capsules
+# Server Truth, 7 Live Oracles, Review & Proof Capsules
 
-The single biggest failure mode of LLM security agents is **hallucinated or unverified vulnerability inflation**: an agent sees an HTTP `200 OK` returning a single-page-app `index.html` fallback, an OpenAPI schema document, or a harmless public metadata blob, and writes a dramatic "Critical Unauthenticated Data Exposure" finding.
+LLM security agents routinely inflate findings by mistaking SPA `200 OK` HTML fallbacks, public schemas, or reflected error strings for critical bugs. PwnTerm enforces **Server Truth**: model prose never promotes a finding.
 
-PwnTerm eliminates prose-driven finding inflation by enforcing **Server Truth** in `internal/platform` and `internal/verify`.
+## Authority States & Evidence Provenance
 
-## Candidate vs. Control vs. Verified Authority
-
-Every observation in PwnTerm belongs to one of three mutually exclusive authority states:
-
-| State | How It Is Created | Counts in `FindingCount`? | Where It Appears in Reports |
+| State | How Created | `FindingCount` | Report Section |
 | --- | --- | --- | --- |
-| **`candidate`** | Default state whenever the model calls `report_finding` (or when `verifier_agent` / custom probes run). | **No (`0`)** | Listed transparently in **§11 Unverified Candidates Appendix** with limitations noted. |
-| **`control`** (`control_verified`) | Live `auth-boundary` oracle confirms restricted roles are properly denied (`401`/`403`/`404`) while admin succeeds. | **No (`0`)** | Recorded as verified defensive architecture; **never** attaches to or promotes a finding. |
-| **`verified`** | Linked `TrustTarget` evidence holds a valid verification receipt from **`operator`** (`pwnterm evidence verify`) or a whitelisted **`deterministic_rule`** built-in oracle (`oracle:bola-diff:v1`, `oracle:unauth-exposure:v1`). | **Yes** | Primary **§4 Confirmed Findings** section, CVSS breakdown, Board count, and Proof Capsule export. |
+| **`candidate`** | Default state for every `report_finding` call (`TrustAgent` notes cannot promote it). | `0` | §11 Unverified Candidates Appendix |
+| **`control`** | `auth-boundary` oracle proves restricted roles are properly denied (`401`/`403`/`404`). | `0` | Verified Security Controls (never a finding) |
+| **`verified`** | `TrustTarget` gateway evidence holds an `operator` check (`pwnterm evidence verify`) or a live Go **`oracle:*:v1`** receipt. | **Counted** | §4 Confirmed Findings, CVSS & Proof Capsules |
 
-### Evidence Provenance Tiers (`TrustAgent` vs. `TrustTarget`)
+## 7 Built-In Deterministic Live Oracles (`run_oracle`)
 
-- **`TrustAgent`**: Free-text summaries, model reasoning, `record_evidence` calls without a gateway traffic/artifact reference, and C2 command output artifacts. `TrustAgent` items are preserved for operator context but **cannot** promote a finding.
-- **`TrustTarget`**: Immutable HTTP request/response records captured directly by the Egress Scope Gateway (`traffic`), browser screenshots/downloads, and oracle probe transcripts.
-- **Read-Time Authority Recomputation**: `AttackPath.FullyVerified` and finding verification states are recomputed from live trusted evidence links (`supports` / `reproduces` minus `contradicts`). Deleting or contradicting evidence automatically downgrades stale claims.
+Every oracle sends **live** scoped requests through the Egress Gateway (never trusting cached responses) and seals a SHA-256 verification receipt:
 
-## Built-In Deterministic HTTP Oracles (`run_oracle`)
+| Oracle ID | What It Proves Deterministically | Live Controls & Anti-FP Guards |
+| --- | --- | --- |
+| **`bola-diff`** | Horizontal/cross-tenant object read (`attacker` reads `owner` resource). | Distinct credential fingerprints; `owner` 2xx == `attacker` 2xx (ignoring `volatile_fields`); `unauth` denied; random `nc-<16hex>` path rejected. |
+| **`bfla-write`** | Unauthorized privileged/cross-role write or state mutation (`POST`/`PUT`/`PATCH`/`DELETE`). | Restricted role achieves privileged mutation response matching baseline semantics while `unauth` and negative controls reject soft-200 no-ops. |
+| **`unauth-exposure`** | Unauthenticated endpoint leaks genuine structured sensitive fields. | All `sensitive_markers` non-empty scalars; rejects OpenAPI/JSON-Schema docs; sibling `nc-<16hex>` path rules out SPA catch-alls. |
+| **`auth-boundary`** | Privileged endpoint properly enforces `401`/`403`/`404` against lower roles. | `admin` 2xx + `nc-<16hex>` non-2xx; restricted roles denied on target **while receiving 2xx on `control_url`** (proving token liveness). |
+| **`oast-callback`** | Blind SSRF / RCE / XXE triggers a correlated out-of-band DNS/HTTP interaction. | Matches live cryptographic nonce allocated by `oast_allocate` and polled via `oast_poll` against the active probe window. |
+| **`boolean-diff`** | Paired boolean injection/logic payloads produce deterministic structural response divergence. | Repeated true/false/baseline agreement pairs + stable content/status separation ruling out nondeterministic page jitter. |
+| **`timing-diff`** | Time-based blind injection produces statistically separated latency shifts. | Interleaved zero-delay baseline vs delay probes across multiple rounds to eliminate transient network spikes. |
 
-PwnTerm ships three non-LLM, pure-Go verification oracles (`version = 1`). Every oracle dials **live** requests through the task's Egress Scope Gateway (never reading cached traffic; fail-closed if no scoped egress hook is bound) and writes a cryptographic receipt digest.
+For vulnerabilities requiring manual confirmation, promote evidence explicitly:
+`pwnterm evidence verify --task PWN-1 --evidence ev_01j9... --result confirmed --note "..."`
 
-### 1. `bola-diff` — Object-Level Authorization Differential
+## Adversarial Finding Skepticism (`pwnterm review`)
 
-Proves that a horizontal or lower-privileged `attacker` role can read an object belonging to `owner` on an authenticated endpoint:
+Before delivering reports, run deterministic, zero-LLM skepticism checks over workspace findings or a JSON export:
 
-1. **Pre-Flight Guards**: Validates URL↔finding binding, ensures `owner` and `attacker` credentials have distinct fingerprints (rejects self-comparison), and blocks inverted privileged-attacker configurations.
-2. **Live Probe Sequence**:
-   - `baseline` (`owner` role) → expects `2xx` containing the target resource (optionally asserting `owner_field == owner_value` and non-matching `attacker_subject`).
-   - `positive` (`attacker` role) → expects `2xx` whose canonical JSON body (ignoring metadata-only `volatile_fields` such as `request_id` or `timestamp`) matches the owner's object.
-   - `control` (`unauth` role, all auth/cookie headers stripped) → must be **denied** (non-2xx), proving the endpoint is not simply public.
-   - `negative_control` (`attacker` role, last path segment replaced with random `nc-<16hex>`, e.g., `/api/v1/invoices/nc-7e3a91c04f2b8810`) → must **not** reproduce the object or return an identical 2xx shell.
-3. **Verdict**: `vulnerable` (mints `oracle:bola-diff:v1` trusted verification) or `insufficient` (leaves candidate unverified without poisoning the ledger).
-
-### 2. `unauth-exposure` — Sensitive Unauthenticated Data Exposure
-
-Proves that an unauthenticated endpoint leaks genuine sensitive structured data rather than a soft-200 SPA shell or API documentation schema:
-
-1. **Live Probe Sequence**:
-   - `positive` (`unauth` role) → expects `2xx` containing **all** declared `sensitive_markers` with non-empty scalar values, and explicitly rejects OpenAPI/Swagger/JSON-Schema documents (`openapi`, `$schema`, `paths`, `definitions`).
-   - `baseline` (optional authenticated `baseline_role`) → confirms consistency when provided.
-   - `negative_control` (`unauth` role against sibling nonexistent path `.../nc-<16hex>`) → must return non-2xx or fail marker/hash comparison, eliminating SPA catch-all routers (`200 OK` HTML/JSON shells).
-2. **Verdict**: `vulnerable` (`oracle:unauth-exposure:v1`) or `insufficient`.
-
-### 3. `auth-boundary` — Enforced Administrative Boundary Control
-
-Proves that a privileged endpoint properly blocks unauthorized roles without endpoint-wide outage:
-
-1. **Live Probe Sequence**:
-   - `baseline` (`admin` role) → expects `2xx` on the privileged URL, while `admin` negative control (`nc-<16hex>`) returns non-2xx.
-   - `positive` (`restricted` roles, e.g., `["analyst", "unauth"]`) → expects every restricted role to be denied (`401`, `403`, or `404`).
-   - `control` (`control_url`, e.g., `/api/v1/me`) → confirms at least one non-`unauth` restricted role receives `2xx` on a normal endpoint, proving its token is alive and the denial is genuinely endpoint-specific!
-2. **Verdict**: `boundary_enforced` (writes `control_verified` control evidence; **never** verifies a finding) or `bypass_observed` (alerts the agent to investigate a potential privilege escalation candidate).
-
-### Manual Operator Verification
-
-For vulnerability classes outside HTTP read differentials (for example blind OOB SSRF, complex race conditions, or manual browser PoCs), operators hold an explicit CLI promotion command:
-
-```bash title="Operator-Only Promotion"
-pwnterm evidence verify \
-  --task PWN-1 \
-  --evidence ev_01j9abc... \
-  --result confirmed \
-  --note "Verified out-of-band DNS/HTTP callback payload on staging listener"
+```bash title="Offline Deterministic Finding Review"
+pwnterm review --task PWN-1                   # Human-readable skepticism audit
+pwnterm review findings.json --json --exit-code # CI gate: exit 10 = refuted, 20 = needs-evidence
 ```
 
-## Proof Capsule v1 (`pwnterm proof export | replay`)
+- **Refutation Rules** (`must not be delivered as verified`): `unobserved_privilege` (claims internal state the agent never observed), `self_described_evidence`, `asserted_verdict`.
+- **Needs-Evidence Rules**: `missing_exchange`, `missing_reproduction`, `speculative_impact`, `reflection_only`, `error_not_impact`, `evidence_not_exchange`.
+- `pwnterm review` **never upgrades** a finding and abstains when a trusted oracle receipt or operator verification already decided the claim.
 
-A **Proof Capsule** (`schema: "pwnterm.proof-capsule/1"`) is a portable, deterministic regression artifact exported from any finding verified by `bola-diff` or `unauth-exposure`.
+## Proof Capsule v1 & Signed Mutator Replay
 
-### Zero-Secret Design & Canonical Digest
+Export any oracle-verified finding into a credential-free `pwnterm.proof-capsule/1` artifact (`pcap_<24hex>`):
 
-- **Role Names Only**: A capsule stores symbolic role names (`admin`, `analyst`, `unauth`), HTTP methods, redaction-verified URLs (`platform.RedactURL(url) == url`), `redactedQueryKeys` (where sensitive query values become literal `"REDACTED"`), the exact `nc-<16hex>` negative-control URL, oracle assertions, and per-probe baseline status/SHA-256 hashes. **It never stores `Authorization` headers, cookies, tokens, or response bodies.**
-- **Deterministic Integrity**:
-  - `contentHash = sha256(canonical_json_without_id_and_digest)`
-  - `capsuleId = "pcap_" + contentHash[:24]`
-  - `capsuleDigest = sha256(canonical_json_without_digest)`
-- **Pinned Scope & RoE Snapshot**: Records exact `include`, `exclude`, `allowedPorts`, `allowPrivateIps`, and `roe.{version, hash}` at export time.
-
-### Exporting & Replaying After a Patch
-
-```bash title="Exporting & Replaying a Proof Capsule"
-# 1. Export capsule for a verified finding
-pwnterm proof export --finding fnd_8aaddd0ceaf7 -o bola-invoices.capsule.json
-
-# 2. Supply fresh replay credentials via an identities file (${ENV} supported)
-cat > replay-identities.json <<'EOF'
-{
-  "org_admin":      {"headers": {"Authorization": "Bearer ${STAGE_ADMIN_JWT}"}},
-  "tenant_b_admin": {"headers": {"Authorization": "Bearer ${STAGE_TENANTB_JWT}"}},
-  "query":          {"api_key": "${STAGE_QUERY_KEY}"}
-}
-EOF
-
-# 3. Replay through the scope/RoE-enforcing egress gateway (defaults to 2 agreement runs)
-pwnterm proof replay bola-invoices.capsule.json \
-  --identities-file replay-identities.json \
-  --task PWN-1
+```bash title="Export & Replay Post-Patch"
+pwnterm proof export --finding fnd_8aaddd0ceaf7 -o bola.capsule.json
+pwnterm proof replay bola.capsule.json --identities-file ./replay-identities.json --task PWN-1
 ```
 
-### `pwnterm proof replay` Exit Codes
-
-| Exit Code | Status | Meaning |
-| --- | --- | --- |
-| **`0`** | `PASS` | Vulnerability **still reproduces** identically across all runs (`--runs 2` by default). |
-| **`10`** | `FIXED` | Vulnerable assertions no longer hold (e.g., attacker now receives `403`) **and** baseline/negative-control sanity checks pass. |
-| **`20`** | `INCONCLUSIVE` | Runs disagreed, negative control failed, or upstream server returned transient 5xx/transport error. |
-| **`30`** | `SCOPE` | Capsule scope/RoE snapshot disagrees with active task RoE, or kill-switch/egress policy denied a probe **before** sending. |
-| **`40`** | `INVALID` | Tampered `capsuleDigest`, unsupported oracle, or unresolved `${ENV}` / `redactedQueryKeys` credential. |
-| **`1`** | `ERROR` | Unexpected internal/CLI runtime error. |
-
-> [!NOTE]
-> `GET`, `HEAD`, and `OPTIONS` capsules replay automatically. Any manually crafted write-method probe requires `--confirm-writes` and forces `--runs 1`. Replay writes nothing to `platform.db` unless `--record` is passed (which appends a `retests` record without altering verification history).
-
-## Report Presets & Offline Bundle Verification
-
-| Report Preset (`--template`) | Target Audience | Contents Included |
-| --- | --- | --- |
-| **`standard`** *(default)* | Engineering & AppSec leads | Scope, executive summary, verified findings (§4) with redacted HTTP proof & repro steps, remediation, and unverified candidates appendix (§11). |
-| **`executive`** | CISO, management, compliance | Scope, verified finding titles/severities/CVSS, business impact, remediation roadmap, and candidate count/limitations—**zero raw HTTP bodies, curl commands, or identity headers**. |
-| **`technical`** | Senior security reviewers | Everything in `standard` plus full Evidence Inventory, Verification Ledger (`oracle:*:v1` digests), Host & `Endpoint × Role` Coverage matrices, and `AttackPath` truth grades. |
-
-Exported ZIP bundles (`pwnterm report bundle` / `/report zip`) mask all secret values inside `identities.json` while keeping raw captured target evidence intact, and can be audited offline on any air-gapped machine with `pwnterm verify-bundle <bundle.zip> [--json]`.
+- **Zero Secrets + Mutator Integrity**: Stores symbolic role names, redacted URLs, `nc-<16hex>` control URLs, RoE hash snapshots, and—when the probe used `request_mutator`—the **signed `mutator_id` transform recipe** verified by SHA-256 digest before replay. Never stores tokens, cookies, or response bodies.
+- **Deterministic CI Exit Codes**: **`0` (`PASS`)** = still vulnerable across agreement runs; **`10` (`FIXED`)** = exploit blocked while baseline/controls stay valid; **`20` (`INCONCLUSIVE`)**; **`30` (`SCOPE`)** = RoE mismatch; **`40` (`INVALID`)** = tampered digest or missing `${ENV}` identity (`--confirm-writes` required for write methods).
+- **Report Presets**: `standard` (default redacted technical report + §11 candidates), `executive` (CVSS & business impact, zero raw payloads), and `technical` (adds Evidence Inventory, Verification Ledger, `Endpoint × Role` matrix, and AttackPath grades); audit ZIP bundles offline with `pwnterm verify-bundle <bundle.zip>`.

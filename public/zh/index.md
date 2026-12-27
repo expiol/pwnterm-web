@@ -1,10 +1,10 @@
 # PwnTerm — 终端里的红队 Agent
 
-> 记住整场测试的资产与凭证，管住代理与边界，每条结论都带真实证据。
+> 默认极简、按需生长：持久 SQLite 攻防记忆，管住代理与边界，每条结论都经确定性验证器实证。
 
-- 版本: 3.5.1
+- 版本: 3.7.0
 - 平台: macOS, Linux, Windows
-- 许可与价格: MIT 许可，免费开源。无需注册账号，默认不发送遥测。
+- 许可与价格: MIT 许可，免费开源。零遥测，默认零监听端口。
 - 原始页面: https://pwnterm.sh/zh/
 - 技术文档: https://pwnterm.sh/zh/docs/
 
@@ -27,23 +27,23 @@ go install github.com/expiol/pwnterm/cmd/pwnterm@latest
 
 ## 核心能力
 
-- **攻防记忆**: 资产、凭证与死路全程保留，长对话压缩不丢，中断随时续跑。
-- **越权与浏览器**: 一次对比多身份接口权限，也能驱动受控 Chrome 跑通现代 Web 流程。
-- **真值证据**: 在线确定性验证器复核漏洞，封存报文与一键重放的证据胶囊。
-- **代理熔断**: 命名代理配置拦截越界目标；代理一旦掉线立刻断网锁死，不漏真 IP。
-- **沙箱插件**: 真实 C2（Caldera/Sliver）、只读 MCP 与 playbook；操作员审批安装、0600 密钥仓与 Seatbelt / bubblewrap 系统沙箱。
-- **免密钥多机**: 需要时打开 `/remote`，零模型密钥下放统管本机与远端跳板机。
+- **攻防记忆**: 资产、凭证、死路与 FTS5 `trigram` 报文存入本地 `platform.db`（Schema v21），压缩不丢，中断随时续跑。
+- **按需生长**: 默认仅常驻 15 个核心工具；通过 `ToolSearch` 按需挂载 80 个安全原语，自动探活 40 个红队 CLI，缺工具或插件时弹真人 `[y/N]` 审批安装。
+- **真值证据**: 7 大在线验证器（`bola-diff`、`bfla-write`、`unauth-exposure`、`auth-boundary`、`oast-callback`、`boolean-diff`、`timing-diff`）+ `pwnterm review` 对抗复核 + 免凭证证据胶囊。
+- **免 MITM 浏览器**: 走范围网关的受控 Chrome 无需自签 CA 即可通过 CDP 直接将 HTTPS 明文流量入库，支持一键同步登录态与 Web 人工接管。
+- **代理熔断**: 套接字层拦截越界与范围漂移；代理掉线立刻断网锁死，支持 `--readonly` 物理只读与 `--disallow-tools`。
+- **沙箱与免密钥多机**: 签名插件隔离于 Seatbelt / `bubblewrap` 沙箱；开启 `/remote` 零密钥下放统管远端跳板机。
 
 ## 与编程 Agent 的区别
 
 | | 通用编程 Agent | PwnTerm |
 |---|---|---|
-| 记忆 | 代码修改，压缩易丢资产 | 持久攻击图谱 + 断点恢复 |
-| 终端会话 | 单次临时子进程 | 持久 PTY/tmux + 受控 Chrome 浏览器 |
-| 越权验证 | 手写 curl 循环 | 多身份回放矩阵 + 11 套战术 Playbook |
-| 边界与出口 | 环境变量，断连易漏真 IP | 目标门禁 + 命名代理断连熔断 |
-| 交付证据 | Git Diff 与口头结论 | 确定性在线验证器 + 可重放证据胶囊 |
-| 插件扩展 | 无隔离宿主脚本 | Ed25519 签名包 + OS 内核级沙箱 |
+| 记忆 | 代码修改，压缩易丢资产 | SQLite v21 攻击图谱 + FTS5 流量检索 |
+| 工具挂载 | 全量塞满上下文 | 15 常驻核心 + 80 内置原语 + 40 CLI 探活审批 |
+| 越权与探测 | 手写 curl 循环 | 多身份矩阵 + 竞态/签名变异/WS/OAST/ID 流图 |
+| 浏览器 | 外挂 MCP 脱离代理管控 | 走范围网关的受控 Chrome + 零 MITM HTTPS 入库 |
+| 边界与出口 | 环境变量，断连易漏真 IP | 目标门禁 + 范围漂移检测 + 代理断连熔断 |
+| 交付证据 | Git Diff 与口头结论 | 7 大在线验证器 + `pwnterm review` + 证据胶囊 |
 
 ## 模型
 
@@ -53,19 +53,19 @@ DeepSeek, Claude, OpenAI, Gemini, Ollama, vLLM, OpenRouter, Groq, Mistral, Bedro
 
 ### 和 Claude Code、Codex、Pi 等编程 Agent 有什么本质区别？
 
-编程 Agent 围绕文件编辑和 Git Diff 设计，长对话压缩后容易丢失已探测过的资产与死路。PwnTerm 把主机、接口、多角色凭证、假设、门禁反证与请求证据持久保存在本地，跨轮次全程保留。
+编程 Agent 围绕文件编辑和 Git Diff 设计，压缩后易丢资产与死路。PwnTerm 把主机、接口、多角色凭证、假设与 FTS5 报文持久存入本地 SQLite（Schema v21），跨轮次全程保留。
 
-### 编程 Agent 也能在 Bash 里跑 nuclei、httpx 或 curl，差别在哪？
+### 编程 Agent 也能跑扫描器或 curl，PwnTerm 强在哪？
 
-直接跑扫描器会被成千上万行输出刷爆上下文，手写 curl 循环也容易漏掉细微权限差异。PwnTerm 会自动把 subfinder、httpx、naabu、nuclei 输出蒸馏成结构化资产（原始结果归档冷存储），支持一次调用完成 `admin`、普通用户与未登录态的越权对比，并通过确定性在线验证器复核真漏洞。
+PwnTerm 默认仅常驻 15 个核心工具省上下文，按需挂载并发竞态（`http_race_probe`）、签名变异（`request_mutator`）、WS/OAST、ID 流图等 80 个安全原语；自动探活 40 个红队 CLI 并把输出蒸馏入图，再用 7 大在线验证器与 `pwnterm review` 剔除软 200 误报。
 
-### 相比普通 CLI，怎么防止测试越界或代理断连漏出真实 IP？
+### 怎么防止测试越界或代理断连漏出真实 IP？
 
-普通 Agent 靠环境变量配代理，子进程常绕过或断连回退直连。PwnTerm 在套接字层与系统沙箱层接管出口网关：越界目标直接拦截；一旦锁定的 SOCKS5/HTTP 代理断开，立即掐断活动连接并锁死直连出口。
+PwnTerm 在套接字层接管出口网关：强制执行版本化 RoE、Target Gate 与范围漂移告警；一旦锁定的 SOCKS5/HTTP 代理掉线，立即切断连接并锁死直连出口，还支持 `--readonly` 物理只读模式。
 
 ### 默认会监听端口、上传遥测或绑定单一模型厂商吗？
 
-不会。默认零监听端口、零遥测，纯本地运行；支持 DeepSeek、Claude、OpenAI、Gemini、本地 Ollama/vLLM 及任意兼容网关等 20+ 服务商。涉及多台攻击机或内网跳板时，也可按需开启 `/remote` 在一个页面统管免密钥边缘节点。
+不会。默认零监听端口、零遥测，纯本地运行；支持 DeepSeek、Claude、OpenAI、Gemini、本地 Ollama/vLLM 及任意兼容网关等 20+ 服务商，按需开启 `/remote` 即可零密钥统管多机跳板。
 
 ## 链接
 

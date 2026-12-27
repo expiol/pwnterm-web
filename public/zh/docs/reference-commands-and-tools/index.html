@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>附录 B：CLI 子命令、斜杠面板与 67 个内置工具速查表 — PwnTerm v3.5.1 Docs</title>
-  <meta name="description" content="一站式速查手册：24 个 CLI 子命令与参数、全量交互式 / 斜杠命令、按职责分类的 67 个 Agent 内置工具（含只读/并发属性）以及 v2.0 至 v3.5.1 版本演进脉络。">
+  <title>附录 B：CLI 子命令、斜杠面板与 80 个内置工具速查表 — PwnTerm v3.7.0 Docs</title>
+  <meta name="description" content="一站式速查表：根 CLI 参数（含 --readonly、--disallow-tools）、25 个子命令（含 review）、斜杠命令、80 个内置工具、40 个 CLI 适配器与 v3.7.0 版本演进。">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15161b" media="(prefers-color-scheme: dark)">
@@ -28,27 +28,27 @@
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PwnTerm Docs">
-  <meta property="og:title" content="附录 B：CLI 子命令、斜杠面板与 67 个内置工具速查表 — PwnTerm v3.5.1 Docs">
-  <meta property="og:description" content="一站式速查手册：24 个 CLI 子命令与参数、全量交互式 / 斜杠命令、按职责分类的 67 个 Agent 内置工具（含只读/并发属性）以及 v2.0 至 v3.5.1 版本演进脉络。">
+  <meta property="og:title" content="附录 B：CLI 子命令、斜杠面板与 80 个内置工具速查表 — PwnTerm v3.7.0 Docs">
+  <meta property="og:description" content="一站式速查表：根 CLI 参数（含 --readonly、--disallow-tools）、25 个子命令（含 review）、斜杠命令、80 个内置工具、40 个 CLI 适配器与 v3.7.0 版本演进。">
   <meta property="og:url" content="https://pwnterm.sh/zh/docs/reference-commands-and-tools/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="附录 B：CLI 子命令、斜杠面板与 67 个内置工具速查表 — PwnTerm v3.5.1 Docs">
-  <meta name="twitter:description" content="一站式速查手册：24 个 CLI 子命令与参数、全量交互式 / 斜杠命令、按职责分类的 67 个 Agent 内置工具（含只读/并发属性）以及 v2.0 至 v3.5.1 版本演进脉络。">
+  <meta name="twitter:title" content="附录 B：CLI 子命令、斜杠面板与 80 个内置工具速查表 — PwnTerm v3.7.0 Docs">
+  <meta name="twitter:description" content="一站式速查表：根 CLI 参数（含 --readonly、--disallow-tools）、25 个子命令（含 review）、斜杠命令、80 个内置工具、40 个 CLI 适配器与 v3.7.0 版本演进。">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "附录 B：CLI 子命令、斜杠面板与 67 个内置工具速查表 — PwnTerm v3.5.1 Docs",
-  "description": "一站式速查手册：24 个 CLI 子命令与参数、全量交互式 / 斜杠命令、按职责分类的 67 个 Agent 内置工具（含只读/并发属性）以及 v2.0 至 v3.5.1 版本演进脉络。",
+  "headline": "附录 B：CLI 子命令、斜杠面板与 80 个内置工具速查表 — PwnTerm v3.7.0 Docs",
+  "description": "一站式速查表：根 CLI 参数（含 --readonly、--disallow-tools）、25 个子命令（含 review）、斜杠命令、80 个内置工具、40 个 CLI 适配器与 v3.7.0 版本演进。",
   "url": "https://pwnterm.sh/zh/docs/reference-commands-and-tools/",
   "inLanguage": "zh-CN",
-  "version": "3.5.1",
+  "version": "3.7.0",
   "isPartOf": {
     "@type": "WebSite",
     "name": "PwnTerm Documentation",
@@ -93,7 +93,7 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/">总览与核心概念</a></li>
 <li><a href="/zh/docs/install-and-first-task/">安装与首次实战</a></li>
-<li><a href="/zh/docs/how-it-works/">四阶段工作原理</a></li>
+<li><a href="/zh/docs/how-it-works/">工作原理与渐进挂载</a></li>
 <li><a href="/zh/docs/everyday-use/">日常使用与任务管理</a></li>
 <li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
 </ul></div>
@@ -102,7 +102,7 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
 <li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
-<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证、审查与胶囊</a></li>
 <li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与覆盖率</a></li>
 </ul></div>
 <div class="docs-nav-group">
@@ -122,9 +122,9 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">安全加固与参考附录</div>
 <ul class="docs-nav-list">
-<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/security-and-eval/">安全加固与评测体系</a></li>
 <li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
-<li><a href="/zh/docs/reference-commands-and-tools/" class="active" aria-current="page">附录 B：命令与 67 个工具</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/" class="active" aria-current="page">附录 B：命令与 80 个工具</a></li>
 </ul></div>
     </aside>
 
@@ -141,7 +141,7 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/">总览与核心概念</a></li>
 <li><a href="/zh/docs/install-and-first-task/">安装与首次实战</a></li>
-<li><a href="/zh/docs/how-it-works/">四阶段工作原理</a></li>
+<li><a href="/zh/docs/how-it-works/">工作原理与渐进挂载</a></li>
 <li><a href="/zh/docs/everyday-use/">日常使用与任务管理</a></li>
 <li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
 </ul></div>
@@ -150,7 +150,7 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
 <li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
-<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证、审查与胶囊</a></li>
 <li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与覆盖率</a></li>
 </ul></div>
 <div class="docs-nav-group">
@@ -170,20 +170,16 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">安全加固与参考附录</div>
 <ul class="docs-nav-list">
-<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/security-and-eval/">安全加固与评测体系</a></li>
 <li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
-<li><a href="/zh/docs/reference-commands-and-tools/" class="active" aria-current="page">附录 B：命令与 67 个工具</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/" class="active" aria-current="page">附录 B：命令与 80 个工具</a></li>
 </ul></div>
           </div>
         </details>
-        <details class="docs-mobile-toc"><summary>本页章节跳转</summary><ul><li><a href="#根命令全局参数-pwnterm-flags-prompt">根命令全局参数 (pwnterm [flags] [prompt])</a></li>
-<li><a href="#24-个-cli-子命令全集">24 个 CLI 子命令全集</a></li>
-<li><a href="#67-个内置-agent-工具分类速查-pwnterm-tools-builtin">67 个内置 Agent 工具分类速查 (pwnterm tools builtin)</a></li>
-<li class="is-sub"><a href="#1-http-探测-多身份越权矩阵与在线真值验证器-7-个">1. HTTP 探测、多身份越权矩阵与在线真值验证器（7 个）</a></li>
-<li class="is-sub"><a href="#2-攻防世界图-扫描蒸馏-假设图与证据账本-18-个">2. 攻防世界图、扫描蒸馏、假设图与证据账本（18 个）</a></li>
-<li class="is-sub"><a href="#3-持久终端-回调监听与受控-chrome-浏览器-12-个">3. 持久终端、回调监听与受控 Chrome 浏览器（12 个）</a></li>
-<li class="is-sub"><a href="#4-评估策略-子-agent-编排-c2-桥接-插件审批与本地文件-30-个">4. 评估策略、子 Agent 编排、C2 桥接、插件审批与本地文件（30 个）</a></li>
-<li><a href="#版本演进里程碑-v2-0-v3-5-1">版本演进里程碑 (v2.0 → v3.5.1)</a></li></ul></details>
+        <details class="docs-mobile-toc"><summary>本页章节跳转</summary><ul><li><a href="#根命令核心参数-pwnterm-flags-prompt">根命令核心参数 (pwnterm [flags] [prompt])</a></li>
+<li><a href="#25-个-cli-子命令全集">25 个 CLI 子命令全集</a></li>
+<li><a href="#80-个内置-agent-工具分类速查-pwnterm-tools-builtin">80 个内置 Agent 工具分类速查 (pwnterm tools builtin)</a></li>
+<li><a href="#版本演进速览-v2-0-v3-7-0">版本演进速览 (v2.0 → v3.7.0)</a></li></ul></details>
       </div>
 
       <header class="docs-page-head">
@@ -191,10 +187,10 @@
           <a href="/zh/docs/">技术文档</a>
           <span>/</span>
           <span>安全加固与参考附录</span>
-          <span class="docs-ver-pill">v3.5.1</span>
+          <span class="docs-ver-pill">v3.7.0</span>
         </div>
-        <h1>附录 B：CLI 子命令、斜杠面板与 67 个内置工具速查表</h1>
-        <p class="docs-page-desc">一站式速查手册：24 个 CLI 子命令与参数、全量交互式 / 斜杠命令、按职责分类的 67 个 Agent 内置工具（含只读/并发属性）以及 v2.0 至 v3.5.1 版本演进脉络。</p>
+        <h1>附录 B：CLI 子命令、斜杠面板与 80 个内置工具速查表</h1>
+        <p class="docs-page-desc">一站式速查表：根 CLI 参数（含 --readonly、--disallow-tools）、25 个子命令（含 review）、斜杠命令、80 个内置工具、40 个 CLI 适配器与 v3.7.0 版本演进。</p>
         <div class="docs-page-actions">
           <a href="/zh/docs/reference-commands-and-tools/index.md" type="text/markdown">Markdown 纯文本</a>
           <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志 ↗</a>
@@ -202,385 +198,269 @@
       </header>
 
       <div class="docs-prose">
-<p>本章提供 PwnTerm <code>v3.5.1</code> 全量命令行参数、24 个 CLI 子命令与 67 个内置 Agent 工具的一站式检索表。</p>
-<h2 id="根命令全局参数-pwnterm-flags-prompt" class="doc-heading doc-h2">根命令全局参数 (<code>pwnterm [flags] [prompt]</code>)<a class="doc-anchor" href="#根命令全局参数-pwnterm-flags-prompt" aria-label="Anchor">#</a></h2>
+<p>本章汇总 PwnTerm <code>v3.7.0</code> 根命令参数、全部 <strong>25 个 CLI 子命令</strong>与 <strong>80 个内置 Agent 工具</strong>（含常驻核心标记与渐进式加载规则）。交互式 <code>/slash</code> 面板速查见 <a href="/zh/docs/everyday-use/">日常使用</a>。</p>
+<h2 id="根命令核心参数-pwnterm-flags-prompt" class="doc-heading doc-h2">根命令核心参数 (<code>pwnterm [flags] [prompt]</code>)<a class="doc-anchor" href="#根命令核心参数-pwnterm-flags-prompt" aria-label="Anchor">#</a></h2>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr>
 <th>参数标志</th>
 <th>功能说明</th>
 </tr></thead><tbody>
 <tr>
-<td><code>-m, --model &lt;provider/model&gt;</code></td>
-<td>指定模型或 <code>服务商/模型</code>（如 <code>deepseek/deepseek-chat</code>、<code>anthropic/claude-sonnet-4-20250514</code>、<code>ollama/qwen2.5-coder</code>）。</td>
-</tr>
-<tr>
-<td><code>--provider &lt;id&gt;</code></td>
-<td>指定服务商目录 ID（<code>deepseek</code>、<code>anthropic</code>、<code>openai</code>、<code>gemini</code>、<code>openrouter</code>、<code>ollama</code> 等）。</td>
+<td><code>-m, --model &lt;provider/model&gt;</code> / <code>--provider &lt;id&gt;</code></td>
+<td>指定模型（如 <code>deepseek/deepseek-chat</code>、<code>anthropic/claude-sonnet-4-20250514</code>、<code>ollama/qwen2.5-coder</code>）或服务商。</td>
 </tr>
 <tr>
 <td><code>--base-url &lt;url&gt;</code> / <code>--api-key &lt;key&gt;</code></td>
-<td>临时覆盖自定义 OpenAI 兼容网关地址与 API Key。</td>
+<td>临时指定自定义兼容网关与 API Key。</td>
 </tr>
 <tr>
-<td><code>--context-window &lt;tokens&gt;</code></td>
-<td>手动覆盖上下文窗口大小（如 <code>300k</code>、<code>1m</code>；默认 <code>0</code> 自动按模型元数据识别）。</td>
+<td><code>--task &lt;id&gt;</code> / <code>--roe &lt;file&gt;</code></td>
+<td>绑定评估任务（如 <code>PWN-1</code>）并加载 YAML/JSON 交战规则合约。</td>
 </tr>
 <tr>
-<td><code>--task &lt;id&gt;</code></td>
-<td>启动时直接绑定到指定评估任务（如 <code>PWN-1</code> 或 <code>tsk_...</code>）。</td>
-</tr>
-<tr>
-<td><code>--roe &lt;file&gt;</code></td>
-<td>加载并强制执行指定的交战规则文件（YAML 或 JSON）。</td>
-</tr>
-<tr>
-<td><code>--proxy &lt;url&gt;</code></td>
-<td>强制锁定全局工具出口代理（如 <code>socks5://127.0.0.1:1080</code>，启用掉线即锁死熔断）。</td>
-</tr>
-<tr>
-<td><code>--proxy-llm</code></td>
-<td>将大模型 API 推理流量也一并路由通过 <code>--proxy</code>。</td>
+<td><code>--proxy &lt;url&gt;</code> / <code>--proxy-llm</code></td>
+<td>锁定全局工具断连熔断代理；<code>--proxy-llm</code> 将大模型 API 流量一并送入该代理。</td>
 </tr>
 <tr>
 <td><code>--workflow &lt;mode&gt;</code></td>
-<td>指定工作流模式：<code>attack</code>（默认）| <code>recon</code> | <code>audit</code> | <code>analysis</code> | <code>report</code>。</td>
+<td>工作流姿态：<code>attack</code>（默认）| <code>recon</code> | <code>audit</code> | <code>analysis</code> | <code>report</code>。</td>
 </tr>
 <tr>
-<td><code>-p, --print</code></td>
-<td>非交互无头单次运行模式。</td>
+<td><strong><code>--readonly</code></strong></td>
+<td><strong>物理级只读会话</strong>：从工具面与权限预检层彻底剥离 Shell、写文件、委派、C2、配置变更与主动网络探测（<code>--yes</code> 亦不可绕过）。</td>
 </tr>
 <tr>
-<td><code>--json</code></td>
-<td>输出机器可读的 JSON 事件流（自动静默一切 UI 装饰与更新提示）。</td>
+<td><strong><code>--disallow-tools &lt;names&gt;</code></strong></td>
+<td>逗号分隔禁用指定工具名或别名（物理移除 Schema 并硬拦截调用）。</td>
 </tr>
 <tr>
-<td><code>--resume &lt;run-id|last&gt;</code></td>
-<td>从最近一次持久化安全检查点无损恢复中断的运行。</td>
+<td><code>-p, --print</code> / <code>--json</code> / <code>--resume &lt;id|last&gt;</code></td>
+<td>无头单次执行、输出纯净 JSON 事件流、从持久化安全检查点无损续跑。</td>
 </tr>
 <tr>
-<td><code>--max-turns &lt;n&gt;</code></td>
-<td>可选限制单次提示词最大推理轮数（默认 <code>0</code> 不限）。</td>
-</tr>
-<tr>
-<td><code>-y, --yes</code></td>
-<td>自动放行常规工具确认（<strong>绝不</strong>自动放宽插件白名单、代理白名单或 <code>c2_task_execute</code> 真人审批单）。</td>
-</tr>
-<tr>
-<td><code>--cwd &lt;dir&gt;</code> / <code>-v, --verbose</code> / <code>-d, --debug</code></td>
-<td>指定工作目录、展示详细工具耗时与调试诊断输出。</td>
+<td><code>-y, --yes</code> / <code>--max-turns &lt;n&gt;</code> / <code>--cwd &lt;dir&gt;</code></td>
+<td>自动放行常规确认（<strong>绝不</strong>绕过 <code>tool_install</code>、<code>plugin_install</code>、代理扩权与 C2 真人 <code>[y/N]</code> 审批）；限制轮数；指定工作目录。</td>
 </tr>
 </tbody></table></div>
-<h2 id="24-个-cli-子命令全集" class="doc-heading doc-h2">24 个 CLI 子命令全集<a class="doc-anchor" href="#24-个-cli-子命令全集" aria-label="Anchor">#</a></h2>
+<h2 id="25-个-cli-子命令全集" class="doc-heading doc-h2">25 个 CLI 子命令全集<a class="doc-anchor" href="#25-个-cli-子命令全集" aria-label="Anchor">#</a></h2>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr>
+<th>#</th>
 <th>子命令</th>
-<th>常用动作与关键参数</th>
+<th>常用动作与参数</th>
 <th>核心职责</th>
 </tr></thead><tbody>
 <tr>
+<td>1</td>
 <td><code>pwnterm config</code></td>
 <td><code>show</code>、<code>set</code>、<code>profiles</code>、<code>use &lt;name&gt;</code>、<code>delete-profile</code>、<code>path</code></td>
-<td>管理多套模型配置档、持久化代理开关与查看脱敏生效配置。</td>
+<td>管理多模型配置档、代理设置与脱敏配置查看。</td>
 </tr>
 <tr>
+<td>2</td>
 <td><code>pwnterm task</code></td>
 <td><code>create</code>、<code>list</code>、<code>show &lt;id&gt;</code>、<code>scope</code></td>
-<td>创建、查看评估任务（<code>PWN-1..N</code>）并增改授权测试范围。</td>
+<td>创建和管理 <code>PWN-1..N</code> 任务及授权范围。</td>
 </tr>
 <tr>
+<td>3</td>
 <td><code>pwnterm target</code></td>
 <td><code>list</code>、<code>approve &lt;host&gt;</code>、<code>deny &lt;host&gt;</code></td>
-<td>操作员专属通配符新目标门禁（Target Gate）审批与永久拉黑。</td>
+<td>裁决通配符 Target Gate 新发现子域名（拒绝永久生效）。</td>
 </tr>
 <tr>
+<td>4</td>
 <td><code>pwnterm asset</code></td>
 <td><code>list [--task PWN-1]</code></td>
-<td>查看任务已发现的主机、开放端口、服务与 OpenAPI 接口模板。</td>
+<td>查看主机、开放端口、服务指纹与接口路由模板。</td>
 </tr>
 <tr>
+<td>5</td>
 <td><code>pwnterm finding</code></td>
 <td><code>list [--task PWN-1]</code></td>
-<td>查看已通过验证器确认的真值漏洞与未验证候选列表。</td>
+<td>分组查看 <code>verified</code> 真值漏洞与 <code>candidate</code> 候选线索。</td>
 </tr>
 <tr>
+<td>6</td>
 <td><code>pwnterm evidence</code></td>
 <td><code>verify --task &lt;id&gt; --evidence &lt;id&gt; --result &lt;confirmed|contradicted&gt;</code></td>
-<td>操作员专属证据真值签发入口（写入 <code>verified_by=operator</code> 权威记录）。</td>
+<td>操作员专属真值签发入口（<code>verified_by=operator</code>）。</td>
 </tr>
 <tr>
+<td>7</td>
+<td><strong><code>pwnterm review</code></strong></td>
+<td><code>[findings.json] [--task &lt;id&gt;] [--json] [--exit-code]</code></td>
+<td><strong>离线对抗式质疑复核器</strong>：零网络/零模型驳回伪证（退出码 <code>10</code>）或追索缺失证据（<code>20</code>）。</td>
+</tr>
+<tr>
+<td>8</td>
 <td><code>pwnterm proof</code></td>
-<td><code>export --finding &lt;id&gt; -o &lt;file&gt;</code>、<code>replay &lt;file&gt; --identities-file &lt;f&gt;</code></td>
-<td>导出并重放零凭证 <code>pwnterm.proof-capsule/1</code> 证据胶囊（退出码 <code>0</code>/<code>10</code>/<code>20</code>/<code>30</code>/<code>40</code>）。</td>
+<td><code>export --finding &lt;id&gt; -o &lt;f&gt;</code>、<code>replay &lt;f&gt; --identities-file &lt;i.json&gt;</code></td>
+<td>导出并重放支持 <code>request_mutator</code> 签名的免凭证证据胶囊（退出码 <code>0/10/20/30/40</code>）。</td>
 </tr>
 <tr>
+<td>9</td>
 <td><code>pwnterm report</code></td>
 <td><code>generate [--template standard|executive|technical]</code>、<code>bundle</code>、<code>findings-csv</code></td>
-<td>生成 Markdown/HTML 三档模板报告、脱敏证据 ZIP 包或漏洞 CSV。</td>
+<td>生成三档报告、自动脱敏凭据的证据 ZIP 包或 CSV。</td>
 </tr>
 <tr>
+<td>10</td>
 <td><code>pwnterm verify-bundle</code></td>
 <td><code>&lt;bundle.zip&gt; [--json]</code></td>
-<td>离线核验导出证据包内全部文件的 SHA-256 及 <code>finding_verification.json</code> 真值权威性。</td>
+<td>离线校验证据包全部文件 SHA-256 与 <code>finding_verification.json</code> 权威性。</td>
 </tr>
 <tr>
+<td>11</td>
 <td><code>pwnterm plugin</code></td>
-<td><code>catalog</code>、<code>add</code>、<code>setup c2-caldera|c2-sliver</code>、<code>secret set|clear|list</code>、<code>use</code>、<code>inspect</code>、<code>doctor</code>、<code>install</code>、<code>enable</code>、<code>disable</code>、<code>remove</code>、<code>list</code>、<code>show</code>、<code>verify</code>、<code>hash</code>、<code>keygen</code>、<code>sign</code>、<code>pack</code>、<code>task [allow|deny|list|restrict]</code>、<code>render</code>、<code>help</code></td>
-<td>真实插件目录/C2 配置 + 0600 密钥仓、Ed25519 <code>.pwnterm-plugin</code> 打包、任务级授权与报告包渲染。</td>
+<td><code>catalog</code>、<code>add</code>、<code>setup</code>、<code>secret</code>、<code>use</code>、<code>inspect</code>、<code>doctor</code>、<code>keygen</code>、<code>sign</code>、<code>pack</code>、<code>verify</code>、<code>task</code>、<code>render</code></td>
+<td>管理 5 个内置插件、真实 C2 + <code>0600</code> 密钥仓、Ed25519 打包与任务授权。</td>
 </tr>
 <tr>
+<td>12</td>
+<td><code>pwnterm tools</code></td>
+<td><code>builtin [--json]</code>、<code>list</code>、<code>search</code>、<code>show</code>、<code>install [--run]</code>、<code>uninstall</code>、<code>ai</code></td>
+<td>列出 80 个内置工具，管理 40 个内置红队 CLI 工具适配器与安装配方。</td>
+</tr>
+<tr>
+<td>13</td>
 <td><code>pwnterm node</code></td>
 <td><code>add --ssh &lt;user@host:port&gt;</code>、<code>list</code>、<code>relay</code>、<code>remove</code></td>
-<td>通过 SSH 零端口纳管边缘跳板机、设置默认 <code>via</code> 中继跳板或吊销节点。</td>
+<td>SSH 零端口纳管跳板机、配置默认 <code>via</code> 二跳中继或移除节点。</td>
 </tr>
 <tr>
+<td>14</td>
 <td><code>pwnterm drone</code></td>
 <td><code>--stdio</code>、<code>--connect wss://... --tls-fingerprint sha256:... --token-stdin</code></td>
-<td>启动零大模型密钥、零数据库的无状态边缘执行节点。</td>
+<td>启动零 API Key、零本地数据库的无状态边缘执行器。</td>
 </tr>
 <tr>
+<td>15</td>
 <td><code>pwnterm hub</code></td>
 <td><code>--listen</code>、<code>--tls-auto</code>、<code>--admin-user</code>、<code>--admin-pass</code>、<code>--mint-runtime-token</code></td>
-<td>启动自托管多机任务看板、资产/证据库与反向 TLS 1.3 控制中心。</td>
+<td>启动自托管 TLS 1.3 多机看板、证据库与反向节点控制中心。</td>
 </tr>
 <tr>
+<td>16</td>
 <td><code>pwnterm daemon</code></td>
 <td><code>--listen</code>、<code>--tls-auto</code>、<code>--token</code>、<code>--allow-cidr</code>、<code>--telegram-token</code></td>
-<td>启动无头自主评估守护服务、Web 工作台接口与 Telegram 控制器。</td>
+<td>启动无头守护服务、Web 接口与单授权 Chat ID Telegram 控制器。</td>
 </tr>
 <tr>
+<td>17</td>
 <td><code>pwnterm approval</code></td>
 <td><code>list</code>、<code>decide &lt;id&gt; --approve|--deny</code></td>
-<td>查看并裁决非阻塞挂起的 L3 高危假设分支审批单。</td>
+<td>裁决非阻塞挂起的 L3 假设分支审批单。</td>
 </tr>
 <tr>
+<td>18</td>
 <td><code>pwnterm steer</code></td>
 <td><code>&lt;task-id&gt; &lt;instruction...&gt;</code></td>
-<td>向运行中任务的 Steering Inbox 实时推入方向纠偏指令。</td>
+<td>向运行中任务的 Steering Inbox 实时注入纠偏指令。</td>
 </tr>
 <tr>
+<td>19</td>
 <td><code>pwnterm runs</code></td>
 <td><code>[--task &lt;id&gt;] [--limit 25] [--json]</code></td>
-<td>列出持久化安全检查点运行记录与累计费用。</td>
+<td>查看持久化安全检查点运行记录与 CNY/USD 花费。</td>
 </tr>
 <tr>
+<td>20</td>
 <td><code>pwnterm resume</code></td>
 <td><code>[&lt;run-id&gt; | --last]</code></td>
-<td>从断点安全恢复中断的运行（绝不重复执行带副作用的工具调用）。</td>
+<td>从安全检查点无损恢复中断运行。</td>
 </tr>
 <tr>
-<td><code>pwnterm tools</code></td>
-<td><code>builtin</code>、<code>list</code>、<code>search</code>、<code>show</code>、<code>install</code>、<code>uninstall</code>、<code>ai</code></td>
-<td>查看 67 个内置工具清单，管理外部安全工具适配器技能文档。</td>
-</tr>
-<tr>
+<td>21</td>
 <td><code>pwnterm mcp</code></td>
 <td><code>list</code>、<code>tools</code></td>
-<td>查看操作员通用 <code>mcp.json</code> 服务与连通工具列表。</td>
+<td>查看通用 <code>mcp.json</code> 服务与工具列表。</td>
 </tr>
 <tr>
+<td>22</td>
 <td><code>pwnterm prompt</code></td>
 <td><code>[aggressive | relaxed | guarded]</code></td>
-<td>查看三档内置系统提示词模板全文。</td>
+<td>打印三档内置系统提示词模板全文。</td>
 </tr>
 <tr>
+<td>23</td>
 <td><code>pwnterm notify</code></td>
 <td><code>add</code>、<code>list</code>、<code>remove</code></td>
-<td>管理带签名校验的 Webhook 与飞书群告警通知通道。</td>
+<td>管理带签名校验的 Webhook 与飞书群通知。</td>
 </tr>
 <tr>
-<td><code>pwnterm stats</code> / <code>doctor</code></td>
+<td>24</td>
+<td><code>pwnterm doctor</code> / <code>stats</code></td>
 <td><em>(无)</em></td>
-<td>打印工作区统计摘要，或执行全量环境与沙箱健康体检。</td>
+<td>执行环境/工具/沙箱健康体检（<code>doctor</code>）或打印工作区统计（<code>stats</code>）。</td>
 </tr>
 <tr>
+<td>25</td>
 <td><code>pwnterm backup</code> / <code>prune</code> / <code>update</code> / <code>version</code> / <code>completion</code></td>
 <td><code>--output</code>、<code>--older-than 720h --yes</code></td>
-<td><code>0600</code> 数据库热备份、干跑优先的历史任务清理、SHA-256 在线自升级与 Shell 自动补全脚本生成。</td>
+<td><code>0600</code> 热备份、历史任务清理、SHA-256 自升级、版本查询与 Shell 补全（5 个运维辅助命令合计构成 25+ CLI 入口）。</td>
 </tr>
 </tbody></table></div>
-<h2 id="67-个内置-agent-工具分类速查-pwnterm-tools-builtin" class="doc-heading doc-h2">67 个内置 Agent 工具分类速查 (<code>pwnterm tools builtin</code>)<a class="doc-anchor" href="#67-个内置-agent-工具分类速查-pwnterm-tools-builtin" aria-label="Anchor">#</a></h2>
-<p>除以下 67 个编译在二进制内的原生工具外，经任务授权的只读 MCP 插件工具会按 <code>mcp__&lt;plugin-id&gt;__&lt;tool&gt;</code> 动态挂载。</p>
-<h3 id="1-http-探测-多身份越权矩阵与在线真值验证器-7-个" class="doc-heading doc-h3">1. HTTP 探测、多身份越权矩阵与在线真值验证器（7 个）<a class="doc-anchor" href="#1-http-探测-多身份越权矩阵与在线真值验证器-7-个" aria-label="Anchor">#</a></h3>
+<h2 id="80-个内置-agent-工具分类速查-pwnterm-tools-builtin" class="doc-heading doc-h2">80 个内置 Agent 工具分类速查 (<code>pwnterm tools builtin</code>)<a class="doc-anchor" href="#80-个内置-agent-工具分类速查-pwnterm-tools-builtin" aria-label="Anchor">#</a></h2>
+<p>默认会话初始仅挂载 <strong>15 个常驻核心工具</strong>（下表标 <code>★</code> 的 14 个工具 + 常驻元工具 <code>ToolSearch</code>；<code>recon</code> 模式进一步收缩至 7 个），其余专用原语均通过 <code>ToolSearch</code> 按需加载；任务授权的只读插件工具另按 <code>mcp__&lt;plugin-id&gt;__&lt;tool&gt;</code> 动态挂载。</p>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr>
-<th>工具名称</th>
-<th>属性标签</th>
-<th>功能职责</th>
+<th>分类</th>
+<th>内置工具清单（合计 80 个，外加常驻加载器 <code>ToolSearch</code>）</th>
+<th>核心职责与安全边界</th>
 </tr></thead><tbody>
 <tr>
-<td><code>http_request</code></td>
-<td><code>范围网关</code>、<code>proxy_profile</code>、<code>node</code>/<code>via</code></td>
-<td>走范围网关的 HTTP/HTTPS 客户端，自动记录 <code>identity_role</code> 归属并逐跳复检重定向。</td>
+<td><strong>1. 协议、竞态、变异、越权与 7 大验证器 (15)</strong></td>
+<td><code>http_request</code>、<code>raw_http_request</code>、<code>http_race_probe</code>、<code>request_mutator</code>、<code>ws_probe</code>、<code>oast_allocate</code>、<code>oast_poll</code>、<code>traffic_replay_matrix</code>、<code>id_flow_graph</code>、<code>run_oracle</code>、<code>traffic_search</code>、<code>WebFetch</code>★、<code>upsert_identity</code>、<code>list_identities</code>、<code>identity_session</code></td>
+<td>全量强制过范围/RoE 网关：HTTP/1.1 原始帧、H2 单包/H1 末字节屏障竞态、声明式及沙箱 JS/Python 签名变异、WS/SSE 与 CSWSH 矩阵、OAST 盲打追踪、浏览器 RFC-6265 会话同步与续期、被动 JSON 资源 ID 越权候选图、FTS5 全文流量检索，以及 7 大确定性在线验证器。</td>
 </tr>
 <tr>
-<td><code>traffic_replay_matrix</code></td>
-<td><code>范围网关</code>、<code>proxy_profile</code></td>
-<td>单次调用跨多个已登记身份 + <code>unauth</code> 并发回放同一请求，输出状态码/字节数/差异对比表。</td>
+<td><strong>2. 世界图、蒸馏、白盒测绘与证据账本 (22)</strong></td>
+<td><code>sync_recon</code>、<code>js_recon</code>、<code>openapi_diff</code>、<code>code_route_recon</code>、<code>vuln_intel</code>、<code>insert_assets</code>、<code>list_assets</code>、<code>list_untested_assets</code>、<code>record_graph_edge</code>、<code>record_fact</code>、<code>memory_note</code>、<code>propose_hypothesis</code>、<code>update_hypothesis</code>、<code>list_hypotheses</code>、<code>attack_paths</code>、<code>report_finding</code>、<code>list_findings</code>、<code>record_evidence</code>、<code>record_retest</code>、<code>read_artifact_slice</code>、<code>manage_criteria</code>、<code>goal_met</code></td>
+<td>6 类扫描器 + OpenAPI/GraphQL/gRPC 蒸馏、JS Bundle 提取、影子路由差分、多框架白盒静态路由与缺鉴权提取、离线 SemVer 漏洞匹配、无环假设 DAG、<code>candidate</code> 候选上报与 CAS 冷存储切片读取。</td>
 </tr>
 <tr>
-<td><code>run_oracle</code></td>
-<td><code>范围网关</code>、<code>确定性真值</code></td>
-<td>在线运行 <code>bola-diff</code>、<code>unauth-exposure</code> 或 <code>auth-boundary</code> 验证器（含 <code>nc-&lt;16hex&gt;</code> 随机负对照）并签发可信收据。</td>
+<td><strong>3. 持久终端、回调监听与受控 Chrome (12)</strong></td>
+<td><code>Bash</code>★、<code>session_open</code>、<code>session_send</code>、<code>session_read</code>、<code>session_resize</code>、<code>session_close</code>、<code>session_list</code>、<code>listener_open</code>、<code>listener_list</code>、<code>listener_close</code>、<code>browser</code>、<code>browser_agent</code></td>
+<td>绑定任务回环代理令牌的 Shell 与常驻 PTY/<code>tmux</code> 会话（含 <code>session_attach_info</code>）、本地回调监听，以及零 MITM CDP HTTPS 流量自动入库的受控 Chrome 与浏览器子 Agent。</td>
 </tr>
 <tr>
-<td><code>traffic_search</code></td>
-<td><code>只读</code>、<code>并发安全</code></td>
-<td>按主机、路径、状态码、角色名或报文头/正文关键词检索历史捕获流量。</td>
+<td><strong>4. 配置、渐进安装与提问 (10)</strong></td>
+<td><code>configure_engagement</code>★、<code>configure_runtime</code>★、<code>add_task_scope</code>、<code>propose_roe</code>、<code>AskUserQuestion</code>★、<code>Skill</code>★、<code>tool_catalog</code>、<code>tool_install</code>（<strong>真人 <code>[y/N]</code> 审批</strong>）、<code>plugin_search</code>★、<code>plugin_install</code>（<strong>真人 <code>[y/N]</code> 审批</strong>）</td>
+<td>启动自动探活 40 个红队 CLI（<code>Catalog (* = on PATH)</code>）；缺工具或插件时仅主会话可经 <code>tool_install</code> / <code>plugin_install</code> 弹真人 <code>[y/N]</code> 审批卡安装。</td>
 </tr>
 <tr>
-<td><code>WebFetch</code></td>
-<td><code>只读</code>、<code>并发安全</code>、<code>proxy_profile</code></td>
-<td>受范围网关保护的网页/文档抓取与净文本提取工具。</td>
-</tr>
-<tr>
-<td><code>upsert_identity</code> / <code>list_identities</code></td>
-<td><code>list</code> 为 <code>只读</code></td>
-<td>新增/更新测试角色认证头与 Cookie（<code>list_identities</code> 自动遮蔽密文值）。</td>
+<td><strong>5. 子 Agent、C2 与本地文件 (21)</strong></td>
+<td><code>Agent</code>★、<code>TaskList</code>、<code>TaskGet</code>、<code>TaskKill</code>、<code>search_worker_traces</code>、<code>TodoWrite</code>★、<code>EnterPlanMode</code>、<code>ExitPlanMode</code>；<code>c2_list_sessions</code>、<code>c2_list_listeners</code>、<code>c2_list_operations</code>、<code>c2_task_output</code>、<code>c2_task_execute</code>（<strong>真人审批</strong>）、<code>c2_task_stop</code>（<strong>真人审批</strong>）；<code>Read</code>★、<code>Write</code>★、<code>Edit</code>★、<code>MultiEdit</code>、<code>Glob</code>★、<code>Grep</code>★</td>
+<td>独立上下文子任务与脱敏轨迹检索；<code>pwnterm-c2/1</code> 窄桥接（执行/停止逐次真人审批）；本地白盒检索与编辑（<code>~/.pwnterm</code> 全工具无条件禁入）。</td>
 </tr>
 </tbody></table></div>
-<h3 id="2-攻防世界图-扫描蒸馏-假设图与证据账本-18-个" class="doc-heading doc-h3">2. 攻防世界图、扫描蒸馏、假设图与证据账本（18 个）<a class="doc-anchor" href="#2-攻防世界图-扫描蒸馏-假设图与证据账本-18-个" aria-label="Anchor">#</a></h3>
-<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
-<th>工具名称</th>
-<th>属性标签</th>
-<th>功能职责</th>
-</tr></thead><tbody>
-<tr>
-<td><code>sync_recon</code></td>
-<td><code>蒸馏器</code></td>
-<td>将 <code>subfinder</code>、<code>httpx</code>、<code>naabu</code>、<code>nmap</code>、<code>ffuf</code>、<code>nuclei</code> 输出或 <code>openapi_json</code> 蒸馏入 <code>assets</code> 并冷归档原始输出。</td>
-</tr>
-<tr>
-<td><code>insert_assets</code> / <code>list_assets</code> / <code>list_untested_assets</code></td>
-<td><code>list_*</code> 为 <code>只读</code></td>
-<td>写入结构化资产，或查询现有资产及尚未测试的 <code>接口 × 角色</code> 覆盖率缺口。</td>
-</tr>
-<tr>
-<td><code>record_graph_edge</code> / <code>record_fact</code> / <code>memory_note</code></td>
-<td><code>持久化记忆</code></td>
-<td>写入拓扑关系边、关键事实与跨 <code>/compact</code> 持久保留的备忘笔记。</td>
-</tr>
-<tr>
-<td><code>propose_hypothesis</code> / <code>update_hypothesis</code> / <code>list_hypotheses</code></td>
-<td><code>DAG 编排</code></td>
-<td>构建带 <code>depends_on</code> 前置依赖的无环假设节点并更新验证结论。</td>
-</tr>
-<tr>
-<td><code>attack_paths</code></td>
-<td><code>只读</code>、<code>并发安全</code></td>
-<td>实时聚合多跳攻击路径并计算 <code>EvidenceGrade</code>（<code>evidence_backed</code> vs <code>possible</code>）。</td>
-</tr>
-<tr>
-<td><code>report_finding</code> / <code>list_findings</code></td>
-<td><code>默认 candidate</code></td>
-<td>上报候选漏洞线索（模型无法直接写 <code>verified</code>）或检索任务漏洞清单。</td>
-</tr>
-<tr>
-<td><code>record_evidence</code> / <code>record_retest</code> / <code>read_artifact_slice</code></td>
-<td><code>read_*</code> 为 <code>只读</code></td>
-<td>绑定网关真实报文/产物（<code>TrustTarget</code>）或备注（<code>TrustAgent</code>）、记录复测结果、按偏移切片翻阅冷归档大文件。</td>
-</tr>
-<tr>
-<td><code>manage_criteria</code> / <code>goal_met</code></td>
-<td><code>任务验收</code></td>
-<td>维护任务完成判据并在全部真值目标达成时宣告收官。</td>
-</tr>
-</tbody></table></div>
-<h3 id="3-持久终端-回调监听与受控-chrome-浏览器-12-个" class="doc-heading doc-h3">3. 持久终端、回调监听与受控 Chrome 浏览器（12 个）<a class="doc-anchor" href="#3-持久终端-回调监听与受控-chrome-浏览器-12-个" aria-label="Anchor">#</a></h3>
-<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
-<th>工具名称</th>
-<th>属性标签</th>
-<th>功能职责</th>
-</tr></thead><tbody>
-<tr>
-<td><code>Bash</code></td>
-<td><code>变更型</code>、<code>proxy_profile</code>、<code>node</code>/<code>via</code></td>
-<td>执行 Shell 命令（自动注入任务绑定的回环代理令牌并拦截对 <code>~/.pwnterm</code> 的一切访问）。</td>
-</tr>
-<tr>
-<td><code>session_open</code> / <code>session_send</code> / <code>session_read</code> / <code>session_resize</code> / <code>session_close</code> / <code>session_list</code> / <code>session_attach_info</code></td>
-<td>持久 PTY / <code>tmux</code></td>
-<td>跨轮次常驻交互式 Shell、SSH 会话、数据库客户端与交互式调试终端。</td>
-</tr>
-<tr>
-<td><code>listener_open</code> / <code>listener_list</code> / <code>listener_close</code></td>
-<td>回调监听</td>
-<td>受控带外（OOB）回调与交互监听管理。</td>
-</tr>
-<tr>
-<td><code>browser</code> / <code>browser_agent</code></td>
-<td><code>范围网关</code>、<code>proxy_profile</code>、<code>node</code>/<code>via</code></td>
-<td>原生 Go CDP 受控 Chrome 浏览器（25+ 动作、持久化配置、<code>HttpOnly</code> Cookie、HAR、Web 接管）及高层浏览器子 Agent。</td>
-</tr>
-</tbody></table></div>
-<h3 id="4-评估策略-子-agent-编排-c2-桥接-插件审批与本地文件-30-个" class="doc-heading doc-h3">4. 评估策略、子 Agent 编排、C2 桥接、插件审批与本地文件（30 个）<a class="doc-anchor" href="#4-评估策略-子-agent-编排-c2-桥接-插件审批与本地文件-30-个" aria-label="Anchor">#</a></h3>
-<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
-<th>分组</th>
-<th>工具清单</th>
-<th>关键边界说明</th>
-</tr></thead><tbody>
-<tr>
-<td><strong>任务与运行时自配置 (4)</strong></td>
-<td><code>configure_engagement</code>、<code>configure_runtime</code>、<code>add_task_scope</code>、<code>propose_roe</code></td>
-<td>支撑 <code>pwnterm-settings</code> 自然语言配置；放宽安全策略始终要求交互终端真人确认。</td>
-</tr>
-<tr>
-<td><strong>子 Agent 与并行轨迹 (8)</strong></td>
-<td><code>Agent</code>、<code>TaskList</code>、<code>TaskGet</code>、<code>TaskKill</code>、<code>search_worker_traces</code>、<code>TodoWrite</code>、<code>EnterPlanMode</code>、<code>ExitPlanMode</code></td>
-<td>独立上下文子任务委派、后台作业管控、跨 Worker 脱敏轨迹搜索与只读规划模式。</td>
-</tr>
-<tr>
-<td><strong>渐进发现与交互澄清 (3)</strong></td>
-<td><code>Skill</code>、<code>tool_catalog</code>（只读）、<code>AskUserQuestion</code>（只读）</td>
-<td>按需加载 <code>bughunt-*</code> / <code>plugin:*</code> 战术手册、只读检索工具目录、向操作员发起结构化提问（另有引擎自动按需挂载的 <code>ToolSearch</code>）。</td>
-</tr>
-<tr>
-<td><strong>插件发现与审批安装 (2)</strong></td>
-<td><code>plugin_search</code>（只读、常驻、主/子 Agent）；<code>plugin_install</code>（<strong>逐次实时操作员审批</strong>，仅主 Agent，<code>ToolSearch</code> 按需发现）</td>
-<td>Agent 可搜索真实 bundled 插件并提议安装；每次安装要求操作员现场输入 <code>y</code>（<code>--yes</code>/bypass/非交互/子 Agent/plan 全拒）；模型永远不能提供密钥。</td>
-</tr>
-<tr>
-<td><strong><code>pwnterm-c2/1</code> 窄桥接 (6)</strong></td>
-<td><code>c2_list_sessions</code>、<code>c2_list_listeners</code>、<code>c2_list_operations</code>、<code>c2_task_output</code>（只读）；<code>c2_task_execute</code>、<code>c2_task_stop</code>（<strong>逐次真人审批</strong>）</td>
-<td>仅当已签名的 <code>c2-adapter</code> 插件被启用并显式授权给当前任务时才可用。</td>
-</tr>
-<tr>
-<td><strong>本地文件与代码检索 (7)</strong></td>
-<td><code>Read</code>、<code>Glob</code>、<code>Grep</code>（只读、并发安全）；<code>Write</code>、<code>Edit</code>、<code>MultiEdit</code>（变更型）</td>
-<td>辅助白盒代码审计与报告编辑（<code>~/.pwnterm</code> 与宿主机敏感凭据目录无条件硬封锁）。</td>
-</tr>
-</tbody></table></div>
-<h2 id="版本演进里程碑-v2-0-v3-5-1" class="doc-heading doc-h2">版本演进里程碑 (<code>v2.0</code> → <code>v3.5.1</code>)<a class="doc-anchor" href="#版本演进里程碑-v2-0-v3-5-1" aria-label="Anchor">#</a></h2>
+<h2 id="版本演进速览-v2-0-v3-7-0" class="doc-heading doc-h2">版本演进速览 (<code>v2.0</code> → <code>v3.7.0</code>)<a class="doc-anchor" href="#版本演进速览-v2-0-v3-7-0" aria-label="Anchor">#</a></h2>
 <ul class="doc-list">
-<li><strong><code>v3.5.1</code></strong>：真实插件 UX（撤掉 demo 主线）— bundled catalog/add/setup 配置真实 C2（Caldera/Sliver），endpoint 校验与本地密钥签名；0600 <code>plugin-env</code> 操作员密钥仓（隐藏输入、只存声明的 env refs、绝不记录）；<code>plugin secret</code>、<code>inspect</code>/<code>doctor</code> 就绪诊断；Agent <code>plugin_search</code> + 逐次操作员审批的 <code>plugin_install</code>（一次性 ticket、RoE/taint、模型不接触密钥）；内部 test adapter 不再面向用户。</li>
-<li><strong><code>v3.5.0</code></strong>：一步式 <code>plugin use [--dry-run]</code>、内置 Ed25519 <code>keygen</code>/<code>sign</code>/<code>pack</code>（<code>.pwnterm-plugin</code> 单文件包）、<code>plugin inspect</code> &amp; <code>doctor</code> 体检及 TUI <code>/plugin</code> 补全。</li>
-<li><strong><code>v3.4.0</code></strong>：第三方二进制插件强制 OS 内核级沙箱隔离（macOS Seatbelt <code>sandbox-exec</code> + Linux <code>bubblewrap</code> <code>bwrap</code>）。</li>
-<li><strong><code>v3.3.0</code></strong>：不可变插件注册表（<code>pwnterm-plugin.json</code> v1、<code>plugin-lock.json</code>）、只读 MCP 插件启动器（<code>mcp__&lt;id&gt;__&lt;tool&gt;</code>）、<code>pwnterm-c2/1</code> NDJSON 桥接器（Caldera、Sliver、Mock）与遵循代理策略的 <code>/update</code>。</li>
-<li><strong><code>v3.2.0</code></strong>：服务端真值体系（<code>candidate</code> vs <code>verified</code> vs <code>control</code>）、三大实时 HTTP 验证器、免凭证 Proof Capsule v1、11 套 MIT <code>bughunt-*</code> 战术手册、OpenAPI <code>接口×角色</code> 覆盖率矩阵与 <code>native_score.py</code>、无环假设 <code>depends_on</code> DAG、通配符 Target Gate、脱敏 <code>worker_traces</code>、三档报告预设以及任务级命名代理 <code>ProxyProfiles</code>。</li>
-<li><strong><code>v3.0.0</code> – <code>v3.1.0</code></strong>：原生 Go CDP 受控浏览器（<code>browser</code> &amp; <code>browser_agent</code>）、命名持久化配置、<code>HttpOnly</code> Cookie 与多标签控制、Web 端 5 分钟人工接管租约、坐标批注、500 事件时间线、本地 300 帧录屏回放器、远端 Drone 浏览器动作对齐与 <code>TrafficBuffer</code> 流量回传，以及原生人民币（CNY）任务预算上限。</li>
-<li><strong><code>v2.0.0</code> – <code>v2.2.0</code></strong>：SQLite 攻防世界图与断点 <code>resume</code>、套接字级范围网关与代理掉线熔断、<code>/remote</code> Web 工作台、免密钥 <code>pwnterm drone</code> / <code>hub</code> 多跳板集群（<code>node</code> + <code>via</code> + <code>relay_audit</code>）以及 Kestrel 对照基准靶场。</li>
+<li><strong><code>v3.7.0</code></strong>：80 个内置工具与三层按需生长（<code>Catalog (* = on PATH)</code> 探活 + 真人 <code>[y/N]</code> 审批 <code>tool_install</code>）；12 项原生攻防原语（<code>raw_http_request</code>、<code>http_race_probe</code>、<code>request_mutator</code>、<code>ws_probe</code>、<code>oast_*</code>、<code>js_recon</code>、<code>openapi_diff</code>、<code>code_route_recon</code>、<code>identity_session</code>、<code>id_flow_graph</code>、<code>vuln_intel</code>）；受控 Chrome 零 MITM CDP HTTPS 明文入库与 SQLite <code>Schema v21</code>（FTS5 <code>trigram</code> + CAS 冷分流）；新增 <code>bfla-write</code>、<code>oast-callback</code>、<code>boolean-diff</code>、<code>timing-diff</code>（共 7 大验证器）与胶囊变异器签名重放；物理级 <code>--readonly</code> / <code>--disallow-tools</code> 与 TSecBench v2。</li>
+<li><strong><code>v3.6.0</code></strong>：离线对抗式质疑复核器 <code>pwnterm review</code>（零网络驳回伪证与追索缺失证据）、出口网关范围漂移检测（Scope-Drift Detection）与 TSecBench 跨轮次状态加固。</li>
+<li><strong><code>v3.3.0</code> – <code>v3.5.1</code></strong>：不可变签名插件平台（<code>.pwnterm-plugin</code>、5 个内置第一方插件、真实 Caldera/Sliver <code>plugin setup</code> + <code>0600</code> <code>plugin-env</code> 密钥仓、<code>plugin_search</code> + 真人审批 <code>plugin_install</code>、<code>plugin doctor</code>）与第三方二进制强制 Seatbelt / <code>bubblewrap</code> 内核沙箱。</li>
+<li><strong><code>v3.0.0</code> – <code>v3.2.0</code></strong>：服务端真值体系、Proof Capsule v1、11 套 MIT <code>bughunt-*</code> 手册、OpenAPI <code>接口×角色</code> 覆盖率与 <code>native_score.py</code>、无环假设 DAG、Target Gate、脱敏 <code>worker_traces</code>、任务级命名 <code>ProxyProfiles</code>，以及原生 Go CDP 受控浏览器工作台与 CNY 预算门禁。</li>
+<li><strong><code>v2.0.0</code> – <code>v2.2.0</code></strong>：SQLite 攻防世界图与断点 <code>resume</code>、套接字范围网关与代理掉线熔断、<code>/remote</code> 控制台、免密钥 <code>hub</code>/<code>drone</code> 二跳集群与 Kestrel 基准靶场。</li>
 </ul>
       </div>
 
       <nav class="docs-pager" aria-label="Pagination">
-<a class="docs-pager-card is-prev" href="/zh/docs/reference-paths-and-config/"><span>← 上一篇</span><strong>附录 A：目录路径、config.json、RoE 与环境变量参考</strong></a>
+<a class="docs-pager-card is-prev" href="/zh/docs/reference-paths-and-config/"><span>← 上一篇</span><strong>附录 A：目录路径、config.json、RoE 与环境变量</strong></a>
 </nav>
     </article>
 
     <aside class="docs-onpage" aria-label="本页目录">
       <div class="docs-toc-title">本页目录</div>
       <ul class="docs-toc-list">
-        <li><a href="#根命令全局参数-pwnterm-flags-prompt">根命令全局参数 (pwnterm [flags] [prompt])</a></li>
-<li><a href="#24-个-cli-子命令全集">24 个 CLI 子命令全集</a></li>
-<li><a href="#67-个内置-agent-工具分类速查-pwnterm-tools-builtin">67 个内置 Agent 工具分类速查 (pwnterm tools builtin)</a></li>
-<li class="is-sub"><a href="#1-http-探测-多身份越权矩阵与在线真值验证器-7-个">1. HTTP 探测、多身份越权矩阵与在线真值验证器（7 个）</a></li>
-<li class="is-sub"><a href="#2-攻防世界图-扫描蒸馏-假设图与证据账本-18-个">2. 攻防世界图、扫描蒸馏、假设图与证据账本（18 个）</a></li>
-<li class="is-sub"><a href="#3-持久终端-回调监听与受控-chrome-浏览器-12-个">3. 持久终端、回调监听与受控 Chrome 浏览器（12 个）</a></li>
-<li class="is-sub"><a href="#4-评估策略-子-agent-编排-c2-桥接-插件审批与本地文件-30-个">4. 评估策略、子 Agent 编排、C2 桥接、插件审批与本地文件（30 个）</a></li>
-<li><a href="#版本演进里程碑-v2-0-v3-5-1">版本演进里程碑 (v2.0 → v3.5.1)</a></li>
+        <li><a href="#根命令核心参数-pwnterm-flags-prompt">根命令核心参数 (pwnterm [flags] [prompt])</a></li>
+<li><a href="#25-个-cli-子命令全集">25 个 CLI 子命令全集</a></li>
+<li><a href="#80-个内置-agent-工具分类速查-pwnterm-tools-builtin">80 个内置 Agent 工具分类速查 (pwnterm tools builtin)</a></li>
+<li><a href="#版本演进速览-v2-0-v3-7-0">版本演进速览 (v2.0 → v3.7.0)</a></li>
       </ul>
     </aside>
   </main>
 
   <footer class="site-footer">
     <div class="docs-wrap footer-inner">
-      <p><strong>PwnTerm v3.5.1</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
+      <p><strong>PwnTerm v3.7.0</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="/zh/">首页</a>
         <a href="/zh/docs/">文档总览</a>
