@@ -23,8 +23,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DOCS_SRC = ROOT / "docs-src"
 PUBLIC = ROOT / "public"
-VERSION = "3.7.0"
-LASTMOD = "2026-12-26"
+VERSION = "3.8.0"
+LASTMOD = "2026-12-27"
 
 
 @dataclass(frozen=True)
@@ -61,8 +61,8 @@ PAGES: list[DocPage] = [
         title_zh="什么是 PwnTerm？",
         short_en="Overview",
         short_zh="总览与核心概念",
-        desc_en="PwnTerm v3.7.0 overview: SQLite v21 attack memory, 80 on-demand tools (15 resident), 7 live verification oracles, zero-MITM Chrome CDP capture, scope/proxy kill-switches, and sandboxed plugins.",
-        desc_zh="PwnTerm v3.7.0 文档总览：SQLite v21 攻防记忆、80 个按需内置工具（默认常驻 15 个）、7 类确定性在线验证器、免证书 Chrome CDP 流量采集、范围代理熔断与系统沙箱插件。",
+        desc_en="PwnTerm v3.8.0 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology & evidence graph UI, 80 on-demand tools, 7 live verification oracles, and scope/proxy kill-switches.",
+        desc_zh="PwnTerm v3.8.0 文档总览：SQLite v22 + JSONL/asciinema 混合攻防记忆、4 分区攻击拓扑与证据链 UI、80 个按需内置工具、7 类确定性在线验证器与范围代理熔断。",
     ),
     DocPage(
         slug="install-and-first-task",
@@ -72,8 +72,8 @@ PAGES: list[DocPage] = [
         title_zh="安装与第一场评估任务",
         short_en="Install & First Engagement",
         short_zh="安装与首次实战",
-        desc_en="Install PwnTerm v3.7.0 on macOS, Linux, or Windows, configure your model provider and proxy, run your first scoped assessment, and verify findings with live oracles.",
-        desc_zh="在 macOS、Linux 或 Windows 安装 PwnTerm v3.7.0，完成模型与代理引导，跑通第一场带范围控制与在线真值验证的授权安全评估。",
+        desc_en="Install PwnTerm v3.8.0 on macOS, Linux, or Windows, configure your model provider and proxy, run your first scoped assessment, and verify findings with live oracles.",
+        desc_zh="在 macOS、Linux 或 Windows 安装 PwnTerm v3.8.0，完成模型与代理引导，跑通第一场带范围控制与在线真值验证的授权安全评估。",
     ),
     DocPage(
         slug="how-it-works",
@@ -252,8 +252,8 @@ PAGES: list[DocPage] = [
         title_zh="附录 B：CLI 子命令、斜杠面板与 80 个内置工具速查表",
         short_en="Appendix B: CLI & 80 Tools",
         short_zh="附录 B：命令与 80 个工具",
-        desc_en="Complete cheat sheet for root CLI flags (--readonly, --disallow-tools), all 25 pwnterm subcommands (incl. review), TUI slash commands, all 80 built-in tools, 40 CLI adapters, and v3.7.0 milestones.",
-        desc_zh="一站式速查表：根 CLI 参数（含 --readonly、--disallow-tools）、25 个子命令（含 review）、斜杠命令、80 个内置工具、40 个 CLI 适配器与 v3.7.0 版本演进。",
+        desc_en="Complete cheat sheet for root CLI flags (--readonly, --disallow-tools), all 25 pwnterm subcommands (incl. review), TUI slash commands, all 80 built-in tools, 40 CLI adapters, and v3.8.0 milestones.",
+        desc_zh="一站式速查表：根 CLI 参数（含 --readonly、--disallow-tools）、25 个子命令（含 review）、斜杠命令、80 个内置工具、40 个 CLI 适配器与 v3.8.0 版本演进。",
     ),
 ]
 

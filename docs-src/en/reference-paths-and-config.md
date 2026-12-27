@@ -9,7 +9,8 @@ Sensitive files default to `0600` and directories to `0700`:
 | Relative Path | Mode | Purpose |
 | --- | --- | --- |
 | `config.json` | `0600` | Model `profiles`, `activeProfile`, `workflow`, `promptStyle`, token budgets, `retry`, `proxy`, and `proxyProfiles`. |
-| `platform.db` (`-wal`, `-shm`) | `0600` | SQLite World Graph (**Schema v21**): tasks, RoE, assets, identities, FTS5 `traffic_fts`, CAS blobs, OAST, mutators, race runs, ID flow, advisories, hypotheses, findings, evidence, fleet & C2 audit. |
+| `platform.db` (`-wal`, `-shm`) | `0600` | Core SQLite World Graph (**Schema v22**, 32 relational/FTS5/authority tables): tasks, RoE, assets, identities, FTS5 `traffic_fts`, CAS blobs, OAST, mutators, race runs, ID flow, advisories, hypotheses, findings, evidence, and verification ledger. |
+| `engagements/<PWN-N>/` | `0700` | Per-engagement hybrid files (`0600`): `engagement.json`, `topology.json` / `topology.jsonl` (`pwnterm.topology/1`), `evidence/<evd_id>.json` (`pwnterm.evidence/1`), `runs/<run_id>.jsonl`, `sessions/<ses_id>.cast` (asciinema v2), and `traces/<trc_id>.json`. |
 | `usage.db` / `audit.log` | `0600` | Time-aware CNY/USD token cost ledger and append-only security audit log. |
 | `plugin-lock.json` | `0600` | Atomic lockfile pinning plugin SHA-256 digests, Ed25519 key fingerprints, and enablement. |
 | `plugins/packages/` & `archives/` | `0700` | Immutable read-only extracted plugins and retained `.pwnterm-plugin` / `.sig` archives. |

@@ -31,28 +31,28 @@
       "displayName": "What is PwnTerm? (Docs Markdown)",
       "type": "text/markdown",
       "url": "https://pwnterm.sh/docs/index.md",
-      "description": "PwnTerm v3.7.0 overview: SQLite v21 attack memory, 80 on-demand tools (15 resident), 7 live verification oracles, zero-MITM Chrome CDP capture, scope/proxy kill-switches, and sandboxed plugins."
+      "description": "PwnTerm v3.8.0 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology & evidence graph UI, 80 on-demand tools, 7 live verification oracles, and scope/proxy kill-switches."
     },
     {
       "identifier": "urn:air:pwnterm.sh:docs.index.zh-cn:markdown",
       "displayName": "什么是 PwnTerm？ (中文技术文档 Markdown)",
       "type": "text/markdown",
       "url": "https://pwnterm.sh/zh/docs/index.md",
-      "description": "PwnTerm v3.7.0 文档总览：SQLite v21 攻防记忆、80 个按需内置工具（默认常驻 15 个）、7 类确定性在线验证器、免证书 Chrome CDP 流量采集、范围代理熔断与系统沙箱插件。"
+      "description": "PwnTerm v3.8.0 文档总览：SQLite v22 + JSONL/asciinema 混合攻防记忆、4 分区攻击拓扑与证据链 UI、80 个按需内置工具、7 类确定性在线验证器与范围代理熔断。"
     },
     {
       "identifier": "urn:air:pwnterm.sh:docs.install-and-first-task.en:markdown",
       "displayName": "Install & First Engagement (Docs Markdown)",
       "type": "text/markdown",
       "url": "https://pwnterm.sh/docs/install-and-first-task/index.md",
-      "description": "Install PwnTerm v3.7.0 on macOS, Linux, or Windows, configure your model provider and proxy, run your first scoped assessment, and verify findings with live oracles."
+      "description": "Install PwnTerm v3.8.0 on macOS, Linux, or Windows, configure your model provider and proxy, run your first scoped assessment, and verify findings with live oracles."
     },
     {
       "identifier": "urn:air:pwnterm.sh:docs.install-and-first-task.zh-cn:markdown",
       "displayName": "安装与第一场评估任务 (中文技术文档 Markdown)",
       "type": "text/markdown",
       "url": "https://pwnterm.sh/zh/docs/install-and-first-task/index.md",
-      "description": "在 macOS、Linux 或 Windows 安装 PwnTerm v3.7.0，完成模型与代理引导，跑通第一场带范围控制与在线真值验证的授权安全评估。"
+      "description": "在 macOS、Linux 或 Windows 安装 PwnTerm v3.8.0，完成模型与代理引导，跑通第一场带范围控制与在线真值验证的授权安全评估。"
     },
     {
       "identifier": "urn:air:pwnterm.sh:docs.how-it-works.en:markdown",
@@ -269,14 +269,14 @@
       "displayName": "Appendix B: CLI Subcommands, Slash Commands & 80 Agent Tools (Docs Markdown)",
       "type": "text/markdown",
       "url": "https://pwnterm.sh/docs/reference-commands-and-tools/index.md",
-      "description": "Complete cheat sheet for root CLI flags (--readonly, --disallow-tools), all 25 pwnterm subcommands (incl. review), TUI slash commands, all 80 built-in tools, 40 CLI adapters, and v3.7.0 milestones."
+      "description": "Complete cheat sheet for root CLI flags (--readonly, --disallow-tools), all 25 pwnterm subcommands (incl. review), TUI slash commands, all 80 built-in tools, 40 CLI adapters, and v3.8.0 milestones."
     },
     {
       "identifier": "urn:air:pwnterm.sh:docs.reference-commands-and-tools.zh-cn:markdown",
       "displayName": "附录 B：CLI 子命令、斜杠面板与 80 个内置工具速查表 (中文技术文档 Markdown)",
       "type": "text/markdown",
       "url": "https://pwnterm.sh/zh/docs/reference-commands-and-tools/index.md",
-      "description": "一站式速查表：根 CLI 参数（含 --readonly、--disallow-tools）、25 个子命令（含 review）、斜杠命令、80 个内置工具、40 个 CLI 适配器与 v3.7.0 版本演进。"
+      "description": "一站式速查表：根 CLI 参数（含 --readonly、--disallow-tools）、25 个子命令（含 review）、斜杠命令、80 个内置工具、40 个 CLI 适配器与 v3.8.0 版本演进。"
     },
     {
       "identifier": "urn:air:pwnterm.sh:pwnterm.install-sh:installer",

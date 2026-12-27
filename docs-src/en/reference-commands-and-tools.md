@@ -1,6 +1,6 @@
 # Appendix B: CLI Subcommands, Slash Commands & 80 Agent Tools
 
-Complete command-line and built-in tool reference for PwnTerm `v3.7.0`.
+Complete command-line and built-in tool reference for PwnTerm `v3.8.0`.
 
 ## Root CLI Flags (`pwnterm [flags] [prompt]`)
 
@@ -81,8 +81,9 @@ PwnTerm mounts a **lean 15-tool resident core** by default; the remaining specia
 | **C2 Broker `pwnterm-c2/1` (6)** | `c2_list_sessions`, `c2_list_listeners`, `c2_list_operations`, `c2_task_output`; live-ticket `c2_task_execute`, `c2_task_stop`. |
 | **Workspace Files (6)** | `Read`, `Glob`, `Grep` (`read-only`); `Write`, `Edit`, `MultiEdit` (`~/.pwnterm` and host credentials hard-blocked). |
 
-## Release Milestones (`v2.0` → `v3.7.0`)
+## Release Milestones (`v2.0` → `v3.8.0`)
 
+- **`v3.8.0`**: Hybrid engagement storage (**Schema v22**: SQLite core index + `~/.pwnterm/engagements/<PWN-N>/` JSONL rollouts & standard asciinema v2 `<ses_id>.cast` recordings, retiring 21 high-churn SQLite tables `53 → 32`), Graph-Native Evidence (`pwnterm.evidence/1`) with read-time verification ledger synthesis, 4-Zone Attack Topology (`pwnterm.topology/1`), and the interactive **Attack Topology & Evidence Graph** Web UI (domain/RFC1918 subnet frames, multi-hop causal spotlight, oracle receipt drawer, and built-in `.cast` ANSI terminal player).
 - **`v3.7.0`**: **80 built-in tools** (15 resident default + `ToolSearch`), `Catalog (* = on PATH)` binary probing + live-approved `tool_install` (40 CLI adapters), +12 SecOps primitives (`raw_http_request`, `http_race_probe`, `request_mutator`, `ws_probe`, `oast_allocate`/`oast_poll`, `js_recon`, `openapi_diff`, `code_route_recon`, `identity_session`, `id_flow_graph`, `vuln_intel`), zero-MITM Chrome CDP HTTPS capture into SQLite **Schema v21** (`traffic_fts`), **7 live deterministic oracles** (+`bfla-write`, `oast-callback`, `boolean-diff`, `timing-diff`) + mutator capsule replay, physical `--readonly` / `--disallow-tools` gates, and TSecBench v2.
 - **`v3.6.0`**: Deterministic adversarial finding skepticism (`pwnterm review`, 25th CLI subcommand), sliding-window egress scope-drift detection, and TSecBench cross-pass `ChallengeState`.
 - **`v3.3.0` – `v3.5.1`**: First-party plugin platform (`pwnterm-plugin.json` v1, Ed25519 `.pwnterm-plugin` bundles), macOS Seatbelt & Linux `bubblewrap` binary sandboxes, 5 bundled integrations (Caldera/Sliver C2 + `0600` `plugin-env` store), `plugin_search` + live-approved `plugin_install`, and `plugin doctor`.

@@ -1,6 +1,6 @@
 # What is PwnTerm?
 
-PwnTerm (`v3.7.0`, MIT) is an open-source, single-binary security assessment and red-team agent for your terminal. It pairs 20+ LLM providers with a deterministic Go runtime built for authorized penetration testing, API authorization and race audits, modern web apps, and multi-hop infrastructure engagements.
+PwnTerm (`v3.8.0`, MIT) is an open-source, single-binary security assessment and red-team agent for your terminal. It pairs 20+ LLM providers with a deterministic Go runtime built for authorized penetration testing, API authorization and race audits, modern web apps, and multi-hop infrastructure engagements.
 
 > [!IMPORTANT]
 > Coding agents optimize for local file edits: they lose discovered hosts on compaction, drown in scanner stdout, leak real IPs when proxies drop, and report unverified prose as vulnerabilities. PwnTerm solves each at the runtime layer with SQLite attack memory, progressive tool loading, socket-level scope/proxy gates, and 7 live verification oracles.
@@ -10,7 +10,7 @@ PwnTerm (`v3.7.0`, MIT) is an open-source, single-binary security assessment and
 :::cards
 - [START HERE] [Install & First Engagement](/docs/install-and-first-task/) :: Install the static binary, configure any model or proxy, and run a scoped assessment in 5 minutes.
 - [START HERE] [How It Works](/docs/how-it-works/) :: Explore the 4-phase loop and 3-layer progressive capability growth (80 tools, 40 CLI adapters, 5 plugins).
-- [CORE ARCHITECTURE] [System Architecture & World Graph](/docs/architecture/) :: Inspect SQLite Schema v21, FTS5 trigram traffic search, scanner distillers, and compaction rehydration.
+- [CORE ARCHITECTURE] [System Architecture & World Graph](/docs/architecture/) :: Inspect hybrid SQLite Schema v22 + `~/.pwnterm/engagements/<PWN-N>/` JSONL/asciinema storage, FTS5 traffic search, and 4-zone attack topology.
 - [CORE ARCHITECTURE] [RoE, Target Gate & Proxy Profiles](/docs/egress-and-proxies/) :: Enforce socket-level scope boundaries, wildcard gates, scope-drift alerts, and fail-closed proxy profiles.
 - [CORE ARCHITECTURE] [7 Oracles, Review & Proof Capsules](/docs/verification-and-proof/) :: Verify findings with 7 live Go oracles, run `pwnterm review`, and replay Proof Capsules.
 - [CORE ARCHITECTURE] [11 Playbooks & Coverage Matrix](/docs/playbooks-and-coverage/) :: Trigger-load 11 bug-hunt playbooks, diff OpenAPI/GraphQL/gRPC/code routes, and track role coverage.

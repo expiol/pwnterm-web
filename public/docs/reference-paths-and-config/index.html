@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Appendix A: File Paths, config.json, RoE &amp; Environment — PwnTerm v3.7.0 Docs</title>
+  <title>Appendix A: File Paths, config.json, RoE &amp; Environment — PwnTerm v3.8.0 Docs</title>
   <meta name="description" content="Canonical reference for ~/.pwnterm layout and 0600 file modes, config.json v2 fields, ProxyProfiles schema, Rules of Engagement YAML/JSON contract, and PWNTERM_* environment variables.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
@@ -28,7 +28,7 @@
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PwnTerm Docs">
-  <meta property="og:title" content="Appendix A: File Paths, config.json, RoE &amp; Environment — PwnTerm v3.7.0 Docs">
+  <meta property="og:title" content="Appendix A: File Paths, config.json, RoE &amp; Environment — PwnTerm v3.8.0 Docs">
   <meta property="og:description" content="Canonical reference for ~/.pwnterm layout and 0600 file modes, config.json v2 fields, ProxyProfiles schema, Rules of Engagement YAML/JSON contract, and PWNTERM_* environment variables.">
   <meta property="og:url" content="https://pwnterm.sh/docs/reference-paths-and-config/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
@@ -36,7 +36,7 @@
   <meta property="og:locale:alternate" content="zh_CN">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Appendix A: File Paths, config.json, RoE &amp; Environment — PwnTerm v3.7.0 Docs">
+  <meta name="twitter:title" content="Appendix A: File Paths, config.json, RoE &amp; Environment — PwnTerm v3.8.0 Docs">
   <meta name="twitter:description" content="Canonical reference for ~/.pwnterm layout and 0600 file modes, config.json v2 fields, ProxyProfiles schema, Rules of Engagement YAML/JSON contract, and PWNTERM_* environment variables.">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
 
@@ -44,11 +44,11 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Appendix A: File Paths, config.json, RoE & Environment — PwnTerm v3.7.0 Docs",
+  "headline": "Appendix A: File Paths, config.json, RoE & Environment — PwnTerm v3.8.0 Docs",
   "description": "Canonical reference for ~/.pwnterm layout and 0600 file modes, config.json v2 fields, ProxyProfiles schema, Rules of Engagement YAML/JSON contract, and PWNTERM_* environment variables.",
   "url": "https://pwnterm.sh/docs/reference-paths-and-config/",
   "inLanguage": "en",
-  "version": "3.7.0",
+  "version": "3.8.0",
   "isPartOf": {
     "@type": "WebSite",
     "name": "PwnTerm Documentation",
@@ -187,7 +187,7 @@
           <a href="/docs/">Docs</a>
           <span>/</span>
           <span>Security &amp; Reference</span>
-          <span class="docs-ver-pill">v3.7.0</span>
+          <span class="docs-ver-pill">v3.8.0</span>
         </div>
         <h1>Appendix A: File Paths, config.json, RoE &amp; Environment</h1>
         <p class="docs-page-desc">Canonical reference for ~/.pwnterm layout and 0600 file modes, config.json v2 fields, ProxyProfiles schema, Rules of Engagement YAML/JSON contract, and PWNTERM_* environment variables.</p>
@@ -214,7 +214,12 @@
 <tr>
 <td><code>platform.db</code> (<code>-wal</code>, <code>-shm</code>)</td>
 <td><code>0600</code></td>
-<td>SQLite World Graph (<strong>Schema v21</strong>): tasks, RoE, assets, identities, FTS5 <code>traffic_fts</code>, CAS blobs, OAST, mutators, race runs, ID flow, advisories, hypotheses, findings, evidence, fleet &amp; C2 audit.</td>
+<td>Core SQLite World Graph (<strong>Schema v22</strong>, 32 relational/FTS5/authority tables): tasks, RoE, assets, identities, FTS5 <code>traffic_fts</code>, CAS blobs, OAST, mutators, race runs, ID flow, advisories, hypotheses, findings, evidence, and verification ledger.</td>
+</tr>
+<tr>
+<td><code>engagements/&lt;PWN-N&gt;/</code></td>
+<td><code>0700</code></td>
+<td>Per-engagement hybrid files (<code>0600</code>): <code>engagement.json</code>, <code>topology.json</code> / <code>topology.jsonl</code> (<code>pwnterm.topology/1</code>), <code>evidence/&lt;evd_id&gt;.json</code> (<code>pwnterm.evidence/1</code>), <code>runs/&lt;run_id&gt;.jsonl</code>, <code>sessions/&lt;ses_id&gt;.cast</code> (asciinema v2), and <code>traces/&lt;trc_id&gt;.json</code>.</td>
 </tr>
 <tr>
 <td><code>usage.db</code> / <code>audit.log</code></td>
@@ -370,7 +375,7 @@ policies:
 
   <footer class="site-footer">
     <div class="docs-wrap footer-inner">
-      <p><strong>PwnTerm v3.7.0</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
+      <p><strong>PwnTerm v3.8.0</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="/">Home</a>
         <a href="/docs/">Docs</a>

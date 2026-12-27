@@ -1,6 +1,6 @@
 # 附录 A：目录路径、`config.json`、RoE 与环境变量参考
 
-本附录汇总 PwnTerm `v3.7.0` 在 `~/.pwnterm` 下的目录权限、`config.json`（v2）配置字段、交战规则（`RoE`）结构与 `PWNTERM_*` 环境变量。
+本附录汇总 PwnTerm `v3.8.0` 在 `~/.pwnterm` 下的目录权限、`config.json`（v2）配置字段、交战规则（`RoE`）结构与 `PWNTERM_*` 环境变量。
 
 ## `~/.pwnterm` 目录与权限字典 (`PWNTERM_HOME`)
 
@@ -9,7 +9,8 @@
 | 相对 `$PWNTERM_HOME` 路径 | 权限 | 用途说明 |
 | --- | --- | --- |
 | `config.json` | `0600` | 模型 `profiles`、`activeProfile`、`workflow`、`promptStyle`、压缩预算、重试策略、全局 `proxy` 与命名 `proxyProfiles`。 |
-| `platform.db`（及 `-wal`、`-shm`） | `0600` | SQLite 攻防世界图（`Schema v21`）：任务、RoE 版本链、Target Gate、资产、身份、`traffic` + FTS5 `traffic_fts`、OAST、签名变异器、竞态账本、`resource_objects`、`vuln_advisories`、假设 DAG、漏洞/证据/收据、Worker 轨迹、节点与 C2 账本。 |
+| `platform.db`（及 `-wal`、`-shm`） | `0600` | SQLite 攻防世界图核心索引（`Schema v22`，32 张关系/FTS5/权威真值表）：任务、RoE 版本链、Target Gate、资产、身份、`traffic` + FTS5 `traffic_fts`、OAST、签名变异器、竞态账本、`resource_objects`、`vuln_advisories`、假设 DAG、漏洞/证据与真值收据账本。 |
+| `engagements/<PWN-N>/` | `0700` | 任务级混合存储目录（文件 `0600`）：`engagement.json`、`topology.json` / `topology.jsonl`（`pwnterm.topology/1` 4 分区拓扑）、`evidence/<evd_id>.json`（`pwnterm.evidence/1` 图原生证据）、`runs/<run_id>.jsonl` 哈希链轨迹、`sessions/<ses_id>.cast`（asciinema v2 终端录像）与 `traces/`。 |
 | `usage.db` / `audit.log` | `0600` | 分时段原生人民币（CNY）/ 美元（USD）计费库与仅追加安全审计日志。 |
 | `plugin-lock.json` | `0600` | 已安装插件的清单/文件/归档 SHA-256、公钥指纹与启用状态原子锁文件。 |
 | `plugins/packages/` & `archives/` | `0700` | 不可变插件只读挂载目录与原始 `.pwnterm-plugin` / `.sig` 留存归档。 |

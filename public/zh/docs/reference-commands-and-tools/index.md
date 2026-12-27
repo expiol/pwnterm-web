@@ -2,7 +2,7 @@
 
 # 附录 B：CLI 子命令、斜杠面板与 80 个内置工具速查表
 
-本章汇总 PwnTerm `v3.7.0` 根命令参数、全部 **25 个 CLI 子命令**与 **80 个内置 Agent 工具**（含常驻核心标记与渐进式加载规则）。交互式 `/slash` 面板速查见 [日常使用](/zh/docs/everyday-use/)。
+本章汇总 PwnTerm `v3.8.0` 根命令参数、全部 **25 个 CLI 子命令**与 **80 个内置 Agent 工具**（含常驻核心标记与渐进式加载规则）。交互式 `/slash` 面板速查见 [日常使用](/zh/docs/everyday-use/)。
 
 ## 根命令核心参数 (`pwnterm [flags] [prompt]`)
 
@@ -60,8 +60,9 @@
 | **4. 配置、渐进安装与提问 (10)** | `configure_engagement`★、`configure_runtime`★、`add_task_scope`、`propose_roe`、`AskUserQuestion`★、`Skill`★、`tool_catalog`、`tool_install`（**真人 `[y/N]` 审批**）、`plugin_search`★、`plugin_install`（**真人 `[y/N]` 审批**） | 启动自动探活 40 个红队 CLI（`Catalog (* = on PATH)`）；缺工具或插件时仅主会话可经 `tool_install` / `plugin_install` 弹真人 `[y/N]` 审批卡安装。 |
 | **5. 子 Agent、C2 与本地文件 (21)** | `Agent`★、`TaskList`、`TaskGet`、`TaskKill`、`search_worker_traces`、`TodoWrite`★、`EnterPlanMode`、`ExitPlanMode`；`c2_list_sessions`、`c2_list_listeners`、`c2_list_operations`、`c2_task_output`、`c2_task_execute`（**真人审批**）、`c2_task_stop`（**真人审批**）；`Read`★、`Write`★、`Edit`★、`MultiEdit`、`Glob`★、`Grep`★ | 独立上下文子任务与脱敏轨迹检索；`pwnterm-c2/1` 窄桥接（执行/停止逐次真人审批）；本地白盒检索与编辑（`~/.pwnterm` 全工具无条件禁入）。 |
 
-## 版本演进速览 (`v2.0` → `v3.7.0`)
+## 版本演进速览 (`v2.0` → `v3.8.0`)
 
+- **`v3.8.0`**：Codex 式混合存储重构（**Schema v22**：精简 21 张流式/切片/日志表至 32 张核心 SQLite 表，配合 `~/.pwnterm/engagements/<PWN-N>/` JSONL 哈希链轨迹与标准 asciinema v2 `<ses_id>.cast` 终端录像）、图原生证据包（`pwnterm.evidence/1`，读时由权威真值账本动态合成判定与收据）、4 分区攻击拓扑（`pwnterm.topology/1`），以及 Web 工作台交互式**攻击拓扑与证据链图谱 UI**（主域/RFC1918 网段边框、多跳因果高亮、真值收据抽屉与内置 `.cast` 终端回放器）。
 - **`v3.7.0`**：80 个内置工具与三层按需生长（`Catalog (* = on PATH)` 探活 + 真人 `[y/N]` 审批 `tool_install`）；12 项原生攻防原语（`raw_http_request`、`http_race_probe`、`request_mutator`、`ws_probe`、`oast_*`、`js_recon`、`openapi_diff`、`code_route_recon`、`identity_session`、`id_flow_graph`、`vuln_intel`）；受控 Chrome 零 MITM CDP HTTPS 明文入库与 SQLite `Schema v21`（FTS5 `trigram` + CAS 冷分流）；新增 `bfla-write`、`oast-callback`、`boolean-diff`、`timing-diff`（共 7 大验证器）与胶囊变异器签名重放；物理级 `--readonly` / `--disallow-tools` 与 TSecBench v2。
 - **`v3.6.0`**：离线对抗式质疑复核器 `pwnterm review`（零网络驳回伪证与追索缺失证据）、出口网关范围漂移检测（Scope-Drift Detection）与 TSecBench 跨轮次状态加固。
 - **`v3.3.0` – `v3.5.1`**：不可变签名插件平台（`.pwnterm-plugin`、5 个内置第一方插件、真实 Caldera/Sliver `plugin setup` + `0600` `plugin-env` 密钥仓、`plugin_search` + 真人审批 `plugin_install`、`plugin doctor`）与第三方二进制强制 Seatbelt / `bubblewrap` 内核沙箱。

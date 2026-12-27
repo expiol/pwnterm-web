@@ -1,6 +1,6 @@
 # pwnterm-web (`pwnterm.sh`)
 
-Official website, bilingual landing pages (`/` & `/zh/`), 18-chapter bilingual documentation portal (`/docs/` & `/zh/docs/`), AgentReady Markdown twins, and one-line installers (`https://pwnterm.sh/install.sh` & `install.ps1`) for **[PwnTerm](https://github.com/expiol/pwnterm)** (`v3.7.0`).
+Official website, bilingual landing pages (`/` & `/zh/`), 18-chapter bilingual documentation portal (`/docs/` & `/zh/docs/`), AgentReady Markdown twins, and one-line installers (`https://pwnterm.sh/install.sh` & `install.ps1`) for **[PwnTerm](https://github.com/expiol/pwnterm)** (`v3.8.0`).
 
 - **Production**: <https://pwnterm.sh> (Chinese: <https://pwnterm.sh/zh/>)
 - **Documentation (18 Chapters × EN/ZH)**: <https://pwnterm.sh/docs/> (Chinese: <https://pwnterm.sh/zh/docs/>)
