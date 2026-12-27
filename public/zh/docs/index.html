@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PwnTerm v3.5.1 技术文档 — 架构、真值验证器、受控浏览器、多机集群与插件沙箱</title>
-  <meta name="description" content="PwnTerm v3.5.1 架构与文档总览：持久 SQLite 攻防记忆、套接字级范围与代理熔断、确定性在线真值验证器、受控浏览器、免密钥多机集群与系统沙箱插件。">
+  <title>PwnTerm v3.7.0 技术文档 — 架构、真值验证器、受控浏览器、多机集群与插件沙箱</title>
+  <meta name="description" content="PwnTerm v3.7.0 文档总览：SQLite v21 攻防记忆、80 个按需内置工具（默认常驻 15 个）、7 类确定性在线验证器、免证书 Chrome CDP 流量采集、范围代理熔断与系统沙箱插件。">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15161b" media="(prefers-color-scheme: dark)">
@@ -28,27 +28,27 @@
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PwnTerm Docs">
-  <meta property="og:title" content="PwnTerm v3.5.1 技术文档 — 架构、真值验证器、受控浏览器、多机集群与插件沙箱">
-  <meta property="og:description" content="PwnTerm v3.5.1 架构与文档总览：持久 SQLite 攻防记忆、套接字级范围与代理熔断、确定性在线真值验证器、受控浏览器、免密钥多机集群与系统沙箱插件。">
+  <meta property="og:title" content="PwnTerm v3.7.0 技术文档 — 架构、真值验证器、受控浏览器、多机集群与插件沙箱">
+  <meta property="og:description" content="PwnTerm v3.7.0 文档总览：SQLite v21 攻防记忆、80 个按需内置工具（默认常驻 15 个）、7 类确定性在线验证器、免证书 Chrome CDP 流量采集、范围代理熔断与系统沙箱插件。">
   <meta property="og:url" content="https://pwnterm.sh/zh/docs/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PwnTerm v3.5.1 技术文档 — 架构、真值验证器、受控浏览器、多机集群与插件沙箱">
-  <meta name="twitter:description" content="PwnTerm v3.5.1 架构与文档总览：持久 SQLite 攻防记忆、套接字级范围与代理熔断、确定性在线真值验证器、受控浏览器、免密钥多机集群与系统沙箱插件。">
+  <meta name="twitter:title" content="PwnTerm v3.7.0 技术文档 — 架构、真值验证器、受控浏览器、多机集群与插件沙箱">
+  <meta name="twitter:description" content="PwnTerm v3.7.0 文档总览：SQLite v21 攻防记忆、80 个按需内置工具（默认常驻 15 个）、7 类确定性在线验证器、免证书 Chrome CDP 流量采集、范围代理熔断与系统沙箱插件。">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "PwnTerm v3.5.1 技术文档 — 架构、真值验证器、受控浏览器、多机集群与插件沙箱",
-  "description": "PwnTerm v3.5.1 架构与文档总览：持久 SQLite 攻防记忆、套接字级范围与代理熔断、确定性在线真值验证器、受控浏览器、免密钥多机集群与系统沙箱插件。",
+  "headline": "PwnTerm v3.7.0 技术文档 — 架构、真值验证器、受控浏览器、多机集群与插件沙箱",
+  "description": "PwnTerm v3.7.0 文档总览：SQLite v21 攻防记忆、80 个按需内置工具（默认常驻 15 个）、7 类确定性在线验证器、免证书 Chrome CDP 流量采集、范围代理熔断与系统沙箱插件。",
   "url": "https://pwnterm.sh/zh/docs/",
   "inLanguage": "zh-CN",
-  "version": "3.5.1",
+  "version": "3.7.0",
   "isPartOf": {
     "@type": "WebSite",
     "name": "PwnTerm Documentation",
@@ -93,7 +93,7 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/" class="active" aria-current="page">总览与核心概念</a></li>
 <li><a href="/zh/docs/install-and-first-task/">安装与首次实战</a></li>
-<li><a href="/zh/docs/how-it-works/">四阶段工作原理</a></li>
+<li><a href="/zh/docs/how-it-works/">工作原理与渐进挂载</a></li>
 <li><a href="/zh/docs/everyday-use/">日常使用与任务管理</a></li>
 <li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
 </ul></div>
@@ -102,7 +102,7 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
 <li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
-<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证、审查与胶囊</a></li>
 <li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与覆盖率</a></li>
 </ul></div>
 <div class="docs-nav-group">
@@ -122,9 +122,9 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">安全加固与参考附录</div>
 <ul class="docs-nav-list">
-<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/security-and-eval/">安全加固与评测体系</a></li>
 <li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
-<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 67 个工具</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 80 个工具</a></li>
 </ul></div>
     </aside>
 
@@ -141,7 +141,7 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/" class="active" aria-current="page">总览与核心概念</a></li>
 <li><a href="/zh/docs/install-and-first-task/">安装与首次实战</a></li>
-<li><a href="/zh/docs/how-it-works/">四阶段工作原理</a></li>
+<li><a href="/zh/docs/how-it-works/">工作原理与渐进挂载</a></li>
 <li><a href="/zh/docs/everyday-use/">日常使用与任务管理</a></li>
 <li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
 </ul></div>
@@ -150,7 +150,7 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
 <li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
-<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证、审查与胶囊</a></li>
 <li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与覆盖率</a></li>
 </ul></div>
 <div class="docs-nav-group">
@@ -170,24 +170,23 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">安全加固与参考附录</div>
 <ul class="docs-nav-list">
-<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/security-and-eval/">安全加固与评测体系</a></li>
 <li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
-<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 67 个工具</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 80 个工具</a></li>
 </ul></div>
           </div>
         </details>
-        <details class="docs-mobile-toc"><summary>本页章节跳转</summary><ul><li><a href="#18-篇技术文档导航地图">18 篇技术文档导航地图</a></li>
-<li><a href="#核心概念速览">核心概念速览</a></li>
-<li><a href="#与通用编程-agent-及传统扫描器的本质对比">与通用编程 Agent 及传统扫描器的本质对比</a></li>
-<li><a href="#九大技术支柱快速锚点">九大技术支柱快速锚点</a></li>
+        <details class="docs-mobile-toc"><summary>本页章节跳转</summary><ul><li><a href="#18-篇文档导航">18 篇文档导航</a></li>
+<li><a href="#核心原语速查">核心原语速查</a></li>
+<li><a href="#pillars">九大技术支柱</a></li>
 <li class="is-sub"><a href="#quickstart">01. 快速开始与对话式 CLI</a></li>
 <li class="is-sub"><a href="#architecture">02. 攻防世界图与上下文压缩</a></li>
 <li class="is-sub"><a href="#egress">03. 范围门禁与命名代理路由</a></li>
-<li class="is-sub"><a href="#verification">04. 真值体系、验证器与证据胶囊</a></li>
+<li class="is-sub"><a href="#verification">04. 真值体系、7 大验证器与证据胶囊</a></li>
 <li class="is-sub"><a href="#playbooks">05. 战术 Playbook 与覆盖率矩阵</a></li>
 <li class="is-sub"><a href="#browser-fleet">06. 受控浏览器工作台</a></li>
 <li class="is-sub"><a href="#fleet">07. 免密钥分布式多机集群</a></li>
-<li class="is-sub"><a href="#plugins">08. 真实 C2、MCP 与沙箱插件 (v3.5.1)</a></li>
+<li class="is-sub"><a href="#plugins">08. 真实 C2、MCP 与沙箱插件</a></li>
 <li class="is-sub"><a href="#security">09. 不可信目标隔离与基准评测</a></li></ul></details>
       </div>
 
@@ -196,10 +195,10 @@
           <a href="/zh/docs/">技术文档</a>
           <span>/</span>
           <span>快速开始</span>
-          <span class="docs-ver-pill">v3.5.1</span>
+          <span class="docs-ver-pill">v3.7.0</span>
         </div>
         <h1>什么是 PwnTerm？</h1>
-        <p class="docs-page-desc">PwnTerm v3.5.1 架构与文档总览：持久 SQLite 攻防记忆、套接字级范围与代理熔断、确定性在线真值验证器、受控浏览器、免密钥多机集群与系统沙箱插件。</p>
+        <p class="docs-page-desc">PwnTerm v3.7.0 文档总览：SQLite v21 攻防记忆、80 个按需内置工具（默认常驻 15 个）、7 类确定性在线验证器、免证书 Chrome CDP 流量采集、范围代理熔断与系统沙箱插件。</p>
         <div class="docs-page-actions">
           <a href="/zh/docs/index.md" type="text/markdown">Markdown 纯文本</a>
           <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志 ↗</a>
@@ -207,155 +206,77 @@
       </header>
 
       <div class="docs-prose">
-<p>PwnTerm 是一个开源、单二进制分发的终端安全评估与红队工程运行时（当前版本 <code>v3.5.1</code>，MIT 许可）。它将 20+ 主流大模型推理能力约束在纯 Go 编写的确定性安全引擎之上，专为<strong>获得授权的渗透测试、多租户 API 权限审计、现代 Web 应用评估以及多跳板机协同测试</strong>而构建。</p>
-<div class="doc-callout doc-callout--important"><strong>重要:</strong> 通用编程 Agent（如 Claude Code、Codex、Pi、Cursor）围绕“修改本地代码文件与查看 Git Diff”设计。直接拿来做安全测试时，普遍存在四大硬伤：<strong>上下文压缩后忘掉已测资产与死路、代理掉线回退直连暴露真实 IP、被扫描器海量原始输出刷爆上下文、把未经复核的模型口头猜测当成严重漏洞上报</strong>。PwnTerm 从底层存储、网络网关、确定性验证器到内核沙箱逐一解决了这些问题。</div>
-<h2 id="18-篇技术文档导航地图" class="doc-heading doc-h2">18 篇技术文档导航地图<a class="doc-anchor" href="#18-篇技术文档导航地图" aria-label="Anchor">#</a></h2>
-<p>本站按五大模块组织了完整的架构与操作员参考手册，可通过左侧导航栏（支持即时关键词筛选）或下方卡片直达：</p>
+<p>PwnTerm 是单二进制分发的开源终端红队与安全评估运行时（<code>v3.7.0</code>，MIT 许可）。它将 20+ 主流大模型约束在纯 Go 确定性安全引擎之上，默认仅常驻 15 个极简核心工具，按需生长出 80 个内置安全原语、40 个红队 CLI 适配器与 5 个签名扩展插件。</p>
+<div class="doc-callout doc-callout--important"><strong>重要:</strong> 通用编程 Agent 直接做渗透测试存在四大硬伤：<strong>压缩后丢资产与死路、代理断连回退直连漏真 IP、扫描器长输出刷爆上下文、把软 200 页面误报为高危漏洞</strong>。PwnTerm 从 SQLite 图谱、套接字网关到 7 大在线验证器逐一在架构层根治。</div>
+<h2 id="18-篇文档导航" class="doc-heading doc-h2">18 篇文档导航<a class="doc-anchor" href="#18-篇文档导航" aria-label="Anchor">#</a></h2>
 <div class="doc-grid">
-<a class="doc-card doc-card-link" href="/zh/docs/install-and-first-task/"><span class="doc-card-tag">快速开始</span><h4>安装与第一场评估任务</h4><p>5 分钟完成单二进制安装、代理/模型首次引导，跑通第一场带真值验证的授权测试。</p></a>
-<a class="doc-card doc-card-link" href="/zh/docs/how-it-works/"><span class="doc-card-tag">快速开始</span><h4>工作原理：四阶段闭环</h4><p>理解定界路由、探测蒸馏、在线真值核验、交付重放闭环，以及三档提示词姿态与按需工具挂载。</p></a>
-<a class="doc-card doc-card-link" href="/zh/docs/architecture/"><span class="doc-card-tag">核心架构</span><h4>系统架构与 SQLite 攻防世界图</h4><p>深入 Go 模块分层、platform.db v19 数据表关系、6 类扫描蒸馏器与抗损压缩回注。</p></a>
-<a class="doc-card doc-card-link" href="/zh/docs/egress-and-proxies/"><span class="doc-card-tag">核心架构</span><h4>授权规则 RoE、目标门禁与命名代理</h4><p>套接字层边界拦截、通配符新主机 Target Gate 审批、全局代理熔断与 v3.2 任务级多代理路由。</p></a>
-<a class="doc-card doc-card-link" href="/zh/docs/verification-and-proof/"><span class="doc-card-tag">核心架构</span><h4>服务端真值、在线验证器与证据胶囊</h4><p>严格区分候选线索与正式漏洞，详解三大内置验证器、防 SPA 软 200 负对照与免凭证胶囊重放。</p></a>
-<a class="doc-card doc-card-link" href="/zh/docs/playbooks-and-coverage/"><span class="doc-card-tag">核心架构</span><h4>11 套战术 Playbook 与覆盖率矩阵</h4><p>按需触发 11 类漏洞狩猎手册（含 OWASP LLM 红队），自动追踪 OpenAPI 接口 × 角色覆盖账本。</p></a>
-<a class="doc-card doc-card-link" href="/zh/docs/browser-workbench/"><span class="doc-card-tag">工作台与多机集群</span><h4>受控 Chrome 浏览器工作台</h4><p>走范围网关的原生 Go CDP 浏览器：持久化配置、HttpOnly Cookie、本地录屏回放与 Web 人工接管租约。</p></a>
-<a class="doc-card doc-card-link" href="/zh/docs/remote-and-fleet/"><span class="doc-card-tag">工作台与多机集群</span><h4>/remote 工作台与免密钥多机集群</h4><p>零模型密钥下放：统管本机、公网 VPS 与 SSH 零端口内网跳板机，支持 node+via 二跳穿透与双端审计。</p></a>
-<a class="doc-card doc-card-link" href="/zh/docs/plugins-overview/"><span class="doc-card-tag">插件与系统沙箱</span><h4>插件平台架构与系统内核沙箱</h4><p>四层插件授权门禁、真实 C2（Caldera/Sliver）配置与 0600 密钥仓、Agent 搜索/提议安装与实时审批，以及 Seatbelt / bubblewrap 沙箱。</p></a>
-<a class="doc-card doc-card-link" href="/zh/docs/reference-commands-and-tools/"><span class="doc-card-tag">参考附录</span><h4>附录 A &amp; B：配置、路径、CLI 与 67 个工具</h4><p>~/.pwnterm 全路径字典、config.json 规范、24 个 CLI 子命令与 67 个内置工具速查手册。</p></a>
+<a class="doc-card doc-card-link" href="/zh/docs/install-and-first-task/"><span class="doc-card-tag">快速开始</span><h4>安装与第一场评估任务</h4><p>5 分钟完成单二进制安装、代理与模型引导，跑通首场带真值验证的评估。</p></a>
+<a class="doc-card doc-card-link" href="/zh/docs/how-it-works/"><span class="doc-card-tag">快速开始</span><h4>工作原理：四阶段闭环</h4><p>定界路由、探测蒸馏、真值核验、交付重放闭环，以及三层渐进式能力挂载。</p></a>
+<a class="doc-card doc-card-link" href="/zh/docs/architecture/"><span class="doc-card-tag">核心架构</span><h4>系统架构与 SQLite 攻防世界图</h4><p>Go 模块分层、platform.db Schema v21（含 FTS5 流量检索）与抗损压缩回注。</p></a>
+<a class="doc-card doc-card-link" href="/zh/docs/egress-and-proxies/"><span class="doc-card-tag">核心架构</span><h4>授权规则 RoE、目标门禁与命名代理</h4><p>套接字层边界拦截、范围漂移告警、Target Gate 与任务级多代理熔断。</p></a>
+<a class="doc-card doc-card-link" href="/zh/docs/verification-and-proof/"><span class="doc-card-tag">核心架构</span><h4>服务端真值、7 大验证器与证据胶囊</h4><p>7 大实时在线验证器、pwnterm review 对抗复核与支持签名重放的证据胶囊。</p></a>
+<a class="doc-card doc-card-link" href="/zh/docs/playbooks-and-coverage/"><span class="doc-card-tag">核心架构</span><h4>11 套战术 Playbook 与覆盖率矩阵</h4><p>按需触发 11 类漏洞手册，联动 OpenAPI/源码路由追踪接口 × 角色覆盖率。</p></a>
+<a class="doc-card doc-card-link" href="/zh/docs/browser-workbench/"><span class="doc-card-tag">工作台与多机集群</span><h4>受控 Chrome 浏览器工作台</h4><p>免 MITM 证书自动采集 HTTPS 明文入库、登录态同步、录屏回放与 Web 人工接管。</p></a>
+<a class="doc-card doc-card-link" href="/zh/docs/remote-and-fleet/"><span class="doc-card-tag">工作台与多机集群</span><h4>/remote 工作台与免密钥多机集群</h4><p>零模型密钥下放统管公网 VPS 与 SSH 零端口内网跳板机，支持二跳穿透审计。</p></a>
+<a class="doc-card doc-card-link" href="/zh/docs/plugins-overview/"><span class="doc-card-tag">插件与系统沙箱</span><h4>插件平台架构与系统内核沙箱</h4><p>5 个内置第一方集成、0600 密钥仓、真人 [y/N] 审批安装与 Seatbelt/bwrap 沙箱。</p></a>
+<a class="doc-card doc-card-link" href="/zh/docs/reference-commands-and-tools/"><span class="doc-card-tag">参考附录</span><h4>附录 A &amp; B：配置、25 个子命令与 80 个工具</h4><p>~/.pwnterm 字典、config.json 规范、25 个 CLI 子命令与 80 个内置工具速查。</p></a>
 </div>
-<h2 id="核心概念速览" class="doc-heading doc-h2">核心概念速览<a class="doc-anchor" href="#核心概念速览" aria-label="Anchor">#</a></h2>
+<h2 id="核心原语速查" class="doc-heading doc-h2">核心原语速查<a class="doc-anchor" href="#核心原语速查" aria-label="Anchor">#</a></h2>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr>
-<th>核心原语</th>
-<th>在 PwnTerm 中的职责</th>
-<th>存储位置 / 操作入口</th>
+<th>原语</th>
+<th>职责说明</th>
+<th>入口 / 存储</th>
 </tr></thead><tbody>
 <tr>
 <td><strong>评估任务 (<code>PWN-N</code>)</strong></td>
-<td>顶层隔离单元，绑定授权范围、RoE 版本、代理策略、多角色凭证、资产、假设、漏洞与成本预算。</td>
-<td><code>platform.db</code> (<code>tasks</code>)、<code>/task</code>、<code>pwnterm task</code></td>
+<td>隔离授权范围、RoE、代理白名单、多角色凭证、资产、漏洞与 CNY/USD 预算。</td>
+<td><code>platform.db</code>、<code>/task</code>、<code>pwnterm task</code></td>
 </tr>
 <tr>
-<td><strong>攻防世界图 (World Graph)</strong></td>
-<td>跨上下文压缩持久保存主机、路由模板、服务、角色身份、假设依赖、门禁反证、证据与拓扑边的关系型图谱。</td>
-<td><code>~/.pwnterm/platform.db</code> (纯 Go WAL SQLite, <code>0600</code>)</td>
+<td><strong>攻防世界图 (<code>Schema v21</code>)</strong></td>
+<td>持久保存资产、身份、FTS5 <code>trigram</code> 流量、OAST、竞态/变异器、ID 流图与证据链。</td>
+<td><code>~/.pwnterm/platform.db</code> (<code>0600</code>)</td>
 </tr>
 <tr>
-<td><strong>交战规则 (RoE)</strong></td>
-<td>不可篡改、带版本号与 SHA-256 摘要的授权策略，约束域名/CIDR、禁测路径、端口、速率、时间窗与紧急停机开关。</td>
-<td><code>/roe</code>、<code>--roe &lt;file&gt;</code>、<code>internal/egress</code></td>
+<td><strong>三层渐进式工具架构</strong></td>
+<td>15 个常驻核心 → <code>ToolSearch</code> 按需挂载 65 个专用原语 → 真人 <code>[y/N]</code> 审批 <code>tool_install</code> / <code>plugin_install</code>。</td>
+<td><code>ToolSearch</code>、<code>pwnterm tools</code>、<code>/plugin</code></td>
 </tr>
 <tr>
-<td><strong>新目标门禁 (Target Gate)</strong></td>
-<td>在通配符范围（如 <code>*.acme.test</code>）下自动挂起新发现的子域名，未经操作员批准前禁止发包（拒绝永久生效）。</td>
-<td><code>/targets</code>、<code>pwnterm target list|approve|deny</code></td>
+<td><strong>RoE、Target Gate 与代理熔断</strong></td>
+<td>版本化 RoE、通配符新主机审批、范围漂移告警与命名代理独立断连熔断。</td>
+<td><code>/roe</code>、<code>/targets</code>、<code>/proxy</code></td>
 </tr>
 <tr>
-<td><strong>命名代理配置 (Proxy Profiles)</strong></td>
-<td>操作员在 <code>config.json</code> 定义的多套 HTTP/SOCKS5 隧道（如 <code>burp</code>、<code>wg-exit</code>），支持按任务或单次调用绑定且独立断连熔断。</td>
-<td><code>config.json</code> (<code>proxyProfiles</code>)、<code>/proxy</code></td>
+<td><strong>7 大验证器与对抗复核</strong></td>
+<td><code>bola-diff</code>、<code>bfla-write</code>、<code>unauth-exposure</code>、<code>auth-boundary</code>、<code>oast-callback</code>、<code>boolean-diff</code>、<code>timing-diff</code> 及 <code>pwnterm review</code>。</td>
+<td><code>run_oracle</code>、<code>pwnterm review</code>、<code>pwnterm proof</code></td>
 </tr>
 <tr>
-<td><strong>确定性验证器 (Oracles)</strong></td>
-<td>不依赖 LLM 的纯 Go 实时 HTTP 验证器（<code>bola-diff</code>、<code>unauth-exposure</code>、<code>auth-boundary</code>），自带随机路径负对照防软 200 误报。</td>
-<td><code>run_oracle</code>、<code>internal/verify</code></td>
-</tr>
-<tr>
-<td><strong>证据胶囊 (<code>Proof Capsule v1</code>)</strong></td>
-<td>零凭证落盘、SHA-256 签封的可移植回归验证文件（<code>pcap_&lt;24hex&gt;</code>），支持修复后一键执行 <code>pwnterm proof replay</code> 复核。</td>
-<td><code>pwnterm proof export</code>、<code>pwnterm proof replay</code></td>
-</tr>
-<tr>
-<td><strong>受控浏览器 (Controlled Browser)</strong></td>
-<td>强制经由范围网关出网的原生 Go CDP Chrome 引擎，支持命名持久化登录态、HAR/控制台采集、本地录屏与 Web 5 分钟接管租约。</td>
-<td><code>browser</code>、<code>browser_agent</code>、<code>/remote</code></td>
-</tr>
-<tr>
-<td><strong>免密钥边缘节点 (<code>drone</code>)</strong></td>
-<td>不存放任何 LLM API Key 与数据库的无状态远端执行器，支持 SSH 零端口 <code>--stdio</code> 托管或 TLS 1.3 指纹锁定反向连接。</td>
-<td><code>pwnterm drone</code>、<code>pwnterm node</code>、<code>pwnterm hub</code></td>
-</tr>
-<tr>
-<td><strong>签名插件与内核沙箱</strong></td>
-<td>含战术包、纯占位符报告包、只读 MCP 与逐次审批 <code>pwnterm-c2/1</code> 桥接器；第三方二进制强制运行于 Seatbelt / <code>bubblewrap</code> 沙箱。</td>
-<td><code>pwnterm plugin</code>、<code>/plugin</code>、<code>plugin-lock.json</code></td>
+<td><strong>免 MITM 受控浏览器</strong></td>
+<td>走范围网关的 Go CDP Chrome，直接抓取 HTTPS 明文报文与 <code>HttpOnly</code> 会话入库。</td>
+<td><code>browser</code>、<code>identity_session</code>、<code>/remote</code></td>
 </tr>
 </tbody></table></div>
-<h2 id="与通用编程-agent-及传统扫描器的本质对比" class="doc-heading doc-h2">与通用编程 Agent 及传统扫描器的本质对比<a class="doc-anchor" href="#与通用编程-agent-及传统扫描器的本质对比" aria-label="Anchor">#</a></h2>
-<div class="doc-table-wrap"><table class="doc-table"><thead><tr>
-<th>维度</th>
-<th>通用编程 Agent (<code>Claude Code</code> / <code>Codex</code> / <code>Pi</code>)</th>
-<th>传统自动化扫描器 (<code>Nuclei</code> / <code>ZAP</code>)</th>
-<th><strong>PwnTerm (<code>v3.5.1</code>)</strong></th>
-</tr></thead><tbody>
-<tr>
-<td><strong>状态与记忆模型</strong></td>
-<td>纯聊天上下文 + 本地 Git 工作区</td>
-<td>离散 JSONL / XML 扫描输出文件</td>
-<td><strong>事务级 SQLite 攻防世界图 + SHA-256 内容寻址冷归档库</strong></td>
-</tr>
-<tr>
-<td><strong>长对话压缩 (<code>/compact</code>)</strong></td>
-<td>文本摘要丢失已探测路由、角色凭证与排除死路</td>
-<td>无多轮推理上下文</td>
-<td><strong>压缩前刷盘结构化事实，压缩后从数据库确定性回注任务快照</strong></td>
-</tr>
-<tr>
-<td><strong>范围与真实 IP 保护</strong></td>
-<td>靠 <code>HTTP_PROXY</code> 环境变量，子进程易绕过或断连直连</td>
-<td>仅目标列表参数，无通配符动态审批门禁</td>
-<td><strong>Go 套接字层出口网关 + 通配符 Target Gate + 代理掉线即锁死</strong></td>
-</tr>
-<tr>
-<td><strong>多身份越权验证</strong></td>
-<td>每轮手写临时 <code>curl</code> 脚本，易漏对比组</td>
-<td>静态规则模板不懂业务多角色权限</td>
-<td><strong>持久化 <code>identities</code> 角色库 + 一键 <code>traffic_replay_matrix</code> + <code>bola-diff</code> 验证器</strong></td>
-</tr>
-<tr>
-<td><strong>漏洞权威定级</strong></td>
-<td>模型口头宣称“发现严重越权”即算结论</td>
-<td>静态匹配易被 SPA 软 200 页面刷出大量误报</td>
-<td><strong>服务端真值隔离：<code>candidate</code>（候选）vs <code>control</code>（门禁反证）vs <code>verified</code>（真值）</strong></td>
-</tr>
-<tr>
-<td><strong>现代前端与复杂登录</strong></td>
-<td>外挂 Playwright MCP 脱离代理熔断与范围管控</td>
-<td>无头爬虫遇到 SSO / 硬件 MFA 即中断</td>
-<td><strong>走范围网关的原生 Go CDP 受控浏览器 + Web 界面一键人工接管</strong></td>
-</tr>
-<tr>
-<td><strong>跨跳板机多机协同</strong></td>
-<td>需将昂贵 API Key 拷入远端跳板机</td>
-<td>手工拼装多级 <code>proxychains</code></td>
-<td><strong>主控独占模型密钥；无状态 <code>pwnterm drone</code> 走 SSH 零端口或 TLS 指纹锁定接入</strong></td>
-</tr>
-<tr>
-<td><strong>插件与工具扩展安全</strong></td>
-<td>宿主机裸跑任意脚本与高危读写 MCP</td>
-<td>固定 YAML 模板 DSL</td>
-<td><strong>Ed25519 签名 <code>.pwnterm-plugin</code> 单文件包 + 任务级授权 + Seatbelt / <code>bwrap</code> 内核沙箱</strong></td>
-</tr>
-</tbody></table></div>
-<h2 id="九大技术支柱快速锚点" class="doc-heading doc-h2">九大技术支柱快速锚点<a class="doc-anchor" href="#九大技术支柱快速锚点" aria-label="Anchor">#</a></h2>
-<p>以下小节与 GitHub README 及 CLI 帮助链接保持锚点一一对应，并指向各自的深度专章：</p>
+<h2 id="pillars" class="doc-heading doc-h2">九大技术支柱<a class="doc-anchor" href="#pillars" aria-label="Anchor">#</a></h2>
 <h3 id="quickstart" class="doc-heading doc-h3">01. 快速开始与对话式 CLI<a class="doc-anchor" href="#quickstart" aria-label="Anchor">#</a></h3>
-<p>一条命令即可在 macOS/Linux（<code>curl -fsSL https://pwnterm.sh/install.sh | sh</code>）或 Windows（<code>irm https://pwnterm.sh/install.ps1 | iex</code>）完成 SHA-256 校验安装，输入 <code>pwnterm</code> 启动首次向导配置代理与任意模型。完整步骤见 <a href="/zh/docs/install-and-first-task/">安装与第一场评估任务</a> 与 <a href="/zh/docs/everyday-use/">日常使用手册</a>。</p>
+<p>单命令完成 SHA-256 校验安装，输入 <code>pwnterm</code> 即可锁代理、选模型并用自然语言启动测试；支持 <code>--readonly</code> 与 <code>--disallow-tools</code> 物理只读边界。详见 <a href="/zh/docs/install-and-first-task/">安装与第一场评估任务</a> 与 <a href="/zh/docs/everyday-use/">日常使用</a>。</p>
 <h3 id="architecture" class="doc-heading doc-h3">02. 攻防世界图与上下文压缩<a class="doc-anchor" href="#architecture" aria-label="Anchor">#</a></h3>
-<p>全部持久化数据收纳于 <code>~/.pwnterm/</code>（<code>0700</code>）下的 <code>platform.db</code>（WAL SQLite，<code>0600</code>）。<code>subfinder</code>、<code>httpx</code>、<code>naabu</code>、<code>nmap</code>、<code>ffuf</code>、<code>nuclei</code> 的海量原始输出自动归档冷存储并蒸馏为结构化资产。详见 <a href="/zh/docs/architecture/">系统总体架构与 SQLite 攻防世界图</a>。</p>
+<p><code>~/.pwnterm/platform.db</code>（WAL SQLite <code>v21</code>）内置 FTS5 全文流量检索与 CAS 二进制冷分流；扫描器输出自动蒸馏入图，<code>/compact</code> 从数据库回注确定性任务快照。详见 <a href="/zh/docs/architecture/">系统总体架构</a>。</p>
 <h3 id="egress" class="doc-heading doc-h3">03. 范围门禁与命名代理路由<a class="doc-anchor" href="#egress" aria-label="Anchor">#</a></h3>
-<p>所有 HTTP 探针、多身份矩阵、<code>WebFetch</code>、<code>Bash</code> 回环代理、持久 PTY 会话与受控 Chrome 均经由 <code>internal/egress</code> 出网，内置云元数据防重绑定校验（<code>ValidateDialIP</code>）、通配符 Target Gate 与 v3.2 任务级命名代理熔断。详见 <a href="/zh/docs/egress-and-proxies/">授权规则 RoE、目标门禁与命名代理路由</a>。</p>
-<h3 id="verification" class="doc-heading doc-h3">04. 真值体系、验证器与证据胶囊<a class="doc-anchor" href="#verification" aria-label="Anchor">#</a></h3>
-<p>模型调用 <code>report_finding</code> 默认仅记为 <code>candidate</code> 候选；唯有通过 <code>pwnterm evidence verify</code> 操作员确认或内置实时验证器（<code>bola-diff</code>、<code>unauth-exposure</code>，含 <code>nc-&lt;16hex&gt;</code> 随机路径负对照）签发收据后才晋升为 <code>verified</code> 正式漏洞，并可导出零凭证 <code>pwnterm.proof-capsule/1</code> 供修复回归重放。详见 <a href="/zh/docs/verification-and-proof/">服务端真值、确定性验证器与证据胶囊</a>。</p>
+<p>全部 HTTP/原始帧/竞态/WS 探针、<code>Bash</code>、PTY 与 Chrome 均经 <code>internal/egress</code> 出网，内置防重绑定校验、Target Gate、范围漂移检测与命名代理熔断。详见 <a href="/zh/docs/egress-and-proxies/">授权规则与命名代理</a>。</p>
+<h3 id="verification" class="doc-heading doc-h3">04. 真值体系、7 大验证器与证据胶囊<a class="doc-anchor" href="#verification" aria-label="Anchor">#</a></h3>
+<p><code>report_finding</code> 默认仅记为 <code>candidate</code>；须经 7 大实时验证器或操作员签发收据才晋升 <code>verified</code>，配合离线 <code>pwnterm review</code> 质疑复核与支持 <code>request_mutator</code> 签名重放的 <code>Proof Capsule</code>。详见 <a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a>。</p>
 <h3 id="playbooks" class="doc-heading doc-h3">05. 战术 Playbook 与覆盖率矩阵<a class="doc-anchor" href="#playbooks" aria-label="Anchor">#</a></h3>
-<p>二进制内置 11 套按需触发的 MIT 漏洞狩猎 Playbook（闲置上下文开销 ≤500 tokens）以及支持 OpenAPI 3 / Swagger 2 自动导入的 <code>(method, path_template) × role</code> 覆盖率账本。详见 <a href="/zh/docs/playbooks-and-coverage/">11 套漏洞挖掘 Playbook 与接口覆盖率矩阵</a>。</p>
+<p>内置 11 套按需加载的 MIT 漏洞狩猎 Playbook（闲置开销 ≤500 tokens），支持 OpenAPI/GraphQL/gRPC 与多框架源码路由导入并追踪 <code>(接口 × 角色)</code> 覆盖率。详见 <a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与覆盖率</a>。</p>
 <h3 id="browser-fleet" class="doc-heading doc-h3">06. 受控浏览器工作台<a class="doc-anchor" href="#browser-fleet" aria-label="Anchor">#</a></h3>
-<p>内置 <code>browser</code> 与 <code>browser_agent</code> 驱动强制走范围网关的 Chrome 实例（<code>--proxy-bypass-list=&lt;-loopback&gt;</code>），支持命名持久化 Profile、<code>HttpOnly</code> Cookie 提取、HAR/控制台采集、本地 300 帧录屏回放与 Web 端 5 分钟人工接管租约。详见 <a href="/zh/docs/browser-workbench/">受控 Chrome 浏览器工作台</a>。</p>
+<p>受控 Chrome 无需配置自签 CA 即可通过 CDP 自动采集范围内 HTTPS 明文报文入库，支持持久化 Profile、<code>identity_session</code> 会话同步、300 帧录屏与 Web 5 分钟人工接管。详见 <a href="/zh/docs/browser-workbench/">受控浏览器工作台</a>。</p>
 <h3 id="fleet" class="doc-heading doc-h3">07. 免密钥分布式多机集群<a class="doc-anchor" href="#fleet" aria-label="Anchor">#</a></h3>
-<p>默认零监听端口；按需开启 <code>/remote</code> 或独立部署 <code>pwnterm hub</code>，即可在同一工作台查看任务看板、资产地图、证据库与多机分屏实时终端，并通过 SSH 零端口 <code>--stdio</code> 或 TLS 指纹锁定调度免密钥 <code>pwnterm drone</code> 节点（支持 <code>node</code> + <code>via</code> 二跳穿透与双端审计）。详见 <a href="/zh/docs/remote-and-fleet/">Web 工作台与免密钥分布式集群</a> 与 <a href="/zh/docs/orchestration-and-subagents/">假设依赖图调度与子 Agent</a>。</p>
-<h3 id="plugins" class="doc-heading doc-h3">08. 真实 C2、MCP 与沙箱插件 (<code>v3.5.1</code>)<a class="doc-anchor" href="#plugins" aria-label="Anchor">#</a></h3>
-<p>扩展真实 Caldera/Sliver C2 适配器、只读 MCP（<code>mcp__&lt;id&gt;__&lt;tool&gt;</code>）及 playbook/report 内容包。<code>pwnterm plugin setup</code> 配置真实 endpoint、隐藏式询问 API Key，并存入 <code>0600</code> 的 <code>~/.pwnterm/plugin-env/</code> 密钥仓。Agent 可以搜索目录（<code>plugin_search</code>）并提议 bundled 安装（<code>plugin_install</code>），但每次安装都必须操作员实时审批；密钥从不交给模型。第三方二进制插件强制验签并只在 macOS Seatbelt 或 Linux <code>bubblewrap</code> 沙箱中运行。详见 <a href="/zh/docs/plugins-overview/">插件平台总览</a>、<a href="/zh/docs/plugins-authoring/">开发与打包自定义插件</a> 与 <a href="/zh/docs/os-sandbox/">OS 内核级沙箱</a>。</p>
+<p>默认零监听端口；按需开启 <code>/remote</code> 或 <code>pwnterm hub</code>，通过 SSH 零端口 <code>--stdio</code> 或 TLS 1.3 指纹锁定调度无状态 <code>pwnterm drone</code> 跳板机（支持 <code>node</code> + <code>via</code> 二跳穿透审计）。详见 <a href="/zh/docs/remote-and-fleet/">Web 工作台与多机集群</a> 与 <a href="/zh/docs/orchestration-and-subagents/">假设调度与子 Agent</a>。</p>
+<h3 id="plugins" class="doc-heading doc-h3">08. 真实 C2、MCP 与沙箱插件<a class="doc-anchor" href="#plugins" aria-label="Anchor">#</a></h3>
+<p>内置 5 个第一方插件（<code>c2-caldera</code>、<code>c2-sliver</code>、<code>mcp-cve-kb</code>、战术包与报告包），支持 <code>0600</code> 密钥仓、Agent <code>plugin_search</code> + 真人 <code>[y/N]</code> 审批 <code>plugin_install</code>，第三方二进制强制隔离于 Seatbelt / <code>bubblewrap</code> 沙箱。详见 <a href="/zh/docs/plugins-overview/">插件平台总览</a>、<a href="/zh/docs/plugins-authoring/">开发插件</a> 与 <a href="/zh/docs/os-sandbox/">OS 内核沙箱</a>。</p>
 <h3 id="security" class="doc-heading doc-h3">09. 不可信目标隔离与基准评测<a class="doc-anchor" href="#security" aria-label="Anchor">#</a></h3>
-<p>目标返回内容自动剥离危险 ANSI/OSC 终端控制序列并施加污点围栏，<code>~/.pwnterm</code> 与宿主机敏感凭据在权限网关层无条件硬拦截；仓库内置 Kestrel 多租户靶场与不看口头报告、直读 SQLite 真值的 <code>native_score.py</code> 基准评测器。详见 <a href="/zh/docs/security-and-eval/">宿主机加固与 Kestrel 基准评测</a>。</p>
+<p>目标回包自动剥离危险控制序列并施加污点围栏，<code>~/.pwnterm</code> 在权限网关无条件封锁；内置 Kestrel 原生 SQLite 真值评分器与 TSecBench v2 动态竞赛评测。详见 <a href="/zh/docs/security-and-eval/">安全加固与基准评测</a> 与 <a href="/zh/docs/reference-paths-and-config/">配置路径附录</a>。</p>
       </div>
 
       <nav class="docs-pager" aria-label="Pagination">
@@ -367,18 +288,17 @@
     <aside class="docs-onpage" aria-label="本页目录">
       <div class="docs-toc-title">本页目录</div>
       <ul class="docs-toc-list">
-        <li><a href="#18-篇技术文档导航地图">18 篇技术文档导航地图</a></li>
-<li><a href="#核心概念速览">核心概念速览</a></li>
-<li><a href="#与通用编程-agent-及传统扫描器的本质对比">与通用编程 Agent 及传统扫描器的本质对比</a></li>
-<li><a href="#九大技术支柱快速锚点">九大技术支柱快速锚点</a></li>
+        <li><a href="#18-篇文档导航">18 篇文档导航</a></li>
+<li><a href="#核心原语速查">核心原语速查</a></li>
+<li><a href="#pillars">九大技术支柱</a></li>
 <li class="is-sub"><a href="#quickstart">01. 快速开始与对话式 CLI</a></li>
 <li class="is-sub"><a href="#architecture">02. 攻防世界图与上下文压缩</a></li>
 <li class="is-sub"><a href="#egress">03. 范围门禁与命名代理路由</a></li>
-<li class="is-sub"><a href="#verification">04. 真值体系、验证器与证据胶囊</a></li>
+<li class="is-sub"><a href="#verification">04. 真值体系、7 大验证器与证据胶囊</a></li>
 <li class="is-sub"><a href="#playbooks">05. 战术 Playbook 与覆盖率矩阵</a></li>
 <li class="is-sub"><a href="#browser-fleet">06. 受控浏览器工作台</a></li>
 <li class="is-sub"><a href="#fleet">07. 免密钥分布式多机集群</a></li>
-<li class="is-sub"><a href="#plugins">08. 真实 C2、MCP 与沙箱插件 (v3.5.1)</a></li>
+<li class="is-sub"><a href="#plugins">08. 真实 C2、MCP 与沙箱插件</a></li>
 <li class="is-sub"><a href="#security">09. 不可信目标隔离与基准评测</a></li>
       </ul>
     </aside>
@@ -386,7 +306,7 @@
 
   <footer class="site-footer">
     <div class="docs-wrap footer-inner">
-      <p><strong>PwnTerm v3.5.1</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
+      <p><strong>PwnTerm v3.7.0</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="/zh/">首页</a>
         <a href="/zh/docs/">文档总览</a>

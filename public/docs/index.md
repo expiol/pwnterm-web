@@ -2,90 +2,71 @@
 
 # What is PwnTerm?
 
-PwnTerm is an open-source, single-binary security assessment and red-team runtime for your terminal (`v3.5.1`, MIT License). It connects 20+ large language model providers to a deterministic Go execution engine designed specifically for authorized penetration testing, API authorization audits, modern web application testing, and multi-machine infrastructure assessments.
+PwnTerm (`v3.7.0`, MIT) is an open-source, single-binary security assessment and red-team agent for your terminal. It pairs 20+ LLM providers with a deterministic Go runtime built for authorized penetration testing, API authorization and race audits, modern web apps, and multi-hop infrastructure engagements.
 
 > [!IMPORTANT]
-> General coding agents (Claude Code, Codex, Pi, Cursor) optimize for editing local source files and reading Git diffs. When used for security assessments, they lose discovered hosts during context compaction, leak operator IPs if a proxy drops, drown in raw scanner output, and frequently report unverified model hypotheses as confirmed vulnerabilities. PwnTerm solves each of those failure modes at the runtime layer.
+> Coding agents optimize for local file edits: they lose discovered hosts on compaction, drown in scanner stdout, leak real IPs when proxies drop, and report unverified prose as vulnerabilities. PwnTerm solves each at the runtime layer with SQLite attack memory, progressive tool loading, socket-level scope/proxy gates, and 7 live verification oracles.
 
 ## Documentation Map
 
-Explore the 18-chapter operator and architecture manual below:
+- **[Install & First Engagement](/docs/install-and-first-task/)** (START HERE) — Install the static binary, configure any model or proxy, and run a scoped assessment in 5 minutes.
+- **[How It Works](/docs/how-it-works/)** (START HERE) — Explore the 4-phase loop and 3-layer progressive capability growth (80 tools, 40 CLI adapters, 5 plugins).
+- **[System Architecture & World Graph](/docs/architecture/)** (CORE ARCHITECTURE) — Inspect SQLite Schema v21, FTS5 trigram traffic search, scanner distillers, and compaction rehydration.
+- **[RoE, Target Gate & Proxy Profiles](/docs/egress-and-proxies/)** (CORE ARCHITECTURE) — Enforce socket-level scope boundaries, wildcard gates, scope-drift alerts, and fail-closed proxy profiles.
+- **[7 Oracles, Review & Proof Capsules](/docs/verification-and-proof/)** (CORE ARCHITECTURE) — Verify findings with 7 live Go oracles, run `pwnterm review`, and replay Proof Capsules.
+- **[11 Playbooks & Coverage Matrix](/docs/playbooks-and-coverage/)** (CORE ARCHITECTURE) — Trigger-load 11 bug-hunt playbooks, diff OpenAPI/GraphQL/gRPC/code routes, and track role coverage.
+- **[Controlled Browser Workbench](/docs/browser-workbench/)** (WORKBENCHES & FLEET) — Drive scope-routed Chrome with zero-MITM CDP HTTPS traffic capture, cookie sync, and Web takeover.
+- **[/remote Workspace & Zero-Key Fleet](/docs/remote-and-fleet/)** (WORKBENCHES & FLEET) — Coordinate local sessions, VPS nodes, and SSH zero-port jumpboxes without exposing API keys.
+- **[Plugin Platform & OS Sandbox](/docs/plugins-overview/)** (PLUGINS & SANDBOX) — Configure Caldera/Sliver C2, read-only MCP, and signed binaries inside Seatbelt or `bubblewrap`.
+- **[Appendices: Config, CLI & 80 Tools](/docs/reference-commands-and-tools/)** (REFERENCE) — Full dictionary of `~/.pwnterm` paths, `config.json`, 25 CLI subcommands, and all 80 built-in tools.
 
-- **[Install & First Engagement](/docs/install-and-first-task/)** (START HERE) — Install the static binary, configure any model or proxy, and run your first scoped assessment in 5 minutes.
-- **[How It Works](/docs/how-it-works/)** (START HERE) — Walk through the 4-phase loop, provider prompt postures, workflow modes, and deferred tool loading.
-- **[System Architecture & World Graph](/docs/architecture/)** (CORE ARCHITECTURE) — Inspect the Go package layout, SQLite v19 tables, scanner distillers, and compaction rehydration.
-- **[RoE, Target Gate & Proxy Profiles](/docs/egress-and-proxies/)** (CORE ARCHITECTURE) — Enforce socket-level scope boundaries, wildcard host gates, and fail-closed named proxy routes.
-- **[Server Truth, Oracles & Proof Capsules](/docs/verification-and-proof/)** (CORE ARCHITECTURE) — Separate candidate leads from oracle-verified findings and replay token-free Proof Capsules.
-- **[11 Playbooks & Coverage Matrix](/docs/playbooks-and-coverage/)** (CORE ARCHITECTURE) — Trigger-load 11 tactical bug-hunt playbooks and track OpenAPI endpoint × role coverage.
-- **[Controlled Browser Workbench](/docs/browser-workbench/)** (WORKBENCHES & FLEET) — Drive scope-routed Chrome sessions with persistent profiles, screencast replay, and Web human takeover.
-- **[/remote Workspace & Zero-Key Fleet](/docs/remote-and-fleet/)** (WORKBENCHES & FLEET) — Orchestrate local boxes, cloud VPS nodes, and SSH zero-port jumpboxes without exposing API keys.
-- **[Plugin Platform & OS Sandbox](/docs/plugins-overview/)** (PLUGINS & SANDBOX) — Set up real C2 (Caldera/Sliver) with a 0600 secret store, add bundled MCP/playbook packs, and let the agent search + propose installs under live operator approval.
-- **[Appendices: Config, CLI & 67 Tools](/docs/reference-commands-and-tools/)** (REFERENCE) — Complete dictionary of ~/.pwnterm paths, config.json, RoE schemas, CLI flags, and all 67 agent tools.
+## Core Concepts
 
-## Core Concepts at a Glance
-
-| Concept | Role in PwnTerm | Storage / Entrypoint |
+| Concept | Role in PwnTerm | Entrypoint |
 | --- | --- | --- |
-| **Task (`PWN-N`)** | Top-level engagement unit binding target scope, Rules of Engagement, proxy policy, identities, assets, findings, and cost budgets. | `platform.db` (`tasks`), `/task`, `pwnterm task` |
-| **World Graph** | Relational attack memory storing hosts, endpoints, services, credentials, hypotheses, controls, evidence, and graph edges across compaction. | `~/.pwnterm/platform.db` (WAL SQLite, `0600`) |
-| **Rules of Engagement (RoE)** | Immutable, versioned, SHA-256-hashed policy governing allowed CIDRs/hosts, excluded paths, ports, rate limits, time windows, and emergency stop. | `/roe`, `--roe <file>`, `egress.Gateway` |
-| **Target Gate** | Operator approval barrier that holds newly discovered hosts inside wildcard scopes (`*.acme.test`) until explicitly approved or sticky-denied. | `/targets`, `pwnterm target list\|approve\|deny` |
-| **Proxy Profiles** | Operator-defined named HTTP/SOCKS5 routes (`burp`, `corp-jump`) bound per task or per tool call with independent fail-closed circuits. | `config.json` (`proxyProfiles`), `/proxy` |
-| **Verification Oracles** | Built-in non-LLM Go HTTP verifiers (`bola-diff`, `unauth-exposure`, `auth-boundary`) with random negative controls against soft-200 SPAs. | `run_oracle`, `internal/verify` |
-| **Proof Capsule (`v1`)** | Token-free, SHA-256-sealed JSON artifact (`pcap_<24hex>`) capturing positive + negative-control probes for deterministic post-patch regression replay. | `pwnterm proof export`, `pwnterm proof replay` |
-| **Controlled Browser** | Native Go CDP Chrome controller routed strictly through the Egress Scope Gateway with named profiles, HAR capture, and Web UI human takeover. | `browser`, `browser_agent`, `/remote` |
-| **Zero-Key Drone** | Stateless remote worker (`pwnterm drone`) holding zero LLM API keys and zero databases, supervised over zero-port SSH `--stdio` or pinned TLS 1.3. | `pwnterm drone`, `pwnterm node`, `pwnterm hub` |
-| **Plugin & OS Sandbox** | Signed, hash-pinned content packs and read-only MCP / approval-gated C2 adapters confined inside macOS Seatbelt or Linux `bubblewrap`. | `pwnterm plugin`, `/plugin`, `plugin-lock.json` |
-
-## Comparison with Coding Harnesses & Legacy Scanners
-
-| Dimension | Coding Agents (`Claude Code`, `Codex`, `Pi`) | Legacy Automated Scanners (`Nuclei`, `ZAP`) | **PwnTerm (`v3.5.1`)** |
-| --- | --- | --- | --- |
-| **Primary State Model** | Unstructured chat transcript + local Git worktree | Flat scan output files (JSONL / XML) | **Transactional SQLite World Graph + content-addressed SHA-256 blob store** |
-| **Context Compaction** | Summarizes prose; forgets tested routes, role tokens, and dead ends | N/A (no multi-turn reasoning) | **Flushes structured facts first and re-injects engagement snapshot after `/compact`** |
-| **Scope & IP Protection** | Per-command `HTTP_PROXY` env vars; subprocesses bypass or fall back to real IP | Target list flag; no interactive wildcard gate | **Socket-level Egress Gateway + Target Gate + fail-closed Proxy Kill-Switch** |
-| **Authorization Testing** | Ad-hoc `curl` loops written from scratch each turn | Signature templates blind to business roles | **Named `identities` store + one-call `traffic_replay_matrix` + `bola-diff` oracle** |
-| **Finding Authority** | Model prose claims ("I found a critical IDOR") | Uncontextualized template match (high soft-200 FP rate) | **Server Truth split: `candidate` vs `control` vs `verified` (live oracle + negative control)** |
-| **Modern Web / SSO** | External Playwright MCP outside proxy/scope rules | Headless crawler breaking on MFA | **Gateway-bound Go CDP Controlled Browser + 5-min Web UI human takeover lease** |
-| **Multi-Machine Pivoting** | Requires copying `.env` / API keys onto remote SSH boxes | Manual `proxychains` setup per tool | **Coordinator holds keys; stateless `pwnterm drone` runs via SSH `--stdio` or TLS-pinned WSS** |
-| **Extensibility Safety** | Arbitrary host shell scripts & unrestricted MCP servers | Template YAML DSL | **Ed25519-signed `.pwnterm-plugin` bundles + per-task grants + Seatbelt / `bubblewrap` kernel sandbox** |
+| **Task (`PWN-N`)** | Engagement boundary binding scope, RoE, proxy profile, identities, findings, and CNY/USD budgets. | `/task`, `pwnterm task` |
+| **World Graph (`v21`)** | WAL SQLite attack memory (`assets`, `identities`, `traffic_fts`, `oast_*`, `request_mutators`, `findings`). | `~/.pwnterm/platform.db` |
+| **Progressive Arsenal** | 15 resident tools expand via `ToolSearch` (80 built-ins), `[y/N]` `tool_install` (40 CLI adapters), and `plugin_install`. | `ToolSearch`, `pwnterm tools` |
+| **RoE & Egress Gateway** | Versioned SHA-256 scope policy, wildcard Target Gate, scope-drift detection, and fail-closed proxy routing. | `/roe`, `/targets`, `/proxy` |
+| **7 Live Oracles & Review** | Non-LLM Go verifiers (`bola-diff`, `bfla-write`, `unauth-exposure`, `auth-boundary`, `oast-callback`, `boolean-diff`, `timing-diff`) + `pwnterm review`. | `run_oracle`, `pwnterm review` |
+| **Proof Capsule (`v1`)** | Token-free, SHA-256-sealed regression artifact (including signed `request_mutator` replay) for CI patch gates. | `pwnterm proof export\|replay` |
+| **Zero-MITM Browser** | Gateway-bound Go CDP Chrome capturing HTTPS exchanges directly into `platform.db` without custom CAs. | `browser`, `identity_session` |
+| **Zero-Key Fleet** | Stateless `pwnterm drone` workers supervised over zero-port SSH `--stdio` or pinned TLS 1.3 without API keys. | `/remote`, `pwnterm node\|hub` |
 
 ## Subsystem Landmarks
 
-The sections below summarize each architectural pillar and link directly to its dedicated technical chapter (preserving anchor compatibility with CLI help and repository badges).
-
 ### 01. Quick Start & Conversational CLI
 
-Install PwnTerm with a single command (`curl -fsSL https://pwnterm.sh/install.sh | sh` on macOS/Linux or `irm https://pwnterm.sh/install.ps1 | iex` on Windows) and run `pwnterm`. On first launch, an interactive terminal wizard configures your preferred model provider and optional egress proxy. Read the full walkthrough in [Install & First Engagement](/docs/install-and-first-task/) and [Everyday Use](/docs/everyday-use/).
+Install with `curl -fsSL https://pwnterm.sh/install.sh | sh` (macOS/Linux) or `irm https://pwnterm.sh/install.ps1 | iex` (Windows) and run `pwnterm`. First launch guides model and proxy setup; pass `--readonly` or `--disallow-tools` anytime for physical read-only boundaries. See [Install & First Engagement](/docs/install-and-first-task/) and [Everyday Use](/docs/everyday-use/).
 
 ### 02. World Graph & Compaction-Proof Memory
 
-All durable state lives under `~/.pwnterm/` (`0700`), anchored by `platform.db` (pure-Go WAL SQLite, `0600`). Scanner output from `subfinder`, `httpx`, `naabu`, `nmap`, `ffuf`, and `nuclei` is automatically distilled into typed `assets` while raw output streams are archived out-of-context. Dive into the schema and compaction lifecycle in [System Architecture & SQLite World Graph](/docs/architecture/).
+All state lives in `~/.pwnterm/platform.db` (Schema v21, `0600`), indexing HTTP traffic with FTS5 `trigram` (`traffic_fts`) and CAS binary spill while distilling scanner outputs out of context. On `/compact`, live relational state rehydrates automatically. See [System Architecture & SQLite World Graph](/docs/architecture/).
 
 ### 03. Scope Enforcement, Target Gate & Proxy Profiles
 
-Every HTTP probe, replay matrix, `WebFetch`, `Bash` proxy listener, persistent PTY session, and controlled browser tab dials through `internal/egress`. Out-of-scope targets and cloud metadata IPs are rejected before connection, wildcard discoveries queue in Target Gate, and named v3.2 `proxyProfiles` isolate per-task tunnels with zero direct-egress fallback. See [RoE, Target Gate & Proxy Profiles](/docs/egress-and-proxies/).
+Every HTTP/raw/WS/race probe, shell proxy listener, PTY session, and Chrome tab dials through the socket-level Egress Gateway. Wildcard discoveries pause in Target Gate, repeated blocks trigger sliding-window scope-drift alerts, and named `proxyProfiles` isolate per-task tunnels fail-closed. See [RoE, Target Gate & Proxy Profiles](/docs/egress-and-proxies/).
 
-### 04. Server Truth, Live Oracles & Proof Capsules
+### 04. Server Truth, 7 Oracles & Proof Capsules
 
-`report_finding` records model claims as `candidate` leads by default. Findings promote to `verified` authority only when backed by an explicit operator check (`pwnterm evidence verify`) or a built-in deterministic oracle (`bola-diff`, `unauth-exposure`) that passes a live `nc-<16hex>` negative control. Verified findings export into credential-free `pwnterm.proof-capsule/1` files for one-command regression testing (`pwnterm proof replay`). Details in [Server Truth, Deterministic Oracles & Proof Capsules](/docs/verification-and-proof/).
+`report_finding` creates `candidate` leads only. Findings become `verified` via operator confirmation or 7 live Go oracles with `nc-<16hex>` negative controls, cross-checked by deterministic `pwnterm review` skepticism rules, and exported as token-free `pwnterm.proof-capsule/1` artifacts. See [Server Truth, 7 Live Oracles, Review & Proof Capsules](/docs/verification-and-proof/).
 
-### 05. Tactical Playbooks & OpenAPI Coverage Matrix
+### 05. Tactical Playbooks, Route Diffing & Coverage
 
-PwnTerm ships 11 MIT-licensed vulnerability playbooks (`bughunt-bola` through `bughunt-llm`) that stay out of resident context (≤500-token idle footprint) until triggered by recon evidence or task intent, alongside an automatic `(method, path_template) × role` coverage ledger seeded from OpenAPI 3 / Swagger 2 specs. See [11 Bug-Hunt Playbooks & Endpoint×Role Coverage](/docs/playbooks-and-coverage/).
+Eleven MIT bug-hunt playbooks (`bughunt-bola` to `bughunt-llm`) load on trigger alongside `sync_recon` (OpenAPI/GraphQL/gRPC), `js_recon`, `code_route_recon`, `openapi_diff`, and an automatic `(method, path_template) × role` coverage matrix. See [11 Bug-Hunt Playbooks, Recon Diffs & Coverage](/docs/playbooks-and-coverage/).
 
-### 06. Controlled Browser Workbench
+### 06. Controlled Browser & Zero-MITM HTTPS Capture
 
-The built-in `browser` and `browser_agent` tools launch isolated Chrome/Chromium instances forced through the task's Egress Scope Gateway (`--proxy-bypass-list=<-loopback>`), supporting persistent `0700` named profiles, `HttpOnly` CDP cookie extraction, HAR/console capture, local JPEG screencast replay, and live Web UI human takeover. See [Controlled Browser Workbench](/docs/browser-workbench/).
+`browser` and `browser_agent` launch isolated Chrome profiles routed strictly through the Egress Gateway, capturing scoped HTTP/HTTPS exchanges and wire headers directly via CDP into `platform.db`, syncing RFC-6265 cookies into `identity_session`, and supporting 5-minute Web takeover leases. See [Controlled Browser Workbench](/docs/browser-workbench/).
 
 ### 07. Zero-Key Distributed Fleet (`/remote`, `hub`, `drone`)
 
-PwnTerm opens zero ports by default. Opting into `/remote` or running `pwnterm hub` unlocks a unified Kanban board, asset map, Proof Vault, Split-Pin live CLI, and multi-hop drone orchestration (`node` + `via`) across SSH zero-port and TLS-fingerprint-pinned workers that never touch your LLM API keys. See [Web Workspace (/remote) & Zero-Key Distributed Fleet](/docs/remote-and-fleet/) and [Hypothesis DAG & Sub-Agents](/docs/orchestration-and-subagents/).
+PwnTerm opens zero ports by default. Opting into `/remote` or `pwnterm hub` enables a Kanban board, Proof Vault, Split-Pin live CLI, and two-hop pivoting (`node` + `via`) over zero-key drones. See [Web Workspace (/remote) & Zero-Key Distributed Fleet](/docs/remote-and-fleet/) and [Hypothesis DAG & Sub-Agents](/docs/orchestration-and-subagents/).
 
-### 08. Real C2, MCP & Sandboxed Plugins (`v3.5.1`)
+### 08. Bundled Plugins, Real C2 & OS Kernel Sandbox
 
-Extend PwnTerm with real Caldera/Sliver C2 adapters, read-only MCP (`mcp__<id>__<tool>`), and playbook/report packs. `pwnterm plugin setup` configures a real endpoint, asks for the API key via hidden prompt, and stores it in the `0600` `~/.pwnterm/plugin-env/` store. The agent can search the catalog (`plugin_search`) and propose a bundled install (`plugin_install`), but every install requires a live operator approval; secrets are never model-supplied. Third-party binary entrypoints require verified signatures and execute only inside macOS Seatbelt or Linux `bubblewrap`. See [Plugin Platform Overview](/docs/plugins-overview/), [Authoring & Packing Plugins](/docs/plugins-authoring/), and [OS Kernel Sandbox](/docs/os-sandbox/).
+Five bundled first-party plugins (`c2-caldera`, `c2-sliver`, `mcp-cve-kb`, `playbook-authz-review`, `report-executive-brief`) pair with a `0600` `plugin-env` secret store, `plugin_search`, and live-operator-approved `[y/N]` `plugin_install`. Third-party binaries run strictly inside macOS Seatbelt or Linux `bubblewrap`. See [Plugin Platform Overview](/docs/plugins-overview/), [Authoring Plugins](/docs/plugins-authoring/), and [OS Kernel Sandbox](/docs/os-sandbox/).
 
-### 09. Host Hardening & Kestrel Benchmark
+### 09. Host Hardening & Benchmarks
 
-All target responses pass through ANSI/OSC escape sanitization and untrusted taint fencing, while `~/.pwnterm` and host credential stores are blocked at the permission gate across file, search, shell, and PTY tools. Capability is continuously verified against the deterministic multi-tenant Kestrel lab and native SQLite truth scorer (`native_score.py`). See [Host Hardening & Kestrel Benchmark](/docs/security-and-eval/).
+Target output passes through ANSI stripping and untrusted taint fences, `~/.pwnterm` is blocked at the permission gate, and accuracy is continuously graded against the Kestrel SQLite scorer and TSecBench v2. See [Host Hardening & Benchmarks](/docs/security-and-eval/).

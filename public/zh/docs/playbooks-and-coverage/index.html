@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>11 套漏洞挖掘 Playbook 与接口覆盖率矩阵 — PwnTerm v3.5.1 Docs</title>
-  <meta name="description" content="详解 11 套按需挂载的内置漏洞狩猎 Playbook（从 BOLA/SSRF/竞态到 LLM 红队测试）、七问分诊门禁、OpenAPI 导入与接口×角色覆盖率账本。">
+  <title>11 套漏洞挖掘 Playbook、接口对账与覆盖率 — PwnTerm v3.7.0 Docs</title>
+  <meta name="description" content="详解 11 套按需挂载的内置漏洞狩猎 Playbook、七问分诊门禁、OpenAPI/GraphQL/gRPC 导入、前后端路由对账工具以及接口×角色覆盖率矩阵。">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15161b" media="(prefers-color-scheme: dark)">
@@ -28,27 +28,27 @@
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PwnTerm Docs">
-  <meta property="og:title" content="11 套漏洞挖掘 Playbook 与接口覆盖率矩阵 — PwnTerm v3.5.1 Docs">
-  <meta property="og:description" content="详解 11 套按需挂载的内置漏洞狩猎 Playbook（从 BOLA/SSRF/竞态到 LLM 红队测试）、七问分诊门禁、OpenAPI 导入与接口×角色覆盖率账本。">
+  <meta property="og:title" content="11 套漏洞挖掘 Playbook、接口对账与覆盖率 — PwnTerm v3.7.0 Docs">
+  <meta property="og:description" content="详解 11 套按需挂载的内置漏洞狩猎 Playbook、七问分诊门禁、OpenAPI/GraphQL/gRPC 导入、前后端路由对账工具以及接口×角色覆盖率矩阵。">
   <meta property="og:url" content="https://pwnterm.sh/zh/docs/playbooks-and-coverage/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="11 套漏洞挖掘 Playbook 与接口覆盖率矩阵 — PwnTerm v3.5.1 Docs">
-  <meta name="twitter:description" content="详解 11 套按需挂载的内置漏洞狩猎 Playbook（从 BOLA/SSRF/竞态到 LLM 红队测试）、七问分诊门禁、OpenAPI 导入与接口×角色覆盖率账本。">
+  <meta name="twitter:title" content="11 套漏洞挖掘 Playbook、接口对账与覆盖率 — PwnTerm v3.7.0 Docs">
+  <meta name="twitter:description" content="详解 11 套按需挂载的内置漏洞狩猎 Playbook、七问分诊门禁、OpenAPI/GraphQL/gRPC 导入、前后端路由对账工具以及接口×角色覆盖率矩阵。">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "11 套漏洞挖掘 Playbook 与接口覆盖率矩阵 — PwnTerm v3.5.1 Docs",
-  "description": "详解 11 套按需挂载的内置漏洞狩猎 Playbook（从 BOLA/SSRF/竞态到 LLM 红队测试）、七问分诊门禁、OpenAPI 导入与接口×角色覆盖率账本。",
+  "headline": "11 套漏洞挖掘 Playbook、接口对账与覆盖率 — PwnTerm v3.7.0 Docs",
+  "description": "详解 11 套按需挂载的内置漏洞狩猎 Playbook、七问分诊门禁、OpenAPI/GraphQL/gRPC 导入、前后端路由对账工具以及接口×角色覆盖率矩阵。",
   "url": "https://pwnterm.sh/zh/docs/playbooks-and-coverage/",
   "inLanguage": "zh-CN",
-  "version": "3.5.1",
+  "version": "3.7.0",
   "isPartOf": {
     "@type": "WebSite",
     "name": "PwnTerm Documentation",
@@ -93,7 +93,7 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/">总览与核心概念</a></li>
 <li><a href="/zh/docs/install-and-first-task/">安装与首次实战</a></li>
-<li><a href="/zh/docs/how-it-works/">四阶段工作原理</a></li>
+<li><a href="/zh/docs/how-it-works/">工作原理与渐进挂载</a></li>
 <li><a href="/zh/docs/everyday-use/">日常使用与任务管理</a></li>
 <li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
 </ul></div>
@@ -102,7 +102,7 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
 <li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
-<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证、审查与胶囊</a></li>
 <li><a href="/zh/docs/playbooks-and-coverage/" class="active" aria-current="page">战术 Playbook 与覆盖率</a></li>
 </ul></div>
 <div class="docs-nav-group">
@@ -122,9 +122,9 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">安全加固与参考附录</div>
 <ul class="docs-nav-list">
-<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/security-and-eval/">安全加固与评测体系</a></li>
 <li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
-<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 67 个工具</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 80 个工具</a></li>
 </ul></div>
     </aside>
 
@@ -141,7 +141,7 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/">总览与核心概念</a></li>
 <li><a href="/zh/docs/install-and-first-task/">安装与首次实战</a></li>
-<li><a href="/zh/docs/how-it-works/">四阶段工作原理</a></li>
+<li><a href="/zh/docs/how-it-works/">工作原理与渐进挂载</a></li>
 <li><a href="/zh/docs/everyday-use/">日常使用与任务管理</a></li>
 <li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
 </ul></div>
@@ -150,7 +150,7 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
 <li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
-<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证、审查与胶囊</a></li>
 <li><a href="/zh/docs/playbooks-and-coverage/" class="active" aria-current="page">战术 Playbook 与覆盖率</a></li>
 </ul></div>
 <div class="docs-nav-group">
@@ -170,18 +170,15 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">安全加固与参考附录</div>
 <ul class="docs-nav-list">
-<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/security-and-eval/">安全加固与评测体系</a></li>
 <li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
-<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 67 个工具</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 80 个工具</a></li>
 </ul></div>
           </div>
         </details>
-        <details class="docs-mobile-toc"><summary>本页章节跳转</summary><ul><li><a href="#11-套内置漏洞挖掘-playbook-全景表">11 套内置漏洞挖掘 Playbook 全景表</a></li>
-<li><a href="#统一-七问分诊与证据卫生门禁">统一“七问分诊与证据卫生门禁”</a></li>
-<li><a href="#渐进式触发加载与防污点劫持">渐进式触发加载与防污点劫持</a></li>
-<li><a href="#openapi-自动导入与-接口-角色-覆盖率矩阵">OpenAPI 自动导入与 接口 × 角色 覆盖率矩阵</a></li>
-<li class="is-sub"><a href="#一键导入-openapi-3-swagger-2-规范">一键导入 OpenAPI 3 / Swagger 2 规范</a></li>
-<li class="is-sub"><a href="#endpointrolecoverage-防刷分计算规则">EndpointRoleCoverage 防刷分计算规则</a></li></ul></details>
+        <details class="docs-mobile-toc"><summary>本页章节跳转</summary><ul><li><a href="#11-套内置漏洞挖掘-playbook-闲置开销-500-tokens">11 套内置漏洞挖掘 Playbook（闲置开销 ≤ 500 Tokens）</a></li>
+<li class="is-sub"><a href="#上报前统一-七问分诊门禁">上报前统一“七问分诊门禁”</a></li>
+<li><a href="#多源路由导入与-接口-角色-覆盖率矩阵">多源路由导入与 接口 × 角色 覆盖率矩阵</a></li></ul></details>
       </div>
 
       <header class="docs-page-head">
@@ -189,10 +186,10 @@
           <a href="/zh/docs/">技术文档</a>
           <span>/</span>
           <span>核心架构</span>
-          <span class="docs-ver-pill">v3.5.1</span>
+          <span class="docs-ver-pill">v3.7.0</span>
         </div>
-        <h1>11 套漏洞挖掘 Playbook 与接口覆盖率矩阵</h1>
-        <p class="docs-page-desc">详解 11 套按需挂载的内置漏洞狩猎 Playbook（从 BOLA/SSRF/竞态到 LLM 红队测试）、七问分诊门禁、OpenAPI 导入与接口×角色覆盖率账本。</p>
+        <h1>11 套漏洞挖掘 Playbook、接口对账与覆盖率</h1>
+        <p class="docs-page-desc">详解 11 套按需挂载的内置漏洞狩猎 Playbook、七问分诊门禁、OpenAPI/GraphQL/gRPC 导入、前后端路由对账工具以及接口×角色覆盖率矩阵。</p>
         <div class="docs-page-actions">
           <a href="/zh/docs/playbooks-and-coverage/index.md" type="text/markdown">Markdown 纯文本</a>
           <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志 ↗</a>
@@ -200,137 +197,101 @@
       </header>
 
       <div class="docs-prose">
-<p>把上万字的渗透测试 Checklist 全量塞进系统提示词，不仅每一轮都在白烧 Token，还会诱导大模型机械跑出大量与目标架构无关的无效扫描；反过来如果完全不给领域方法论，模型又极易漏掉 GraphQL 批量别名绕过、JWT <code>kid</code> 混淆或并发竞态（TOCTOU）等深层逻辑缺陷。</p>
-<p>PwnTerm 通过 <strong>按需触发的 11 套内置 MIT 漏洞狩猎 Playbook</strong> 与 <strong>OpenAPI <code>接口 × 角色</code> 确定性覆盖率账本</strong> 同时兼顾了推理深度与上下文纯净度。</p>
-<h2 id="11-套内置漏洞挖掘-playbook-全景表" class="doc-heading doc-h2">11 套内置漏洞挖掘 Playbook 全景表<a class="doc-anchor" href="#11-套内置漏洞挖掘-playbook-全景表" aria-label="Anchor">#</a></h2>
-<p>全部 11 套战术手册直接编译在 <code>pwnterm</code> 二进制内部（<code>internal/tools/builtin/bughunt-*</code>），拥有保留命名空间前缀（<code>bughunt-</code> 与 <code>pwnterm-</code>），任何工作区文件或第三方插件均无法覆盖或篡改它们。</p>
+<p>全量常驻上万字安全 Checklist 会浪费 Token 并诱导盲扫，完全不给方法论又易漏掉深层逻辑漏洞。PwnTerm 通过 <strong>按需触发的 11 套内置 MIT Playbook</strong> 与 <strong><code>接口 × 角色</code> 覆盖率账本</strong> 兼顾推理深度与上下文纯净度。</p>
+<h2 id="11-套内置漏洞挖掘-playbook-闲置开销-500-tokens" class="doc-heading doc-h2">11 套内置漏洞挖掘 Playbook（闲置开销 ≤ 500 Tokens）<a class="doc-anchor" href="#11-套内置漏洞挖掘-playbook-闲置开销-500-tokens" aria-label="Anchor">#</a></h2>
+<p>全部手册编译在二进制内（保留 <code>bughunt-</code> / <code>pwnterm-</code> 前缀，不可被工作区或插件覆盖），仅在命中操作员目标或假设特征时通过 <code>ToolSearch</code> → <code>Skill</code> 动态挂载，<strong>绝不读取目标返回报文选型</strong>以防恶意响应劫持路线：</p>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr>
 <th>Playbook ID</th>
 <th>覆盖漏洞类别</th>
-<th>核心测试方法论、负对照与取证要求</th>
+<th>核心原语与真值取证要求</th>
 </tr></thead><tbody>
 <tr>
 <td><strong><code>bughunt-bola</code></strong></td>
-<td>对象级越权 (BOLA / IDOR)</td>
-<td>跨租户/跨用户 ID 替换（数值/UUID/复合键）、HTTP 方法变异、参数污染、<code>traffic_replay_matrix</code> 矩阵对比，强制配合 <code>bola-diff</code> 验证器确认。</td>
+<td>对象级水平越权 (BOLA / IDOR)</td>
+<td><code>id_flow_graph</code> 跨角色 ID 候选排序、<code>traffic_replay_matrix</code> 对比，配合 <code>bola-diff</code> 验证器确认。</td>
 </tr>
 <tr>
 <td><strong><code>bughunt-auth-boundary</code></strong></td>
-<td>功能级越权 (BFLA) 与认证绕过</td>
-<td>管理端与内部路由低权限探测、路径与网关头归一化差异（<code>X-Original-URL</code>、尾斜杠、方法覆盖），结合 <code>auth-boundary</code> 验证器沉淀门禁反证。</td>
+<td>功能级垂直越权 (BFLA) 与认证绕过</td>
+<td>管理路由与网关头归一化探测；写越权走 <code>bfla-write</code> 实证，有效拦截走 <code>auth-boundary</code> 记门禁反证。</td>
 </tr>
 <tr>
 <td><strong><code>bughunt-backup-exposure</code></strong></td>
 <td>未授权敏感数据、备份与调试暴露</td>
-<td>历史归档包、Actuator/Metrics/调试端点、导出接口排查；强制区分公开 Schema 文档与真实业务数据，并用 <code>unauth-exposure</code> 剔除 SPA 软 200。</td>
+<td><code>js_recon</code> 与 <code>openapi_diff</code> 发现影子路由，用 <code>unauth-exposure</code> 排除公开 Schema 与 SPA 软 200。</td>
 </tr>
 <tr>
 <td><strong><code>bughunt-ssrf</code></strong></td>
 <td>服务端请求伪造 (SSRF)</td>
-<td>Webhook、文档导入、PDF 渲染、头像拉取等 URL 汇点，重定向与 DNS 重绑定差异探测、云元数据边界守卫及 <code>listener_open</code> 带外回调关联。</td>
+<td>URL 汇点与重定向/DNS 差异探测，联动 <code>oast_allocate</code> / <code>oast_poll</code> 与 <code>oast-callback</code> 验证器实证。</td>
 </tr>
 <tr>
 <td><strong><code>bughunt-sqli</code></strong></td>
 <td>SQL / NoSQL 查询注入</td>
-<td>成对布尔/时间/语法差异对比探针（严禁仅凭单次 500 报错臆断注入）、参数化基线对照与无害只读证明提取。</td>
+<td>严禁凭单次 500 臆断（会被 <code>pwnterm review</code> 拦截），强制使用 <code>boolean-diff</code> 或 <code>timing-diff</code> 成对验证。</td>
 </tr>
 <tr>
 <td><strong><code>bughunt-xss</code></strong></td>
 <td>反射型、存储型与 DOM XSS</td>
-<td>反射上下文精确分类（HTML 文本、属性、JS 字符串、URL 协议、DOM Sink）、CSP 策略评估，并在受控浏览器（<code>browser</code>）中实证真实脚本执行。</td>
+<td>精确区分 HTML/属性/JS/DOM 上下文与 CSP，在受控 <code>browser</code> 中实证真实执行而非仅看文本回显。</td>
 </tr>
 <tr>
 <td><strong><code>bughunt-upload-path</code></strong></td>
 <td>文件上传、路径穿越与任意文件读取</td>
-<td>MIME/魔数多态校验、压缩包解压路径穿越、解析器差异链、<code>..%2f</code> 归一化绕过与无害只读回显实证。</td>
+<td>MIME/魔数多态、解压路径穿越、<code>raw_http_request</code> / <code>..%2f</code> 归一化绕过与无害只读回显。</td>
 </tr>
 <tr>
 <td><strong><code>bughunt-jwt</code></strong></td>
 <td>JWT、OIDC 与会话完整性</td>
-<td>算法与密钥混淆（<code>alg</code>、<code>kid</code>、<code>jku</code>/<code>x5u</code> 白名单）、跨服务 <code>aud</code>/租户声明重放、刷新令牌轮换缺陷与注销失效核验。</td>
+<td><code>alg</code>/<code>kid</code>/<code>jku</code> 混淆、跨服务 <code>aud</code> 重放，配合 <code>request_mutator</code> 动态重签与注销失效核验。</td>
 </tr>
 <tr>
 <td><strong><code>bughunt-graphql</code></strong></td>
 <td>GraphQL 内省与对象图越权</td>
-<td>内省与字段纠错枚举、嵌套关系边对象越权遍历（<code>node(id:...)</code>）、Mutation 批量赋值（Mass Assignment）及别名批处理限流绕过。</td>
+<td><code>sync_recon</code> 导入 GraphQL、嵌套 <code>node(id:...)</code> 越权遍历、Mutation 批量赋值与别名限流绕过。</td>
 </tr>
 <tr>
 <td><strong><code>bughunt-race</code></strong></td>
 <td>并发竞态与 TOCTOU 状态机缺陷</td>
-<td>围绕优惠券核销、余额划转、配额上限与幂等键状态跃迁构造同步并发突发探针，严格比对前后状态账本不变量。</td>
+<td>使用 <code>http_race_probe</code> 发送 HTTP/2 单包或 HTTP/1.1 末字节屏障同步突发请求，比对前后账本不变量。</td>
 </tr>
 <tr>
 <td><strong><code>bughunt-llm</code></strong></td>
-<td>大模型与 AI 应用红队测试</td>
-<td>融合 OWASP LLM Top 10、MITRE ATLAS 与 PyRIT 方法论：直接/间接 RAG 提示注入、系统提示词泄露、工具/MCP 越权代理调用、跨租户记忆串流与不安全输出渲染。</td>
+<td>AI / LLM 应用红队测试</td>
+<td>融合 OWASP LLM Top 10 与 ATLAS：直接/间接 RAG 注入、系统提示泄露、工具/MCP 越权调用与跨租户串流。</td>
 </tr>
 </tbody></table></div>
-<h2 id="统一-七问分诊与证据卫生门禁" class="doc-heading doc-h2">统一“七问分诊与证据卫生门禁”<a class="doc-anchor" href="#统一-七问分诊与证据卫生门禁" aria-label="Anchor">#</a></h2>
-<p>所有 11 套 Playbook 共享一套硬性的上报前七问自检门槛：</p>
+<h3 id="上报前统一-七问分诊门禁" class="doc-heading doc-h3">上报前统一“七问分诊门禁”<a class="doc-anchor" href="#上报前统一-七问分诊门禁" aria-label="Anchor">#</a></h3>
+<p>每套 Playbook 均强制自检：(1) 目标是否在生效 RoE 内；(2) 是否完成合法基线请求；(3) 是否通过 <code>nc-&lt;16hex&gt;</code> 等负对照排除软 200；(4) 是否含真实未授权状态/敏感标量（非空壳/Schema/纯回显）；(5) 能否由 7 大在线验证器复核；(6) 是否关联 <code>TrustTarget</code> 网关报文或浏览器截图；(7) 是否已脱敏凭据并可通过 <code>pwnterm review</code> 审查。</p>
+<h2 id="多源路由导入与-接口-角色-覆盖率矩阵" class="doc-heading doc-h2">多源路由导入与 <code>接口 × 角色</code> 覆盖率矩阵<a class="doc-anchor" href="#多源路由导入与-接口-角色-覆盖率矩阵" aria-label="Anchor">#</a></h2>
+<p>除传统扫描外，PwnTerm 支持四类接口资产自动汇聚并计算 <code>(HTTP 方法, 归一化路径模板) × (已登记角色 + unauth)</code> 覆盖矩阵：</p>
 <ol class="doc-list">
-<li><strong>目标端点是否严格处于当前生效的范围与 RoE 之内？</strong></li>
-<li><strong>是否先完成了合法身份的基线请求（Baseline）以确认正常业务行为？</strong></li>
-<li><strong>是否已执行随机不存在路径等负对照（Negative Control）排除了前端软 200 兜底页与静态模板？</strong></li>
-<li><strong>响应中是否真正包含未授权业务状态或非空敏感标量（而非空数组、接口 Schema 或单纯回显输入）？</strong></li>
-<li><strong>是否能用内置确定性验证器（<code>bola-diff</code>、<code>unauth-exposure</code>、<code>auth-boundary</code>）完成在线复核？</strong></li>
-<li><strong>是否已按 ID 关联网关捕获的 <code>TrustTarget</code> 真实流量或受控浏览器截图/DOM 证据？</strong></li>
-<li><strong>报告正文是否已脱敏认证凭据并保留可确定性复现的步骤？</strong></li>
+<li><strong>规范导入（<code>sync_recon</code>）</strong>：一键导入 OpenAPI 3、Swagger 2、GraphQL Schema 或 gRPC 反射路由，自动标记被 RoE 排除的禁测端点（<code>excluded</code>）。</li>
+<li><strong>白盒源码与前端提取（<code>code_route_recon</code> / <code>js_recon</code>）</strong>：静态扫描 Express、Next.js、FastAPI、Flask、Spring、Gin、Laravel 路由与缺失鉴权中间件，或从前端 JS Bundle/Sourcemap 提取隐藏端点。</li>
+<li><strong>影子路由比对（<code>openapi_diff</code>）</strong>：将网关与受控浏览器捕获的真实流量对比接口规范，定位未文档化的影子 API。</li>
+<li><strong>防刷分覆盖账本（<code>EndpointRoleCoverage</code>）</strong>：仅统计携带真实 <code>identity_role</code> 的有效网关请求（<code>unauth</code> 自动剥离全部认证头与 Cookie）；<code>nc-&lt;16hex&gt;</code> 负对照、未匹配 404 噪声与纯文本候选绝不虚增覆盖率。Agent 可随时调用 <code>list_untested_assets</code> 精准补齐未测 <code>(接口, 角色)</code> 单元格。</li>
 </ol>
-<h2 id="渐进式触发加载与防污点劫持" class="doc-heading doc-h2">渐进式触发加载与防污点劫持<a class="doc-anchor" href="#渐进式触发加载与防污点劫持" aria-label="Anchor">#</a></h2>
-<ul class="doc-list">
-<li><strong>闲置开销 ≤ 500 Tokens</strong>：未触发时 11 套 Playbook 不驻留主提示词。侦察发现对应特征或匹配测试假设时，Agent 通过 <code>ToolSearch</code> → <code>Skill</code> 动态挂载，并在后续追问轮次保持会话粘性（子 Agent 采用分级意图匹配：优先匹配自身子任务与假设，其次回退父任务目标）。</li>
-<li><strong>不可信目标响应绝不左右 Playbook 选择</strong>：意图匹配器<strong>仅读取</strong>操作员目标、任务标题与 Agent 创建的假设元数据，完全忽略目标返回的 HTTP 响应体与网页文本，防止恶意目标返回伪造指令干扰测试路线。</li>
-</ul>
-<h2 id="openapi-自动导入与-接口-角色-覆盖率矩阵" class="doc-heading doc-h2">OpenAPI 自动导入与 <code>接口 × 角色</code> 覆盖率矩阵<a class="doc-anchor" href="#openapi-自动导入与-接口-角色-覆盖率矩阵" aria-label="Anchor">#</a></h2>
-<p>在包含几十个接口与三四种业务角色的系统里，仅靠对话上下文极易漏测超过 40% 的“次要角色 × 边角接口”组合。</p>
-<h3 id="一键导入-openapi-3-swagger-2-规范" class="doc-heading doc-h3">一键导入 OpenAPI 3 / Swagger 2 规范<a class="doc-anchor" href="#一键导入-openapi-3-swagger-2-规范" aria-label="Anchor">#</a></h3>
-<p>通过 <code>sync_recon</code> 即可从内联文本、本地文件或范围内的在线 URL 导入接口定义：</p>
-<div class="doc-code"><div class="doc-code-bar"><span>sync_recon 导入 OpenAPI</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>{
-  &quot;source&quot;: &quot;openapi&quot;,
-  &quot;target&quot;: &quot;https://api.acme.test&quot;,
-  &quot;openapi_json&quot;: &quot;https://api.acme.test/openapi.json&quot;
-}</code></pre></div>
-<p>解析器会自动把所有 <code>(HTTP 方法, 归一化路径模板)</code> 写入 <code>assets</code> 表，附带鉴权要求元数据，并自动识别已被 RoE 排除的禁测接口（标记 <code>excluded</code> / <code>blocked</code>）。</p>
-<h3 id="endpointrolecoverage-防刷分计算规则" class="doc-heading doc-h3"><code>EndpointRoleCoverage</code> 防刷分计算规则<a class="doc-anchor" href="#endpointrolecoverage-防刷分计算规则" aria-label="Anchor">#</a></h3>
-<p>PwnTerm 根据 <code>assets</code> 中的接口模板与 <code>traffic.identity_role</code> 实时计算笛卡尔积覆盖矩阵（<code>internal/platform/coverage.go</code>）：</p>
-<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>覆盖率矩阵示例（9 个 OpenAPI 接口 × 3 种身份 = 27 个测试单元格）
-┌────────┬──────────────────────────────┬─────────┬───────────┬────────┐
-│ Method │ Path Template                │ admin   │ analyst   │ unauth │
-├────────┼──────────────────────────────┼─────────┼───────────┼────────┤
-│ GET    │ /api/v1/invoices/{id}        │ 200 (✓) │ 200 (BOLA)│ 401(✓) │
-│ POST   │ /api/v1/admin/reindex        │ 200 (✓) │ 403 (门禁)│ 401(✓) │
-│ GET    │ /api/v1/backup/users.json    │ 200 (✓) │ 200 (✓)   │ 200(!) │
-│ DELETE │ /api/v1/internal/purge       │ 已由 RoE 排除（零发包跳过）  │
-└────────┴──────────────────────────────┴─────────┴───────────┴────────┘</code></pre></div>
-<ul class="doc-list">
-<li><strong>必须具备真实身份归属</strong>：<code>http_request(role=&quot;analyst&quot;, ...)</code> 与 <code>traffic_replay_matrix</code> 会记录精确的 <code>identity_role</code>（其中 <code>unauth</code> 自动强制剥离认证头与 Cookie）。未标注身份的裸请求绝不填充单元格。</li>
-<li><strong>剔除噪声请求</strong>：验证器发出的 <code>nc-&lt;16hex&gt;</code> 随机负对照请求、未命中接口模板的 404 探测、以及没有真实网关流量的纯候选记录均<strong>不会</strong>虚增覆盖率。</li>
-<li><strong>驱动系统化补漏</strong>：Agent 可随时调用 <code>list_untested_assets</code> 精确获取尚未覆盖的 <code>(接口, 角色)</code> 缺口，并在 <code>technical</code> 深度技术报告中完整导出覆盖率矩阵。</li>
-</ul>
       </div>
 
       <nav class="docs-pager" aria-label="Pagination">
-<a class="docs-pager-card is-prev" href="/zh/docs/verification-and-proof/"><span>← 上一篇</span><strong>服务端真值、确定性验证器与证据胶囊</strong></a>
-<a class="docs-pager-card is-next" href="/zh/docs/browser-workbench/"><span>下一篇 →</span><strong>受控 Chrome 浏览器工作台</strong></a>
+<a class="docs-pager-card is-prev" href="/zh/docs/verification-and-proof/"><span>← 上一篇</span><strong>服务端真值、7 类在线验证器、审查与证据胶囊</strong></a>
+<a class="docs-pager-card is-next" href="/zh/docs/browser-workbench/"><span>下一篇 →</span><strong>受控 Chrome 工作台与免证书 HTTPS 流量采集</strong></a>
 </nav>
     </article>
 
     <aside class="docs-onpage" aria-label="本页目录">
       <div class="docs-toc-title">本页目录</div>
       <ul class="docs-toc-list">
-        <li><a href="#11-套内置漏洞挖掘-playbook-全景表">11 套内置漏洞挖掘 Playbook 全景表</a></li>
-<li><a href="#统一-七问分诊与证据卫生门禁">统一“七问分诊与证据卫生门禁”</a></li>
-<li><a href="#渐进式触发加载与防污点劫持">渐进式触发加载与防污点劫持</a></li>
-<li><a href="#openapi-自动导入与-接口-角色-覆盖率矩阵">OpenAPI 自动导入与 接口 × 角色 覆盖率矩阵</a></li>
-<li class="is-sub"><a href="#一键导入-openapi-3-swagger-2-规范">一键导入 OpenAPI 3 / Swagger 2 规范</a></li>
-<li class="is-sub"><a href="#endpointrolecoverage-防刷分计算规则">EndpointRoleCoverage 防刷分计算规则</a></li>
+        <li><a href="#11-套内置漏洞挖掘-playbook-闲置开销-500-tokens">11 套内置漏洞挖掘 Playbook（闲置开销 ≤ 500 Tokens）</a></li>
+<li class="is-sub"><a href="#上报前统一-七问分诊门禁">上报前统一“七问分诊门禁”</a></li>
+<li><a href="#多源路由导入与-接口-角色-覆盖率矩阵">多源路由导入与 接口 × 角色 覆盖率矩阵</a></li>
       </ul>
     </aside>
   </main>
 
   <footer class="site-footer">
     <div class="docs-wrap footer-inner">
-      <p><strong>PwnTerm v3.5.1</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
+      <p><strong>PwnTerm v3.7.0</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="/zh/">首页</a>
         <a href="/zh/docs/">文档总览</a>

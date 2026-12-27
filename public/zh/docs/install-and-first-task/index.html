@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>安装与第一场评估任务 — PwnTerm v3.5.1 Docs</title>
-  <meta name="description" content="在 macOS、Linux 或 Windows 安装 PwnTerm，完成模型与代理首次引导，跑通第一场带范围边界与真值验证的授权测试任务。">
+  <title>安装与第一场评估任务 — PwnTerm v3.7.0 Docs</title>
+  <meta name="description" content="在 macOS、Linux 或 Windows 安装 PwnTerm v3.7.0，完成模型与代理引导，跑通第一场带范围控制与在线真值验证的授权安全评估。">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15161b" media="(prefers-color-scheme: dark)">
@@ -28,27 +28,27 @@
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PwnTerm Docs">
-  <meta property="og:title" content="安装与第一场评估任务 — PwnTerm v3.5.1 Docs">
-  <meta property="og:description" content="在 macOS、Linux 或 Windows 安装 PwnTerm，完成模型与代理首次引导，跑通第一场带范围边界与真值验证的授权测试任务。">
+  <meta property="og:title" content="安装与第一场评估任务 — PwnTerm v3.7.0 Docs">
+  <meta property="og:description" content="在 macOS、Linux 或 Windows 安装 PwnTerm v3.7.0，完成模型与代理引导，跑通第一场带范围控制与在线真值验证的授权安全评估。">
   <meta property="og:url" content="https://pwnterm.sh/zh/docs/install-and-first-task/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="安装与第一场评估任务 — PwnTerm v3.5.1 Docs">
-  <meta name="twitter:description" content="在 macOS、Linux 或 Windows 安装 PwnTerm，完成模型与代理首次引导，跑通第一场带范围边界与真值验证的授权测试任务。">
+  <meta name="twitter:title" content="安装与第一场评估任务 — PwnTerm v3.7.0 Docs">
+  <meta name="twitter:description" content="在 macOS、Linux 或 Windows 安装 PwnTerm v3.7.0，完成模型与代理引导，跑通第一场带范围控制与在线真值验证的授权安全评估。">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "安装与第一场评估任务 — PwnTerm v3.5.1 Docs",
-  "description": "在 macOS、Linux 或 Windows 安装 PwnTerm，完成模型与代理首次引导，跑通第一场带范围边界与真值验证的授权测试任务。",
+  "headline": "安装与第一场评估任务 — PwnTerm v3.7.0 Docs",
+  "description": "在 macOS、Linux 或 Windows 安装 PwnTerm v3.7.0，完成模型与代理引导，跑通第一场带范围控制与在线真值验证的授权安全评估。",
   "url": "https://pwnterm.sh/zh/docs/install-and-first-task/",
   "inLanguage": "zh-CN",
-  "version": "3.5.1",
+  "version": "3.7.0",
   "isPartOf": {
     "@type": "WebSite",
     "name": "PwnTerm Documentation",
@@ -93,7 +93,7 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/">总览与核心概念</a></li>
 <li><a href="/zh/docs/install-and-first-task/" class="active" aria-current="page">安装与首次实战</a></li>
-<li><a href="/zh/docs/how-it-works/">四阶段工作原理</a></li>
+<li><a href="/zh/docs/how-it-works/">工作原理与渐进挂载</a></li>
 <li><a href="/zh/docs/everyday-use/">日常使用与任务管理</a></li>
 <li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
 </ul></div>
@@ -102,7 +102,7 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
 <li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
-<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证、审查与胶囊</a></li>
 <li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与覆盖率</a></li>
 </ul></div>
 <div class="docs-nav-group">
@@ -122,9 +122,9 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">安全加固与参考附录</div>
 <ul class="docs-nav-list">
-<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/security-and-eval/">安全加固与评测体系</a></li>
 <li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
-<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 67 个工具</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 80 个工具</a></li>
 </ul></div>
     </aside>
 
@@ -141,7 +141,7 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/">总览与核心概念</a></li>
 <li><a href="/zh/docs/install-and-first-task/" class="active" aria-current="page">安装与首次实战</a></li>
-<li><a href="/zh/docs/how-it-works/">四阶段工作原理</a></li>
+<li><a href="/zh/docs/how-it-works/">工作原理与渐进挂载</a></li>
 <li><a href="/zh/docs/everyday-use/">日常使用与任务管理</a></li>
 <li><a href="/zh/docs/scenarios/">五大真实实战场景</a></li>
 </ul></div>
@@ -150,7 +150,7 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
 <li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
-<li><a href="/zh/docs/verification-and-proof/">真值验证与证据胶囊</a></li>
+<li><a href="/zh/docs/verification-and-proof/">真值验证、审查与胶囊</a></li>
 <li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与覆盖率</a></li>
 </ul></div>
 <div class="docs-nav-group">
@@ -170,24 +170,20 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">安全加固与参考附录</div>
 <ul class="docs-nav-list">
-<li><a href="/zh/docs/security-and-eval/">安全加固与 Kestrel 评测</a></li>
+<li><a href="/zh/docs/security-and-eval/">安全加固与评测体系</a></li>
 <li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
-<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 67 个工具</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 80 个工具</a></li>
 </ul></div>
           </div>
         </details>
         <details class="docs-mobile-toc"><summary>本页章节跳转</summary><ul><li><a href="#运行环境要求">运行环境要求</a></li>
-<li><a href="#五种安装方式">五种安装方式</a></li>
-<li class="is-sub"><a href="#1-官方校验脚本一键安装-macos-linux-推荐">1. 官方校验脚本一键安装（macOS / Linux — 推荐）</a></li>
-<li class="is-sub"><a href="#2-powershell-校验脚本一键安装-windows">2. PowerShell 校验脚本一键安装（Windows）</a></li>
-<li class="is-sub"><a href="#3-homebrew-npm-或-go-源码编译">3. Homebrew、npm 或 Go 源码编译</a></li>
-<li class="is-sub"><a href="#4-环境自检-pwnterm-doctor">4. 环境自检 (pwnterm doctor)</a></li>
-<li><a href="#首次启动引导-先锁代理-再选模型">首次启动引导：先锁代理，再选模型</a></li>
-<li><a href="#实战演练-跑通第一场授权评估">实战演练：跑通第一场授权评估</a></li>
-<li class="is-sub"><a href="#第一步-用自然语言划定范围-禁区与多角色凭证">第一步：用自然语言划定范围、禁区与多角色凭证</a></li>
-<li class="is-sub"><a href="#第二步-多身份矩阵回放与在线验证器晋升真值">第二步：多身份矩阵回放与在线验证器晋升真值</a></li>
-<li class="is-sub"><a href="#第三步-审阅成果-导出证据包与回归胶囊">第三步：审阅成果、导出证据包与回归胶囊</a></li>
-<li><a href="#断点恢复-pwnterm-resume-与在线安全升级-update">断点恢复 (pwnterm resume) 与在线安全升级 (/update)</a></li></ul></details>
+<li><a href="#安装与环境自检">安装与环境自检</a></li>
+<li><a href="#首次启动引导-锁代理-选模型">首次启动引导：锁代理、选模型</a></li>
+<li><a href="#实战演练-三步跑通首场授权测试">实战演练：三步跑通首场授权测试</a></li>
+<li class="is-sub"><a href="#第一步-自然语言定界-导入规范与身份">第一步：自然语言定界、导入规范与身份</a></li>
+<li class="is-sub"><a href="#第二步-矩阵对比与在线验证器晋升真值">第二步：矩阵对比与在线验证器晋升真值</a></li>
+<li class="is-sub"><a href="#第三步-对抗复核与导出交付物">第三步：对抗复核与导出交付物</a></li>
+<li><a href="#断点恢复与安全升级">断点恢复与安全升级</a></li></ul></details>
       </div>
 
       <header class="docs-page-head">
@@ -195,10 +191,10 @@
           <a href="/zh/docs/">技术文档</a>
           <span>/</span>
           <span>快速开始</span>
-          <span class="docs-ver-pill">v3.5.1</span>
+          <span class="docs-ver-pill">v3.7.0</span>
         </div>
         <h1>安装与第一场评估任务</h1>
-        <p class="docs-page-desc">在 macOS、Linux 或 Windows 安装 PwnTerm，完成模型与代理首次引导，跑通第一场带范围边界与真值验证的授权测试任务。</p>
+        <p class="docs-page-desc">在 macOS、Linux 或 Windows 安装 PwnTerm v3.7.0，完成模型与代理引导，跑通第一场带范围控制与在线真值验证的授权安全评估。</p>
         <div class="docs-page-actions">
           <a href="/zh/docs/install-and-first-task/index.md" type="text/markdown">Markdown 纯文本</a>
           <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志 ↗</a>
@@ -206,108 +202,84 @@
       </header>
 
       <div class="docs-prose">
-<p>PwnTerm 编译为零外部运行时依赖的单个静态 Go 二进制文件（<code>CGO_ENABLED=0</code>），单个可执行文件内完整集成了交互式终端 TUI、纯 Go SQLite 引擎、套接字范围与代理网关、确定性 HTTP 验证器、CDP 受控浏览器引擎、<code>/remote</code> Web 工作台、<code>hub</code>/<code>drone</code> 集群协议以及内置第一方插件目录（真实 Caldera/Sliver C2 配置、只读 MCP、playbook/report 包）——无需预先安装 Python、Node.js 或任何外部数据库服务。</p>
+<p>PwnTerm 编译为零外部依赖的单个静态 Go 二进制文件（<code>CGO_ENABLED=0</code>），单文件集成交互 TUI、WAL SQLite 图谱、套接字范围与代理网关、7 大在线验证器、Go CDP 浏览器引擎、<code>/remote</code> 控制台、<code>hub</code>/<code>drone</code> 集群协议及 40 个红队 CLI 适配器目录。</p>
 <h2 id="运行环境要求" class="doc-heading doc-h2">运行环境要求<a class="doc-anchor" href="#运行环境要求" aria-label="Anchor">#</a></h2>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr>
 <th>操作系统</th>
-<th>支持架构</th>
+<th>架构</th>
 <th>可选宿主机组件</th>
 </tr></thead><tbody>
 <tr>
 <td><strong>macOS</strong> (<code>13+</code>)</td>
-<td><code>arm64</code> (Apple Silicon)、<code>amd64</code></td>
-<td>Chrome / Chromium（供 <code>browser</code> 受控浏览器使用）；系统自带 <code>/usr/bin/sandbox-exec</code> 支持二进制插件沙箱</td>
+<td><code>arm64</code>、<code>amd64</code></td>
+<td>Chrome / Chromium（供 <code>browser</code> 使用）；系统自带 <code>/usr/bin/sandbox-exec</code> 支撑二进制插件沙箱</td>
 </tr>
 <tr>
 <td><strong>Linux</strong></td>
 <td><code>amd64</code>、<code>arm64</code></td>
-<td>Chrome / Chromium（供 <code>browser</code> 使用）；运行第三方二进制插件需安装 <code>bubblewrap</code> (<code>bwrap</code>)；可选安装 <code>tmux</code> 作为可分离持久终端后端</td>
+<td>Chrome / Chromium；<code>bubblewrap</code> (<code>bwrap</code>，二进制插件沙箱必需)；可选 <code>tmux</code> 持久会话后端</td>
 </tr>
 <tr>
 <td><strong>Windows</strong> (<code>10/11</code>)</td>
 <td><code>amd64</code>、<code>arm64</code></td>
-<td>Chrome / Edge Chromium（供 <code>browser</code> 使用）；注：因无 Seatbelt/bwrap 内核沙箱，第三方 <code>entrypoint.type=binary</code> 插件在 Windows 上默认失败关闭（内置/内容/HTTP 插件不受影响）</td>
+<td>Chrome / Edge Chromium；因无内核沙箱，第三方 <code>binary</code> 插件默认失败关闭（内置/内容/HTTP 插件正常）</td>
 </tr>
 </tbody></table></div>
-<h2 id="五种安装方式" class="doc-heading doc-h2">五种安装方式<a class="doc-anchor" href="#五种安装方式" aria-label="Anchor">#</a></h2>
-<h3 id="1-官方校验脚本一键安装-macos-linux-推荐" class="doc-heading doc-h3">1. 官方校验脚本一键安装（macOS / Linux — 推荐）<a class="doc-anchor" href="#1-官方校验脚本一键安装-macos-linux-推荐" aria-label="Anchor">#</a></h3>
-<p>安装脚本自动识别系统与 CPU 架构，通过 HTTPS 拉取对应发行包与 <code>checksums.txt</code>，在解压前严格校验 SHA-256 摘要，并安装至 <code>~/.local/bin</code>（或可写的 <code>/usr/local/bin</code>）：</p>
-<div class="doc-code"><div class="doc-code-bar"><span>macOS / Linux</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>curl -fsSL https://pwnterm.sh/install.sh | sh
-pwnterm version</code></pre></div>
-<h3 id="2-powershell-校验脚本一键安装-windows" class="doc-heading doc-h3">2. PowerShell 校验脚本一键安装（Windows）<a class="doc-anchor" href="#2-powershell-校验脚本一键安装-windows" aria-label="Anchor">#</a></h3>
-<p>Windows 安装脚本通过 <code>Get-FileHash -Algorithm SHA256</code> 比对官方 <code>checksums.txt</code>，将 <code>pwnterm.exe</code> 部署到 <code>%LOCALAPPDATA%\Programs\pwnterm\bin</code> 并自动写入当前用户 <code>PATH</code>：</p>
-<div class="doc-code"><div class="doc-code-bar"><span>Windows PowerShell</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>irm https://pwnterm.sh/install.ps1 | iex
-pwnterm version</code></pre></div>
-<h3 id="3-homebrew-npm-或-go-源码编译" class="doc-heading doc-h3">3. Homebrew、npm 或 Go 源码编译<a class="doc-anchor" href="#3-homebrew-npm-或-go-源码编译" aria-label="Anchor">#</a></h3>
-<div class="doc-code"><div class="doc-code-bar"><span>包管理器与源码编译</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code># Homebrew (macOS &amp; Linux)
+<h2 id="安装与环境自检" class="doc-heading doc-h2">安装与环境自检<a class="doc-anchor" href="#安装与环境自检" aria-label="Anchor">#</a></h2>
+<div class="doc-code"><div class="doc-code-bar"><span>macOS / Linux / Homebrew / npm / Go</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code># 官方 SHA-256 校验脚本（macOS / Linux 推荐）
+curl -fsSL https://pwnterm.sh/install.sh | sh
+
+# Homebrew / npm / Go 源码编译（Go 1.26+）
 brew tap expiol/tap &amp;&amp; brew install pwnterm
-
-# npm 全局安装
 npm install -g pwnterm
+go install github.com/expiol/pwnterm/cmd/pwnterm@latest
 
-# Go 源码编译安装（需 Go 1.26+）
-go install github.com/expiol/pwnterm/cmd/pwnterm@latest</code></pre></div>
-<h3 id="4-环境自检-pwnterm-doctor" class="doc-heading doc-h3">4. 环境自检 (<code>pwnterm doctor</code>)<a class="doc-anchor" href="#4-环境自检-pwnterm-doctor" aria-label="Anchor">#</a></h3>
-<p>安装完成后可随时执行 <code>pwnterm doctor</code>（或在 TUI 内输入 <code>/doctor</code>），逐项检查配置文件权限、SQLite WAL 状态、本机可用安全工具、Chrome 路径及系统内核沙箱就绪度：</p>
-<div class="doc-code"><div class="doc-code-bar"><span>bash</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>pwnterm doctor</code></pre></div>
-<h2 id="首次启动引导-先锁代理-再选模型" class="doc-heading doc-h2">首次启动引导：先锁代理，再选模型<a class="doc-anchor" href="#首次启动引导-先锁代理-再选模型" aria-label="Anchor">#</a></h2>
-<p>在终端直接输入 <code>pwnterm</code> 即可启动交互界面：</p>
-<div class="doc-code"><div class="doc-code-bar"><span>bash</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>pwnterm</code></pre></div>
-<p>当检测到 <code>~/.pwnterm/config.json</code> 尚未配置模型时，会自动进入首次引导页：</p>
+# 环境、Chrome、PATH 安全工具与内核沙箱体检
+pwnterm doctor</code></pre></div>
+<div class="doc-code"><div class="doc-code-bar"><span>Windows PowerShell（自动校验 checksums.txt 并写入用户 PATH）</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>irm https://pwnterm.sh/install.ps1 | iex
+pwnterm version</code></pre></div>
+<h2 id="首次启动引导-锁代理-选模型" class="doc-heading doc-h2">首次启动引导：锁代理、选模型<a class="doc-anchor" href="#首次启动引导-锁代理-选模型" aria-label="Anchor">#</a></h2>
+<p>运行 <code>pwnterm</code> 进入交互界面。若 <code>~/.pwnterm/config.json</code> 尚未配置，将自动打开首次向导：</p>
 <ol class="doc-list">
-<li><strong>可选预置出口代理（<code>⇄ Configure proxy</code>）</strong>：若当前环境需走代理访问外网，或希望从拉取模型列表（<code>/v1/models</code>）的第一包起就锁定 SOCKS5/HTTP 隧道（如 <code>socks5://127.0.0.1:7890</code> 或 <code>http://127.0.0.1:8080</code>），可先选此项一键测试连通性并挂载断连熔断代理。</li>
-<li><strong>选择任意大模型服务商</strong>：内置 DeepSeek、Anthropic Claude、OpenAI、Google Gemini、OpenRouter、Groq、Mistral、通义千问（Qwen）、智谱 GLM、Kimi、硅基流动、Bedrock、Vertex、本地 Ollama / vLLM / LM Studio 等 20+ 服务商模板，也支持填入任意 <strong>自定义 OpenAI 兼容网关</strong> 自动拉取远端模型列表。</li>
-<li><strong>自动识别真实上下文窗口</strong>：PwnTerm 根据所选模型的元数据自动适配原生上下文容量（例如 1M 上下文模型自动启用 <code>1,048,576</code> tokens，无需被固定的 <code>128k</code> 旧上限束缚）。</li>
+<li><strong>可选预置代理（<code>⇄ Configure proxy</code>）</strong>：在拉取 <code>/v1/models</code> 第一包前即可锁定 <code>socks5://</code> 或 <code>http://</code> 断连熔断代理。</li>
+<li><strong>接入 20+ 模型服务商</strong>：内置 DeepSeek、Claude、OpenAI、Gemini、OpenRouter、Groq、Mistral、通义千问、智谱 GLM、Kimi、硅基流动、Bedrock、Vertex、Ollama/vLLM 及任意兼容网关，自动按模型元数据识别真实上下文窗口（如 1M tokens）。</li>
 </ol>
-<div class="doc-callout doc-callout--tip"><strong>提示:</strong> 在无头服务器或自动化脚本中，也可通过 CLI 直接写入配置（文件权限自动锁定 <code>0600</code>）： <code>pwnterm config set --provider deepseek --model deepseek-chat --api-key &quot;$DEEPSEEK_API_KEY&quot;</code></div>
-<h2 id="实战演练-跑通第一场授权评估" class="doc-heading doc-h2">实战演练：跑通第一场授权评估<a class="doc-anchor" href="#实战演练-跑通第一场授权评估" aria-label="Anchor">#</a></h2>
-<p>你完全不需要背诵复杂的子命令参数——启动 <code>pwnterm</code> 后直接用自然语言交代目标、禁测路径和测试账号即可。</p>
-<h3 id="第一步-用自然语言划定范围-禁区与多角色凭证" class="doc-heading doc-h3">第一步：用自然语言划定范围、禁区与多角色凭证<a class="doc-anchor" href="#第一步-用自然语言划定范围-禁区与多角色凭证" aria-label="Anchor">#</a></h3>
-<p>在输入框直接发送：</p>
-<div class="doc-code"><div class="doc-code-bar"><span>交互式对话输入</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>对 https://api.staging.acme.test 做多租户越权与未授权接口审计。
-注意 /api/v1/admin/purge 严禁触碰。
-给你两组测试凭证：
-- tenant_a_owner: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6...
-- tenant_b_member: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6...
-先导入 https://api.staging.acme.test/openapi.json，重点排查账单与密钥相关接口。</code></pre></div>
-<p>PwnTerm 会在后台完成结构化建档（涉及安全策略变更时弹出确认卡片）：</p>
-<ul class="doc-list">
-<li>创建并绑定任务 <code>PWN-1</code>，写入允许范围 <code>api.staging.acme.test</code> 与硬排除路径 <code>api.staging.acme.test/api/v1/admin/purge</code>。</li>
-<li>将 <code>tenant_a_owner</code> 与 <code>tenant_b_member</code> 存入本地 <code>0600</code> 保护的 <code>identities</code> 角色表（后续日志与导出包自动脱敏原始 Token）。</li>
-<li>调用 <code>sync_recon</code> 解析 <code>openapi.json</code>，把全部接口路由模板写入 <code>assets</code> 资产表，并初始化 <code>接口 × 角色</code> 覆盖率矩阵。</li>
-</ul>
-<h3 id="第二步-多身份矩阵回放与在线验证器晋升真值" class="doc-heading doc-h3">第二步：多身份矩阵回放与在线验证器晋升真值<a class="doc-anchor" href="#第二步-多身份矩阵回放与在线验证器晋升真值" aria-label="Anchor">#</a></h3>
-<p>整个排查过程不再依赖脆弱的手写 <code>curl</code> 循环：</p>
+<div class="doc-code"><div class="doc-code-bar"><span>无头环境一键配置（权限自动锁定 0600）</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>pwnterm config set --provider deepseek --model deepseek-chat --api-key &quot;$DEEPSEEK_API_KEY&quot;</code></pre></div>
+<h2 id="实战演练-三步跑通首场授权测试" class="doc-heading doc-h2">实战演练：三步跑通首场授权测试<a class="doc-anchor" href="#实战演练-三步跑通首场授权测试" aria-label="Anchor">#</a></h2>
+<h3 id="第一步-自然语言定界-导入规范与身份" class="doc-heading doc-h3">第一步：自然语言定界、导入规范与身份<a class="doc-anchor" href="#第一步-自然语言定界-导入规范与身份" aria-label="Anchor">#</a></h3>
+<p>直接在输入框发送目标、禁测路径与多角色凭证：</p>
+<div class="doc-code"><div class="doc-code-bar"><span>交互式输入</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code>对 https://api.staging.acme.test 做多租户越权与未授权接口审计，严禁触碰 /api/v1/admin/purge。
+测试凭证：
+- tenant_a_owner: Bearer eyJhbGciOi...
+- tenant_b_member: Bearer eyJhbGciOi...
+先导入 https://api.staging.acme.test/openapi.json，重点排查账单与密钥接口。</code></pre></div>
+<p>PwnTerm 自动创建任务 <code>PWN-1</code>、写入范围与排除规则、将凭证存入 <code>0600</code> 保护的 <code>identities</code> 表，并通过 <code>sync_recon</code> 解析 OpenAPI 初始化 <code>接口 × 角色</code> 覆盖率账本。若后续探测缺少外部扫描器（如 <code>ffuf</code>、<code>nuclei</code>），Agent 会通过 <code>tool_install</code> 提议并弹出真人 <code>[y/N]</code> 审批卡按需安装。</p>
+<h3 id="第二步-矩阵对比与在线验证器晋升真值" class="doc-heading doc-h3">第二步：矩阵对比与在线验证器晋升真值<a class="doc-anchor" href="#第二步-矩阵对比与在线验证器晋升真值" aria-label="Anchor">#</a></h3>
 <ol class="doc-list">
-<li>Agent 按需挂载内置 <code>bughunt-bola</code> 战术 Playbook。</li>
-<li>调用 <code>traffic_replay_matrix</code> 在单次工具调用内完成 <code>tenant_a_owner</code>、<code>tenant_b_member</code> 与 <code>unauth</code> 三种身份对 <code>/api/v1/tenants/42/keys</code> 的重放对比。</li>
-<li>观察到跨租户 <code>200 OK</code> 响应后，先调用 <code>report_finding</code> 记录为 <strong>候选线索（<code>candidate</code>）</strong>。</li>
-<li>紧接着调用 <code>run_oracle(oracle=&quot;bola-diff&quot;, ...)</code> 进行确定性在线复核：Go 验证器实时向目标发送所有者基线请求、攻击者越权请求、未登录对照请求，以及随机路径负对照请求（如 <code>/api/v1/tenants/nc-9f41c08a2b1e7d04/keys</code>），彻底排除前端 SPA 软 200 兜底页干扰。</li>
-<li>全部断言通过后，服务端写入 <code>oracle:bola-diff:v1</code> 可信收据，将该候选正式晋升为 <strong><code>verified</code>（已确认漏洞）</strong>。</li>
+<li>Agent 通过 <code>ToolSearch</code> 按需挂载 <code>traffic_replay_matrix</code>、<code>id_flow_graph</code> 与 <code>run_oracle</code>，并触发 <code>bughunt-bola</code> 手册。</li>
+<li>单次调用并发对比 <code>tenant_a_owner</code>、<code>tenant_b_member</code> 与 <code>unauth</code> 对 <code>/api/v1/tenants/42/keys</code> 的响应差异，发现跨租户 <code>200 OK</code> 后先调用 <code>report_finding</code> 记为 <strong><code>candidate</code>（候选）</strong>。</li>
+<li>调用 <code>run_oracle(oracle=&quot;bola-diff&quot;, ...)</code> 实时重放基线、越权、未登录对照及 <code>nc-&lt;16hex&gt;</code> 随机路径负对照，排除 SPA 软 200 误报，签发 <code>oracle:bola-diff:v1</code> 收据将漏洞晋升为 <strong><code>verified</code></strong>。</li>
 </ol>
-<h3 id="第三步-审阅成果-导出证据包与回归胶囊" class="doc-heading doc-h3">第三步：审阅成果、导出证据包与回归胶囊<a class="doc-anchor" href="#第三步-审阅成果-导出证据包与回归胶囊" aria-label="Anchor">#</a></h3>
-<p>在 TUI 内或命令行一键导出交付物：</p>
-<div class="doc-code"><div class="doc-code-bar"><span>查看结果与导出交付物</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code># 在交互式 TUI 内：
+<h3 id="第三步-对抗复核与导出交付物" class="doc-heading doc-h3">第三步：对抗复核与导出交付物<a class="doc-anchor" href="#第三步-对抗复核与导出交付物" aria-label="Anchor">#</a></h3>
+<div class="doc-code"><div class="doc-code-bar"><span>TUI 斜杠命令或 CLI 导出</span><button class="doc-code-copy" type="button" data-label="复制" data-done="已复制">复制</button></div><pre><code># 交互式 TUI 内：
 /finding list
-/board
 /report markdown technical
 /report zip
 
-# 或在终端命令行下：
-pwnterm finding list --task PWN-1
+# 命令行离线对抗复核、导出胶囊与离线验签包：
+pwnterm review --task PWN-1
 pwnterm proof export --finding &lt;finding-id&gt; -o pwn1-bola.capsule.json
-pwnterm report bundle --task PWN-1 -o pwn1-evidence.zip
-pwnterm verify-bundle pwn1-evidence.zip</code></pre></div>
-<h2 id="断点恢复-pwnterm-resume-与在线安全升级-update" class="doc-heading doc-h2">断点恢复 (<code>pwnterm resume</code>) 与在线安全升级 (<code>/update</code>)<a class="doc-anchor" href="#断点恢复-pwnterm-resume-与在线安全升级-update" aria-label="Anchor">#</a></h2>
+pwnterm report bundle --task PWN-1 -o pwn1-evidence.zip &amp;&amp; pwnterm verify-bundle pwn1-evidence.zip</code></pre></div>
+<h2 id="断点恢复与安全升级" class="doc-heading doc-h2">断点恢复与安全升级<a class="doc-anchor" href="#断点恢复与安全升级" aria-label="Anchor">#</a></h2>
 <ul class="doc-list">
-<li><strong>崩溃与断网无损续跑</strong>：每一轮模型响应与工具结果都会连同 Token 用量及 CNY/USD 累计花费写入 SQLite 安全检查点。终端意外关闭或 SSH 断线后，执行 <code>pwnterm resume --last</code>（或 <code>/resume last</code>）即可从最后一个安全点精确续跑，绝不重复执行具有副作用的变更调用。</li>
-<li><strong>遵循代理规则的 SHA-256 升级</strong>：在 TUI 内执行 <code>/update</code>（或命令行 <code>pwnterm update</code>），更新器会严格遵循当前会话锁定的代理或任务 <code>DefaultProxyProfile</code> 拉取新版本与 <code>checksums.txt</code>，完成 SHA-256 校验替换后提示重启。</li>
+<li><strong>无损断点续跑</strong>：每轮响应与工具结果均连同 CNY/USD 费用落盘安全检查点；中断后执行 <code>pwnterm resume --last</code>（或 <code>/resume last</code>）精确续跑，不重放带副作用的变更调用。</li>
+<li><strong>遵循代理的 SHA-256 升级</strong>：执行 <code>/update</code> 或 <code>pwnterm update</code>，更新器严格沿当前锁定代理或任务 <code>DefaultProxyProfile</code> 下载并校验 <code>checksums.txt</code>。</li>
 </ul>
       </div>
 
       <nav class="docs-pager" aria-label="Pagination">
 <a class="docs-pager-card is-prev" href="/zh/docs/"><span>← 上一篇</span><strong>什么是 PwnTerm？</strong></a>
-<a class="docs-pager-card is-next" href="/zh/docs/how-it-works/"><span>下一篇 →</span><strong>工作原理：四阶段评估闭环</strong></a>
+<a class="docs-pager-card is-next" href="/zh/docs/how-it-works/"><span>下一篇 →</span><strong>工作原理：四阶段闭环与三层渐进能力</strong></a>
 </nav>
     </article>
 
@@ -315,24 +287,20 @@ pwnterm verify-bundle pwn1-evidence.zip</code></pre></div>
       <div class="docs-toc-title">本页目录</div>
       <ul class="docs-toc-list">
         <li><a href="#运行环境要求">运行环境要求</a></li>
-<li><a href="#五种安装方式">五种安装方式</a></li>
-<li class="is-sub"><a href="#1-官方校验脚本一键安装-macos-linux-推荐">1. 官方校验脚本一键安装（macOS / Linux — 推荐）</a></li>
-<li class="is-sub"><a href="#2-powershell-校验脚本一键安装-windows">2. PowerShell 校验脚本一键安装（Windows）</a></li>
-<li class="is-sub"><a href="#3-homebrew-npm-或-go-源码编译">3. Homebrew、npm 或 Go 源码编译</a></li>
-<li class="is-sub"><a href="#4-环境自检-pwnterm-doctor">4. 环境自检 (pwnterm doctor)</a></li>
-<li><a href="#首次启动引导-先锁代理-再选模型">首次启动引导：先锁代理，再选模型</a></li>
-<li><a href="#实战演练-跑通第一场授权评估">实战演练：跑通第一场授权评估</a></li>
-<li class="is-sub"><a href="#第一步-用自然语言划定范围-禁区与多角色凭证">第一步：用自然语言划定范围、禁区与多角色凭证</a></li>
-<li class="is-sub"><a href="#第二步-多身份矩阵回放与在线验证器晋升真值">第二步：多身份矩阵回放与在线验证器晋升真值</a></li>
-<li class="is-sub"><a href="#第三步-审阅成果-导出证据包与回归胶囊">第三步：审阅成果、导出证据包与回归胶囊</a></li>
-<li><a href="#断点恢复-pwnterm-resume-与在线安全升级-update">断点恢复 (pwnterm resume) 与在线安全升级 (/update)</a></li>
+<li><a href="#安装与环境自检">安装与环境自检</a></li>
+<li><a href="#首次启动引导-锁代理-选模型">首次启动引导：锁代理、选模型</a></li>
+<li><a href="#实战演练-三步跑通首场授权测试">实战演练：三步跑通首场授权测试</a></li>
+<li class="is-sub"><a href="#第一步-自然语言定界-导入规范与身份">第一步：自然语言定界、导入规范与身份</a></li>
+<li class="is-sub"><a href="#第二步-矩阵对比与在线验证器晋升真值">第二步：矩阵对比与在线验证器晋升真值</a></li>
+<li class="is-sub"><a href="#第三步-对抗复核与导出交付物">第三步：对抗复核与导出交付物</a></li>
+<li><a href="#断点恢复与安全升级">断点恢复与安全升级</a></li>
       </ul>
     </aside>
   </main>
 
   <footer class="site-footer">
     <div class="docs-wrap footer-inner">
-      <p><strong>PwnTerm v3.5.1</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
+      <p><strong>PwnTerm v3.7.0</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="/zh/">首页</a>
         <a href="/zh/docs/">文档总览</a>

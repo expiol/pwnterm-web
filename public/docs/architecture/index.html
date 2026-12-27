@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>System Architecture &amp; SQLite World Graph — PwnTerm v3.5.1 Docs</title>
-  <meta name="description" content="Deep dive into PwnTerm&#x27;s single-binary Go subsystem architecture, platform.db SQLite schema (v19), content-addressed blob archive, scanner output distillers, and compaction rehydration.">
+  <title>System Architecture &amp; SQLite World Graph (v21) — PwnTerm v3.7.0 Docs</title>
+  <meta name="description" content="Single-binary Go architecture, platform.db SQLite Schema v21 (FTS5 trigram traffic_fts, CAS spill, OAST, mutators, race runs, ID flow), scanner distillers, and compaction rehydration.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15161b" media="(prefers-color-scheme: dark)">
@@ -28,27 +28,27 @@
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PwnTerm Docs">
-  <meta property="og:title" content="System Architecture &amp; SQLite World Graph — PwnTerm v3.5.1 Docs">
-  <meta property="og:description" content="Deep dive into PwnTerm&#x27;s single-binary Go subsystem architecture, platform.db SQLite schema (v19), content-addressed blob archive, scanner output distillers, and compaction rehydration.">
+  <meta property="og:title" content="System Architecture &amp; SQLite World Graph (v21) — PwnTerm v3.7.0 Docs">
+  <meta property="og:description" content="Single-binary Go architecture, platform.db SQLite Schema v21 (FTS5 trigram traffic_fts, CAS spill, OAST, mutators, race runs, ID flow), scanner distillers, and compaction rehydration.">
   <meta property="og:url" content="https://pwnterm.sh/docs/architecture/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="System Architecture &amp; SQLite World Graph — PwnTerm v3.5.1 Docs">
-  <meta name="twitter:description" content="Deep dive into PwnTerm&#x27;s single-binary Go subsystem architecture, platform.db SQLite schema (v19), content-addressed blob archive, scanner output distillers, and compaction rehydration.">
+  <meta name="twitter:title" content="System Architecture &amp; SQLite World Graph (v21) — PwnTerm v3.7.0 Docs">
+  <meta name="twitter:description" content="Single-binary Go architecture, platform.db SQLite Schema v21 (FTS5 trigram traffic_fts, CAS spill, OAST, mutators, race runs, ID flow), scanner distillers, and compaction rehydration.">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "System Architecture & SQLite World Graph — PwnTerm v3.5.1 Docs",
-  "description": "Deep dive into PwnTerm's single-binary Go subsystem architecture, platform.db SQLite schema (v19), content-addressed blob archive, scanner output distillers, and compaction rehydration.",
+  "headline": "System Architecture & SQLite World Graph (v21) — PwnTerm v3.7.0 Docs",
+  "description": "Single-binary Go architecture, platform.db SQLite Schema v21 (FTS5 trigram traffic_fts, CAS spill, OAST, mutators, race runs, ID flow), scanner distillers, and compaction rehydration.",
   "url": "https://pwnterm.sh/docs/architecture/",
   "inLanguage": "en",
-  "version": "3.5.1",
+  "version": "3.7.0",
   "isPartOf": {
     "@type": "WebSite",
     "name": "PwnTerm Documentation",
@@ -102,7 +102,7 @@
 <ul class="docs-nav-list">
 <li><a href="/docs/architecture/" class="active" aria-current="page">World Graph &amp; Compaction</a></li>
 <li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
-<li><a href="/docs/verification-and-proof/">Oracles &amp; Proof Capsules</a></li>
+<li><a href="/docs/verification-and-proof/">7 Oracles, Review &amp; Proof</a></li>
 <li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Coverage</a></li>
 </ul></div>
 <div class="docs-nav-group">
@@ -122,9 +122,9 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">Security &amp; Reference</div>
 <ul class="docs-nav-list">
-<li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
+<li><a href="/docs/security-and-eval/">Security &amp; Eval</a></li>
 <li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
-<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 67 Tools</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 80 Tools</a></li>
 </ul></div>
     </aside>
 
@@ -150,7 +150,7 @@
 <ul class="docs-nav-list">
 <li><a href="/docs/architecture/" class="active" aria-current="page">World Graph &amp; Compaction</a></li>
 <li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
-<li><a href="/docs/verification-and-proof/">Oracles &amp; Proof Capsules</a></li>
+<li><a href="/docs/verification-and-proof/">7 Oracles, Review &amp; Proof</a></li>
 <li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Coverage</a></li>
 </ul></div>
 <div class="docs-nav-group">
@@ -170,19 +170,16 @@
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">Security &amp; Reference</div>
 <ul class="docs-nav-list">
-<li><a href="/docs/security-and-eval/">Security &amp; Kestrel Eval</a></li>
+<li><a href="/docs/security-and-eval/">Security &amp; Eval</a></li>
 <li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
-<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 67 Tools</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 80 Tools</a></li>
 </ul></div>
           </div>
         </details>
-        <details class="docs-mobile-toc"><summary>On this page</summary><ul><li><a href="#go-package-layering">Go Package Layering</a></li>
-<li><a href="#unified-storage-layout-pwnterm">Unified Storage Layout (~/.pwnterm)</a></li>
-<li><a href="#sqlite-world-graph-platform-db-schema-v19">SQLite World Graph (platform.db, Schema v19)</a></li>
-<li class="is-sub"><a href="#core-entity-groups">Core Entity Groups</a></li>
-<li class="is-sub"><a href="#entity-relationship-flow">Entity-Relationship Flow</a></li>
-<li><a href="#scanner-output-distillers-cold-blob-archiving">Scanner Output Distillers &amp; Cold Blob Archiving</a></li>
-<li><a href="#how-compaction-preserves-attack-memory">How Compaction Preserves Attack Memory</a></li></ul></details>
+        <details class="docs-mobile-toc"><summary>On this page</summary><ul><li><a href="#unified-pwnterm-isolation">Unified ~/.pwnterm Isolation</a></li>
+<li><a href="#sqlite-world-graph-platform-db-schema-v21">SQLite World Graph (platform.db, Schema v21)</a></li>
+<li><a href="#scanner-distillers-cas-archiving">Scanner Distillers &amp; CAS Archiving</a></li>
+<li><a href="#lossless-compaction-rehydration">Lossless Compaction Rehydration</a></li></ul></details>
       </div>
 
       <header class="docs-page-head">
@@ -190,10 +187,10 @@
           <a href="/docs/">Docs</a>
           <span>/</span>
           <span>Core Architecture</span>
-          <span class="docs-ver-pill">v3.5.1</span>
+          <span class="docs-ver-pill">v3.7.0</span>
         </div>
-        <h1>System Architecture &amp; SQLite World Graph</h1>
-        <p class="docs-page-desc">Deep dive into PwnTerm&#x27;s single-binary Go subsystem architecture, platform.db SQLite schema (v19), content-addressed blob archive, scanner output distillers, and compaction rehydration.</p>
+        <h1>System Architecture &amp; SQLite World Graph (v21)</h1>
+        <p class="docs-page-desc">Single-binary Go architecture, platform.db SQLite Schema v21 (FTS5 trigram traffic_fts, CAS spill, OAST, mutators, race runs, ID flow), scanner distillers, and compaction rehydration.</p>
         <div class="docs-page-actions">
           <a href="/docs/architecture/index.md" type="text/markdown">Markdown</a>
           <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog ↗</a>
@@ -201,101 +198,61 @@
       </header>
 
       <div class="docs-prose">
-<p>PwnTerm is engineered in Go (<code>1.26+</code>) as a modular monolith compiled with <code>CGO_ENABLED=0</code>. A single executable implements the interactive TUI (<code>pwnterm</code>), headless runner (<code>pwnterm -p</code>), local/remote web control plane (<code>pwnterm daemon</code> / <code>pwnterm hub</code>), stateless edge worker (<code>pwnterm drone</code>), and internal plugin subprocess shim (<code>pwnterm __plugin-adapter</code>).</p>
-<h2 id="go-package-layering" class="doc-heading doc-h2">Go Package Layering<a class="doc-anchor" href="#go-package-layering" aria-label="Anchor">#</a></h2>
-<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>cmd/pwnterm/                 CLI entrypoints: TUI, config, task, target, proof, plugin, node, hub, drone
-├── internal/cli/            Interactive TUI, slash palette, streaming renderer, onboarding &amp; approval UI
-├── internal/query/          Model turn engine, tool dispatch, cost budget enforcement, /compact rehydration
-├── internal/orchestrator/   Autonomous hypothesis DAG scheduler, L3 branch approvals &amp; branch workers
-├── internal/prompt/         Provider posture selector (aggressive/relaxed/guarded) &amp; situation builders
-├── internal/tools/          67 built-in agent tools + 11 trigger-loaded MIT bug-hunt playbooks
-├── internal/verify/         Deterministic live HTTP oracles (bola-diff, unauth-exposure, auth-boundary) &amp; Capsules
-├── internal/egress/         Socket-level Scope/RoE Gateway, wildcard Target Gate &amp; v3.2 ProxyProfile Router
-├── internal/browser/        Native Go CDP Chrome workbench, screencast ring, takeover lease &amp; remote hub
-├── internal/plugin/         v3.3–v3.5 immutable registry, Ed25519 bundles, read-only MCP &amp; pwnterm-c2/1 broker
-├── internal/sandbox/        OS kernel sandboxes: macOS Seatbelt (sandbox-exec) &amp; Linux bubblewrap (bwrap)
-├── internal/daemon/ &amp; fleet/ Web Workspace API, CSRF/TLS 1.3 guards, SSH zero-port supervisor &amp; drone RPC
-├── internal/platform/       Pure-Go WAL SQLite World Graph (schema v19), distillers, truth &amp; report engine
-├── internal/sanitize/       ANSI/OSC terminal escape stripper, secret redactor &amp; untrusted taint fencing
-└── internal/storage/        Unified ~/.pwnterm (PWNTERM_HOME) owner-only filesystem layout</code></pre></div>
-<h2 id="unified-storage-layout-pwnterm" class="doc-heading doc-h2">Unified Storage Layout (<code>~/.pwnterm</code>)<a class="doc-anchor" href="#unified-storage-layout-pwnterm" aria-label="Anchor">#</a></h2>
-<p>Unlike coding agents that scatter dot-directories into every working directory, PwnTerm stores all durable runtime state under one owner-only root (<code>~/.pwnterm</code> by default, overrideable via <code>PWNTERM_HOME</code>).</p>
-<div class="doc-callout doc-callout--important"><strong>Important:</strong> The entire <code>~/.pwnterm</code> directory tree is hard-blocked at the tool permission gate across <code>Read</code>, <code>Glob</code>, <code>Grep</code>, <code>Write</code>, <code>Edit</code>, <code>MultiEdit</code>, <code>Bash</code>, <code>session_open</code>, and <code>session_send</code> (symlink-aware, non-taint-dependent). Target prompt injections cannot coerce the agent into reading <code>config.json</code>, <code>platform.db</code>, <code>plugin-lock.json</code>, or signing keys.</div>
-<h2 id="sqlite-world-graph-platform-db-schema-v19" class="doc-heading doc-h2">SQLite World Graph (<code>platform.db</code>, Schema v19)<a class="doc-anchor" href="#sqlite-world-graph-platform-db-schema-v19" aria-label="Anchor">#</a></h2>
-<p><code>platform.db</code> runs in SQLite <code>WAL</code> (Write-Ahead Logging) mode with <code>0600</code> file permissions, supporting concurrent reads from the TUI, background sub-agents, and <code>/remote</code> Web Workspace without external database servers.</p>
-<h3 id="core-entity-groups" class="doc-heading doc-h3">Core Entity Groups<a class="doc-anchor" href="#core-entity-groups" aria-label="Anchor">#</a></h3>
+<p>PwnTerm is a single Go (<code>1.26+</code>, <code>CGO_ENABLED=0</code>) executable implementing the TUI (<code>pwnterm</code>), headless runner (<code>pwnterm -p</code>), Web control plane (<code>pwnterm daemon</code> / <code>pwnterm hub</code>), zero-key edge worker (<code>pwnterm drone</code>), and plugin subprocess shim.</p>
+<h2 id="unified-pwnterm-isolation" class="doc-heading doc-h2">Unified <code>~/.pwnterm</code> Isolation<a class="doc-anchor" href="#unified-pwnterm-isolation" aria-label="Anchor">#</a></h2>
+<p>All runtime state lives under one owner-only directory (<code>~/.pwnterm</code>, override via <code>PWNTERM_HOME</code>).</p>
+<div class="doc-callout doc-callout--important"><strong>Important:</strong> The entire <code>~/.pwnterm</code> tree is unconditionally blocked at the permission gate across <code>Read</code>, <code>Glob</code>, <code>Grep</code>, <code>Write</code>, <code>Edit</code>, <code>MultiEdit</code>, <code>Bash</code>, <code>session_open</code>, and <code>session_send</code> (symlink-aware and non-taint-dependent). Hostile target responses cannot coerce the agent into reading <code>config.json</code>, <code>platform.db</code>, <code>plugin-lock.json</code>, or keys.</div>
+<h2 id="sqlite-world-graph-platform-db-schema-v21" class="doc-heading doc-h2">SQLite World Graph (<code>platform.db</code>, Schema v21)<a class="doc-anchor" href="#sqlite-world-graph-platform-db-schema-v21" aria-label="Anchor">#</a></h2>
+<p><code>platform.db</code> runs in <code>WAL</code> mode (<code>0600</code>), serving concurrent TUI turns, background sub-agents, and <code>/remote</code> workspaces without external servers.</p>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr>
-<th>Table Group</th>
-<th>Key Tables (through Migration v19)</th>
+<th>Domain</th>
+<th>Core Tables (through Migration v21)</th>
 <th>Responsibility</th>
 </tr></thead><tbody>
 <tr>
-<td><strong>Engagement &amp; Policy</strong></td>
+<td><strong>Policy &amp; Scope</strong></td>
 <td><code>tasks</code>, <code>roe_versions</code>, <code>target_approvals</code>, <code>task_criteria</code></td>
-<td>Task scope (<code>include</code>/<code>exclude</code>/ports), versioned RoE contracts + SHA-256 hashes, wildcard Target Gate host states (<code>pending</code>/<code>approved</code>/<code>denied</code>), <code>default_proxy_profile</code>, <code>allowed_proxy_profiles</code>, <code>allowed_plugins</code>, <code>task_restricted</code>, and completion criteria.</td>
+<td>Task scope, versioned SHA-256 RoE contracts, wildcard Target Gate states (<code>pending</code>/<code>approved</code>/<code>denied</code>), proxy/plugin allowlists, and completion criteria.</td>
 </tr>
 <tr>
-<td><strong>Attack Surface &amp; Graph</strong></td>
-<td><code>assets</code>, <code>identities</code>, <code>graph_edges</code>, <code>facts</code></td>
-<td>Discovered hosts, ports, services, technologies, and OpenAPI endpoint templates; named role credentials (<code>admin</code>, <code>user_b</code>); typed directional edges (<code>exposes</code>, <code>authenticates_to</code>, <code>pivots_to</code>).</td>
+<td><strong>Surface &amp; ID Flow</strong></td>
+<td><code>assets</code>, <code>identities</code>, <code>resource_objects</code>, <code>vuln_advisories</code>, <code>graph_edges</code>, <code>facts</code></td>
+<td>Hosts, ports, services, OpenAPI/GraphQL/gRPC routes; role credentials + <code>identity_session</code> metadata; passive JSON object ID graphs (<code>id_flow_graph</code>); SemVer advisory cache (<code>vuln_intel</code>); and provenance-checked facts.</td>
 </tr>
 <tr>
-<td><strong>Traffic &amp; Artifacts</strong></td>
-<td><code>traffic</code>, <code>artifacts</code></td>
-<td>Redaction-aware HTTP request/response pairs tagged with <code>identity_role</code>, <code>proxy_profile</code>, <code>source</code> (<code>http_request</code>, <code>replay_matrix</code>, <code>oracle</code>, <code>browser</code>, <code>remote_browser</code>), plus content-addressed cold blob pointers.</td>
+<td><strong>Traffic &amp; CAS Blobs</strong></td>
+<td><code>traffic</code>, <code>traffic_fts</code>, <code>artifacts</code></td>
+<td>Redaction-aware HTTP/HTTPS/WS exchanges (including zero-MITM Chrome CDP captures), <strong>FTS5 <code>trigram</code> full-text index</strong> (<code>traffic_fts</code>), and content-addressed SHA-256 CAS binary spill for large bodies.</td>
 </tr>
 <tr>
-<td><strong>Reasoning &amp; Scheduling</strong></td>
+<td><strong>SecOps Primitives</strong></td>
+<td><code>oast_endpoints</code>, <code>oast_interactions</code>, <code>request_mutators</code>, <code>race_probe_runs</code></td>
+<td>Correlated blind OAST callbacks (<code>oast_allocate</code>/<code>oast_poll</code>), reusable signed declarative/sandboxed request mutators, and HTTP/2 single-packet / last-byte race run transcripts.</td>
+</tr>
+<tr>
+<td><strong>Scheduling &amp; Traces</strong></td>
 <td><code>hypotheses</code>, <code>agent_runs</code>, <code>run_events</code>, <code>worker_traces</code></td>
-<td>Testable hypotheses with immutable <code>depends_on_json</code> prerequisite DAGs; durable safe-point checkpoints (with CNY/USD cost accumulators); bounded, secret-scrubbed sub-agent/worker tool summaries (newest 2,000 rows per task).</td>
+<td>Acyclic <code>depends_on_json</code> hypothesis DAGs, crash-safe run checkpoints with CNY/USD cost totals, and secret-scrubbed cross-worker tool summaries (ring-capped at 2,000 rows/task).</td>
 </tr>
 <tr>
-<td><strong>Truth, Controls &amp; Proof</strong></td>
-<td><code>findings</code>, <code>evidence</code>, <code>evidence_links</code>, <code>evidence_verifications</code>, <code>retests</code></td>
-<td>Strict separation of <code>candidate</code> vs <code>verified</code> findings, <code>TrustAgent</code> vs <code>TrustTarget</code> provenance, <code>operator</code> / <code>deterministic_rule</code> oracle receipts, <code>control_verified</code> boundaries, and <code>pwnterm proof replay --record</code> history.</td>
-</tr>
-<tr>
-<td><strong>Fleet &amp; C2 Audit</strong></td>
-<td><code>nodes</code>, <code>relay_audit</code>, <code>c2_actions</code>, <code>activities</code></td>
-<td>Enrolled drones, <code>pwn_rt_</code> token hashes, preflight + dual-end cross-node relay decisions, and idempotent <code>pwnterm-c2/1</code> execution state machine (<code>pending</code> → <code>accepted</code> → <code>completed</code>/<code>stopped</code>/<code>failed</code>/<code>unknown_crash</code>).</td>
+<td><strong>Truth &amp; Fleet Audit</strong></td>
+<td><code>findings</code>, <code>evidence</code>, <code>evidence_links</code>, <code>evidence_verifications</code>, <code>retests</code>, <code>nodes</code>, <code>relay_audit</code>, <code>c2_actions</code></td>
+<td><code>candidate</code> vs <code>verified</code> split, <code>TrustAgent</code> vs <code>TrustTarget</code> provenance, 7-oracle / operator verification receipts, capsule retest history, dual-end drone relay audit, and idempotent C2 action state.</td>
 </tr>
 </tbody></table></div>
-<h3 id="entity-relationship-flow" class="doc-heading doc-h3">Entity-Relationship Flow<a class="doc-anchor" href="#entity-relationship-flow" aria-label="Anchor">#</a></h3>
-<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>  tasks (PWN-1)
-   ├──&lt; roe_versions (immutable version + SHA-256)
-   ├──&lt; target_approvals (wildcard host gate: pending | approved | denied)
-   ├──&lt; identities (role -&gt; headers/cookies; masked on export)
-   ├──&lt; assets (host / port / service / endpoint template)
-   │     └──&lt; traffic (method, url, status, identity_role, proxy_profile)
-   ├──&lt; hypotheses (depends_on_json acyclic DAG)
-   │     └──&lt; worker_traces (redacted sub-agent/scheduler tool summaries)
-   └──&lt; findings (candidate by default)
-         └──&lt; evidence_links (supports | reproduces | contradicts)
-               └──&gt; evidence (TrustAgent | TrustTarget)
-                     └──&lt; evidence_verifications (operator | oracle:*:v1)</code></pre></div>
-<h2 id="scanner-output-distillers-cold-blob-archiving" class="doc-heading doc-h2">Scanner Output Distillers &amp; Cold Blob Archiving<a class="doc-anchor" href="#scanner-output-distillers-cold-blob-archiving" aria-label="Anchor">#</a></h2>
-<p>Running raw reconnaissance CLI tools inside a standard coding agent dumps tens of thousands of lines directly into the LLM message array, burning tokens and pushing instructions out of attention.</p>
-<p>PwnTerm intercepts high-volume security tool outputs (<code>sync_recon</code> and built-in adapter distillers for <code>subfinder</code>, <code>httpx</code>, <code>naabu</code>, <code>nmap</code>, <code>ffuf</code>, and <code>nuclei</code>):</p>
+<h2 id="scanner-distillers-cas-archiving" class="doc-heading doc-h2">Scanner Distillers &amp; CAS Archiving<a class="doc-anchor" href="#scanner-distillers-cas-archiving" aria-label="Anchor">#</a></h2>
+<p>Raw CLI output floods context windows. PwnTerm intercepts high-volume tools (<code>sync_recon</code> and built-in distillers for <code>subfinder</code>, <code>httpx</code>, <code>naabu</code>, <code>nmap</code>, <code>ffuf</code>, <code>nuclei</code>, plus large HTTP bodies):</p>
 <ol class="doc-list">
-<li><strong>Cold Storage by Digest</strong>: Full raw output is written once to disk as a task artifact indexed by SHA-256 and byte length.</li>
-<li><strong>Typed Graph Upsert</strong>: Structured parsers normalize subdomains, IP:port pairs, HTTP titles/status codes, server headers, and OpenAPI 3 / Swagger 2 path specifications into deduplicated <code>assets</code> rows.</li>
-<li><strong>Bounded Model Summary</strong>: The tool response returned into the LLM conversation contains only high-signal deltas (new hosts, newly discovered routes, technology shifts, wildcard hosts queued in Target Gate) plus an artifact ID that <code>read_artifact_slice</code> can inspect by line/byte offset if deep inspection is ever needed.</li>
+<li><strong>CAS Cold Spill</strong>: Raw output and binary payloads write once to content-addressed SHA-256 storage on disk.</li>
+<li><strong>Structured Upsert</strong>: Parsers normalize hosts, ports, tech stacks, advisories, and OpenAPI/GraphQL/gRPC route templates into deduplicated SQLite rows.</li>
+<li><strong>Delta Summary</strong>: The model receives concise new-asset deltas, Target Gate notifications, and <code>read_artifact_slice</code> byte/line pointers.</li>
 </ol>
-<h2 id="how-compaction-preserves-attack-memory" class="doc-heading doc-h2">How Compaction Preserves Attack Memory<a class="doc-anchor" href="#how-compaction-preserves-attack-memory" aria-label="Anchor">#</a></h2>
-<p>When an engagement spans hundreds of tool calls, conversation history eventually approaches <code>ContextWindow - ContextReserveTokens</code> (or the operator runs <code>/compact</code> manually).</p>
-<div class="doc-code"><div class="doc-code-bar"><span>text</span><button class="doc-code-copy" type="button" data-label="Copy" data-done="Copied">Copy</button></div><pre><code>Before /compact:
-  [System Prompt] + [180 Turns of HTTP probes, Bash logs &amp; hypotheses]  ──► ~260k tokens
-
-Compaction Pipeline:
-  1. Keep recent tail (`KeepRecentTokens`) intact so active tool loops stay coherent.
-  2. Summarize older conversational reasoning while stripping raw payload noise.
-  3. Query `platform.db` live for authoritative task state:
-     • Active Task ID, Scope include/exclude, RoE hash &amp; active ProxyProfile lock
-     • Enrolled Identities (role names) &amp; active PTY / Browser / Listener handles
-     • Verified Findings vs Candidate Leads vs Verified Security Controls
-     • Falsified Hypotheses / Dead Ends &amp; Top Untested Endpoint×Role cells
-  4. Inject deterministic Engagement State Snapshot + recent tail        ──► ~24k tokens</code></pre></div>
-<p>Because the rehydrated snapshot comes from <strong>relational SQLite truth</strong> rather than lossy LLM summarization alone, PwnTerm never forgets an excluded path, never loses a session handle, and never re-tests a falsified dead end after compaction.</p>
+<h2 id="lossless-compaction-rehydration" class="doc-heading doc-h2">Lossless Compaction Rehydration<a class="doc-anchor" href="#lossless-compaction-rehydration" aria-label="Anchor">#</a></h2>
+<p>When prompt usage hits <code>ContextWindow - ContextReserveTokens</code> (or you run <code>/compact</code>):</p>
+<ol class="doc-list">
+<li>Recent turns (<code>KeepRecentTokens</code>) stay verbatim so active tool chains remain intact, while older prose compacts.</li>
+<li>PwnTerm queries <code>platform.db</code> live to inject an authoritative <strong>Engagement Rehydration Block</strong>: active task/RoE hash, proxy lock, identity role names, live PTY/Browser/OAST/Mutator handles, verified findings vs candidates vs controls, falsified dead ends, and top untested <code>Endpoint × Role</code> cells.</li>
+</ol>
       </div>
 
       <nav class="docs-pager" aria-label="Pagination">
@@ -307,20 +264,17 @@ Compaction Pipeline:
     <aside class="docs-onpage" aria-label="On this page">
       <div class="docs-toc-title">On this page</div>
       <ul class="docs-toc-list">
-        <li><a href="#go-package-layering">Go Package Layering</a></li>
-<li><a href="#unified-storage-layout-pwnterm">Unified Storage Layout (~/.pwnterm)</a></li>
-<li><a href="#sqlite-world-graph-platform-db-schema-v19">SQLite World Graph (platform.db, Schema v19)</a></li>
-<li class="is-sub"><a href="#core-entity-groups">Core Entity Groups</a></li>
-<li class="is-sub"><a href="#entity-relationship-flow">Entity-Relationship Flow</a></li>
-<li><a href="#scanner-output-distillers-cold-blob-archiving">Scanner Output Distillers &amp; Cold Blob Archiving</a></li>
-<li><a href="#how-compaction-preserves-attack-memory">How Compaction Preserves Attack Memory</a></li>
+        <li><a href="#unified-pwnterm-isolation">Unified ~/.pwnterm Isolation</a></li>
+<li><a href="#sqlite-world-graph-platform-db-schema-v21">SQLite World Graph (platform.db, Schema v21)</a></li>
+<li><a href="#scanner-distillers-cas-archiving">Scanner Distillers &amp; CAS Archiving</a></li>
+<li><a href="#lossless-compaction-rehydration">Lossless Compaction Rehydration</a></li>
       </ul>
     </aside>
   </main>
 
   <footer class="site-footer">
     <div class="docs-wrap footer-inner">
-      <p><strong>PwnTerm v3.5.1</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
+      <p><strong>PwnTerm v3.7.0</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="/">Home</a>
         <a href="/docs/">Docs</a>

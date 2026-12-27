@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PwnTerm — 终端里的红队 Agent</title>
-  <meta name="description" content="开源终端红队 Agent：记住资产与凭证、多身份越权对比、代理断连熔断，每条结论自带真实证据。">
+  <meta name="description" content="开源终端红队 Agent：持久 SQLite 攻防记忆、默认极简按需生长、7 大真值验证器、免 MITM 受控 Chrome 与代理断连熔断。">
   <meta name="keywords" content="PwnTerm, 红队 Agent, 终端安全工具, 渗透测试, BOLA 越权回放, SOCKS5 代理熔断, 攻击图谱, Go 安全工具">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
@@ -31,7 +31,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PwnTerm">
   <meta property="og:title" content="PwnTerm — 终端里的红队 Agent">
-  <meta property="og:description" content="记住整场测试的资产与凭证，管住代理与边界，每条结论都带真实证据。">
+  <meta property="og:description" content="默认极简、按需生长：持久攻防记忆，管住代理与边界，每条结论都带确定性真值证据。">
   <meta property="og:url" content="https://pwnterm.sh/zh/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
   <meta property="og:image:width" content="1200">
@@ -42,7 +42,7 @@
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="PwnTerm — 终端里的红队 Agent">
-  <meta name="twitter:description" content="记住整场测试的资产与凭证，管住代理与边界，每条结论都带真实证据。">
+  <meta name="twitter:description" content="默认极简、按需生长：持久攻防记忆，管住代理与边界，每条结论都带确定性真值证据。">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
 
   <!-- JSON-LD 结构化数据 -->
@@ -55,7 +55,7 @@
         "@id": "https://pwnterm.sh/zh/#website",
         "url": "https://pwnterm.sh/zh/",
         "name": "PwnTerm",
-        "description": "终端红队 Agent：持久攻防记忆、多身份越权对比与代理断连熔断",
+        "description": "终端红队 Agent：持久攻防记忆、按需加载 80 个安全工具、7 大真值验证器与代理断连熔断",
         "inLanguage": "zh-CN"
       },
       {
@@ -65,7 +65,7 @@
         "applicationCategory": "DeveloperApplication",
         "applicationSubCategory": "网络安全与红队渗透测试 CLI",
         "operatingSystem": "macOS, Linux, Windows",
-        "softwareVersion": "3.5.1",
+        "softwareVersion": "3.7.0",
         "url": "https://pwnterm.sh/zh/",
         "downloadUrl": "https://github.com/expiol/pwnterm/releases/latest",
         "codeRepository": "https://github.com/expiol/pwnterm",
@@ -77,12 +77,12 @@
           "availability": "https://schema.org/InStock"
         },
         "featureList": [
-          "攻防记忆: 资产、凭证与死路全程保留，长对话压缩不丢，中断随时续跑。",
-          "真值验证: 确定性在线验证器自动排除误报，生成可离线重放校验的证据胶囊。",
-          "越权与浏览器: 一次对比多身份权限差异，也可接管受控 Chrome 验证现代 Web 流程。",
-          "代理熔断: 命名代理配置拦截越界目标；代理一旦掉线立刻断网锁死，不漏真 IP。",
-          "沙箱插件: 支持签名插件包、MCP 适配与 Seatbelt / bubblewrap 系统级沙箱。",
-          "免密钥多机: 需要时打开 /remote，零 API Key 下放统管本机与远端跳板机。"
+          "攻防记忆: 资产、凭证、死路与 FTS5 流量全程保留，长对话压缩不丢，中断随时续跑。",
+          "按需生长: 默认仅常驻 15 个核心工具，按需挂载 80 个安全原语，缺 CLI 工具或插件时弹真人 [y/N] 审批安装。",
+          "真值验证: 7 大确定性在线验证器 + pwnterm review 对抗复核，导出可离线重放的证据胶囊。",
+          "越权与浏览器: 多身份矩阵对比 + 免 MITM CA 的受控 Chrome HTTPS 明文流量自动入库。",
+          "代理熔断: 套接字层拦截越界与范围漂移；代理掉线立刻断网锁死，不漏真 IP。",
+          "沙箱与免密钥多机: 签名插件运行于 Seatbelt/bubblewrap 沙箱；/remote 零密钥下放统管远端跳板机。"
         ],
         "license": "https://github.com/expiol/pwnterm/blob/main/LICENSE",
         "isAccessibleForFree": true,
@@ -106,23 +106,23 @@
             "name": "和 Claude Code、Codex、Pi 等编程 Agent 有什么本质区别？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "编程 Agent 围绕文件编辑和 Git Diff 设计，长对话压缩后容易丢失已探测过的资产与死路。PwnTerm 把主机、接口、多角色凭证、假设与请求证据持久保存在本地，跨轮次全程保留。"
+              "text": "编程 Agent 围绕文件编辑和 Git Diff 设计，压缩后易丢资产与死路。PwnTerm 把主机、接口、多角色凭证、假设与 FTS5 报文持久存入本地 SQLite（Schema v21），跨轮次全程保留。"
             }
           },
           {
             "@type": "Question",
-            "name": "编程 Agent 也能在 Bash 里跑 nuclei、httpx 或 curl，差别在哪？",
+            "name": "编程 Agent 也能跑扫描器或 curl，PwnTerm 强在哪？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "直接跑扫描器会被成千上万行输出刷爆上下文，手写 curl 循环也容易漏掉细微权限差异。PwnTerm 会自动把 subfinder、httpx、naabu、nuclei 输出蒸馏成结构化资产（原始结果归档冷存储），并支持一次调用完成 admin、普通用户与未登录态的越权对比。"
+              "text": "PwnTerm 默认仅常驻 15 个核心工具省上下文，按需挂载并发竞态、签名变异、WS/OAST、ID 流图等 80 个安全原语；自动探活 40 个红队 CLI 并把输出蒸馏入图，再用 7 大在线验证器与 pwnterm review 剔除软 200 误报。"
             }
           },
           {
             "@type": "Question",
-            "name": "相比普通 CLI，怎么防止测试越界或代理断连漏出真实 IP？",
+            "name": "怎么防止测试越界或代理断连漏出真实 IP？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "普通 Agent 靠环境变量配代理，子进程常绕过或断连回退直连。PwnTerm 在套接字层接管出口网关：越界目标直接拦截；一旦锁定的 SOCKS5/HTTP 代理断开，立即掐断活动连接、清空临时目录并锁死直连出口。"
+              "text": "PwnTerm 在套接字层接管出口网关：强制执行版本化 RoE、Target Gate 与范围漂移告警；一旦锁定的 SOCKS5/HTTP 代理掉线，立即切断连接并锁死直连出口，还支持 --readonly 物理只读模式。"
             }
           },
           {
@@ -130,7 +130,7 @@
             "name": "默认会监听端口、上传遥测或绑定单一模型厂商吗？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "不会。默认零监听端口、零遥测，纯本地运行；支持 DeepSeek、Claude、OpenAI、Gemini、本地 Ollama/vLLM 及任意兼容网关等 20+ 服务商。涉及多台攻击机或内网跳板时，也可按需开启 /remote 在一个页面统管免密钥边缘节点。"
+              "text": "不会。默认零监听端口、零遥测，纯本地运行；支持 DeepSeek、Claude、OpenAI、Gemini、Ollama/vLLM 及任意兼容网关等 20+ 服务商，按需开启 /remote 即可零密钥统管多机跳板。"
             }
           }
         ]
@@ -168,13 +168,13 @@
   <main id="main">
     <section class="hero">
       <div class="wrap hero-grid">
-        <p class="hero-vert" aria-hidden="true">pwnterm.sh — attack graph · auth replay · pinned proxy</p>
+        <p class="hero-vert" aria-hidden="true">pwnterm.sh — attack graph · 7 oracles · pinned proxy</p>
         <div class="hero-copy">
           <p class="wordmark" aria-hidden="true">pwnterm</p>
-          <p class="hero-poem">攻防状态<br>落进本地图谱，<br>压缩也不丢。</p>
+          <p class="hero-poem">默认极简，<br>按需生长，<br>压缩也不丢。</p>
           <div class="hero-marks" aria-hidden="true"><i></i><i class="is-ink"></i><span>+</span></div>
           <h1>终端里的<span class="nb">红队</span> Agent</h1>
-          <p class="hero-sub">记住整场测试的资产与凭证，管住代理与边界，每条结论都带真实证据。</p>
+          <p class="hero-sub">记住整场测试的资产与凭证，管住代理与边界，每条结论都经确定性验证器实证。</p>
           <div class="install" role="region" aria-label="安装">
             <div class="install-tabs" role="tablist" aria-label="安装方式">
               <button class="install-tab active" role="tab" aria-selected="true" type="button" data-cmd="curl -fsSL https://pwnterm.sh/install.sh | sh">curl</button>
@@ -188,7 +188,7 @@
               <button class="copy-btn" type="button" data-copy-from="install-text" data-label="复制" data-done="已复制" aria-label="复制安装命令">复制</button>
             </div>
           </div>
-          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v3.5.1</a> · macOS、Linux、Windows · <a href="/zh/docs/">技术文档</a> · <a href="https://github.com/expiol/pwnterm/blob/main/LICENSE" target="_blank" rel="noopener">免费 · MIT</a></p>
+          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v3.7.0</a> · macOS、Linux、Windows · <a href="/zh/docs/">技术文档</a> · <a href="https://github.com/expiol/pwnterm/blob/main/LICENSE" target="_blank" rel="noopener">免费 · MIT</a></p>
         </div>
         <div class="hero-art" aria-hidden="true">
           <canvas id="halftone"></canvas>
@@ -208,21 +208,21 @@
 
             <!-- Panel 1: 终端实录 GIF -->
             <div class="term-panel active" id="p-gif" role="tabpanel" aria-hidden="false">
-              <img src="/assets/pwnterm-demo-3444cd35ad2a.gif" alt="PwnTerm v3.5.1 终端演示：跨租户越权验证、门禁反证记录与真值晋升" width="1060" height="680" class="demo-gif" decoding="async">
+              <img src="/assets/pwnterm-demo-3444cd35ad2a.gif" alt="PwnTerm v3.7.0 终端演示：跨租户越权验证、门禁反证记录与真值晋升" width="1060" height="680" class="demo-gif" decoding="async">
             </div>
 
             <!-- Panel 2: 多身份越权对比 & 代理断连熔断 -->
             <div class="term-panel" id="p-bola" role="tabpanel" aria-hidden="true">
 <pre class="term-pre"><span class="c-cyan">❯</span> 走本地代理 127.0.0.1:1080，测试 /api/v1/tenants/42/keys 有没有跨租户越权
 <span class="c-acc">●</span> <span class="c-bold">代理已锁定 (127.0.0.1:1080)</span> <span class="c-dim">· 4ms</span>
-  <span class="c-dim">⎿ 测试流量已接管 · 断连熔断已开启</span>
-<span class="c-acc">●</span> <span class="c-bold">多身份重放对比 (GET https://api.acme.test/api/v1/tenants/42/keys)</span> <span class="c-dim">· 19ms</span>
+  <span class="c-dim">⎿ 测试流量已接管 · 断连熔断与范围漂移检测已开启</span>
+<span class="c-acc">●</span> <span class="c-bold">run_oracle(bola-diff · GET https://api.acme.test/api/v1/tenants/42/keys)</span> <span class="c-dim">· 19ms</span>
 
 <span class="c-dim">┌────────┬────────┬──────────────────┬────────────┬─────────────────────────────────────┐</span>
 <span class="c-dim">│</span> <span class="c-cyan">Role  </span> <span class="c-dim">│</span> <span class="c-cyan">Tenant</span> <span class="c-dim">│</span> <span class="c-cyan">Status          </span> <span class="c-dim">│</span> <span class="c-cyan">Body Bytes</span> <span class="c-dim">│</span> <span class="c-cyan">Verdict                            </span> <span class="c-dim">│</span>
 <span class="c-dim">├────────┼────────┼──────────────────┼────────────┼─────────────────────────────────────┤</span>
 <span class="c-dim">│</span> <span class="c-acc">admin </span> <span class="c-dim">│</span> 42     <span class="c-dim">│</span> 200 OK           <span class="c-dim">│</span> 96 B       <span class="c-dim">│</span> 租户所有者基线                      <span class="c-dim">│</span>
-<span class="c-dim">│</span> <span class="c-acc">user_b</span> <span class="c-dim">│</span> 99     <span class="c-dim">│</span> 200 OK           <span class="c-dim">│</span> 96 B       <span class="c-dim">│</span> <span class="c-bold">跨租户未授权读取（密钥泄露）        </span> <span class="c-dim">│</span>
+<span class="c-dim">│</span> <span class="c-acc">user_b</span> <span class="c-dim">│</span> 99     <span class="c-dim">│</span> 200 OK           <span class="c-dim">│</span> 96 B       <span class="c-dim">│</span> <span class="c-bold">跨租户越权读取 (负对照 404 已核验)  </span> <span class="c-dim">│</span>
 <span class="c-dim">│</span> <span class="c-acc">unauth</span> <span class="c-dim">│</span> —      <span class="c-dim">│</span> 401 Unauthorized <span class="c-dim">│</span> 24 B       <span class="c-dim">│</span> 已拦截                              <span class="c-dim">│</span>
 <span class="c-dim">└────────┴────────┴──────────────────┴────────────┴─────────────────────────────────────┘</span>
 <span class="c-red">[!] 代理掉线 → 活动连接已切断 · 直连出口已锁死</span></pre>
@@ -244,7 +244,7 @@
                     <div class="ws-sec-label">归档包</div>
                     <div class="ws-rt-card">
                       <div class="ws-rt-top"><span>evidence-pwn-2.zip</span></div>
-                      <div class="ws-rt-sub">3 组 HTTP 报文 · 已脱敏 · 一键复现</div>
+                      <div class="ws-rt-sub">3 组 HTTP 报文 · 已脱敏 · 一键重放</div>
                     </div>
                   </div>
                 </aside>
@@ -387,27 +387,27 @@ Content-Type: application/json
         <div class="features">
           <article class="feature">
             <h3>攻防记忆</h3>
-            <p>资产、凭证与死路全程保留，长对话压缩不丢，中断随时续跑。</p>
+            <p>资产、凭证、死路与 FTS5 报文存入本地 SQLite，压缩不丢，中断随时续跑。</p>
           </article>
           <article class="feature">
-            <h3>越权与浏览器</h3>
-            <p>一次对比多身份接口权限，也能驱动受控 Chrome 跑通现代 Web 流程。</p>
+            <h3>按需生长</h3>
+            <p>默认仅常驻 15 个核心工具，按需挂载 80 个安全原语；缺 CLI 或插件时弹真人 <code>[y/N]</code> 审批安装。</p>
           </article>
           <article class="feature">
             <h3>真值证据</h3>
-            <p>在线确定性验证器复核漏洞，封存报文与一键重放的证据胶囊。</p>
+            <p>7 大在线验证器 + <code>pwnterm review</code> 对抗复核，封存支持签名重放的证据胶囊。</p>
+          </article>
+          <article class="feature">
+            <h3>免 MITM 浏览器</h3>
+            <p>受控 Chrome 无需自签 CA 即可通过 CDP 直接将 HTTPS 明文流量入库，支持一键同步会话。</p>
           </article>
           <article class="feature">
             <h3>代理熔断</h3>
-            <p>命名代理配置拦截越界目标；代理一旦掉线立刻断网锁死，不漏真 IP。</p>
+            <p>套接字层拦截越界与范围漂移；代理一旦掉线立刻断网锁死，支持 <code>--readonly</code> 物理只读。</p>
           </article>
           <article class="feature">
-            <h3>沙箱插件</h3>
-            <p>真实 C2（Caldera/Sliver）、只读 MCP 与 playbook。操作员审批安装、0600 密钥仓与 Seatbelt / bubblewrap 系统沙箱。</p>
-          </article>
-          <article class="feature">
-            <h3>免密钥多机</h3>
-            <p>需要时打开 <code>/remote</code>，零模型密钥下放统管本机与远端跳板机。</p>
+            <h3>沙箱与多机</h3>
+            <p>签名插件隔离于 Seatbelt/bubblewrap 沙箱；打开 <code>/remote</code> 零密钥统管远端跳板机。</p>
           </article>
         </div>
       </div>
@@ -426,12 +426,12 @@ Content-Type: application/json
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">记忆</th><td>代码修改，压缩易丢资产</td><td>持久攻击图谱 + 断点恢复</td></tr>
-              <tr><th scope="row">终端会话</th><td>单次临时子进程</td><td>持久 PTY/tmux + 受控 Chrome 浏览器</td></tr>
-              <tr><th scope="row">越权验证</th><td>手写 curl 循环</td><td>多身份回放矩阵 + 11 套战术 Playbook</td></tr>
-              <tr><th scope="row">边界与出口</th><td>环境变量，断连易漏真 IP</td><td>目标门禁 + 命名代理断连熔断</td></tr>
-              <tr><th scope="row">交付证据</th><td>Git Diff 与口头结论</td><td>确定性在线验证器 + 可重放证据胶囊</td></tr>
-              <tr><th scope="row">插件扩展</th><td>无隔离宿主脚本</td><td>Ed25519 签名包 + OS 内核级沙箱</td></tr>
+              <tr><th scope="row">记忆</th><td>代码修改，压缩易丢资产</td><td>SQLite v21 攻击图谱 + FTS5 流量检索</td></tr>
+              <tr><th scope="row">工具挂载</th><td>全量塞满上下文</td><td>15 常驻核心 + 80 内置原语 + 40 CLI 探活审批</td></tr>
+              <tr><th scope="row">越权与探测</th><td>手写 curl 循环</td><td>多身份矩阵 + 竞态/签名变异/WS/OAST/ID 流图</td></tr>
+              <tr><th scope="row">浏览器</th><td>外挂 MCP 脱离代理管控</td><td>走范围网关的受控 Chrome + 零 MITM HTTPS 入库</td></tr>
+              <tr><th scope="row">边界与出口</th><td>环境变量，断连易漏真 IP</td><td>目标门禁 + 范围漂移检测 + 代理断连熔断</td></tr>
+              <tr><th scope="row">交付证据</th><td>Git Diff 与口头结论</td><td>7 大在线验证器 + <code>pwnterm review</code> + 证据胶囊</td></tr>
             </tbody>
           </table>
         </div>
@@ -451,19 +451,19 @@ Content-Type: application/json
         <div class="faq-list">
           <details class="faq">
             <summary>和 Claude Code、Codex、Pi 等编程 Agent 有什么本质区别？</summary>
-            <p class="faq-body">编程 Agent 围绕文件编辑和 Git Diff 设计，长对话压缩后容易丢失已探测过的资产与死路。PwnTerm 把主机、接口、多角色凭证、假设与请求证据持久保存在本地，跨轮次全程保留。</p>
+            <p class="faq-body">编程 Agent 围绕文件编辑和 Git Diff 设计，压缩后易丢资产与死路。PwnTerm 把主机、接口、多角色凭证、假设与 FTS5 报文持久存入本地 SQLite（Schema v21），跨轮次全程保留。</p>
           </details>
           <details class="faq">
-            <summary>编程 Agent 也能在 Bash 里跑 nuclei、httpx 或 curl，差别在哪？</summary>
-            <p class="faq-body">直接跑扫描器会被成千上万行输出刷爆上下文，手写 curl 循环也容易漏掉细微权限差异。PwnTerm 会自动把 subfinder、httpx、naabu、nuclei 输出蒸馏成结构化资产（原始结果归档冷存储），并支持一次调用完成 <code>admin</code>、普通用户与未登录态的越权对比。</p>
+            <summary>编程 Agent 也能跑扫描器或 curl，PwnTerm 强在哪？</summary>
+            <p class="faq-body">PwnTerm 默认仅常驻 15 个核心工具省上下文，按需挂载并发竞态（<code>http_race_probe</code>）、签名变异（<code>request_mutator</code>）、WS/OAST、ID 流图等 80 个安全原语；自动探活 40 个红队 CLI 并把输出蒸馏入图，再用 7 大在线验证器与 <code>pwnterm review</code> 剔除软 200 误报。</p>
           </details>
           <details class="faq">
-            <summary>相比普通 CLI，怎么防止测试越界或代理断连漏出真实 IP？</summary>
-            <p class="faq-body">普通 Agent 靠环境变量配代理，子进程常绕过或断连回退直连。PwnTerm 在套接字层接管出口网关：越界目标直接拦截；一旦锁定的 SOCKS5/HTTP 代理断开，立即掐断活动连接、清空临时目录并锁死直连出口。</p>
+            <summary>怎么防止测试越界或代理断连漏出真实 IP？</summary>
+            <p class="faq-body">PwnTerm 在套接字层接管出口网关：强制执行版本化 RoE、Target Gate 与范围漂移告警；一旦锁定的 SOCKS5/HTTP 代理掉线，立即切断连接并锁死直连出口，还支持 <code>--readonly</code> 物理只读模式。</p>
           </details>
           <details class="faq">
             <summary>默认会监听端口、上传遥测或绑定单一模型厂商吗？</summary>
-            <p class="faq-body">不会。默认零监听端口、零遥测，纯本地运行；支持 DeepSeek、Claude、OpenAI、Gemini、本地 Ollama/vLLM 及任意兼容网关等 20+ 服务商。涉及多台攻击机或内网跳板时，也可按需开启 <code>/remote</code> 在一个页面统管免密钥边缘节点。</p>
+            <p class="faq-body">不会。默认零监听端口、零遥测，纯本地运行；支持 DeepSeek、Claude、OpenAI、Gemini、本地 Ollama/vLLM 及任意兼容网关等 20+ 服务商，按需开启 <code>/remote</code> 即可零密钥统管多机跳板。</p>
           </details>
         </div>
       </div>
