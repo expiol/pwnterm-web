@@ -1,6 +1,6 @@
 # 什么是 PwnTerm？
 
-PwnTerm 是单二进制分发的开源终端红队与安全评估运行时（`v3.8.0`，MIT 许可）。它将 20+ 主流大模型约束在纯 Go 确定性安全引擎之上，默认仅常驻 15 个极简核心工具，按需生长出 80 个内置安全原语、40 个红队 CLI 适配器与 5 个签名扩展插件。
+PwnTerm 是单二进制分发的开源终端红队与安全评估运行时（`v3.9.0`，MIT 许可）。它将 20+ 主流大模型约束在纯 Go 确定性安全引擎之上，默认仅常驻 15 个极简核心工具，按需生长出 83 个内置安全原语、15 套战术 Playbook + 默认 `pwnterm-tradecraft` 实战规范、40 个红队 CLI 适配器与 5 个签名扩展插件。
 
 > [!IMPORTANT]
 > 通用编程 Agent 直接做渗透测试存在四大硬伤：**压缩后丢资产与死路、代理断连回退直连漏真 IP、扫描器长输出刷爆上下文、把软 200 页面误报为高危漏洞**。PwnTerm 从 SQLite 图谱、套接字网关到 7 大在线验证器逐一在架构层根治。
@@ -12,12 +12,12 @@ PwnTerm 是单二进制分发的开源终端红队与安全评估运行时（`v3
 - [快速开始] [工作原理：四阶段闭环](/zh/docs/how-it-works/) :: 定界路由、探测蒸馏、真值核验、交付重放闭环，以及三层渐进式能力挂载。
 - [核心架构] [系统架构与混合式攻防世界图](/zh/docs/architecture/) :: Go 模块分层、platform.db Schema v22 + `engagements/<PWN-N>/` 混合存储、4 分区攻击拓扑与抗损压缩回注。
 - [核心架构] [授权规则 RoE、目标门禁与命名代理](/zh/docs/egress-and-proxies/) :: 套接字层边界拦截、范围漂移告警、Target Gate 与任务级多代理熔断。
-- [核心架构] [服务端真值、7 大验证器与证据胶囊](/zh/docs/verification-and-proof/) :: 7 大实时在线验证器、pwnterm review 对抗复核与支持签名重放的证据胶囊。
-- [核心架构] [11 套战术 Playbook 与覆盖率矩阵](/zh/docs/playbooks-and-coverage/) :: 按需触发 11 类漏洞手册，联动 OpenAPI/源码路由追踪接口 × 角色覆盖率。
+- [核心架构] [服务端真值、7 大验证器与证据胶囊](/zh/docs/verification-and-proof/) :: 7 大实时在线验证器、pwnterm review 对抗复核、pwnterm gate 门禁与证据胶囊。
+- [核心架构] [15 套战术 Playbook、默认实战规范与覆盖率](/zh/docs/playbooks-and-coverage/) :: 双层默认 OPSEC 实战红线、按需触发 15 类漏洞手册并追踪接口 × 角色覆盖率。
 - [工作台与多机集群] [受控 Chrome 浏览器工作台](/zh/docs/browser-workbench/) :: 免 MITM 证书自动采集 HTTPS 明文入库、登录态同步、录屏回放与 Web 人工接管。
 - [工作台与多机集群] [/remote 工作台与免密钥多机集群](/zh/docs/remote-and-fleet/) :: 零模型密钥下放统管公网 VPS 与 SSH 零端口内网跳板机，支持二跳穿透审计。
 - [插件与系统沙箱] [插件平台架构与系统内核沙箱](/zh/docs/plugins-overview/) :: 5 个内置第一方集成、0600 密钥仓、真人 [y/N] 审批安装与 Seatbelt/bwrap 沙箱。
-- [参考附录] [附录 A & B：配置、25 个子命令与 80 个工具](/zh/docs/reference-commands-and-tools/) :: ~/.pwnterm 字典、config.json 规范、25 个 CLI 子命令与 80 个内置工具速查。
+- [参考附录] [附录 A & B：配置、26 个子命令与 83 个工具](/zh/docs/reference-commands-and-tools/) :: ~/.pwnterm 字典、config.json 规范、26 个 CLI 子命令与 83 个内置工具速查。
 :::
 
 ## 核心原语速查
@@ -26,7 +26,7 @@ PwnTerm 是单二进制分发的开源终端红队与安全评估运行时（`v3
 | --- | --- | --- |
 | **评估任务 (`PWN-N`)** | 隔离授权范围、RoE、代理白名单、多角色凭证、资产、漏洞与 CNY/USD 预算。 | `platform.db`、`/task`、`pwnterm task` |
 | **攻防世界图 (`Schema v21`)** | 持久保存资产、身份、FTS5 `trigram` 流量、OAST、竞态/变异器、ID 流图与证据链。 | `~/.pwnterm/platform.db` (`0600`) |
-| **三层渐进式工具架构** | 15 个常驻核心 → `ToolSearch` 按需挂载 65 个专用原语 → 真人 `[y/N]` 审批 `tool_install` / `plugin_install`。 | `ToolSearch`、`pwnterm tools`、`/plugin` |
+| **三层渐进式工具架构** | 15 个常驻核心 → `ToolSearch` 按需挂载 68 个专用原语（合计 83 个） → 真人 `[y/N]` 审批 `tool_install` / `plugin_install`。 | `ToolSearch`、`pwnterm tools`、`/plugin` |
 | **RoE、Target Gate 与代理熔断** | 版本化 RoE、通配符新主机审批、范围漂移告警与命名代理独立断连熔断。 | `/roe`、`/targets`、`/proxy` |
 | **7 大验证器与对抗复核** | `bola-diff`、`bfla-write`、`unauth-exposure`、`auth-boundary`、`oast-callback`、`boolean-diff`、`timing-diff` 及 `pwnterm review`。 | `run_oracle`、`pwnterm review`、`pwnterm proof` |
 | **免 MITM 受控浏览器** | 走范围网关的 Go CDP Chrome，直接抓取 HTTPS 明文报文与 `HttpOnly` 会话入库。 | `browser`、`identity_session`、`/remote` |
@@ -51,7 +51,7 @@ PwnTerm 是单二进制分发的开源终端红队与安全评估运行时（`v3
 
 ### 05. 战术 Playbook 与覆盖率矩阵 {#playbooks}
 
-内置 11 套按需加载的 MIT 漏洞狩猎 Playbook（闲置开销 ≤500 tokens），支持 OpenAPI/GraphQL/gRPC 与多框架源码路由导入并追踪 `(接口 × 角色)` 覆盖率。详见 [战术 Playbook 与覆盖率](/zh/docs/playbooks-and-coverage/)。
+内置双层默认 OPSEC 实战规范（任务态常驻红线 + `pwnterm-tradecraft`）与 15 套按需加载的 MIT 漏洞狩猎 Playbook（闲置开销 ≤500 tokens），支持 OpenAPI/GraphQL/gRPC 与多框架源码路由导入并追踪 `(接口 × 角色)` 覆盖率。详见 [战术 Playbook 与覆盖率](/zh/docs/playbooks-and-coverage/)。
 
 ### 06. 受控浏览器工作台 {#browser-fleet}
 

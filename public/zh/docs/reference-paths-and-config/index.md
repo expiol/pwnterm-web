@@ -2,7 +2,7 @@
 
 # 附录 A：目录路径、`config.json`、RoE 与环境变量参考
 
-本附录汇总 PwnTerm `v3.8.0` 在 `~/.pwnterm` 下的目录权限、`config.json`（v2）配置字段、交战规则（`RoE`）结构与 `PWNTERM_*` 环境变量。
+本附录汇总 PwnTerm `v3.9.0` 在 `~/.pwnterm` 下的目录权限、`config.json`（v2）配置字段、交战规则（`RoE`）结构与 `PWNTERM_*` 环境变量。
 
 ## `~/.pwnterm` 目录与权限字典 (`PWNTERM_HOME`)
 
@@ -17,7 +17,7 @@
 | `plugin-lock.json` | `0600` | 已安装插件的清单/文件/归档 SHA-256、公钥指纹与启用状态原子锁文件。 |
 | `plugins/packages/` & `archives/` | `0700` | 不可变插件只读挂载目录与原始 `.pwnterm-plugin` / `.sig` 留存归档。 |
 | `plugin-keys/` & `plugin-env/<id>.env` | `0700` / `0600` | 操作员本地 Ed25519 签名密钥对（`default.key` 自动创建）与仅注入声明 `env:VAR` 的插件密钥仓。 |
-| `skills/` & `tools/installed.json` | `0700` / `0600` | 已安装的 40 个红队 CLI 适配器 `SKILL.md`（通过 `pwnterm tools install` 或真人 `[y/N]` 审批 `tool_install` 写入；内置 11 套 `bughunt-*` 不可覆盖）。 |
+| `skills/` & `tools/installed.json` | `0700` / `0600` | 已安装的 40 个红队 CLI 适配器 `SKILL.md`（通过 `pwnterm tools install` 或真人 `[y/N]` 审批 `tool_install` 写入；内置 15 套 `bughunt-*` 与 `pwnterm-*` 核心技能不可覆盖）。 |
 | `browser-profiles/<name>/` | `0700` | 受控 Chrome 命名持久化配置（远端 Drone 按任务 SHA-256 哈希子目录隔离）。 |
 | `scratchpad/` & `backups/` | `0700` | 受管临时目录（全局代理熔断断连时自动清空）与 `pwnterm backup` `0600` 快照目录。 |
 | `mcp.json` / `update-check.json` / `prompt-history.jsonl` | `0600` | 操作员通用 MCP 配置、24h 静默版本检查缓存与终端输入历史。 |

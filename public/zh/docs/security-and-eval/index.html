@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>宿主机加固、防提示注入与基准评测 — PwnTerm v3.8.0 Docs</title>
+  <title>宿主机加固、防提示注入与基准评测 — PwnTerm v3.9.0 Docs</title>
   <meta name="description" content="面对恶意目标的宿主机自保与量化评测：终端转义剥离、污点隔离、~/.pwnterm 硬拦截、--readonly / --disallow-tools 物理边界，以及 Kestrel 与 TSecBench v2 评测。">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
@@ -28,7 +28,7 @@
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PwnTerm Docs">
-  <meta property="og:title" content="宿主机加固、防提示注入与基准评测 — PwnTerm v3.8.0 Docs">
+  <meta property="og:title" content="宿主机加固、防提示注入与基准评测 — PwnTerm v3.9.0 Docs">
   <meta property="og:description" content="面对恶意目标的宿主机自保与量化评测：终端转义剥离、污点隔离、~/.pwnterm 硬拦截、--readonly / --disallow-tools 物理边界，以及 Kestrel 与 TSecBench v2 评测。">
   <meta property="og:url" content="https://pwnterm.sh/zh/docs/security-and-eval/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
@@ -36,7 +36,7 @@
   <meta property="og:locale:alternate" content="en_US">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="宿主机加固、防提示注入与基准评测 — PwnTerm v3.8.0 Docs">
+  <meta name="twitter:title" content="宿主机加固、防提示注入与基准评测 — PwnTerm v3.9.0 Docs">
   <meta name="twitter:description" content="面对恶意目标的宿主机自保与量化评测：终端转义剥离、污点隔离、~/.pwnterm 硬拦截、--readonly / --disallow-tools 物理边界，以及 Kestrel 与 TSecBench v2 评测。">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
 
@@ -44,11 +44,11 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "宿主机加固、防提示注入与基准评测 — PwnTerm v3.8.0 Docs",
+  "headline": "宿主机加固、防提示注入与基准评测 — PwnTerm v3.9.0 Docs",
   "description": "面对恶意目标的宿主机自保与量化评测：终端转义剥离、污点隔离、~/.pwnterm 硬拦截、--readonly / --disallow-tools 物理边界，以及 Kestrel 与 TSecBench v2 评测。",
   "url": "https://pwnterm.sh/zh/docs/security-and-eval/",
   "inLanguage": "zh-CN",
-  "version": "3.8.0",
+  "version": "3.9.0",
   "isPartOf": {
     "@type": "WebSite",
     "name": "PwnTerm Documentation",
@@ -103,7 +103,7 @@
 <li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
 <li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
 <li><a href="/zh/docs/verification-and-proof/">真值验证、审查与胶囊</a></li>
-<li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与覆盖率</a></li>
+<li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与实战规范</a></li>
 </ul></div>
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">工作台与多机集群</div>
@@ -124,7 +124,7 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/security-and-eval/" class="active" aria-current="page">安全加固与评测体系</a></li>
 <li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
-<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 80 个工具</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 83 个工具</a></li>
 </ul></div>
     </aside>
 
@@ -151,7 +151,7 @@
 <li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
 <li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
 <li><a href="/zh/docs/verification-and-proof/">真值验证、审查与胶囊</a></li>
-<li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与覆盖率</a></li>
+<li><a href="/zh/docs/playbooks-and-coverage/">战术 Playbook 与实战规范</a></li>
 </ul></div>
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">工作台与多机集群</div>
@@ -172,7 +172,7 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/security-and-eval/" class="active" aria-current="page">安全加固与评测体系</a></li>
 <li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
-<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 80 个工具</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 83 个工具</a></li>
 </ul></div>
           </div>
         </details>
@@ -185,7 +185,7 @@
           <a href="/zh/docs/">技术文档</a>
           <span>/</span>
           <span>安全加固与参考附录</span>
-          <span class="docs-ver-pill">v3.8.0</span>
+          <span class="docs-ver-pill">v3.9.0</span>
         </div>
         <h1>宿主机加固、防提示注入与基准评测</h1>
         <p class="docs-page-desc">面对恶意目标的宿主机自保与量化评测：终端转义剥离、污点隔离、~/.pwnterm 硬拦截、--readonly / --disallow-tools 物理边界，以及 Kestrel 与 TSecBench v2 评测。</p>
@@ -262,7 +262,7 @@ python3 scripts/eval/native_score.py --db /tmp/run/home/platform.db --task-id ts
 
   <footer class="site-footer">
     <div class="docs-wrap footer-inner">
-      <p><strong>PwnTerm v3.8.0</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
+      <p><strong>PwnTerm v3.9.0</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="/zh/">首页</a>
         <a href="/zh/docs/">文档总览</a>

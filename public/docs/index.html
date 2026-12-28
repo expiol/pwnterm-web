@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PwnTerm v3.8.0 Documentation — Architecture, Oracles, Browser, Fleet &amp; Plugin Sandbox</title>
-  <meta name="description" content="PwnTerm v3.8.0 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology &amp; evidence graph UI, 80 on-demand tools, 7 live verification oracles, and scope/proxy kill-switches.">
+  <title>PwnTerm v3.9.0 Documentation — Architecture, Oracles, Browser, Fleet &amp; Plugin Sandbox</title>
+  <meta name="description" content="PwnTerm v3.9.0 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology &amp; evidence graph UI, 83 on-demand tools, 15 playbooks + default OPSEC tradecraft, 7 live oracles, and scope/proxy kill-switches.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15161b" media="(prefers-color-scheme: dark)">
@@ -28,27 +28,27 @@
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PwnTerm Docs">
-  <meta property="og:title" content="PwnTerm v3.8.0 Documentation — Architecture, Oracles, Browser, Fleet &amp; Plugin Sandbox">
-  <meta property="og:description" content="PwnTerm v3.8.0 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology &amp; evidence graph UI, 80 on-demand tools, 7 live verification oracles, and scope/proxy kill-switches.">
+  <meta property="og:title" content="PwnTerm v3.9.0 Documentation — Architecture, Oracles, Browser, Fleet &amp; Plugin Sandbox">
+  <meta property="og:description" content="PwnTerm v3.9.0 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology &amp; evidence graph UI, 83 on-demand tools, 15 playbooks + default OPSEC tradecraft, 7 live oracles, and scope/proxy kill-switches.">
   <meta property="og:url" content="https://pwnterm.sh/docs/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PwnTerm v3.8.0 Documentation — Architecture, Oracles, Browser, Fleet &amp; Plugin Sandbox">
-  <meta name="twitter:description" content="PwnTerm v3.8.0 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology &amp; evidence graph UI, 80 on-demand tools, 7 live verification oracles, and scope/proxy kill-switches.">
+  <meta name="twitter:title" content="PwnTerm v3.9.0 Documentation — Architecture, Oracles, Browser, Fleet &amp; Plugin Sandbox">
+  <meta name="twitter:description" content="PwnTerm v3.9.0 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology &amp; evidence graph UI, 83 on-demand tools, 15 playbooks + default OPSEC tradecraft, 7 live oracles, and scope/proxy kill-switches.">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "PwnTerm v3.8.0 Documentation — Architecture, Oracles, Browser, Fleet & Plugin Sandbox",
-  "description": "PwnTerm v3.8.0 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology & evidence graph UI, 80 on-demand tools, 7 live verification oracles, and scope/proxy kill-switches.",
+  "headline": "PwnTerm v3.9.0 Documentation — Architecture, Oracles, Browser, Fleet & Plugin Sandbox",
+  "description": "PwnTerm v3.9.0 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology & evidence graph UI, 83 on-demand tools, 15 playbooks + default OPSEC tradecraft, 7 live oracles, and scope/proxy kill-switches.",
   "url": "https://pwnterm.sh/docs/",
   "inLanguage": "en",
-  "version": "3.8.0",
+  "version": "3.9.0",
   "isPartOf": {
     "@type": "WebSite",
     "name": "PwnTerm Documentation",
@@ -103,7 +103,7 @@
 <li><a href="/docs/architecture/">World Graph &amp; Compaction</a></li>
 <li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
 <li><a href="/docs/verification-and-proof/">7 Oracles, Review &amp; Proof</a></li>
-<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Coverage</a></li>
+<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Tradecraft</a></li>
 </ul></div>
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">Workbenches &amp; Fleet</div>
@@ -124,7 +124,7 @@
 <ul class="docs-nav-list">
 <li><a href="/docs/security-and-eval/">Security &amp; Eval</a></li>
 <li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
-<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 80 Tools</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 83 Tools</a></li>
 </ul></div>
     </aside>
 
@@ -151,7 +151,7 @@
 <li><a href="/docs/architecture/">World Graph &amp; Compaction</a></li>
 <li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
 <li><a href="/docs/verification-and-proof/">7 Oracles, Review &amp; Proof</a></li>
-<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Coverage</a></li>
+<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Tradecraft</a></li>
 </ul></div>
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">Workbenches &amp; Fleet</div>
@@ -172,7 +172,7 @@
 <ul class="docs-nav-list">
 <li><a href="/docs/security-and-eval/">Security &amp; Eval</a></li>
 <li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
-<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 80 Tools</a></li>
+<li><a href="/docs/reference-commands-and-tools/">Appendix B: CLI &amp; 83 Tools</a></li>
 </ul></div>
           </div>
         </details>
@@ -195,10 +195,10 @@
           <a href="/docs/">Docs</a>
           <span>/</span>
           <span>Start Here</span>
-          <span class="docs-ver-pill">v3.8.0</span>
+          <span class="docs-ver-pill">v3.9.0</span>
         </div>
         <h1>What is PwnTerm?</h1>
-        <p class="docs-page-desc">PwnTerm v3.8.0 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology &amp; evidence graph UI, 80 on-demand tools, 7 live verification oracles, and scope/proxy kill-switches.</p>
+        <p class="docs-page-desc">PwnTerm v3.9.0 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology &amp; evidence graph UI, 83 on-demand tools, 15 playbooks + default OPSEC tradecraft, 7 live oracles, and scope/proxy kill-switches.</p>
         <div class="docs-page-actions">
           <a href="/docs/index.md" type="text/markdown">Markdown</a>
           <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog ↗</a>
@@ -206,20 +206,20 @@
       </header>
 
       <div class="docs-prose">
-<p>PwnTerm (<code>v3.8.0</code>, MIT) is an open-source, single-binary security assessment and red-team agent for your terminal. It pairs 20+ LLM providers with a deterministic Go runtime built for authorized penetration testing, API authorization and race audits, modern web apps, and multi-hop infrastructure engagements.</p>
+<p>PwnTerm (<code>v3.9.0</code>, MIT) is an open-source, single-binary security assessment and red-team agent for your terminal. It pairs 20+ LLM providers with a deterministic Go runtime built for authorized penetration testing, API authorization and race audits, modern web apps, and multi-hop infrastructure engagements.</p>
 <div class="doc-callout doc-callout--important"><strong>Important:</strong> Coding agents optimize for local file edits: they lose discovered hosts on compaction, drown in scanner stdout, leak real IPs when proxies drop, and report unverified prose as vulnerabilities. PwnTerm solves each at the runtime layer with SQLite attack memory, progressive tool loading, socket-level scope/proxy gates, and 7 live verification oracles.</div>
 <h2 id="documentation-map" class="doc-heading doc-h2">Documentation Map<a class="doc-anchor" href="#documentation-map" aria-label="Anchor">#</a></h2>
 <div class="doc-grid">
 <a class="doc-card doc-card-link" href="/docs/install-and-first-task/"><span class="doc-card-tag">START HERE</span><h4>Install &amp; First Engagement</h4><p>Install the static binary, configure any model or proxy, and run a scoped assessment in 5 minutes.</p></a>
-<a class="doc-card doc-card-link" href="/docs/how-it-works/"><span class="doc-card-tag">START HERE</span><h4>How It Works</h4><p>Explore the 4-phase loop and 3-layer progressive capability growth (80 tools, 40 CLI adapters, 5 plugins).</p></a>
+<a class="doc-card doc-card-link" href="/docs/how-it-works/"><span class="doc-card-tag">START HERE</span><h4>How It Works</h4><p>Explore the 4-phase loop and 3-layer progressive capability growth (83 tools, 40 CLI adapters, 5 plugins).</p></a>
 <a class="doc-card doc-card-link" href="/docs/architecture/"><span class="doc-card-tag">CORE ARCHITECTURE</span><h4>System Architecture &amp; World Graph</h4><p>Inspect hybrid SQLite Schema v22 + <code>~/.pwnterm/engagements/&lt;PWN-N&gt;/</code> JSONL/asciinema storage, FTS5 traffic search, and 4-zone attack topology.</p></a>
 <a class="doc-card doc-card-link" href="/docs/egress-and-proxies/"><span class="doc-card-tag">CORE ARCHITECTURE</span><h4>RoE, Target Gate &amp; Proxy Profiles</h4><p>Enforce socket-level scope boundaries, wildcard gates, scope-drift alerts, and fail-closed proxy profiles.</p></a>
-<a class="doc-card doc-card-link" href="/docs/verification-and-proof/"><span class="doc-card-tag">CORE ARCHITECTURE</span><h4>7 Oracles, Review &amp; Proof Capsules</h4><p>Verify findings with 7 live Go oracles, run <code>pwnterm review</code>, and replay Proof Capsules.</p></a>
-<a class="doc-card doc-card-link" href="/docs/playbooks-and-coverage/"><span class="doc-card-tag">CORE ARCHITECTURE</span><h4>11 Playbooks &amp; Coverage Matrix</h4><p>Trigger-load 11 bug-hunt playbooks, diff OpenAPI/GraphQL/gRPC/code routes, and track role coverage.</p></a>
+<a class="doc-card doc-card-link" href="/docs/verification-and-proof/"><span class="doc-card-tag">CORE ARCHITECTURE</span><h4>7 Oracles, Review &amp; Proof Capsules</h4><p>Verify findings with 7 live Go oracles, run <code>pwnterm review</code> / <code>pwnterm gate</code>, and replay Proof Capsules.</p></a>
+<a class="doc-card doc-card-link" href="/docs/playbooks-and-coverage/"><span class="doc-card-tag">CORE ARCHITECTURE</span><h4>15 Playbooks, OPSEC Tradecraft &amp; Coverage</h4><p>Enforce two-layer OPSEC tradecraft (<code>pwnterm-tradecraft</code>), trigger-load 15 bug-hunt playbooks, and track role coverage.</p></a>
 <a class="doc-card doc-card-link" href="/docs/browser-workbench/"><span class="doc-card-tag">WORKBENCHES &amp; FLEET</span><h4>Controlled Browser Workbench</h4><p>Drive scope-routed Chrome with zero-MITM CDP HTTPS traffic capture, cookie sync, and Web takeover.</p></a>
 <a class="doc-card doc-card-link" href="/docs/remote-and-fleet/"><span class="doc-card-tag">WORKBENCHES &amp; FLEET</span><h4>/remote Workspace &amp; Zero-Key Fleet</h4><p>Coordinate local sessions, VPS nodes, and SSH zero-port jumpboxes without exposing API keys.</p></a>
 <a class="doc-card doc-card-link" href="/docs/plugins-overview/"><span class="doc-card-tag">PLUGINS &amp; SANDBOX</span><h4>Plugin Platform &amp; OS Sandbox</h4><p>Configure Caldera/Sliver C2, read-only MCP, and signed binaries inside Seatbelt or <code>bubblewrap</code>.</p></a>
-<a class="doc-card doc-card-link" href="/docs/reference-commands-and-tools/"><span class="doc-card-tag">REFERENCE</span><h4>Appendices: Config, CLI &amp; 80 Tools</h4><p>Full dictionary of <code>~/.pwnterm</code> paths, <code>config.json</code>, 25 CLI subcommands, and all 80 built-in tools.</p></a>
+<a class="doc-card doc-card-link" href="/docs/reference-commands-and-tools/"><span class="doc-card-tag">REFERENCE</span><h4>Appendices: Config, CLI &amp; 83 Tools</h4><p>Full dictionary of <code>~/.pwnterm</code> paths, <code>config.json</code>, 26 CLI subcommands, and all 83 built-in tools.</p></a>
 </div>
 <h2 id="core-concepts" class="doc-heading doc-h2">Core Concepts<a class="doc-anchor" href="#core-concepts" aria-label="Anchor">#</a></h2>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr>
@@ -239,7 +239,7 @@
 </tr>
 <tr>
 <td><strong>Progressive Arsenal</strong></td>
-<td>15 resident tools expand via <code>ToolSearch</code> (80 built-ins), <code>[y/N]</code> <code>tool_install</code> (40 CLI adapters), and <code>plugin_install</code>.</td>
+<td>15 resident tools expand via <code>ToolSearch</code> (83 built-ins), <code>[y/N]</code> <code>tool_install</code> (40 CLI adapters), and <code>plugin_install</code>.</td>
 <td><code>ToolSearch</code>, <code>pwnterm tools</code></td>
 </tr>
 <tr>
@@ -278,7 +278,7 @@
 <h3 id="verification" class="doc-heading doc-h3">04. Server Truth, 7 Oracles &amp; Proof Capsules<a class="doc-anchor" href="#verification" aria-label="Anchor">#</a></h3>
 <p><code>report_finding</code> creates <code>candidate</code> leads only. Findings become <code>verified</code> via operator confirmation or 7 live Go oracles with <code>nc-&lt;16hex&gt;</code> negative controls, cross-checked by deterministic <code>pwnterm review</code> skepticism rules, and exported as token-free <code>pwnterm.proof-capsule/1</code> artifacts. See <a href="/docs/verification-and-proof/">Server Truth, 7 Live Oracles, Review &amp; Proof Capsules</a>.</p>
 <h3 id="playbooks" class="doc-heading doc-h3">05. Tactical Playbooks, Route Diffing &amp; Coverage<a class="doc-anchor" href="#playbooks" aria-label="Anchor">#</a></h3>
-<p>Eleven MIT bug-hunt playbooks (<code>bughunt-bola</code> to <code>bughunt-llm</code>) load on trigger alongside <code>sync_recon</code> (OpenAPI/GraphQL/gRPC), <code>js_recon</code>, <code>code_route_recon</code>, <code>openapi_diff</code>, and an automatic <code>(method, path_template) × role</code> coverage matrix. See <a href="/docs/playbooks-and-coverage/">11 Bug-Hunt Playbooks, Recon Diffs &amp; Coverage</a>.</p>
+<p>Fifteen MIT bug-hunt playbooks (<code>bughunt-bola</code> through <code>bughunt-ad-adcs</code>, <code>bughunt-cloud-iam</code>, and <code>bughunt-privesc-linux</code>) plus the built-in default <strong><code>pwnterm-tradecraft</code></strong> operational OPSEC skill pair with <code>sync_recon</code> (OpenAPI/GraphQL/gRPC), <code>js_recon</code>, <code>code_route_recon</code>, <code>openapi_diff</code>, and an automatic <code>(method, path_template) × role</code> coverage matrix. See <a href="/docs/playbooks-and-coverage/">15 Bug-Hunt Playbooks, Default OPSEC Tradecraft &amp; Coverage</a>.</p>
 <h3 id="browser-fleet" class="doc-heading doc-h3">06. Controlled Browser &amp; Zero-MITM HTTPS Capture<a class="doc-anchor" href="#browser-fleet" aria-label="Anchor">#</a></h3>
 <p><code>browser</code> and <code>browser_agent</code> launch isolated Chrome profiles routed strictly through the Egress Gateway, capturing scoped HTTP/HTTPS exchanges and wire headers directly via CDP into <code>platform.db</code>, syncing RFC-6265 cookies into <code>identity_session</code>, and supporting 5-minute Web takeover leases. See <a href="/docs/browser-workbench/">Controlled Browser Workbench</a>.</p>
 <h3 id="fleet" class="doc-heading doc-h3">07. Zero-Key Distributed Fleet (<code>/remote</code>, <code>hub</code>, <code>drone</code>)<a class="doc-anchor" href="#fleet" aria-label="Anchor">#</a></h3>
@@ -316,7 +316,7 @@
 
   <footer class="site-footer">
     <div class="docs-wrap footer-inner">
-      <p><strong>PwnTerm v3.8.0</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
+      <p><strong>PwnTerm v3.9.0</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="/">Home</a>
         <a href="/docs/">Docs</a>

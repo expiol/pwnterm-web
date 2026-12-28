@@ -23,8 +23,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DOCS_SRC = ROOT / "docs-src"
 PUBLIC = ROOT / "public"
-VERSION = "3.8.0"
-LASTMOD = "2026-12-27"
+VERSION = "3.9.0"
+LASTMOD = "2026-12-28"
 
 
 @dataclass(frozen=True)
@@ -61,8 +61,8 @@ PAGES: list[DocPage] = [
         title_zh="什么是 PwnTerm？",
         short_en="Overview",
         short_zh="总览与核心概念",
-        desc_en="PwnTerm v3.8.0 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology & evidence graph UI, 80 on-demand tools, 7 live verification oracles, and scope/proxy kill-switches.",
-        desc_zh="PwnTerm v3.8.0 文档总览：SQLite v22 + JSONL/asciinema 混合攻防记忆、4 分区攻击拓扑与证据链 UI、80 个按需内置工具、7 类确定性在线验证器与范围代理熔断。",
+        desc_en="PwnTerm v3.9.0 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology & evidence graph UI, 83 on-demand tools, 15 playbooks + default OPSEC tradecraft, 7 live oracles, and scope/proxy kill-switches.",
+        desc_zh="PwnTerm v3.9.0 文档总览：SQLite v22 + JSONL/asciinema 混合攻防记忆、4 分区攻击拓扑与证据链 UI、83 个按需内置工具、15 套战术 Playbook + 默认 OPSEC 实战规范、7 类在线验证器与范围代理熔断。",
     ),
     DocPage(
         slug="install-and-first-task",
@@ -72,8 +72,8 @@ PAGES: list[DocPage] = [
         title_zh="安装与第一场评估任务",
         short_en="Install & First Engagement",
         short_zh="安装与首次实战",
-        desc_en="Install PwnTerm v3.8.0 on macOS, Linux, or Windows, configure your model provider and proxy, run your first scoped assessment, and verify findings with live oracles.",
-        desc_zh="在 macOS、Linux 或 Windows 安装 PwnTerm v3.8.0，完成模型与代理引导，跑通第一场带范围控制与在线真值验证的授权安全评估。",
+        desc_en="Install PwnTerm v3.9.0 on macOS, Linux, or Windows, configure your model provider and proxy, run your first scoped assessment, and verify findings with live oracles.",
+        desc_zh="在 macOS、Linux 或 Windows 安装 PwnTerm v3.9.0，完成模型与代理引导，跑通第一场带范围控制与在线真值验证的授权安全评估。",
     ),
     DocPage(
         slug="how-it-works",
@@ -146,12 +146,12 @@ PAGES: list[DocPage] = [
         slug="playbooks-and-coverage",
         group_en="Core Architecture",
         group_zh="核心架构",
-        title_en="11 Bug-Hunt Playbooks, Recon Diffs & Coverage",
-        title_zh="11 套漏洞挖掘 Playbook、接口对账与覆盖率",
-        short_en="Playbooks & Coverage",
-        short_zh="战术 Playbook 与覆盖率",
-        desc_en="11 trigger-loaded MIT vulnerability playbooks, 7-question triage gate, OpenAPI/GraphQL/gRPC sync_recon, js_recon, code_route_recon, openapi_diff, and Endpoint×Role coverage.",
-        desc_zh="详解 11 套按需挂载的内置漏洞狩猎 Playbook、七问分诊门禁、OpenAPI/GraphQL/gRPC 导入、前后端路由对账工具以及接口×角色覆盖率矩阵。",
+        title_en="15 Bug-Hunt Playbooks, Default OPSEC Tradecraft & Coverage",
+        title_zh="15 套漏洞挖掘 Playbook、默认 OPSEC 实战规范与覆盖率",
+        short_en="Playbooks & Tradecraft",
+        short_zh="战术 Playbook 与实战规范",
+        desc_en="Two-layer default OPSEC tradecraft (pwnterm-tradecraft + task red-lines), 15 trigger-loaded MIT vulnerability playbooks, OpenAPI/GraphQL/gRPC/code route diffing, and Endpoint×Role coverage.",
+        desc_zh="详解双层默认 OPSEC 实战规范（任务态红线 + pwnterm-tradecraft）、15 套按需挂载的内置漏洞狩猎 Playbook、前后端路由对账与接口×角色覆盖率矩阵。",
     ),
     # Group 3: Workbenches & Fleet
     DocPage(
@@ -248,12 +248,12 @@ PAGES: list[DocPage] = [
         slug="reference-commands-and-tools",
         group_en="Security & Reference",
         group_zh="安全加固与参考附录",
-        title_en="Appendix B: CLI Subcommands, Slash Commands & 80 Agent Tools",
-        title_zh="附录 B：CLI 子命令、斜杠面板与 80 个内置工具速查表",
-        short_en="Appendix B: CLI & 80 Tools",
-        short_zh="附录 B：命令与 80 个工具",
-        desc_en="Complete cheat sheet for root CLI flags (--readonly, --disallow-tools), all 25 pwnterm subcommands (incl. review), TUI slash commands, all 80 built-in tools, 40 CLI adapters, and v3.8.0 milestones.",
-        desc_zh="一站式速查表：根 CLI 参数（含 --readonly、--disallow-tools）、25 个子命令（含 review）、斜杠命令、80 个内置工具、40 个 CLI 适配器与 v3.8.0 版本演进。",
+        title_en="Appendix B: CLI Subcommands, Slash Commands & 83 Agent Tools",
+        title_zh="附录 B：CLI 子命令、斜杠面板与 83 个内置工具速查表",
+        short_en="Appendix B: CLI & 83 Tools",
+        short_zh="附录 B：命令与 83 个工具",
+        desc_en="Complete cheat sheet for root CLI flags (--readonly, --disallow-tools), all 26 pwnterm subcommands (incl. review & gate), TUI slash commands, all 83 built-in tools, 40 CLI adapters, and v3.9.0 milestones.",
+        desc_zh="一站式速查表：根 CLI 参数（含 --readonly、--disallow-tools）、26 个子命令（含 review 与 gate）、斜杠命令、83 个内置工具、40 个 CLI 适配器与 v3.9.0 版本演进。",
     ),
 ]
 

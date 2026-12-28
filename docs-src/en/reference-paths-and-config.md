@@ -16,7 +16,7 @@ Sensitive files default to `0600` and directories to `0700`:
 | `plugins/packages/` & `archives/` | `0700` | Immutable read-only extracted plugins and retained `.pwnterm-plugin` / `.sig` archives. |
 | `plugin-keys/` & `plugin-env/` | `0700` | Local Ed25519 keypairs (`0600` `.key`) and per-plugin `0600` `<id>.env` secret files. |
 | `browser-profiles/<name>/` | `0700` | Persistent Controlled Browser profiles (drones isolate under `tasks/<sha256(taskID)[:32]>/<name>/`). |
-| `skills/` & `tools/` | `0700` | Installed catalog adapter `SKILL.md` guides and `tools/installed.json` (`bughunt-*` built-ins cannot be shadowed). |
+| `skills/` & `tools/` | `0700` | Installed catalog adapter `SKILL.md` guides and `tools/installed.json` (`bughunt-*` and `pwnterm-*` built-ins cannot be shadowed). |
 | `scratchpad/` & `backups/` | `0700` | Temporary tool workspace (wiped on global proxy drop) and `pwnterm backup` snapshots. |
 | `mcp.json` / `update-check.json` | `0600` | Generic operator MCP server config and 24h release check cache (`prompt-history.jsonl` stores TUI history). |
 

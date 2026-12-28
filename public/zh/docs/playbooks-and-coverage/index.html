@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>11 套漏洞挖掘 Playbook、接口对账与覆盖率 — PwnTerm v3.8.0 Docs</title>
-  <meta name="description" content="详解 11 套按需挂载的内置漏洞狩猎 Playbook、七问分诊门禁、OpenAPI/GraphQL/gRPC 导入、前后端路由对账工具以及接口×角色覆盖率矩阵。">
+  <title>15 套漏洞挖掘 Playbook、默认 OPSEC 实战规范与覆盖率 — PwnTerm v3.9.0 Docs</title>
+  <meta name="description" content="详解双层默认 OPSEC 实战规范（任务态红线 + pwnterm-tradecraft）、15 套按需挂载的内置漏洞狩猎 Playbook、前后端路由对账与接口×角色覆盖率矩阵。">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15161b" media="(prefers-color-scheme: dark)">
@@ -28,27 +28,27 @@
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PwnTerm Docs">
-  <meta property="og:title" content="11 套漏洞挖掘 Playbook、接口对账与覆盖率 — PwnTerm v3.8.0 Docs">
-  <meta property="og:description" content="详解 11 套按需挂载的内置漏洞狩猎 Playbook、七问分诊门禁、OpenAPI/GraphQL/gRPC 导入、前后端路由对账工具以及接口×角色覆盖率矩阵。">
+  <meta property="og:title" content="15 套漏洞挖掘 Playbook、默认 OPSEC 实战规范与覆盖率 — PwnTerm v3.9.0 Docs">
+  <meta property="og:description" content="详解双层默认 OPSEC 实战规范（任务态红线 + pwnterm-tradecraft）、15 套按需挂载的内置漏洞狩猎 Playbook、前后端路由对账与接口×角色覆盖率矩阵。">
   <meta property="og:url" content="https://pwnterm.sh/zh/docs/playbooks-and-coverage/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="11 套漏洞挖掘 Playbook、接口对账与覆盖率 — PwnTerm v3.8.0 Docs">
-  <meta name="twitter:description" content="详解 11 套按需挂载的内置漏洞狩猎 Playbook、七问分诊门禁、OpenAPI/GraphQL/gRPC 导入、前后端路由对账工具以及接口×角色覆盖率矩阵。">
+  <meta name="twitter:title" content="15 套漏洞挖掘 Playbook、默认 OPSEC 实战规范与覆盖率 — PwnTerm v3.9.0 Docs">
+  <meta name="twitter:description" content="详解双层默认 OPSEC 实战规范（任务态红线 + pwnterm-tradecraft）、15 套按需挂载的内置漏洞狩猎 Playbook、前后端路由对账与接口×角色覆盖率矩阵。">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "11 套漏洞挖掘 Playbook、接口对账与覆盖率 — PwnTerm v3.8.0 Docs",
-  "description": "详解 11 套按需挂载的内置漏洞狩猎 Playbook、七问分诊门禁、OpenAPI/GraphQL/gRPC 导入、前后端路由对账工具以及接口×角色覆盖率矩阵。",
+  "headline": "15 套漏洞挖掘 Playbook、默认 OPSEC 实战规范与覆盖率 — PwnTerm v3.9.0 Docs",
+  "description": "详解双层默认 OPSEC 实战规范（任务态红线 + pwnterm-tradecraft）、15 套按需挂载的内置漏洞狩猎 Playbook、前后端路由对账与接口×角色覆盖率矩阵。",
   "url": "https://pwnterm.sh/zh/docs/playbooks-and-coverage/",
   "inLanguage": "zh-CN",
-  "version": "3.8.0",
+  "version": "3.9.0",
   "isPartOf": {
     "@type": "WebSite",
     "name": "PwnTerm Documentation",
@@ -103,7 +103,7 @@
 <li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
 <li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
 <li><a href="/zh/docs/verification-and-proof/">真值验证、审查与胶囊</a></li>
-<li><a href="/zh/docs/playbooks-and-coverage/" class="active" aria-current="page">战术 Playbook 与覆盖率</a></li>
+<li><a href="/zh/docs/playbooks-and-coverage/" class="active" aria-current="page">战术 Playbook 与实战规范</a></li>
 </ul></div>
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">工作台与多机集群</div>
@@ -124,7 +124,7 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/security-and-eval/">安全加固与评测体系</a></li>
 <li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
-<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 80 个工具</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 83 个工具</a></li>
 </ul></div>
     </aside>
 
@@ -151,7 +151,7 @@
 <li><a href="/zh/docs/architecture/">攻防世界图与压缩</a></li>
 <li><a href="/zh/docs/egress-and-proxies/">RoE、目标门禁与多代理</a></li>
 <li><a href="/zh/docs/verification-and-proof/">真值验证、审查与胶囊</a></li>
-<li><a href="/zh/docs/playbooks-and-coverage/" class="active" aria-current="page">战术 Playbook 与覆盖率</a></li>
+<li><a href="/zh/docs/playbooks-and-coverage/" class="active" aria-current="page">战术 Playbook 与实战规范</a></li>
 </ul></div>
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">工作台与多机集群</div>
@@ -172,11 +172,12 @@
 <ul class="docs-nav-list">
 <li><a href="/zh/docs/security-and-eval/">安全加固与评测体系</a></li>
 <li><a href="/zh/docs/reference-paths-and-config/">附录 A：路径与配置规范</a></li>
-<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 80 个工具</a></li>
+<li><a href="/zh/docs/reference-commands-and-tools/">附录 B：命令与 83 个工具</a></li>
 </ul></div>
           </div>
         </details>
-        <details class="docs-mobile-toc"><summary>本页章节跳转</summary><ul><li><a href="#11-套内置漏洞挖掘-playbook-闲置开销-500-tokens">11 套内置漏洞挖掘 Playbook（闲置开销 ≤ 500 Tokens）</a></li>
+        <details class="docs-mobile-toc"><summary>本页章节跳转</summary><ul><li><a href="#双层默认实战规范与-opsec-护栏-pwnterm-tradecraft">双层默认实战规范与 OPSEC 护栏（pwnterm-tradecraft）</a></li>
+<li><a href="#15-套内置漏洞挖掘-playbook-闲置开销-500-tokens">15 套内置漏洞挖掘 Playbook（闲置开销 ≤ 500 Tokens）</a></li>
 <li class="is-sub"><a href="#上报前统一-七问分诊门禁">上报前统一“七问分诊门禁”</a></li>
 <li><a href="#多源路由导入与-接口-角色-覆盖率矩阵">多源路由导入与 接口 × 角色 覆盖率矩阵</a></li></ul></details>
       </div>
@@ -186,10 +187,10 @@
           <a href="/zh/docs/">技术文档</a>
           <span>/</span>
           <span>核心架构</span>
-          <span class="docs-ver-pill">v3.8.0</span>
+          <span class="docs-ver-pill">v3.9.0</span>
         </div>
-        <h1>11 套漏洞挖掘 Playbook、接口对账与覆盖率</h1>
-        <p class="docs-page-desc">详解 11 套按需挂载的内置漏洞狩猎 Playbook、七问分诊门禁、OpenAPI/GraphQL/gRPC 导入、前后端路由对账工具以及接口×角色覆盖率矩阵。</p>
+        <h1>15 套漏洞挖掘 Playbook、默认 OPSEC 实战规范与覆盖率</h1>
+        <p class="docs-page-desc">详解双层默认 OPSEC 实战规范（任务态红线 + pwnterm-tradecraft）、15 套按需挂载的内置漏洞狩猎 Playbook、前后端路由对账与接口×角色覆盖率矩阵。</p>
         <div class="docs-page-actions">
           <a href="/zh/docs/playbooks-and-coverage/index.md" type="text/markdown">Markdown 纯文本</a>
           <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志 ↗</a>
@@ -197,14 +198,44 @@
       </header>
 
       <div class="docs-prose">
-<p>全量常驻上万字安全 Checklist 会浪费 Token 并诱导盲扫，完全不给方法论又易漏掉深层逻辑漏洞。PwnTerm 通过 <strong>按需触发的 11 套内置 MIT Playbook</strong> 与 <strong><code>接口 × 角色</code> 覆盖率账本</strong> 兼顾推理深度与上下文纯净度。</p>
-<h2 id="11-套内置漏洞挖掘-playbook-闲置开销-500-tokens" class="doc-heading doc-h2">11 套内置漏洞挖掘 Playbook（闲置开销 ≤ 500 Tokens）<a class="doc-anchor" href="#11-套内置漏洞挖掘-playbook-闲置开销-500-tokens" aria-label="Anchor">#</a></h2>
+<p>全量常驻上万字安全 Checklist 会浪费 Token 并稀释核心禁令，完全不给红线又会导致开局扫全端口、注册 <code>pentest1</code> 或顺手拖库。PwnTerm 通过 <strong>双层默认 OPSEC 实战规范（<code>pwnterm-tradecraft</code>）</strong>、<strong>按需触发的 15 套内置 MIT Playbook</strong> 与 <strong><code>接口 × 角色</code> 覆盖率账本</strong> 兼顾底线纪律、推理深度与上下文纯净度。</p>
+<h2 id="双层默认实战规范与-opsec-护栏-pwnterm-tradecraft" class="doc-heading doc-h2">双层默认实战规范与 OPSEC 护栏（<code>pwnterm-tradecraft</code>）<a class="doc-anchor" href="#双层默认实战规范与-opsec-护栏-pwnterm-tradecraft" aria-label="Anchor">#</a></h2>
+<ol class="doc-list">
+<li><p><strong>L1 任务态常驻硬红线（<code># Engagement</code>）</strong>：仅在绑定安全任务后自动注入主会话、子 Agent 与并发假设 Worker（日常非安全对话 0 开销）：</p>
+<ul class="doc-list">
+<li><strong>WAF 先验感知与渐进式测绘</strong>：先发低噪 <code>GET/HEAD</code> 识别 WAF/CDN/限流头；端口严格按「被动提取 → 核心业务端口 → Top 100/1000」递进，<strong>严禁开局暴力扫 <code>1-65535</code></strong>；遇 <code>429</code>/<code>403</code>/TCP <code>RST</code> 立即降速熔断。</li>
+<li><strong>高仿真测试人格与生产防事故</strong>：自注册账号强制使用贴合目标语种的自然普通人名（<strong>严禁 <code>pentest*</code>、<code>hacker</code>、<code>test123</code></strong>），凭据即刻纳管至 <code>upsert_identity</code> / <code>identity_session</code>，写操作仅限自建对象；严禁未授权爆破锁号，严禁并发打爆短信/邮件/支付/大模型计费等高副作用接口。</li>
+<li><strong>最小证明（默认严禁拖库）与清理台账</strong>：默认止步 <code>version()</code>/<code>current_user</code>/<code>COUNT(*)</code> 或 <code>LIMIT 1..3</code> 脱敏样本（除非用户明确要求或读取单一 CTF <code>flag</code>）；创建的测试账号与上传文件通过 <code>memory_note(action=&quot;record_cleanup&quot;)</code> 记入 <code>/cleanup</code> 与脱敏导出包 <code>cleanup_manifest.json</code>。</li>
+</ul></li>
+<li><strong>L2 内置默认技能 <code>pwnterm-tradecraft</code>（<code>SKILL.md</code> + 3 份渐进式 <code>references/</code>）</strong>：常驻 <code># Skill catalog</code>，命中 WAF/账号命名/最小证明/全端口/清理意图时自动加载，亦可按需调用 <code>Skill</code> 查阅 <code>recon-and-waf.md</code>、<code>identity-and-safety.md</code> 与 <code>minimal-proof-and-cleanup.md</code>。</li>
+</ol>
+<h2 id="15-套内置漏洞挖掘-playbook-闲置开销-500-tokens" class="doc-heading doc-h2">15 套内置漏洞挖掘 Playbook（闲置开销 ≤ 500 Tokens）<a class="doc-anchor" href="#15-套内置漏洞挖掘-playbook-闲置开销-500-tokens" aria-label="Anchor">#</a></h2>
 <p>全部手册编译在二进制内（保留 <code>bughunt-</code> / <code>pwnterm-</code> 前缀，不可被工作区或插件覆盖），仅在命中操作员目标或假设特征时通过 <code>ToolSearch</code> → <code>Skill</code> 动态挂载，<strong>绝不读取目标返回报文选型</strong>以防恶意响应劫持路线：</p>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr>
 <th>Playbook ID</th>
 <th>覆盖漏洞类别</th>
 <th>核心原语与真值取证要求</th>
 </tr></thead><tbody>
+<tr>
+<td><strong><code>bughunt-ad-adcs</code></strong></td>
+<td>域内证书服务审计 (<code>ESC1..ESC8</code>)</td>
+<td><code>ad_triage</code> 离线解析 Certipy/BloodHound 导出，核验模板注册权限、EKU/SAN 与证书冒用边界。</td>
+</tr>
+<tr>
+<td><strong><code>bughunt-ad-kerberos</code></strong></td>
+<td>Kerberos 委派与票据攻击面</td>
+<td><code>ad_triage</code> 排查非约束/约束/基于资源的约束委派（RBCD）、Kerberoast、AS-REP Roast 与高危 ACL 边。</td>
+</tr>
+<tr>
+<td><strong><code>bughunt-cloud-iam</code></strong></td>
+<td>云 IAM、K8s RBAC 与 Terraform</td>
+<td><code>cloud_audit</code> 离线审计 <code>iam:PassRole</code>、<code>sts:AssumeRole</code>、特权容器与 <code>terraform.tfstate</code> 泄露。</td>
+</tr>
+<tr>
+<td><strong><code>bughunt-privesc-linux</code></strong></td>
+<td>Linux 本地提权与容器边界</td>
+<td><code>sudo -l</code>、SUID/Capabilities、systemd/cron 写路径、容器命名空间与 <code>bin_triage</code> ELF 保护位核查。</td>
+</tr>
 <tr>
 <td><strong><code>bughunt-bola</code></strong></td>
 <td>对象级水平越权 (BOLA / IDOR)</td>
@@ -253,7 +284,7 @@
 <tr>
 <td><strong><code>bughunt-race</code></strong></td>
 <td>并发竞态与 TOCTOU 状态机缺陷</td>
-<td>使用 <code>http_race_probe</code> 发送 HTTP/2 单包或 HTTP/1.1 末字节屏障同步突发请求，比对前后账本不变量。</td>
+<td>使用 <code>http_race_probe</code> 发送单连接 HTTP/2 多流单包（<code>h2_single_packet</code>）或 HTTP/1.1 末字节屏障突发请求。</td>
 </tr>
 <tr>
 <td><strong><code>bughunt-llm</code></strong></td>
@@ -282,7 +313,8 @@
     <aside class="docs-onpage" aria-label="本页目录">
       <div class="docs-toc-title">本页目录</div>
       <ul class="docs-toc-list">
-        <li><a href="#11-套内置漏洞挖掘-playbook-闲置开销-500-tokens">11 套内置漏洞挖掘 Playbook（闲置开销 ≤ 500 Tokens）</a></li>
+        <li><a href="#双层默认实战规范与-opsec-护栏-pwnterm-tradecraft">双层默认实战规范与 OPSEC 护栏（pwnterm-tradecraft）</a></li>
+<li><a href="#15-套内置漏洞挖掘-playbook-闲置开销-500-tokens">15 套内置漏洞挖掘 Playbook（闲置开销 ≤ 500 Tokens）</a></li>
 <li class="is-sub"><a href="#上报前统一-七问分诊门禁">上报前统一“七问分诊门禁”</a></li>
 <li><a href="#多源路由导入与-接口-角色-覆盖率矩阵">多源路由导入与 接口 × 角色 覆盖率矩阵</a></li>
       </ul>
@@ -291,7 +323,7 @@
 
   <footer class="site-footer">
     <div class="docs-wrap footer-inner">
-      <p><strong>PwnTerm v3.8.0</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
+      <p><strong>PwnTerm v3.9.0</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="/zh/">首页</a>
         <a href="/zh/docs/">文档总览</a>

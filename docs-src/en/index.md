@@ -1,6 +1,6 @@
 # What is PwnTerm?
 
-PwnTerm (`v3.8.0`, MIT) is an open-source, single-binary security assessment and red-team agent for your terminal. It pairs 20+ LLM providers with a deterministic Go runtime built for authorized penetration testing, API authorization and race audits, modern web apps, and multi-hop infrastructure engagements.
+PwnTerm (`v3.9.0`, MIT) is an open-source, single-binary security assessment and red-team agent for your terminal. It pairs 20+ LLM providers with a deterministic Go runtime built for authorized penetration testing, API authorization and race audits, modern web apps, and multi-hop infrastructure engagements.
 
 > [!IMPORTANT]
 > Coding agents optimize for local file edits: they lose discovered hosts on compaction, drown in scanner stdout, leak real IPs when proxies drop, and report unverified prose as vulnerabilities. PwnTerm solves each at the runtime layer with SQLite attack memory, progressive tool loading, socket-level scope/proxy gates, and 7 live verification oracles.
@@ -9,15 +9,15 @@ PwnTerm (`v3.8.0`, MIT) is an open-source, single-binary security assessment and
 
 :::cards
 - [START HERE] [Install & First Engagement](/docs/install-and-first-task/) :: Install the static binary, configure any model or proxy, and run a scoped assessment in 5 minutes.
-- [START HERE] [How It Works](/docs/how-it-works/) :: Explore the 4-phase loop and 3-layer progressive capability growth (80 tools, 40 CLI adapters, 5 plugins).
+- [START HERE] [How It Works](/docs/how-it-works/) :: Explore the 4-phase loop and 3-layer progressive capability growth (83 tools, 40 CLI adapters, 5 plugins).
 - [CORE ARCHITECTURE] [System Architecture & World Graph](/docs/architecture/) :: Inspect hybrid SQLite Schema v22 + `~/.pwnterm/engagements/<PWN-N>/` JSONL/asciinema storage, FTS5 traffic search, and 4-zone attack topology.
 - [CORE ARCHITECTURE] [RoE, Target Gate & Proxy Profiles](/docs/egress-and-proxies/) :: Enforce socket-level scope boundaries, wildcard gates, scope-drift alerts, and fail-closed proxy profiles.
-- [CORE ARCHITECTURE] [7 Oracles, Review & Proof Capsules](/docs/verification-and-proof/) :: Verify findings with 7 live Go oracles, run `pwnterm review`, and replay Proof Capsules.
-- [CORE ARCHITECTURE] [11 Playbooks & Coverage Matrix](/docs/playbooks-and-coverage/) :: Trigger-load 11 bug-hunt playbooks, diff OpenAPI/GraphQL/gRPC/code routes, and track role coverage.
+- [CORE ARCHITECTURE] [7 Oracles, Review & Proof Capsules](/docs/verification-and-proof/) :: Verify findings with 7 live Go oracles, run `pwnterm review` / `pwnterm gate`, and replay Proof Capsules.
+- [CORE ARCHITECTURE] [15 Playbooks, OPSEC Tradecraft & Coverage](/docs/playbooks-and-coverage/) :: Enforce two-layer OPSEC tradecraft (`pwnterm-tradecraft`), trigger-load 15 bug-hunt playbooks, and track role coverage.
 - [WORKBENCHES & FLEET] [Controlled Browser Workbench](/docs/browser-workbench/) :: Drive scope-routed Chrome with zero-MITM CDP HTTPS traffic capture, cookie sync, and Web takeover.
 - [WORKBENCHES & FLEET] [/remote Workspace & Zero-Key Fleet](/docs/remote-and-fleet/) :: Coordinate local sessions, VPS nodes, and SSH zero-port jumpboxes without exposing API keys.
 - [PLUGINS & SANDBOX] [Plugin Platform & OS Sandbox](/docs/plugins-overview/) :: Configure Caldera/Sliver C2, read-only MCP, and signed binaries inside Seatbelt or `bubblewrap`.
-- [REFERENCE] [Appendices: Config, CLI & 80 Tools](/docs/reference-commands-and-tools/) :: Full dictionary of `~/.pwnterm` paths, `config.json`, 25 CLI subcommands, and all 80 built-in tools.
+- [REFERENCE] [Appendices: Config, CLI & 83 Tools](/docs/reference-commands-and-tools/) :: Full dictionary of `~/.pwnterm` paths, `config.json`, 26 CLI subcommands, and all 83 built-in tools.
 :::
 
 ## Core Concepts
@@ -26,7 +26,7 @@ PwnTerm (`v3.8.0`, MIT) is an open-source, single-binary security assessment and
 | --- | --- | --- |
 | **Task (`PWN-N`)** | Engagement boundary binding scope, RoE, proxy profile, identities, findings, and CNY/USD budgets. | `/task`, `pwnterm task` |
 | **World Graph (`v21`)** | WAL SQLite attack memory (`assets`, `identities`, `traffic_fts`, `oast_*`, `request_mutators`, `findings`). | `~/.pwnterm/platform.db` |
-| **Progressive Arsenal** | 15 resident tools expand via `ToolSearch` (80 built-ins), `[y/N]` `tool_install` (40 CLI adapters), and `plugin_install`. | `ToolSearch`, `pwnterm tools` |
+| **Progressive Arsenal** | 15 resident tools expand via `ToolSearch` (83 built-ins), `[y/N]` `tool_install` (40 CLI adapters), and `plugin_install`. | `ToolSearch`, `pwnterm tools` |
 | **RoE & Egress Gateway** | Versioned SHA-256 scope policy, wildcard Target Gate, scope-drift detection, and fail-closed proxy routing. | `/roe`, `/targets`, `/proxy` |
 | **7 Live Oracles & Review** | Non-LLM Go verifiers (`bola-diff`, `bfla-write`, `unauth-exposure`, `auth-boundary`, `oast-callback`, `boolean-diff`, `timing-diff`) + `pwnterm review`. | `run_oracle`, `pwnterm review` |
 | **Proof Capsule (`v1`)** | Token-free, SHA-256-sealed regression artifact (including signed `request_mutator` replay) for CI patch gates. | `pwnterm proof export\|replay` |
@@ -53,7 +53,7 @@ Every HTTP/raw/WS/race probe, shell proxy listener, PTY session, and Chrome tab 
 
 ### 05. Tactical Playbooks, Route Diffing & Coverage {#playbooks}
 
-Eleven MIT bug-hunt playbooks (`bughunt-bola` to `bughunt-llm`) load on trigger alongside `sync_recon` (OpenAPI/GraphQL/gRPC), `js_recon`, `code_route_recon`, `openapi_diff`, and an automatic `(method, path_template) × role` coverage matrix. See [11 Bug-Hunt Playbooks, Recon Diffs & Coverage](/docs/playbooks-and-coverage/).
+Fifteen MIT bug-hunt playbooks (`bughunt-bola` through `bughunt-ad-adcs`, `bughunt-cloud-iam`, and `bughunt-privesc-linux`) plus the built-in default **`pwnterm-tradecraft`** operational OPSEC skill pair with `sync_recon` (OpenAPI/GraphQL/gRPC), `js_recon`, `code_route_recon`, `openapi_diff`, and an automatic `(method, path_template) × role` coverage matrix. See [15 Bug-Hunt Playbooks, Default OPSEC Tradecraft & Coverage](/docs/playbooks-and-coverage/).
 
 ### 06. Controlled Browser & Zero-MITM HTTPS Capture {#browser-fleet}
 

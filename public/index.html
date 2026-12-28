@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PwnTerm — Red-Team Agent for Your Terminal</title>
-  <meta name="description" content="Open-source red-team CLI agent with SQLite attack memory, 80 on-demand security tools, zero-MITM Chrome capture, proxy kill-switches, and 7 live verification oracles.">
+  <meta name="description" content="Open-source red-team CLI agent with SQLite attack memory, 83 on-demand security tools, default OPSEC tradecraft, zero-MITM Chrome capture, proxy kill-switches, and 7 live verification oracles.">
   <meta name="keywords" content="PwnTerm, red-team agent, security CLI, penetration testing, BOLA replay, SOCKS5 kill-switch, attack graph, Go security tool">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
@@ -68,7 +68,7 @@
         "applicationCategory": "DeveloperApplication",
         "applicationSubCategory": "Security & Penetration Testing CLI",
         "operatingSystem": "macOS, Linux, Windows",
-        "softwareVersion": "3.8.0",
+        "softwareVersion": "3.9.0",
         "url": "https://pwnterm.sh/",
         "downloadUrl": "https://github.com/expiol/pwnterm/releases/latest",
         "codeRepository": "https://github.com/expiol/pwnterm",
@@ -81,7 +81,7 @@
         },
         "featureList": [
           "Attack memory: SQLite v21 attack graph + FTS5 HTTP traffic survive compaction and resume anytime.",
-          "Progressive arsenal: 15 resident tools expand on demand to 80 built-ins, 40 CLI adapters, and 5 plugins.",
+          "Progressive arsenal: 15 resident tools expand on demand to 83 built-ins, 15 playbooks + OPSEC tradecraft, 40 CLI adapters, and 5 plugins.",
           "7 live oracles & review: Deterministic verification, adversarial pwnterm review, and Proof Capsules.",
           "Auth & zero-MITM Chrome: Multi-role replay, session cookie sync, and CDP HTTPS capture.",
           "Proxy kill-switch: Versioned RoE, scope-drift alerts, and named fail-closed proxy profiles.",
@@ -117,7 +117,7 @@
             "name": "Can't a coding agent just run nuclei, httpx, or curl in Bash?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Raw scanner output floods a coding agent's context window, and ad-hoc curl scripts miss subtle auth or race bugs. PwnTerm distills scanner output into SQLite, replays multi-role matrices, loads 80 native primitives on demand (HTTP/2 race, OAST, mutators, SAST-to-DAST), and proposes missing CLI tools via live [y/N] approval."
+              "text": "Raw scanner output floods a coding agent's context window, and ad-hoc curl scripts miss subtle auth or race bugs. PwnTerm distills scanner output into SQLite, replays multi-role matrices, loads 83 native primitives on demand (HTTP/2 single-packet race, OAST, mutators, offline AD/cloud/binary triage, SAST-to-DAST), enforces default OPSEC tradecraft, and proposes missing CLI tools via live [y/N] approval."
             }
           },
           {
@@ -191,7 +191,7 @@
               <button class="copy-btn" type="button" data-copy-from="install-text" data-label="Copy" data-done="Copied" aria-label="Copy install command">Copy</button>
             </div>
           </div>
-          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v3.8.0</a> · macOS, Linux, Windows · <a href="/docs/">Technical Docs</a> · <a href="https://github.com/expiol/pwnterm/blob/main/LICENSE" target="_blank" rel="noopener">Free · MIT</a></p>
+          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v3.9.0</a> · macOS, Linux, Windows · <a href="/docs/">Technical Docs</a> · <a href="https://github.com/expiol/pwnterm/blob/main/LICENSE" target="_blank" rel="noopener">Free · MIT</a></p>
         </div>
         <div class="hero-art" aria-hidden="true">
           <canvas id="halftone"></canvas>
@@ -211,7 +211,7 @@
 
             <!-- Panel 1: Live CLI Recording -->
             <div class="term-panel active" id="p-gif" role="tabpanel" aria-hidden="false">
-              <img src="/assets/pwnterm-demo-3444cd35ad2a.gif" alt="PwnTerm v3.8.0 CLI session testing cross-tenant authorization, recording negative controls, and sealing oracle-verified findings" width="1060" height="680" class="demo-gif" decoding="async">
+              <img src="/assets/pwnterm-demo-3444cd35ad2a.gif" alt="PwnTerm v3.9.0 CLI session testing cross-tenant authorization, recording negative controls, and sealing oracle-verified findings" width="1060" height="680" class="demo-gif" decoding="async">
             </div>
 
             <!-- Panel 2: Multi-Role Auth & Proxy Kill-Switch -->
@@ -394,7 +394,7 @@ Content-Type: application/json
           </article>
           <article class="feature">
             <h3>Progressive arsenal</h3>
-            <p>15 resident tools scale on demand to 80 built-ins (<code>ToolSearch</code>), 40 CLI adapters (<code>tool_install</code>), and 5 plugins.</p>
+            <p>15 resident tools scale on demand to 83 built-ins (<code>ToolSearch</code>), 40 CLI adapters (<code>tool_install</code>), and 5 plugins.</p>
           </article>
           <article class="feature">
             <h3>7 oracles &amp; review</h3>
@@ -429,10 +429,10 @@ Content-Type: application/json
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Memory</th><td>Source edits, lost on compaction</td><td>SQLite v21 attack graph + FTS5 traffic + resume</td></tr>
-              <tr><th scope="row">Tools</th><td>Static prompt bloat or raw Bash</td><td>15 resident → 80 built-ins + live-approved <code>tool_install</code></td></tr>
+              <tr><th scope="row">Memory</th><td>Source edits, lost on compaction</td><td>Hybrid SQLite v22 + JSONL/asciinema + 4-zone topology + resume</td></tr>
+              <tr><th scope="row">Tools</th><td>Static prompt bloat or raw Bash</td><td>15 resident → 83 built-ins + default OPSEC + <code>tool_install</code></td></tr>
               <tr><th scope="row">Sessions</th><td>One-shot subshells</td><td>Persistent PTY/tmux + zero-MITM CDP Chrome</td></tr>
-              <tr><th scope="row">Auth &amp; race</th><td>Ad-hoc curl loops</td><td>Multi-role matrix, ID flow, HTTP/2 race &amp; 11 playbooks</td></tr>
+              <tr><th scope="row">Auth &amp; race</th><td>Ad-hoc curl loops</td><td>Multi-role matrix, ID flow, H2 single-packet race &amp; 15 playbooks</td></tr>
               <tr><th scope="row">Boundaries</th><td>Env vars, leaks on drop</td><td>Target Gate, scope-drift guard, proxy kill-switch, <code>--readonly</code></td></tr>
               <tr><th scope="row">Proof</th><td>Git diffs &amp; prose</td><td>7 live oracles, <code>pwnterm review</code> &amp; Proof Capsules</td></tr>
             </tbody>
@@ -458,7 +458,7 @@ Content-Type: application/json
           </details>
           <details class="faq">
             <summary>Can't a coding agent just run nuclei, httpx, or curl in Bash?</summary>
-            <p class="faq-body">Raw scanner output floods a coding agent's context window, and ad-hoc curl scripts miss subtle auth or race bugs. PwnTerm distills scanner output into SQLite, replays multi-role matrices, loads 80 native primitives on demand (HTTP/2 race, OAST, mutators, SAST-to-DAST), and proposes missing CLI tools via live <code>[y/N]</code> approval.</p>
+            <p class="faq-body">Raw scanner output floods a coding agent's context window, and ad-hoc curl scripts miss subtle auth or race bugs. PwnTerm distills scanner output into SQLite, replays multi-role matrices, loads 83 native primitives on demand (HTTP/2 single-packet race, OAST, mutators, offline AD/cloud/binary triage, SAST-to-DAST), enforces default OPSEC tradecraft, and proposes missing CLI tools via live <code>[y/N]</code> approval.</p>
           </details>
           <details class="faq">
             <summary>How does it prevent out-of-scope traffic or real-IP leaks?</summary>

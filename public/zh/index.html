@@ -55,7 +55,7 @@
         "@id": "https://pwnterm.sh/zh/#website",
         "url": "https://pwnterm.sh/zh/",
         "name": "PwnTerm",
-        "description": "终端红队 Agent：持久攻防记忆、按需加载 80 个安全工具、7 大真值验证器与代理断连熔断",
+        "description": "终端红队 Agent：持久攻防记忆、按需加载 83 个安全工具、默认 OPSEC 实战规范、7 大真值验证器与代理断连熔断",
         "inLanguage": "zh-CN"
       },
       {
@@ -65,7 +65,7 @@
         "applicationCategory": "DeveloperApplication",
         "applicationSubCategory": "网络安全与红队渗透测试 CLI",
         "operatingSystem": "macOS, Linux, Windows",
-        "softwareVersion": "3.8.0",
+        "softwareVersion": "3.9.0",
         "url": "https://pwnterm.sh/zh/",
         "downloadUrl": "https://github.com/expiol/pwnterm/releases/latest",
         "codeRepository": "https://github.com/expiol/pwnterm",
@@ -78,7 +78,7 @@
         },
         "featureList": [
           "攻防记忆: 资产、凭证、死路与 FTS5 流量全程保留，长对话压缩不丢，中断随时续跑。",
-          "按需生长: 默认仅常驻 15 个核心工具，按需挂载 80 个安全原语，缺 CLI 工具或插件时弹真人 [y/N] 审批安装。",
+          "按需生长: 默认仅常驻 15 个核心工具，按需挂载 83 个安全原语与 15 套战术 Playbook + 默认 OPSEC 实战规范，缺 CLI 工具或插件时弹真人 [y/N] 审批安装。",
           "真值验证: 7 大确定性在线验证器 + pwnterm review 对抗复核，导出可离线重放的证据胶囊。",
           "越权与浏览器: 多身份矩阵对比 + 免 MITM CA 的受控 Chrome HTTPS 明文流量自动入库。",
           "代理熔断: 套接字层拦截越界与范围漂移；代理掉线立刻断网锁死，不漏真 IP。",
@@ -114,7 +114,7 @@
             "name": "编程 Agent 也能跑扫描器或 curl，PwnTerm 强在哪？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "PwnTerm 默认仅常驻 15 个核心工具省上下文，按需挂载并发竞态、签名变异、WS/OAST、ID 流图等 80 个安全原语；自动探活 40 个红队 CLI 并把输出蒸馏入图，再用 7 大在线验证器与 pwnterm review 剔除软 200 误报。"
+              "text": "PwnTerm 默认仅常驻 15 个核心工具省上下文，按需挂载 H2 单包竞态、签名变异、WS/OAST、离线域控/云/二进制审计等 83 个安全原语并内置默认 OPSEC 实战红线；自动探活 40 个红队 CLI 并把输出蒸馏入图，再用 7 大在线验证器与 pwnterm review 剔除软 200 误报。"
             }
           },
           {
@@ -188,7 +188,7 @@
               <button class="copy-btn" type="button" data-copy-from="install-text" data-label="复制" data-done="已复制" aria-label="复制安装命令">复制</button>
             </div>
           </div>
-          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v3.8.0</a> · macOS、Linux、Windows · <a href="/zh/docs/">技术文档</a> · <a href="https://github.com/expiol/pwnterm/blob/main/LICENSE" target="_blank" rel="noopener">免费 · MIT</a></p>
+          <p class="hero-note"><a href="https://github.com/expiol/pwnterm/releases" target="_blank" rel="noopener">v3.9.0</a> · macOS、Linux、Windows · <a href="/zh/docs/">技术文档</a> · <a href="https://github.com/expiol/pwnterm/blob/main/LICENSE" target="_blank" rel="noopener">免费 · MIT</a></p>
         </div>
         <div class="hero-art" aria-hidden="true">
           <canvas id="halftone"></canvas>
@@ -208,7 +208,7 @@
 
             <!-- Panel 1: 终端实录 GIF -->
             <div class="term-panel active" id="p-gif" role="tabpanel" aria-hidden="false">
-              <img src="/assets/pwnterm-demo-3444cd35ad2a.gif" alt="PwnTerm v3.8.0 终端演示：跨租户越权验证、门禁反证记录与真值晋升" width="1060" height="680" class="demo-gif" decoding="async">
+              <img src="/assets/pwnterm-demo-3444cd35ad2a.gif" alt="PwnTerm v3.9.0 终端演示：跨租户越权验证、门禁反证记录与真值晋升" width="1060" height="680" class="demo-gif" decoding="async">
             </div>
 
             <!-- Panel 2: 多身份越权对比 & 代理断连熔断 -->
@@ -391,7 +391,7 @@ Content-Type: application/json
           </article>
           <article class="feature">
             <h3>按需生长</h3>
-            <p>默认仅常驻 15 个核心工具，按需挂载 80 个安全原语；缺 CLI 或插件时弹真人 <code>[y/N]</code> 审批安装。</p>
+            <p>默认仅常驻 15 个核心工具，按需挂载 83 个安全原语；缺 CLI 或插件时弹真人 <code>[y/N]</code> 审批安装。</p>
           </article>
           <article class="feature">
             <h3>真值证据</h3>
@@ -427,7 +427,7 @@ Content-Type: application/json
             </thead>
             <tbody>
               <tr><th scope="row">记忆</th><td>代码修改，压缩易丢资产</td><td>SQLite v21 攻击图谱 + FTS5 流量检索</td></tr>
-              <tr><th scope="row">工具挂载</th><td>全量塞满上下文</td><td>15 常驻核心 + 80 内置原语 + 40 CLI 探活审批</td></tr>
+              <tr><th scope="row">工具挂载</th><td>全量塞满上下文</td><td>15 常驻核心 + 83 内置原语 + 默认 OPSEC 规范 + 40 CLI 审批</td></tr>
               <tr><th scope="row">越权与探测</th><td>手写 curl 循环</td><td>多身份矩阵 + 竞态/签名变异/WS/OAST/ID 流图</td></tr>
               <tr><th scope="row">浏览器</th><td>外挂 MCP 脱离代理管控</td><td>走范围网关的受控 Chrome + 零 MITM HTTPS 入库</td></tr>
               <tr><th scope="row">边界与出口</th><td>环境变量，断连易漏真 IP</td><td>目标门禁 + 范围漂移检测 + 代理断连熔断</td></tr>
@@ -455,7 +455,7 @@ Content-Type: application/json
           </details>
           <details class="faq">
             <summary>编程 Agent 也能跑扫描器或 curl，PwnTerm 强在哪？</summary>
-            <p class="faq-body">PwnTerm 默认仅常驻 15 个核心工具省上下文，按需挂载并发竞态（<code>http_race_probe</code>）、签名变异（<code>request_mutator</code>）、WS/OAST、ID 流图等 80 个安全原语；自动探活 40 个红队 CLI 并把输出蒸馏入图，再用 7 大在线验证器与 <code>pwnterm review</code> 剔除软 200 误报。</p>
+            <p class="faq-body">PwnTerm 默认仅常驻 15 个核心工具省上下文，按需挂载 H2 单包竞态（<code>http_race_probe</code>）、签名变异（<code>request_mutator</code>）、WS/OAST、离线域控/云/二进制审计等 83 个安全原语并内置默认 OPSEC 实战红线；自动探活 40 个红队 CLI 并把输出蒸馏入图，再用 7 大在线验证器与 <code>pwnterm review</code> 剔除软 200 误报。</p>
           </details>
           <details class="faq">
             <summary>怎么防止测试越界或代理断连漏出真实 IP？</summary>

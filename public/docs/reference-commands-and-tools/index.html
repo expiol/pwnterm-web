@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Appendix B: CLI Subcommands, Slash Commands &amp; 80 Agent Tools — PwnTerm v3.8.0 Docs</title>
-  <meta name="description" content="Complete cheat sheet for root CLI flags (--readonly, --disallow-tools), all 25 pwnterm subcommands (incl. review), TUI slash commands, all 80 built-in tools, 40 CLI adapters, and v3.8.0 milestones.">
+  <title>Appendix B: CLI Subcommands, Slash Commands &amp; 83 Agent Tools — PwnTerm v3.9.0 Docs</title>
+  <meta name="description" content="Complete cheat sheet for root CLI flags (--readonly, --disallow-tools), all 26 pwnterm subcommands (incl. review &amp; gate), TUI slash commands, all 83 built-in tools, 40 CLI adapters, and v3.9.0 milestones.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15161b" media="(prefers-color-scheme: dark)">
@@ -28,27 +28,27 @@
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PwnTerm Docs">
-  <meta property="og:title" content="Appendix B: CLI Subcommands, Slash Commands &amp; 80 Agent Tools — PwnTerm v3.8.0 Docs">
-  <meta property="og:description" content="Complete cheat sheet for root CLI flags (--readonly, --disallow-tools), all 25 pwnterm subcommands (incl. review), TUI slash commands, all 80 built-in tools, 40 CLI adapters, and v3.8.0 milestones.">
+  <meta property="og:title" content="Appendix B: CLI Subcommands, Slash Commands &amp; 83 Agent Tools — PwnTerm v3.9.0 Docs">
+  <meta property="og:description" content="Complete cheat sheet for root CLI flags (--readonly, --disallow-tools), all 26 pwnterm subcommands (incl. review &amp; gate), TUI slash commands, all 83 built-in tools, 40 CLI adapters, and v3.9.0 milestones.">
   <meta property="og:url" content="https://pwnterm.sh/docs/reference-commands-and-tools/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Appendix B: CLI Subcommands, Slash Commands &amp; 80 Agent Tools — PwnTerm v3.8.0 Docs">
-  <meta name="twitter:description" content="Complete cheat sheet for root CLI flags (--readonly, --disallow-tools), all 25 pwnterm subcommands (incl. review), TUI slash commands, all 80 built-in tools, 40 CLI adapters, and v3.8.0 milestones.">
+  <meta name="twitter:title" content="Appendix B: CLI Subcommands, Slash Commands &amp; 83 Agent Tools — PwnTerm v3.9.0 Docs">
+  <meta name="twitter:description" content="Complete cheat sheet for root CLI flags (--readonly, --disallow-tools), all 26 pwnterm subcommands (incl. review &amp; gate), TUI slash commands, all 83 built-in tools, 40 CLI adapters, and v3.9.0 milestones.">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Appendix B: CLI Subcommands, Slash Commands & 80 Agent Tools — PwnTerm v3.8.0 Docs",
-  "description": "Complete cheat sheet for root CLI flags (--readonly, --disallow-tools), all 25 pwnterm subcommands (incl. review), TUI slash commands, all 80 built-in tools, 40 CLI adapters, and v3.8.0 milestones.",
+  "headline": "Appendix B: CLI Subcommands, Slash Commands & 83 Agent Tools — PwnTerm v3.9.0 Docs",
+  "description": "Complete cheat sheet for root CLI flags (--readonly, --disallow-tools), all 26 pwnterm subcommands (incl. review & gate), TUI slash commands, all 83 built-in tools, 40 CLI adapters, and v3.9.0 milestones.",
   "url": "https://pwnterm.sh/docs/reference-commands-and-tools/",
   "inLanguage": "en",
-  "version": "3.8.0",
+  "version": "3.9.0",
   "isPartOf": {
     "@type": "WebSite",
     "name": "PwnTerm Documentation",
@@ -103,7 +103,7 @@
 <li><a href="/docs/architecture/">World Graph &amp; Compaction</a></li>
 <li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
 <li><a href="/docs/verification-and-proof/">7 Oracles, Review &amp; Proof</a></li>
-<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Coverage</a></li>
+<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Tradecraft</a></li>
 </ul></div>
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">Workbenches &amp; Fleet</div>
@@ -124,7 +124,7 @@
 <ul class="docs-nav-list">
 <li><a href="/docs/security-and-eval/">Security &amp; Eval</a></li>
 <li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
-<li><a href="/docs/reference-commands-and-tools/" class="active" aria-current="page">Appendix B: CLI &amp; 80 Tools</a></li>
+<li><a href="/docs/reference-commands-and-tools/" class="active" aria-current="page">Appendix B: CLI &amp; 83 Tools</a></li>
 </ul></div>
     </aside>
 
@@ -151,7 +151,7 @@
 <li><a href="/docs/architecture/">World Graph &amp; Compaction</a></li>
 <li><a href="/docs/egress-and-proxies/">RoE, Target Gate &amp; Proxies</a></li>
 <li><a href="/docs/verification-and-proof/">7 Oracles, Review &amp; Proof</a></li>
-<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Coverage</a></li>
+<li><a href="/docs/playbooks-and-coverage/">Playbooks &amp; Tradecraft</a></li>
 </ul></div>
 <div class="docs-nav-group">
 <div class="docs-nav-group-title">Workbenches &amp; Fleet</div>
@@ -172,17 +172,17 @@
 <ul class="docs-nav-list">
 <li><a href="/docs/security-and-eval/">Security &amp; Eval</a></li>
 <li><a href="/docs/reference-paths-and-config/">Appendix A: Paths &amp; Config</a></li>
-<li><a href="/docs/reference-commands-and-tools/" class="active" aria-current="page">Appendix B: CLI &amp; 80 Tools</a></li>
+<li><a href="/docs/reference-commands-and-tools/" class="active" aria-current="page">Appendix B: CLI &amp; 83 Tools</a></li>
 </ul></div>
           </div>
         </details>
         <details class="docs-mobile-toc"><summary>On this page</summary><ul><li><a href="#root-cli-flags-pwnterm-flags-prompt">Root CLI Flags (pwnterm [flags] [prompt])</a></li>
-<li><a href="#all-25-cli-subcommands">All 25 CLI Subcommands</a></li>
-<li><a href="#all-80-built-in-agent-tools-pwnterm-tools-builtin">All 80 Built-In Agent Tools (pwnterm tools builtin)</a></li>
+<li><a href="#all-26-cli-subcommands">All 26 CLI Subcommands</a></li>
+<li><a href="#all-83-built-in-agent-tools-pwnterm-tools-builtin">All 83 Built-In Agent Tools (pwnterm tools builtin)</a></li>
 <li class="is-sub"><a href="#1-http-wire-protocol-race-mutators-oast-identities-oracles-14">1. HTTP, Wire Protocol, Race, Mutators, OAST, Identities &amp; Oracles (14)</a></li>
-<li class="is-sub"><a href="#2-world-graph-recon-sast-to-dast-id-flow-findings-23">2. World Graph, Recon, SAST-to-DAST, ID Flow &amp; Findings (23)</a></li>
+<li class="is-sub"><a href="#2-world-graph-recon-sast-to-dast-offline-triage-id-flow-findings-26">2. World Graph, Recon, SAST-to-DAST, Offline Triage, ID Flow &amp; Findings (26)</a></li>
 <li class="is-sub"><a href="#3-shells-listeners-browser-policy-catalog-plugins-c2-files-43">3. Shells, Listeners, Browser, Policy, Catalog/Plugins, C2 &amp; Files (43)</a></li>
-<li><a href="#release-milestones-v2-0-v3-8-0">Release Milestones (v2.0 → v3.8.0)</a></li></ul></details>
+<li><a href="#release-milestones-v2-0-v3-9-0">Release Milestones (v2.0 → v3.9.0)</a></li></ul></details>
       </div>
 
       <header class="docs-page-head">
@@ -190,10 +190,10 @@
           <a href="/docs/">Docs</a>
           <span>/</span>
           <span>Security &amp; Reference</span>
-          <span class="docs-ver-pill">v3.8.0</span>
+          <span class="docs-ver-pill">v3.9.0</span>
         </div>
-        <h1>Appendix B: CLI Subcommands, Slash Commands &amp; 80 Agent Tools</h1>
-        <p class="docs-page-desc">Complete cheat sheet for root CLI flags (--readonly, --disallow-tools), all 25 pwnterm subcommands (incl. review), TUI slash commands, all 80 built-in tools, 40 CLI adapters, and v3.8.0 milestones.</p>
+        <h1>Appendix B: CLI Subcommands, Slash Commands &amp; 83 Agent Tools</h1>
+        <p class="docs-page-desc">Complete cheat sheet for root CLI flags (--readonly, --disallow-tools), all 26 pwnterm subcommands (incl. review &amp; gate), TUI slash commands, all 83 built-in tools, 40 CLI adapters, and v3.9.0 milestones.</p>
         <div class="docs-page-actions">
           <a href="/docs/reference-commands-and-tools/index.md" type="text/markdown">Markdown</a>
           <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog ↗</a>
@@ -201,7 +201,7 @@
       </header>
 
       <div class="docs-prose">
-<p>Complete command-line and built-in tool reference for PwnTerm <code>v3.8.0</code>.</p>
+<p>Complete command-line and built-in tool reference for PwnTerm <code>v3.9.0</code>.</p>
 <h2 id="root-cli-flags-pwnterm-flags-prompt" class="doc-heading doc-h2">Root CLI Flags (<code>pwnterm [flags] [prompt]</code>)<a class="doc-anchor" href="#root-cli-flags-pwnterm-flags-prompt" aria-label="Anchor">#</a></h2>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr>
 <th>Flag</th>
@@ -248,7 +248,7 @@
 <td>Auto-approve standard prompts (never bypasses hard gates), set working dir, verbose, or debug mode.</td>
 </tr>
 </tbody></table></div>
-<h2 id="all-25-cli-subcommands" class="doc-heading doc-h2">All 25 CLI Subcommands<a class="doc-anchor" href="#all-25-cli-subcommands" aria-label="Anchor">#</a></h2>
+<h2 id="all-26-cli-subcommands" class="doc-heading doc-h2">All 26 CLI Subcommands<a class="doc-anchor" href="#all-26-cli-subcommands" aria-label="Anchor">#</a></h2>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr>
 <th>Subcommand</th>
 <th>Key Actions &amp; Flags</th>
@@ -257,7 +257,7 @@
 <tr>
 <td><code>pwnterm config</code></td>
 <td><code>show</code>, <code>set</code>, <code>profiles</code>, <code>use</code>, <code>delete-profile</code>, <code>path</code></td>
-<td>Manage provider profiles, proxy config, and <code>config.json</code>.</td>
+<td>Manage provider profiles, role model overrides, proxy config, and <code>config.json</code>.</td>
 </tr>
 <tr>
 <td><code>pwnterm task</code> / <code>target</code></td>
@@ -270,14 +270,14 @@
 <td>List discovered hosts/routes and verified vs candidate findings.</td>
 </tr>
 <tr>
-<td><code>pwnterm review</code></td>
-<td><code>[findings.json]</code>, <code>--task &lt;id&gt;</code>, <code>--json</code>, <code>--exit-code</code></td>
-<td><strong>Deterministic adversarial finding skepticism</strong> (<code>10</code> refuted, <code>20</code> needs-evidence; zero LLM calls).</td>
+<td><code>pwnterm review</code> / <code>gate</code></td>
+<td><code>[findings.json] --exit-code</code> / <code>--task &lt;id&gt; --fail-on high --sarif &lt;f&gt;</code></td>
+<td><strong>Deterministic finding skepticism</strong> (<code>10</code>/<code>20</code>) and <strong>CI/CD security gate</strong> (<code>SARIF 2.1.0</code> + CVSS v3.1).</td>
 </tr>
 <tr>
 <td><code>pwnterm evidence</code></td>
 <td><code>verify --task &lt;id&gt; --evidence &lt;id&gt; --result confirmed|contradicted</code></td>
-<td>Operator-only evidence verification authority.</td>
+<td>Operator-only evidence verification authority (cascading <code>[Re-review required]</code> on <code>contradicted</code>).</td>
 </tr>
 <tr>
 <td><code>pwnterm proof</code></td>
@@ -286,8 +286,8 @@
 </tr>
 <tr>
 <td><code>pwnterm report</code> / <code>verify-bundle</code></td>
-<td><code>generate [--template ...]</code>, <code>bundle</code>, <code>findings-csv</code> / <code>&lt;zip&gt;</code></td>
-<td>Export reports/ZIPs and verify bundle SHA-256 &amp; verification authority offline.</td>
+<td><code>generate [--template standard|sarif|hackerone|bugcrowd]</code>, <code>bundle</code> / <code>&lt;zip&gt;</code></td>
+<td>Export Markdown/HTML/SARIF/bounty reports, HMAC chain-of-custody ZIPs, and verify bundles offline.</td>
 </tr>
 <tr>
 <td><code>pwnterm plugin</code></td>
@@ -297,7 +297,7 @@
 <tr>
 <td><code>pwnterm tools</code></td>
 <td><code>builtin</code>, <code>list</code>, <code>search</code>, <code>show</code>, <code>install</code>, <code>uninstall</code>, <code>ai</code></td>
-<td>Inspect all <strong>80 built-in tools</strong> and manage the <strong>40 embedded CLI adapter</strong> <code>SKILL.md</code> guides.</td>
+<td>Inspect all <strong>83 built-in tools</strong> and manage the <strong>40 embedded CLI adapter</strong> <code>SKILL.md</code> guides.</td>
 </tr>
 <tr>
 <td><code>pwnterm node</code> / <code>drone</code> / <code>hub</code></td>
@@ -330,7 +330,7 @@
 <td>Atomic <code>0600</code> DB backup, dry-run task pruning, SHA-256 self-update, version, and shell completions.</td>
 </tr>
 </tbody></table></div>
-<h2 id="all-80-built-in-agent-tools-pwnterm-tools-builtin" class="doc-heading doc-h2">All 80 Built-In Agent Tools (<code>pwnterm tools builtin</code>)<a class="doc-anchor" href="#all-80-built-in-agent-tools-pwnterm-tools-builtin" aria-label="Anchor">#</a></h2>
+<h2 id="all-83-built-in-agent-tools-pwnterm-tools-builtin" class="doc-heading doc-h2">All 83 Built-In Agent Tools (<code>pwnterm tools builtin</code>)<a class="doc-anchor" href="#all-83-built-in-agent-tools-pwnterm-tools-builtin" aria-label="Anchor">#</a></h2>
 <p>PwnTerm mounts a <strong>lean 15-tool resident core</strong> by default; the remaining specialized primitives load instantaneously on demand via <code>ToolSearch</code> (plus dynamic <code>mcp__&lt;plugin&gt;__&lt;tool&gt;</code> tools when granted).</p>
 <h3 id="1-http-wire-protocol-race-mutators-oast-identities-oracles-14" class="doc-heading doc-h3">1. HTTP, Wire Protocol, Race, Mutators, OAST, Identities &amp; Oracles (14)<a class="doc-anchor" href="#1-http-wire-protocol-race-mutators-oast-identities-oracles-14" aria-label="Anchor">#</a></h3>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr>
@@ -374,18 +374,22 @@
 <td>Scoped URL fetcher returning clean bounded text (<code>proxy_profile</code> supported).</td>
 </tr>
 </tbody></table></div>
-<h3 id="2-world-graph-recon-sast-to-dast-id-flow-findings-23" class="doc-heading doc-h3">2. World Graph, Recon, SAST-to-DAST, ID Flow &amp; Findings (23)<a class="doc-anchor" href="#2-world-graph-recon-sast-to-dast-id-flow-findings-23" aria-label="Anchor">#</a></h3>
+<h3 id="2-world-graph-recon-sast-to-dast-offline-triage-id-flow-findings-26" class="doc-heading doc-h3">2. World Graph, Recon, SAST-to-DAST, Offline Triage, ID Flow &amp; Findings (26)<a class="doc-anchor" href="#2-world-graph-recon-sast-to-dast-offline-triage-id-flow-findings-26" aria-label="Anchor">#</a></h3>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr>
 <th>Tool</th>
 <th>Role</th>
 </tr></thead><tbody>
 <tr>
 <td><code>sync_recon</code></td>
-<td>Distills <code>subfinder</code>/<code>httpx</code>/<code>naabu</code>/<code>nmap</code>/<code>ffuf</code>/<code>nuclei</code> output plus <strong>OpenAPI 3, Swagger 2, GraphQL, and gRPC</strong> specs into <code>assets</code>.</td>
+<td>Distills <code>subfinder</code>/<code>httpx</code>/<code>naabu</code>/<code>nmap</code>/<code>ffuf</code>/<code>nuclei</code> output plus <strong>OpenAPI 3, Swagger 2, GraphQL, and gRPC</strong> specs into <code>assets</code> (incl. 11 <code>ai:*</code> LLM/vector/MCP service tags).</td>
 </tr>
 <tr>
 <td><code>js_recon</code> / <code>code_route_recon</code> / <code>openapi_diff</code></td>
 <td>JS bundle/sourcemap route &amp; secret extractor; Express/Next.js/FastAPI/Flask/Spring/Gin/Laravel static route &amp; guard mapper; and live-traffic shadow-route differ.</td>
+</tr>
+<tr>
+<td><code>ad_triage</code> / <code>cloud_audit</code> / <code>bin_triage</code></td>
+<td>Pure-Go offline BloodHound/Certipy ADCS (<code>ESC1..ESC8</code>) &amp; Kerberos auditor; AWS IAM/K8s/Terraform auditor; and ELF/PE/Mach-O security mitigation &amp; import inspector.</td>
 </tr>
 <tr>
 <td><code>id_flow_graph</code> / <code>vuln_intel</code></td>
@@ -397,7 +401,7 @@
 </tr>
 <tr>
 <td><code>record_graph_edge</code> / <code>record_fact</code> / <code>memory_note</code></td>
-<td>Persist topology edges, provenance-checked facts, and compaction-proof notes.</td>
+<td>Persist topology edges, provenance-checked facts, compaction-proof notes, and <code>/cleanup</code> target footprints (<code>record_cleanup</code>/<code>list_cleanup</code>/<code>update_cleanup</code>).</td>
 </tr>
 <tr>
 <td><code>propose_hypothesis</code> / <code>update_hypothesis</code> / <code>list_hypotheses</code> / <code>attack_paths</code></td>
@@ -405,7 +409,7 @@
 </tr>
 <tr>
 <td><code>report_finding</code> / <code>list_findings</code> / <code>record_evidence</code> / <code>record_retest</code> / <code>read_artifact_slice</code></td>
-<td>File <code>candidate</code> leads, link <code>TrustTarget</code> traffic/artifacts, log retests, and slice CAS blobs.</td>
+<td>File <code>candidate</code> leads (with FIRST CVSS v3.1 vector, <code>counterevidence</code>, <code>assumptions</code>), link <code>TrustTarget</code> traffic/artifacts, log retests, and slice CAS blobs.</td>
 </tr>
 <tr>
 <td><code>manage_criteria</code> / <code>goal_met</code></td>
@@ -435,7 +439,7 @@
 </tr>
 <tr>
 <td><strong>Progressive Arsenal &amp; CLI Catalog (4 + <code>ToolSearch</code>)</strong></td>
-<td><code>ToolSearch</code> (on-demand schema loader), <code>Skill</code> (11 <code>bughunt-*</code> &amp; <code>plugin:*</code> playbooks), <code>tool_catalog</code> (<code>read-only</code> 40 CLI adapters + <code>Catalog (* = on PATH)</code>), <code>tool_install</code> (<strong>live <code>[y/N]</code> approval</strong> for <code>brew</code>/<code>apt</code>/<code>go</code>/<code>pipx</code>/<code>cargo</code> + <code>SKILL.md</code>), <code>AskUserQuestion</code>.</td>
+<td><code>ToolSearch</code> (on-demand schema loader), <code>Skill</code> (<code>pwnterm-tradecraft</code>, 15 <code>bughunt-*</code> &amp; <code>plugin:*</code> playbooks), <code>tool_catalog</code> (<code>read-only</code> 40 CLI adapters + <code>Catalog (* = on PATH)</code>), <code>tool_install</code> (<strong>live <code>[y/N]</code> approval</strong> for <code>brew</code>/<code>apt</code>/<code>go</code>/<code>pipx</code>/<code>cargo</code> + <code>SKILL.md</code>), <code>AskUserQuestion</code>.</td>
 </tr>
 <tr>
 <td><strong>Plugin Discovery &amp; Approval (2)</strong></td>
@@ -450,8 +454,9 @@
 <td><code>Read</code>, <code>Glob</code>, <code>Grep</code> (<code>read-only</code>); <code>Write</code>, <code>Edit</code>, <code>MultiEdit</code> (<code>~/.pwnterm</code> and host credentials hard-blocked).</td>
 </tr>
 </tbody></table></div>
-<h2 id="release-milestones-v2-0-v3-8-0" class="doc-heading doc-h2">Release Milestones (<code>v2.0</code> → <code>v3.8.0</code>)<a class="doc-anchor" href="#release-milestones-v2-0-v3-8-0" aria-label="Anchor">#</a></h2>
+<h2 id="release-milestones-v2-0-v3-9-0" class="doc-heading doc-h2">Release Milestones (<code>v2.0</code> → <code>v3.9.0</code>)<a class="doc-anchor" href="#release-milestones-v2-0-v3-9-0" aria-label="Anchor">#</a></h2>
 <ul class="doc-list">
+<li><strong><code>v3.9.0</code></strong>: Two-layer default <strong>Operational Tradecraft &amp; OPSEC (<code>pwnterm-tradecraft</code>)</strong> (task-bound WAF-aware progressive recon, natural test personas, minimal non-destructive proof / no DB dumps, and <code>memory_note</code> target <code>/cleanup</code> ledger), <strong>83 built-in tools</strong> (<code>+ad_triage</code>, <code>+cloud_audit</code>, <code>+bin_triage</code>) &amp; <strong>15 MIT <code>bughunt-*</code> playbooks</strong> (<code>+ad-adcs</code>, <code>+ad-kerberos</code>, <code>+cloud-iam</code>, <code>+privesc-linux</code>), true single-connection HTTP/2 single-packet race engine (<code>h2_single_packet</code>), FIRST CVSS v3.1 calculator + <code>SARIF 2.1.0</code> &amp; HackerOne/Bugcrowd exports + <code>pwnterm gate</code> (26th CLI subcommand), <code>/remote</code> Web UI <code>Edit &amp; Allow</code> HITL parameter rewrite &amp; CAS screenshot media preview, runtime step/cost salvage (<code>ConcludeOnMaxTurns</code>, <code>RoleProfiles</code>, <code>[STALE SESSION]</code> guard, repetitive-line folding, control-token neutralization, 11 <code>ai:*</code> asset tags), HMAC <code>chain-of-custody.jsonl</code>, and 6-stage Capability Ladder + XBOW/CVE-Bench adapters.</li>
 <li><strong><code>v3.8.0</code></strong>: Hybrid engagement storage (<strong>Schema v22</strong>: SQLite core index + <code>~/.pwnterm/engagements/&lt;PWN-N&gt;/</code> JSONL rollouts &amp; standard asciinema v2 <code>&lt;ses_id&gt;.cast</code> recordings, retiring 21 high-churn SQLite tables <code>53 → 32</code>), Graph-Native Evidence (<code>pwnterm.evidence/1</code>) with read-time verification ledger synthesis, 4-Zone Attack Topology (<code>pwnterm.topology/1</code>), and the interactive <strong>Attack Topology &amp; Evidence Graph</strong> Web UI (domain/RFC1918 subnet frames, multi-hop causal spotlight, oracle receipt drawer, and built-in <code>.cast</code> ANSI terminal player).</li>
 <li><strong><code>v3.7.0</code></strong>: <strong>80 built-in tools</strong> (15 resident default + <code>ToolSearch</code>), <code>Catalog (* = on PATH)</code> binary probing + live-approved <code>tool_install</code> (40 CLI adapters), +12 SecOps primitives (<code>raw_http_request</code>, <code>http_race_probe</code>, <code>request_mutator</code>, <code>ws_probe</code>, <code>oast_allocate</code>/<code>oast_poll</code>, <code>js_recon</code>, <code>openapi_diff</code>, <code>code_route_recon</code>, <code>identity_session</code>, <code>id_flow_graph</code>, <code>vuln_intel</code>), zero-MITM Chrome CDP HTTPS capture into SQLite <strong>Schema v21</strong> (<code>traffic_fts</code>), <strong>7 live deterministic oracles</strong> (+<code>bfla-write</code>, <code>oast-callback</code>, <code>boolean-diff</code>, <code>timing-diff</code>) + mutator capsule replay, physical <code>--readonly</code> / <code>--disallow-tools</code> gates, and TSecBench v2.</li>
 <li><strong><code>v3.6.0</code></strong>: Deterministic adversarial finding skepticism (<code>pwnterm review</code>, 25th CLI subcommand), sliding-window egress scope-drift detection, and TSecBench cross-pass <code>ChallengeState</code>.</li>
@@ -470,19 +475,19 @@
       <div class="docs-toc-title">On this page</div>
       <ul class="docs-toc-list">
         <li><a href="#root-cli-flags-pwnterm-flags-prompt">Root CLI Flags (pwnterm [flags] [prompt])</a></li>
-<li><a href="#all-25-cli-subcommands">All 25 CLI Subcommands</a></li>
-<li><a href="#all-80-built-in-agent-tools-pwnterm-tools-builtin">All 80 Built-In Agent Tools (pwnterm tools builtin)</a></li>
+<li><a href="#all-26-cli-subcommands">All 26 CLI Subcommands</a></li>
+<li><a href="#all-83-built-in-agent-tools-pwnterm-tools-builtin">All 83 Built-In Agent Tools (pwnterm tools builtin)</a></li>
 <li class="is-sub"><a href="#1-http-wire-protocol-race-mutators-oast-identities-oracles-14">1. HTTP, Wire Protocol, Race, Mutators, OAST, Identities &amp; Oracles (14)</a></li>
-<li class="is-sub"><a href="#2-world-graph-recon-sast-to-dast-id-flow-findings-23">2. World Graph, Recon, SAST-to-DAST, ID Flow &amp; Findings (23)</a></li>
+<li class="is-sub"><a href="#2-world-graph-recon-sast-to-dast-offline-triage-id-flow-findings-26">2. World Graph, Recon, SAST-to-DAST, Offline Triage, ID Flow &amp; Findings (26)</a></li>
 <li class="is-sub"><a href="#3-shells-listeners-browser-policy-catalog-plugins-c2-files-43">3. Shells, Listeners, Browser, Policy, Catalog/Plugins, C2 &amp; Files (43)</a></li>
-<li><a href="#release-milestones-v2-0-v3-8-0">Release Milestones (v2.0 → v3.8.0)</a></li>
+<li><a href="#release-milestones-v2-0-v3-9-0">Release Milestones (v2.0 → v3.9.0)</a></li>
       </ul>
     </aside>
   </main>
 
   <footer class="site-footer">
     <div class="docs-wrap footer-inner">
-      <p><strong>PwnTerm v3.8.0</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
+      <p><strong>PwnTerm v3.9.0</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="/">Home</a>
         <a href="/docs/">Docs</a>
