@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PwnTerm v3.9.0 Documentation — Architecture, Oracles, Browser, Fleet &amp; Plugin Sandbox</title>
-  <meta name="description" content="PwnTerm v3.9.0 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology &amp; evidence graph UI, 83 on-demand tools, 15 playbooks + default OPSEC tradecraft, 7 live oracles, and scope/proxy kill-switches.">
+  <title>PwnTerm v3.9.1 Documentation — Architecture, Oracles, Browser, Fleet &amp; Plugin Sandbox</title>
+  <meta name="description" content="PwnTerm v3.9.1 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology &amp; evidence graph UI, 83 on-demand tools, 15 playbooks + default OPSEC tradecraft, 7 live oracles, and scope/proxy kill-switches.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15161b" media="(prefers-color-scheme: dark)">
@@ -28,27 +28,27 @@
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PwnTerm Docs">
-  <meta property="og:title" content="PwnTerm v3.9.0 Documentation — Architecture, Oracles, Browser, Fleet &amp; Plugin Sandbox">
-  <meta property="og:description" content="PwnTerm v3.9.0 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology &amp; evidence graph UI, 83 on-demand tools, 15 playbooks + default OPSEC tradecraft, 7 live oracles, and scope/proxy kill-switches.">
+  <meta property="og:title" content="PwnTerm v3.9.1 Documentation — Architecture, Oracles, Browser, Fleet &amp; Plugin Sandbox">
+  <meta property="og:description" content="PwnTerm v3.9.1 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology &amp; evidence graph UI, 83 on-demand tools, 15 playbooks + default OPSEC tradecraft, 7 live oracles, and scope/proxy kill-switches.">
   <meta property="og:url" content="https://pwnterm.sh/docs/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PwnTerm v3.9.0 Documentation — Architecture, Oracles, Browser, Fleet &amp; Plugin Sandbox">
-  <meta name="twitter:description" content="PwnTerm v3.9.0 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology &amp; evidence graph UI, 83 on-demand tools, 15 playbooks + default OPSEC tradecraft, 7 live oracles, and scope/proxy kill-switches.">
+  <meta name="twitter:title" content="PwnTerm v3.9.1 Documentation — Architecture, Oracles, Browser, Fleet &amp; Plugin Sandbox">
+  <meta name="twitter:description" content="PwnTerm v3.9.1 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology &amp; evidence graph UI, 83 on-demand tools, 15 playbooks + default OPSEC tradecraft, 7 live oracles, and scope/proxy kill-switches.">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "PwnTerm v3.9.0 Documentation — Architecture, Oracles, Browser, Fleet & Plugin Sandbox",
-  "description": "PwnTerm v3.9.0 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology & evidence graph UI, 83 on-demand tools, 15 playbooks + default OPSEC tradecraft, 7 live oracles, and scope/proxy kill-switches.",
+  "headline": "PwnTerm v3.9.1 Documentation — Architecture, Oracles, Browser, Fleet & Plugin Sandbox",
+  "description": "PwnTerm v3.9.1 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology & evidence graph UI, 83 on-demand tools, 15 playbooks + default OPSEC tradecraft, 7 live oracles, and scope/proxy kill-switches.",
   "url": "https://pwnterm.sh/docs/",
   "inLanguage": "en",
-  "version": "3.9.0",
+  "version": "3.9.1",
   "isPartOf": {
     "@type": "WebSite",
     "name": "PwnTerm Documentation",
@@ -195,10 +195,10 @@
           <a href="/docs/">Docs</a>
           <span>/</span>
           <span>Start Here</span>
-          <span class="docs-ver-pill">v3.9.0</span>
+          <span class="docs-ver-pill">v3.9.1</span>
         </div>
         <h1>What is PwnTerm?</h1>
-        <p class="docs-page-desc">PwnTerm v3.9.0 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology &amp; evidence graph UI, 83 on-demand tools, 15 playbooks + default OPSEC tradecraft, 7 live oracles, and scope/proxy kill-switches.</p>
+        <p class="docs-page-desc">PwnTerm v3.9.1 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology &amp; evidence graph UI, 83 on-demand tools, 15 playbooks + default OPSEC tradecraft, 7 live oracles, and scope/proxy kill-switches.</p>
         <div class="docs-page-actions">
           <a href="/docs/index.md" type="text/markdown">Markdown</a>
           <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog ↗</a>
@@ -206,7 +206,7 @@
       </header>
 
       <div class="docs-prose">
-<p>PwnTerm (<code>v3.9.0</code>, MIT) is an open-source, single-binary security assessment and red-team agent for your terminal. It pairs 20+ LLM providers with a deterministic Go runtime built for authorized penetration testing, API authorization and race audits, modern web apps, and multi-hop infrastructure engagements.</p>
+<p>PwnTerm (<code>v3.9.1</code>, MIT) is an open-source, single-binary security assessment and red-team agent for your terminal. It pairs 20+ LLM providers with a deterministic Go runtime built for authorized penetration testing, API authorization and race audits, modern web apps, and multi-hop infrastructure engagements.</p>
 <div class="doc-callout doc-callout--important"><strong>Important:</strong> Coding agents optimize for local file edits: they lose discovered hosts on compaction, drown in scanner stdout, leak real IPs when proxies drop, and report unverified prose as vulnerabilities. PwnTerm solves each at the runtime layer with SQLite attack memory, progressive tool loading, socket-level scope/proxy gates, and 7 live verification oracles.</div>
 <h2 id="documentation-map" class="doc-heading doc-h2">Documentation Map<a class="doc-anchor" href="#documentation-map" aria-label="Anchor">#</a></h2>
 <div class="doc-grid">
@@ -316,7 +316,7 @@
 
   <footer class="site-footer">
     <div class="docs-wrap footer-inner">
-      <p><strong>PwnTerm v3.9.0</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
+      <p><strong>PwnTerm v3.9.1</strong> — Free &amp; open source (MIT). For authorized security testing only.</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="/">Home</a>
         <a href="/docs/">Docs</a>

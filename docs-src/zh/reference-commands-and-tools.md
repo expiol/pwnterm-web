@@ -1,6 +1,6 @@
 # 附录 B：CLI 子命令、斜杠面板与 83 个内置工具速查表
 
-本章汇总 PwnTerm `v3.9.0` 根命令参数、全部 **26 个 CLI 子命令**与 **83 个内置 Agent 工具**（含常驻核心标记与渐进式加载规则）。交互式 `/slash` 面板速查见 [日常使用](/zh/docs/everyday-use/)。
+本章汇总 PwnTerm `v3.9.1` 根命令参数、全部 **26 个 CLI 子命令**与 **83 个内置 Agent 工具**（含常驻核心标记与渐进式加载规则）。交互式 `/slash` 面板速查见 [日常使用](/zh/docs/everyday-use/)。
 
 ## 根命令核心参数 (`pwnterm [flags] [prompt]`)
 
