@@ -1,6 +1,6 @@
 # What is PwnTerm?
 
-PwnTerm (`v3.9.1`, MIT) is an open-source, single-binary security assessment and red-team agent for your terminal. It pairs 20+ LLM providers with a deterministic Go runtime built for authorized penetration testing, API authorization and race audits, modern web apps, and multi-hop infrastructure engagements.
+PwnTerm (`v3.9.2`, MIT) is an open-source, single-binary security assessment and red-team agent for your terminal. It pairs 20+ LLM providers with a deterministic Go runtime built for authorized penetration testing, API authorization and race audits, modern web apps, and multi-hop infrastructure engagements.
 
 > [!IMPORTANT]
 > Coding agents optimize for local file edits: they lose discovered hosts on compaction, drown in scanner stdout, leak real IPs when proxies drop, and report unverified prose as vulnerabilities. PwnTerm solves each at the runtime layer with SQLite attack memory, progressive tool loading, socket-level scope/proxy gates, and 7 live verification oracles.

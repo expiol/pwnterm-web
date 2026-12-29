@@ -1,6 +1,6 @@
 # PwnTerm Documentation
 
-> Remembers the engagement, locks your proxy and scope, and backs every finding with oracle-verified proof. Open-source red-team CLI agent (v3.9.1) for macOS, Linux and Windows. Free, MIT license.
+> Remembers the engagement, locks your proxy and scope, and backs every finding with oracle-verified proof. Open-source red-team CLI agent (v3.9.2) for macOS, Linux and Windows. Free, MIT license.
 
 ```sh
 curl -fsSL https://pwnterm.sh/install.sh | sh
@@ -11,9 +11,9 @@ irm https://pwnterm.sh/install.ps1 | iex
 
 ### Start Here
 
-- [What is PwnTerm?](https://pwnterm.sh/docs/index.md): PwnTerm v3.9.1 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology & evidence graph UI, 83 on-demand tools, 15 playbooks + default OPSEC tradecraft, 7 live oracles, and scope/proxy kill-switches.
+- [What is PwnTerm?](https://pwnterm.sh/docs/index.md): PwnTerm v3.9.2 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology & evidence graph UI, 83 on-demand tools, 15 playbooks + default OPSEC tradecraft, 7 live oracles, and scope/proxy kill-switches.
 
-- [Install & First Engagement](https://pwnterm.sh/docs/install-and-first-task/index.md): Install PwnTerm v3.9.1 on macOS, Linux, or Windows, configure your model provider and proxy, run your first scoped assessment, and verify findings with live oracles.
+- [Install & First Engagement](https://pwnterm.sh/docs/install-and-first-task/index.md): Install PwnTerm v3.9.2 on macOS, Linux, or Windows, configure your model provider and proxy, run your first scoped assessment, and verify findings with live oracles.
 
 - [How It Works: Loop & Progressive Capability](https://pwnterm.sh/docs/how-it-works/index.md): PwnTerm's 4-phase assessment loop, prompt postures, workflow modes, and 3-layer progressive capability growth (ToolSearch primitives, tool_install CLI adapters, and plugin_install).
 
@@ -53,15 +53,15 @@ irm https://pwnterm.sh/install.ps1 | iex
 
 - [Appendix A: File Paths, config.json, RoE & Environment](https://pwnterm.sh/docs/reference-paths-and-config/index.md): Canonical reference for ~/.pwnterm layout and 0600 file modes, config.json v2 fields, ProxyProfiles schema, Rules of Engagement YAML/JSON contract, and PWNTERM_* environment variables.
 
-- [Appendix B: CLI Subcommands, Slash Commands & 83 Agent Tools](https://pwnterm.sh/docs/reference-commands-and-tools/index.md): Complete cheat sheet for root CLI flags (--readonly, --disallow-tools), all 26 pwnterm subcommands (incl. review & gate), TUI slash commands, all 83 built-in tools, 40 CLI adapters, and v3.9.1 milestones.
+- [Appendix B: CLI Subcommands, Slash Commands & 83 Agent Tools](https://pwnterm.sh/docs/reference-commands-and-tools/index.md): Complete cheat sheet for root CLI flags (--readonly, --disallow-tools), all 26 pwnterm subcommands (incl. review & gate), TUI slash commands, all 83 built-in tools, 40 CLI adapters, and v3.9.2 milestones.
 
 ## 简体中文技术文档 (18 篇)
 
 ### 快速开始
 
-- [什么是 PwnTerm？](https://pwnterm.sh/zh/docs/index.md): PwnTerm v3.9.1 文档总览：SQLite v22 + JSONL/asciinema 混合攻防记忆、4 分区攻击拓扑与证据链 UI、83 个按需内置工具、15 套战术 Playbook + 默认 OPSEC 实战规范、7 类在线验证器与范围代理熔断。
+- [什么是 PwnTerm？](https://pwnterm.sh/zh/docs/index.md): PwnTerm v3.9.2 文档总览：SQLite v22 + JSONL/asciinema 混合攻防记忆、4 分区攻击拓扑与证据链 UI、83 个按需内置工具、15 套战术 Playbook + 默认 OPSEC 实战规范、7 类在线验证器与范围代理熔断。
 
-- [安装与第一场评估任务](https://pwnterm.sh/zh/docs/install-and-first-task/index.md): 在 macOS、Linux 或 Windows 安装 PwnTerm v3.9.1，完成模型与代理引导，跑通第一场带范围控制与在线真值验证的授权安全评估。
+- [安装与第一场评估任务](https://pwnterm.sh/zh/docs/install-and-first-task/index.md): 在 macOS、Linux 或 Windows 安装 PwnTerm v3.9.2，完成模型与代理引导，跑通第一场带范围控制与在线真值验证的授权安全评估。
 
 - [工作原理：四阶段闭环与三层渐进能力](https://pwnterm.sh/zh/docs/how-it-works/index.md): 解析定界路由、探测蒸馏、真值核验、交付重放四阶段引擎，以及内置原语 ToolSearch、40 个 CLI 适配器 tool_install 与 5 个内置插件 plugin_install 三层渐进扩展。
 
@@ -101,7 +101,7 @@ irm https://pwnterm.sh/install.ps1 | iex
 
 - [附录 A：目录路径、config.json、RoE 与环境变量](https://pwnterm.sh/zh/docs/reference-paths-and-config/index.md): PwnTerm 路径与配置速查字典：~/.pwnterm 目录权限、config.json v2 字段、命名代理配置规范、RoE YAML/JSON 合约与 PWNTERM_* 环境变量。
 
-- [附录 B：CLI 子命令、斜杠面板与 83 个内置工具速查表](https://pwnterm.sh/zh/docs/reference-commands-and-tools/index.md): 一站式速查表：根 CLI 参数（含 --readonly、--disallow-tools）、26 个子命令（含 review 与 gate）、斜杠命令、83 个内置工具、40 个 CLI 适配器与 v3.9.1 版本演进。
+- [附录 B：CLI 子命令、斜杠面板与 83 个内置工具速查表](https://pwnterm.sh/zh/docs/reference-commands-and-tools/index.md): 一站式速查表：根 CLI 参数（含 --readonly、--disallow-tools）、26 个子命令（含 review 与 gate）、斜杠命令、83 个内置工具、40 个 CLI 适配器与 v3.9.2 版本演进。
 
 ## Landing Pages & Installers
 

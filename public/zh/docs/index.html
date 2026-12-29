@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PwnTerm v3.9.1 技术文档 — 架构、真值验证器、受控浏览器、多机集群与插件沙箱</title>
-  <meta name="description" content="PwnTerm v3.9.1 文档总览：SQLite v22 + JSONL/asciinema 混合攻防记忆、4 分区攻击拓扑与证据链 UI、83 个按需内置工具、15 套战术 Playbook + 默认 OPSEC 实战规范、7 类在线验证器与范围代理熔断。">
+  <title>PwnTerm v3.9.2 技术文档 — 架构、真值验证器、受控浏览器、多机集群与插件沙箱</title>
+  <meta name="description" content="PwnTerm v3.9.2 文档总览：SQLite v22 + JSONL/asciinema 混合攻防记忆、4 分区攻击拓扑与证据链 UI、83 个按需内置工具、15 套战术 Playbook + 默认 OPSEC 实战规范、7 类在线验证器与范围代理熔断。">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15161b" media="(prefers-color-scheme: dark)">
@@ -28,27 +28,27 @@
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PwnTerm Docs">
-  <meta property="og:title" content="PwnTerm v3.9.1 技术文档 — 架构、真值验证器、受控浏览器、多机集群与插件沙箱">
-  <meta property="og:description" content="PwnTerm v3.9.1 文档总览：SQLite v22 + JSONL/asciinema 混合攻防记忆、4 分区攻击拓扑与证据链 UI、83 个按需内置工具、15 套战术 Playbook + 默认 OPSEC 实战规范、7 类在线验证器与范围代理熔断。">
+  <meta property="og:title" content="PwnTerm v3.9.2 技术文档 — 架构、真值验证器、受控浏览器、多机集群与插件沙箱">
+  <meta property="og:description" content="PwnTerm v3.9.2 文档总览：SQLite v22 + JSONL/asciinema 混合攻防记忆、4 分区攻击拓扑与证据链 UI、83 个按需内置工具、15 套战术 Playbook + 默认 OPSEC 实战规范、7 类在线验证器与范围代理熔断。">
   <meta property="og:url" content="https://pwnterm.sh/zh/docs/">
   <meta property="og:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PwnTerm v3.9.1 技术文档 — 架构、真值验证器、受控浏览器、多机集群与插件沙箱">
-  <meta name="twitter:description" content="PwnTerm v3.9.1 文档总览：SQLite v22 + JSONL/asciinema 混合攻防记忆、4 分区攻击拓扑与证据链 UI、83 个按需内置工具、15 套战术 Playbook + 默认 OPSEC 实战规范、7 类在线验证器与范围代理熔断。">
+  <meta name="twitter:title" content="PwnTerm v3.9.2 技术文档 — 架构、真值验证器、受控浏览器、多机集群与插件沙箱">
+  <meta name="twitter:description" content="PwnTerm v3.9.2 文档总览：SQLite v22 + JSONL/asciinema 混合攻防记忆、4 分区攻击拓扑与证据链 UI、83 个按需内置工具、15 套战术 Playbook + 默认 OPSEC 实战规范、7 类在线验证器与范围代理熔断。">
   <meta name="twitter:image" content="https://pwnterm.sh/og-image-19617851e8d0.png">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "PwnTerm v3.9.1 技术文档 — 架构、真值验证器、受控浏览器、多机集群与插件沙箱",
-  "description": "PwnTerm v3.9.1 文档总览：SQLite v22 + JSONL/asciinema 混合攻防记忆、4 分区攻击拓扑与证据链 UI、83 个按需内置工具、15 套战术 Playbook + 默认 OPSEC 实战规范、7 类在线验证器与范围代理熔断。",
+  "headline": "PwnTerm v3.9.2 技术文档 — 架构、真值验证器、受控浏览器、多机集群与插件沙箱",
+  "description": "PwnTerm v3.9.2 文档总览：SQLite v22 + JSONL/asciinema 混合攻防记忆、4 分区攻击拓扑与证据链 UI、83 个按需内置工具、15 套战术 Playbook + 默认 OPSEC 实战规范、7 类在线验证器与范围代理熔断。",
   "url": "https://pwnterm.sh/zh/docs/",
   "inLanguage": "zh-CN",
-  "version": "3.9.1",
+  "version": "3.9.2",
   "isPartOf": {
     "@type": "WebSite",
     "name": "PwnTerm Documentation",
@@ -195,10 +195,10 @@
           <a href="/zh/docs/">技术文档</a>
           <span>/</span>
           <span>快速开始</span>
-          <span class="docs-ver-pill">v3.9.1</span>
+          <span class="docs-ver-pill">v3.9.2</span>
         </div>
         <h1>什么是 PwnTerm？</h1>
-        <p class="docs-page-desc">PwnTerm v3.9.1 文档总览：SQLite v22 + JSONL/asciinema 混合攻防记忆、4 分区攻击拓扑与证据链 UI、83 个按需内置工具、15 套战术 Playbook + 默认 OPSEC 实战规范、7 类在线验证器与范围代理熔断。</p>
+        <p class="docs-page-desc">PwnTerm v3.9.2 文档总览：SQLite v22 + JSONL/asciinema 混合攻防记忆、4 分区攻击拓扑与证据链 UI、83 个按需内置工具、15 套战术 Playbook + 默认 OPSEC 实战规范、7 类在线验证器与范围代理熔断。</p>
         <div class="docs-page-actions">
           <a href="/zh/docs/index.md" type="text/markdown">Markdown 纯文本</a>
           <a href="https://github.com/expiol/pwnterm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志 ↗</a>
@@ -206,7 +206,7 @@
       </header>
 
       <div class="docs-prose">
-<p>PwnTerm 是单二进制分发的开源终端红队与安全评估运行时（<code>v3.9.1</code>，MIT 许可）。它将 20+ 主流大模型约束在纯 Go 确定性安全引擎之上，默认仅常驻 15 个极简核心工具，按需生长出 83 个内置安全原语、15 套战术 Playbook + 默认 <code>pwnterm-tradecraft</code> 实战规范、40 个红队 CLI 适配器与 5 个签名扩展插件。</p>
+<p>PwnTerm 是单二进制分发的开源终端红队与安全评估运行时（<code>v3.9.2</code>，MIT 许可）。它将 20+ 主流大模型约束在纯 Go 确定性安全引擎之上，默认仅常驻 15 个极简核心工具，按需生长出 83 个内置安全原语、15 套战术 Playbook + 默认 <code>pwnterm-tradecraft</code> 实战规范、40 个红队 CLI 适配器与 5 个签名扩展插件。</p>
 <div class="doc-callout doc-callout--important"><strong>重要:</strong> 通用编程 Agent 直接做渗透测试存在四大硬伤：<strong>压缩后丢资产与死路、代理断连回退直连漏真 IP、扫描器长输出刷爆上下文、把软 200 页面误报为高危漏洞</strong>。PwnTerm 从 SQLite 图谱、套接字网关到 7 大在线验证器逐一在架构层根治。</div>
 <h2 id="18-篇文档导航" class="doc-heading doc-h2">18 篇文档导航<a class="doc-anchor" href="#18-篇文档导航" aria-label="Anchor">#</a></h2>
 <div class="doc-grid">
@@ -306,7 +306,7 @@
 
   <footer class="site-footer">
     <div class="docs-wrap footer-inner">
-      <p><strong>PwnTerm v3.9.1</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
+      <p><strong>PwnTerm v3.9.2</strong> — 免费开源（MIT）。请仅在获得明确授权的目标上使用。</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="/zh/">首页</a>
         <a href="/zh/docs/">文档总览</a>

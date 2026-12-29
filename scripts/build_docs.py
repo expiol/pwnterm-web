@@ -23,8 +23,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DOCS_SRC = ROOT / "docs-src"
 PUBLIC = ROOT / "public"
-VERSION = "3.9.1"
-LASTMOD = "2026-12-28"
+VERSION = "3.9.2"
+LASTMOD = "2026-12-29"
 
 
 @dataclass(frozen=True)
@@ -61,8 +61,8 @@ PAGES: list[DocPage] = [
         title_zh="什么是 PwnTerm？",
         short_en="Overview",
         short_zh="总览与核心概念",
-        desc_en="PwnTerm v3.9.1 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology & evidence graph UI, 83 on-demand tools, 15 playbooks + default OPSEC tradecraft, 7 live oracles, and scope/proxy kill-switches.",
-        desc_zh="PwnTerm v3.9.1 文档总览：SQLite v22 + JSONL/asciinema 混合攻防记忆、4 分区攻击拓扑与证据链 UI、83 个按需内置工具、15 套战术 Playbook + 默认 OPSEC 实战规范、7 类在线验证器与范围代理熔断。",
+        desc_en="PwnTerm v3.9.2 overview: hybrid SQLite v22 + JSONL/asciinema attack memory, 4-zone attack topology & evidence graph UI, 83 on-demand tools, 15 playbooks + default OPSEC tradecraft, 7 live oracles, and scope/proxy kill-switches.",
+        desc_zh="PwnTerm v3.9.2 文档总览：SQLite v22 + JSONL/asciinema 混合攻防记忆、4 分区攻击拓扑与证据链 UI、83 个按需内置工具、15 套战术 Playbook + 默认 OPSEC 实战规范、7 类在线验证器与范围代理熔断。",
     ),
     DocPage(
         slug="install-and-first-task",
@@ -72,8 +72,8 @@ PAGES: list[DocPage] = [
         title_zh="安装与第一场评估任务",
         short_en="Install & First Engagement",
         short_zh="安装与首次实战",
-        desc_en="Install PwnTerm v3.9.1 on macOS, Linux, or Windows, configure your model provider and proxy, run your first scoped assessment, and verify findings with live oracles.",
-        desc_zh="在 macOS、Linux 或 Windows 安装 PwnTerm v3.9.1，完成模型与代理引导，跑通第一场带范围控制与在线真值验证的授权安全评估。",
+        desc_en="Install PwnTerm v3.9.2 on macOS, Linux, or Windows, configure your model provider and proxy, run your first scoped assessment, and verify findings with live oracles.",
+        desc_zh="在 macOS、Linux 或 Windows 安装 PwnTerm v3.9.2，完成模型与代理引导，跑通第一场带范围控制与在线真值验证的授权安全评估。",
     ),
     DocPage(
         slug="how-it-works",
@@ -252,8 +252,8 @@ PAGES: list[DocPage] = [
         title_zh="附录 B：CLI 子命令、斜杠面板与 83 个内置工具速查表",
         short_en="Appendix B: CLI & 83 Tools",
         short_zh="附录 B：命令与 83 个工具",
-        desc_en="Complete cheat sheet for root CLI flags (--readonly, --disallow-tools), all 26 pwnterm subcommands (incl. review & gate), TUI slash commands, all 83 built-in tools, 40 CLI adapters, and v3.9.1 milestones.",
-        desc_zh="一站式速查表：根 CLI 参数（含 --readonly、--disallow-tools）、26 个子命令（含 review 与 gate）、斜杠命令、83 个内置工具、40 个 CLI 适配器与 v3.9.1 版本演进。",
+        desc_en="Complete cheat sheet for root CLI flags (--readonly, --disallow-tools), all 26 pwnterm subcommands (incl. review & gate), TUI slash commands, all 83 built-in tools, 40 CLI adapters, and v3.9.2 milestones.",
+        desc_zh="一站式速查表：根 CLI 参数（含 --readonly、--disallow-tools）、26 个子命令（含 review 与 gate）、斜杠命令、83 个内置工具、40 个 CLI 适配器与 v3.9.2 版本演进。",
     ),
 ]
 

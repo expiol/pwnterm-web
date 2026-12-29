@@ -2,7 +2,7 @@
 
 # 附录 A：目录路径、`config.json`、RoE 与环境变量参考
 
-本附录汇总 PwnTerm `v3.9.1` 在 `~/.pwnterm` 下的目录权限、`config.json`（v2）配置字段、交战规则（`RoE`）结构与 `PWNTERM_*` 环境变量。
+本附录汇总 PwnTerm `v3.9.2` 在 `~/.pwnterm` 下的目录权限、`config.json`（v2）配置字段、交战规则（`RoE`）结构与 `PWNTERM_*` 环境变量。
 
 ## `~/.pwnterm` 目录与权限字典 (`PWNTERM_HOME`)
 

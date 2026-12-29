@@ -2,7 +2,7 @@
 
 # Appendix B: CLI Subcommands, Slash Commands & 83 Agent Tools
 
-Complete command-line and built-in tool reference for PwnTerm `v3.9.1`.
+Complete command-line and built-in tool reference for PwnTerm `v3.9.2`.
 
 ## Root CLI Flags (`pwnterm [flags] [prompt]`)
 
