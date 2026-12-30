@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PwnTerm — Red-Team Agent for Your Terminal</title>
-  <meta name="description" content="Open-source red-team CLI agent with SQLite attack memory, 83 on-demand security tools, default OPSEC tradecraft, zero-MITM Chrome capture, proxy kill-switches, and 7 live verification oracles.">
+  <meta name="description" content="PwnTerm is an open-source red-team CLI agent with SQLite attack memory, 83 on-demand security tools, default OPSEC tradecraft, zero-MITM Chrome capture, proxy kill-switches, and 7 live verification oracles.">
   <meta name="keywords" content="PwnTerm, red-team agent, security CLI, penetration testing, BOLA replay, SOCKS5 kill-switch, attack graph, Go security tool">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
@@ -55,10 +55,23 @@
         "@id": "https://pwnterm.sh/#website",
         "url": "https://pwnterm.sh/",
         "name": "PwnTerm",
+        "alternateName": ["pwnterm", "pwnterm.sh"],
+        "publisher": { "@id": "https://pwnterm.sh/#organization" },
         "description": "Red-team CLI agent with persistent attack memory, multi-role auth comparison, and proxy kill-switch",
         "inLanguage": [
           "en",
           "zh-CN"
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://pwnterm.sh/#organization",
+        "name": "PwnTerm",
+        "url": "https://pwnterm.sh/",
+        "logo": "https://pwnterm.sh/apple-touch-icon.png",
+        "sameAs": [
+          "https://github.com/expiol/pwnterm",
+          "https://www.npmjs.com/package/pwnterm"
         ]
       },
       {
@@ -176,7 +189,7 @@
           <p class="wordmark" aria-hidden="true">pwnterm</p>
           <p class="hero-poem">attack memory<br>that survives<br>every turn.</p>
           <div class="hero-marks" aria-hidden="true"><i></i><i class="is-ink"></i><span>+</span></div>
-          <h1>The <span class="nb">Red-Team</span> Agent for <span class="nb">Your Terminal</span>.</h1>
+          <h1><span class="sr-only">PwnTerm: </span>The <span class="nb">Red-Team</span> Agent for <span class="nb">Your Terminal</span>.</h1>
           <p class="hero-sub">Remembers the engagement, locks your proxy and scope, and backs every finding with proof.</p>
           <div class="install" role="region" aria-label="Install">
             <div class="install-tabs" role="tablist" aria-label="Install method">

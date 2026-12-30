@@ -650,8 +650,9 @@ def render_page_html(idx: int, page: DocPage, body_html: str, toc: list[tuple[in
             "version": VERSION,
             "isPartOf": {
                 "@type": "WebSite",
-                "name": "PwnTerm Documentation",
-                "url": f"https://pwnterm.sh{docs_root}",
+                "@id": "https://pwnterm.sh/#website",
+                "name": "PwnTerm",
+                "url": "https://pwnterm.sh/",
             },
             "author": {"@type": "Organization", "name": "PwnTerm"},
         },
@@ -917,6 +918,12 @@ def write_meta_files() -> None:
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
 
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+
 /install.sh
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=300
@@ -952,12 +959,14 @@ def write_meta_files() -> None:
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/>; rel="canonical"
 
 /zh/index.md
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/zh/>; rel="canonical"
 """
     ]
@@ -969,7 +978,7 @@ def write_meta_files() -> None:
                 f'{u}\n  Link: <{m}>; rel="alternate"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"\n'
             )
             hdr.append(
-                f'{m}\n  Content-Type: text/markdown; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n  Link: <https://pwnterm.sh{u}>; rel="canonical"\n'
+                f'{m}\n  Content-Type: text/markdown; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n  X-Robots-Tag: noindex\n  Link: <https://pwnterm.sh{u}>; rel="canonical"\n'
             )
     hdr.append(
         """/.well-known/ai-catalog.json

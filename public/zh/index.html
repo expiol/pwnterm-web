@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PwnTerm — 终端里的红队 Agent</title>
-  <meta name="description" content="开源终端红队 Agent：持久 SQLite 攻防记忆、默认极简按需生长、7 大真值验证器、免 MITM 受控 Chrome 与代理断连熔断。">
+  <meta name="description" content="PwnTerm 是开源的终端红队 Agent：持久 SQLite 攻防记忆、默认极简按需生长、7 大真值验证器、免 MITM 受控 Chrome 与代理断连熔断。">
   <meta name="keywords" content="PwnTerm, 红队 Agent, 终端安全工具, 渗透测试, BOLA 越权回放, SOCKS5 代理熔断, 攻击图谱, Go 安全工具">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
@@ -55,8 +55,21 @@
         "@id": "https://pwnterm.sh/zh/#website",
         "url": "https://pwnterm.sh/zh/",
         "name": "PwnTerm",
+        "alternateName": ["pwnterm", "pwnterm.sh"],
+        "publisher": { "@id": "https://pwnterm.sh/#organization" },
         "description": "终端红队 Agent：持久攻防记忆、按需加载 83 个安全工具、默认 OPSEC 实战规范、7 大真值验证器与代理断连熔断",
         "inLanguage": "zh-CN"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://pwnterm.sh/#organization",
+        "name": "PwnTerm",
+        "url": "https://pwnterm.sh/",
+        "logo": "https://pwnterm.sh/apple-touch-icon.png",
+        "sameAs": [
+          "https://github.com/expiol/pwnterm",
+          "https://www.npmjs.com/package/pwnterm"
+        ]
       },
       {
         "@type": "SoftwareApplication",
@@ -173,7 +186,7 @@
           <p class="wordmark" aria-hidden="true">pwnterm</p>
           <p class="hero-poem">默认极简，<br>按需生长，<br>压缩也不丢。</p>
           <div class="hero-marks" aria-hidden="true"><i></i><i class="is-ink"></i><span>+</span></div>
-          <h1>终端里的<span class="nb">红队</span> Agent</h1>
+          <h1><span class="sr-only">PwnTerm：</span>终端里的<span class="nb">红队</span> Agent</h1>
           <p class="hero-sub">记住整场测试的资产与凭证，管住代理与边界，每条结论都经确定性验证器实证。</p>
           <div class="install" role="region" aria-label="安装">
             <div class="install-tabs" role="tablist" aria-label="安装方式">

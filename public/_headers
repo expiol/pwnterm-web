@@ -5,6 +5,12 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
 
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+
 /install.sh
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=300
@@ -40,12 +46,14 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/>; rel="canonical"
 
 /zh/index.md
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/zh/>; rel="canonical"
 
 /docs/
@@ -55,6 +63,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/docs/>; rel="canonical"
 
 /zh/docs/
@@ -64,6 +73,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/zh/docs/>; rel="canonical"
 
 /docs/install-and-first-task/
@@ -73,6 +83,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/docs/install-and-first-task/>; rel="canonical"
 
 /zh/docs/install-and-first-task/
@@ -82,6 +93,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/zh/docs/install-and-first-task/>; rel="canonical"
 
 /docs/how-it-works/
@@ -91,6 +103,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/docs/how-it-works/>; rel="canonical"
 
 /zh/docs/how-it-works/
@@ -100,6 +113,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/zh/docs/how-it-works/>; rel="canonical"
 
 /docs/everyday-use/
@@ -109,6 +123,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/docs/everyday-use/>; rel="canonical"
 
 /zh/docs/everyday-use/
@@ -118,6 +133,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/zh/docs/everyday-use/>; rel="canonical"
 
 /docs/scenarios/
@@ -127,6 +143,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/docs/scenarios/>; rel="canonical"
 
 /zh/docs/scenarios/
@@ -136,6 +153,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/zh/docs/scenarios/>; rel="canonical"
 
 /docs/architecture/
@@ -145,6 +163,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/docs/architecture/>; rel="canonical"
 
 /zh/docs/architecture/
@@ -154,6 +173,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/zh/docs/architecture/>; rel="canonical"
 
 /docs/egress-and-proxies/
@@ -163,6 +183,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/docs/egress-and-proxies/>; rel="canonical"
 
 /zh/docs/egress-and-proxies/
@@ -172,6 +193,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/zh/docs/egress-and-proxies/>; rel="canonical"
 
 /docs/verification-and-proof/
@@ -181,6 +203,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/docs/verification-and-proof/>; rel="canonical"
 
 /zh/docs/verification-and-proof/
@@ -190,6 +213,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/zh/docs/verification-and-proof/>; rel="canonical"
 
 /docs/playbooks-and-coverage/
@@ -199,6 +223,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/docs/playbooks-and-coverage/>; rel="canonical"
 
 /zh/docs/playbooks-and-coverage/
@@ -208,6 +233,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/zh/docs/playbooks-and-coverage/>; rel="canonical"
 
 /docs/browser-workbench/
@@ -217,6 +243,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/docs/browser-workbench/>; rel="canonical"
 
 /zh/docs/browser-workbench/
@@ -226,6 +253,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/zh/docs/browser-workbench/>; rel="canonical"
 
 /docs/remote-and-fleet/
@@ -235,6 +263,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/docs/remote-and-fleet/>; rel="canonical"
 
 /zh/docs/remote-and-fleet/
@@ -244,6 +273,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/zh/docs/remote-and-fleet/>; rel="canonical"
 
 /docs/orchestration-and-subagents/
@@ -253,6 +283,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/docs/orchestration-and-subagents/>; rel="canonical"
 
 /zh/docs/orchestration-and-subagents/
@@ -262,6 +293,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/zh/docs/orchestration-and-subagents/>; rel="canonical"
 
 /docs/plugins-overview/
@@ -271,6 +303,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/docs/plugins-overview/>; rel="canonical"
 
 /zh/docs/plugins-overview/
@@ -280,6 +313,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/zh/docs/plugins-overview/>; rel="canonical"
 
 /docs/plugins-authoring/
@@ -289,6 +323,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/docs/plugins-authoring/>; rel="canonical"
 
 /zh/docs/plugins-authoring/
@@ -298,6 +333,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/zh/docs/plugins-authoring/>; rel="canonical"
 
 /docs/os-sandbox/
@@ -307,6 +343,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/docs/os-sandbox/>; rel="canonical"
 
 /zh/docs/os-sandbox/
@@ -316,6 +353,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/zh/docs/os-sandbox/>; rel="canonical"
 
 /docs/security-and-eval/
@@ -325,6 +363,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/docs/security-and-eval/>; rel="canonical"
 
 /zh/docs/security-and-eval/
@@ -334,6 +373,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/zh/docs/security-and-eval/>; rel="canonical"
 
 /docs/reference-paths-and-config/
@@ -343,6 +383,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/docs/reference-paths-and-config/>; rel="canonical"
 
 /zh/docs/reference-paths-and-config/
@@ -352,6 +393,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/zh/docs/reference-paths-and-config/>; rel="canonical"
 
 /docs/reference-commands-and-tools/
@@ -361,6 +403,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/docs/reference-commands-and-tools/>; rel="canonical"
 
 /zh/docs/reference-commands-and-tools/
@@ -370,6 +413,7 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Link: <https://pwnterm.sh/zh/docs/reference-commands-and-tools/>; rel="canonical"
 
 /.well-known/ai-catalog.json
